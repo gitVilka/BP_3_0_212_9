@@ -1,0 +1,1389 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаПолучитьТокенПроверкиСервиса" id="1326">
+				<Type>CommandBarButton</Type>
+				<CommandName>20:409b9a53-7f7e-4178-86c1-33176c7c7a7a</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаПолучитьТокенПроверкиСервисаРасширеннаяПодсказка" id="1327"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаСлужебное" id="108">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа служебное</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа служебное</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаСлужебноеРасширеннаяПодсказка" id="109"/>
+			<ChildItems>
+				<UsualGroup name="ПоискНастроек" id="23">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поиск настроек</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поиск настроек</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>HorizontalIfPossible</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>WeakSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ПоискНастроекРасширеннаяПодсказка" id="24"/>
+					<ChildItems>
+						<InputField name="ВведеннаяСтрокаПоиска" id="1">
+							<DataPath>ВведеннаяСтрокаПоиска</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<Width>34</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<MaxWidth>36</MaxWidth>
+							<ClearButton>true</ClearButton>
+							<InputHint>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Поиск настройки</v8:content>
+								</v8:item>
+							</InputHint>
+							<ContextMenu name="ВведеннаяСтрокаПоискаКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="ВведеннаяСтрокаПоискаРасширеннаяПодсказка" id="3"/>
+							<Events>
+								<Event name="OnChange">СтрокаПоискаНастроекПриИзменении</Event>
+								<Event name="Clearing">СтрокаПоискаНастроекОчистка</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаВерсия" id="106">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа версия</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа версия</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>HorizontalIfPossible</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>WeakSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаВерсияРасширеннаяПодсказка" id="107"/>
+					<ChildItems>
+						<InputField name="НомерВерсииКонфигурацииУАТ" id="103">
+							<DataPath>НомерВерсииКонфигурацииУАТ</DataPath>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<Width>10</Width>
+							<Height>1</Height>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ChoiceButton>true</ChoiceButton>
+							<TextEdit>false</TextEdit>
+							<ChoiceButtonPicture>
+								<xr:Ref>StdPicture.Change</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</ChoiceButtonPicture>
+							<ContextMenu name="НомерВерсииКонфигурацииУАТКонтекстноеМеню" id="104"/>
+							<ExtendedTooltip name="НомерВерсииКонфигурацииУАТРасширеннаяПодсказка" id="105">
+								<Title formatted="false">
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Номер версии контролируется автоматически и изменяется при обновлении.
+При изменении номера версии выполняется запуск обработчиков обновления.</v8:content>
+									</v8:item>
+								</Title>
+							</ExtendedTooltip>
+							<Events>
+								<Event name="StartChoice">НомерВерсииКонфигурацииУАТНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаНастроек" id="27">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа настроек</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа настроек</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНастроекРасширеннаяПодсказка" id="28"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаДеревоРазделов" id="25">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа дерево разделов</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа дерево разделов</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>WeakSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаДеревоРазделовРасширеннаяПодсказка" id="26"/>
+					<ChildItems>
+						<Table name="ДеревоРазделов" id="4">
+							<Representation>Tree</Representation>
+							<CommandBarLocation>None</CommandBarLocation>
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<Width>37</Width>
+							<MaxWidth>40</MaxWidth>
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<Header>false</Header>
+							<HorizontalScrollBar>DontUse</HorizontalScrollBar>
+							<VerticalScrollBar>UseAlways</VerticalScrollBar>
+							<HorizontalLinesBWA>false</HorizontalLinesBWA>
+							<VerticalLinesBWA>false</VerticalLinesBWA>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<HorizontalStretch>false</HorizontalStretch>
+							<DataPath>ДеревоРазделов</DataPath>
+							<ContextMenu name="ДеревоРазделовКонтекстноеМеню" id="5"/>
+							<AutoCommandBar name="ДеревоРазделовКоманднаяПанель" id="6"/>
+							<ExtendedTooltip name="ДеревоРазделовРасширеннаяПодсказка" id="7"/>
+							<SearchStringAddition name="ДеревоРазделовСтрокаПоиска" id="8">
+								<AdditionSource>
+									<Item>ДеревоРазделов</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДеревоРазделовСтрокаПоискаКонтекстноеМеню" id="9"/>
+								<ExtendedTooltip name="ДеревоРазделовСтрокаПоискаРасширеннаяПодсказка" id="10"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ДеревоРазделовСостояниеПросмотра" id="11">
+								<AdditionSource>
+									<Item>ДеревоРазделов</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДеревоРазделовСостояниеПросмотраКонтекстноеМеню" id="12"/>
+								<ExtendedTooltip name="ДеревоРазделовСостояниеПросмотраРасширеннаяПодсказка" id="13"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ДеревоРазделовУправлениеПоиском" id="14">
+								<AdditionSource>
+									<Item>ДеревоРазделов</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ДеревоРазделовУправлениеПоискомКонтекстноеМеню" id="15"/>
+								<ExtendedTooltip name="ДеревоРазделовУправлениеПоискомРасширеннаяПодсказка" id="16"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnActivateRow">ДеревоРазделовПриАктивизацииСтроки</Event>
+							</Events>
+							<ChildItems>
+								<InputField name="ДеревоРазделовПредставление" id="20">
+									<DataPath>ДеревоРазделов.Представление</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoCellHeight>true</AutoCellHeight>
+									<AutoEditMode>true</AutoEditMode>
+									<MaxWidth>35</MaxWidth>
+									<ContextMenu name="ДеревоРазделовПредставлениеКонтекстноеМеню" id="21"/>
+									<ExtendedTooltip name="ДеревоРазделовПредставлениеРасширеннаяПодсказка" id="22"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+				<Pages name="СтраницыНастроек" id="29">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страницы настроек</v8:content>
+						</v8:item>
+					</Title>
+					<PagesRepresentation>None</PagesRepresentation>
+					<ExtendedTooltip name="СтраницыНастроекРасширеннаяПодсказка" id="30"/>
+					<ChildItems>
+						<Page name="СтраницаПараметрыУчета" id="482">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Параметры учета</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="СтраницаПараметрыУчетаРасширеннаяПодсказка" id="483"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаУчетнаяПолитика" id="1328">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Учетная политика</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>NormalSeparation</Representation>
+									<ExtendedTooltip name="ГруппаУчетнаяПолитикаРасширеннаяПодсказка" id="1329"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияУчетнаяПолитика" id="1330">
+											<TextColor>style:ПоясняющийТекст</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Учетная политика организаций определяет правила учета остатков запчастей и материалов на складах компании.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияУчетнаяПолитикаКонтекстноеМеню" id="1331"/>
+											<ExtendedTooltip name="ДекорацияУчетнаяПолитикаРасширеннаяПодсказка" id="1332"/>
+										</LabelDecoration>
+										<Button name="ОткрытьФормуНастроекУчетнойПолитики" id="1333">
+											<Type>Hyperlink</Type>
+											<CommandName>Form.Command.ОткрытьУчетнуюПолитику</CommandName>
+											<Picture>
+												<xr:Ref>StdPicture.Parameters</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</Picture>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Настройка</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Settings</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="ОткрытьФормуНастроекУчетнойПолитикиРасширеннаяПодсказка" id="1334">
+												<Title formatted="false">
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Открыть форму настроек учетной политики.</v8:content>
+													</v8:item>
+												</Title>
+											</ExtendedTooltip>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаВалютыУчета" id="484">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Валюты учета</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа валюты учета</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<VerticalSpacing>Half</VerticalSpacing>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ExtendedTooltip name="ГруппаВалютыУчетаРасширеннаяПодсказка" id="485"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаВалюты" id="510">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа валюты</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа валюты</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаВалютыРасширеннаяПодсказка" id="511"/>
+											<ChildItems>
+												<InputField name="ВалютаРегламентированногоУчета" id="33">
+													<DataPath>НаборКонстант.ВалютаРегламентированногоУчета</DataPath>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>В этой валюте ведется бухгалтерский учет. По отношению к этой валюте указываются курсы других валют. Для РФ валюта регламентированного учета - рубли.</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ToolTipRepresentation>None</ToolTipRepresentation>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<MaxWidth>20</MaxWidth>
+													<ContextMenu name="ВалютаРегламентированногоУчетаКонтекстноеМеню" id="34"/>
+													<ExtendedTooltip name="ВалютаРегламентированногоУчетаРасширеннаяПодсказка" id="35"/>
+												</InputField>
+												<LabelDecoration name="ДекорацияВалютаРегламентированногоУчетаПодсказка" id="503">
+													<TextColor>style:ПоясняющийТекст</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>В этой валюте ведется бухгалтерский учет. По отношению к этой валюте указываются курсы других валют. Для РФ валюта регламентированного учета - рубли.</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияВалютаРегламентированногоУчетаПодсказкаКонтекстноеМеню" id="504"/>
+													<ExtendedTooltip name="ДекорацияВалютаРегламентированногоУчетаПодсказкаРасширеннаяПодсказка" id="505"/>
+												</LabelDecoration>
+												<LabelDecoration name="ДекорацияОтступ3" id="525">
+													<Enabled>false</Enabled>
+													<ContextMenu name="ДекорацияОтступ3КонтекстноеМеню" id="526"/>
+													<ExtendedTooltip name="ДекорацияОтступ3РасширеннаяПодсказка" id="527"/>
+												</LabelDecoration>
+												<InputField name="ВалютаУправленческогоУчета" id="36">
+													<DataPath>НаборКонстант.ВалютаУправленческогоУчета</DataPath>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>В этой валюте ведется управленческий учет. Обычно валюта управленческого учета - доллар США.</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ToolTipRepresentation>None</ToolTipRepresentation>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<MaxWidth>20</MaxWidth>
+													<ContextMenu name="ВалютаУправленческогоУчетаКонтекстноеМеню" id="37"/>
+													<ExtendedTooltip name="ВалютаУправленческогоУчетаРасширеннаяПодсказка" id="38"/>
+												</InputField>
+												<LabelDecoration name="ДекорацияВалютаУправленчекогоУчетаПодсказка" id="512">
+													<TextColor>style:ПоясняющийТекст</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>В этой валюте ведется управленческий учет. Обычно валюта управленческого учета - доллар США.</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияВалютаУправленчекогоУчетаПодсказкаКонтекстноеМеню" id="513"/>
+													<ExtendedTooltip name="ДекорацияВалютаУправленчекогоУчетаПодсказкаРасширеннаяПодсказка" id="514"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<LabelDecoration name="ДекорацияОтступ1" id="490">
+											<Enabled>false</Enabled>
+											<Height>1</Height>
+											<ContextMenu name="ДекорацияОтступ1КонтекстноеМеню" id="491"/>
+											<ExtendedTooltip name="ДекорацияОтступ1РасширеннаяПодсказка" id="492"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаЕдиницыИзмерения" id="488">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Единицы измерения</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа единицы измерения</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<VerticalSpacing>Half</VerticalSpacing>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ExtendedTooltip name="ГруппаЕдиницыИзмеренияРасширеннаяПодсказка" id="489"/>
+									<ChildItems>
+										<RadioButtonField name="уатЕдиницаИзмеренияВеса" id="41">
+											<DataPath>НаборКонстант.уатЕдиницаИзмеренияВеса</DataPath>
+											<TitleLocation>Left</TitleLocation>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Единица измерения, в которой указываются весовые характеристики товарно-материальных ценностей.</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>None</ToolTipRepresentation>
+											<RadioButtonType>Tumbler</RadioButtonType>
+											<ItemWidth>12</ItemWidth>
+											<EqualColumnsWidth>true</EqualColumnsWidth>
+											<ChoiceList>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Килограмм</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xr:DesignTimeRef">Enum.уатЕдиницыИзмеренияВеса.EnumValue.Килограмм</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Тонна</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xr:DesignTimeRef">Enum.уатЕдиницыИзмеренияВеса.EnumValue.Тонна</Value>
+													</xr:Value>
+												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="уатЕдиницаИзмеренияВесаКонтекстноеМеню" id="42"/>
+											<ExtendedTooltip name="уатЕдиницаИзмеренияВесаРасширеннаяПодсказка" id="43"/>
+											<Events>
+												<Event name="OnChange">уатЕдиницаИзмеренияВесаПриИзменении</Event>
+											</Events>
+										</RadioButtonField>
+										<LabelDecoration name="ДекорацияЕдиницаИзмеренияВесаПодсказка" id="515">
+											<TextColor>style:ПоясняющийТекст</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Единица измерения, в которой указываются весовые характеристики товарно-материальных ценностей.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияЕдиницаИзмеренияВесаПодсказкаКонтекстноеМеню" id="516"/>
+											<ExtendedTooltip name="ДекорацияЕдиницаИзмеренияВесаПодсказкаРасширеннаяПодсказка" id="517"/>
+										</LabelDecoration>
+										<LabelDecoration name="ДекорацияОтступ5" id="531">
+											<Enabled>false</Enabled>
+											<ContextMenu name="ДекорацияОтступ5КонтекстноеМеню" id="532"/>
+											<ExtendedTooltip name="ДекорацияОтступ5РасширеннаяПодсказка" id="533"/>
+										</LabelDecoration>
+										<RadioButtonField name="уатЕдиницаИзмеренияОбъема" id="44">
+											<DataPath>НаборКонстант.уатЕдиницаИзмеренияОбъема</DataPath>
+											<TitleLocation>Left</TitleLocation>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Единица измерения, в которой указываются характеристики объема товарно-материальных ценностей.</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>None</ToolTipRepresentation>
+											<RadioButtonType>Tumbler</RadioButtonType>
+											<ItemWidth>12</ItemWidth>
+											<EqualColumnsWidth>true</EqualColumnsWidth>
+											<ChoiceList>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Литр</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xr:DesignTimeRef">Enum.уатЕдиницыИзмеренияОбъема.EnumValue.Литр</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Метр кубический</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xr:DesignTimeRef">Enum.уатЕдиницыИзмеренияОбъема.EnumValue.МетрКубический</Value>
+													</xr:Value>
+												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="уатЕдиницаИзмеренияОбъемаКонтекстноеМеню" id="45"/>
+											<ExtendedTooltip name="уатЕдиницаИзмеренияОбъемаРасширеннаяПодсказка" id="46"/>
+											<Events>
+												<Event name="OnChange">уатЕдиницаИзмеренияОбъемаПриИзменении</Event>
+											</Events>
+										</RadioButtonField>
+										<LabelDecoration name="ДекорацияЕдиницаИзмеренияОбъемаПодсказка" id="518">
+											<TextColor>style:ПоясняющийТекст</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Единица измерения, в которой указываются характеристики объема товарно-материальных ценностей.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияЕдиницаИзмеренияОбъемаПодсказкаКонтекстноеМеню" id="519"/>
+											<ExtendedTooltip name="ДекорацияЕдиницаИзмеренияОбъемаПодсказкаРасширеннаяПодсказка" id="520"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</Page>
+						<Page name="СтраницаТранспорт" id="63">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Транспорт</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<ShowTitle>false</ShowTitle>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="СтраницаТранспортРасширеннаяПодсказка" id="64"/>
+							<ChildItems>
+								<LabelDecoration name="Декорация5" id="1235">
+									<TextColor>#008000</TextColor>
+									<Font ref="style:LargeTextFont" height="12" kind="StyleItem"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Транспорт</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="Декорация5КонтекстноеМеню" id="1236"/>
+									<ExtendedTooltip name="Декорация5РасширеннаяПодсказка" id="1237"/>
+								</LabelDecoration>
+								<UsualGroup name="ГруппаУчетЗакрытиеЗаказов" id="887">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Транспорт</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа учет закрытие заказов</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<VerticalSpacing>Half</VerticalSpacing>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаУчетЗакрытиеЗаказовРасширеннаяПодсказка" id="888"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаУчетЗаказовНаТС" id="74">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа учет заказов на ТС</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа учет заказов на ТС</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<VerticalSpacing>Half</VerticalSpacing>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаУчетЗаказовНаТСРасширеннаяПодсказка" id="75"/>
+											<ChildItems>
+												<CheckBoxField name="уатУчетЗаказовНаТСвПутевыхЛистах" id="68">
+													<DataPath>НаборКонстант.уатУчетЗаказовНаТСвПутевыхЛистах</DataPath>
+													<TitleLocation>Right</TitleLocation>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Включает использование Заказов на ТС в Путевых листах. Заказы отображаются на закладке "Задание". Выполняется распределение расходов по заказам на ТС в Путевом листе.</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ToolTipRepresentation>None</ToolTipRepresentation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="уатУчетЗаказовНаТСвПутевыхЛистахКонтекстноеМеню" id="69"/>
+													<ExtendedTooltip name="уатУчетЗаказовНаТСвПутевыхЛистахРасширеннаяПодсказка" id="70"/>
+													<Events>
+														<Event name="OnChange">уатУчетЗаказовНаТСвПутевыхЛистахПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<UsualGroup name="ГруппаУчетЗаказовНаТСПодсказка" id="708">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа учет заказов на ТС Подсказка</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа учет заказов на ТСПодсказка</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>AlwaysHorizontal</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>WeakSeparation</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаУчетЗаказовНаТСПодсказкаРасширеннаяПодсказка" id="709"/>
+													<ChildItems>
+														<LabelDecoration name="Декорация22" id="710">
+															<Width>3</Width>
+															<ContextMenu name="Декорация22КонтекстноеМеню" id="711"/>
+															<ExtendedTooltip name="Декорация22РасширеннаяПодсказка" id="712"/>
+														</LabelDecoration>
+														<LabelDecoration name="ДекорацияУчетЗаказовНаТСПодсказка" id="713">
+															<Width>35</Width>
+															<TextColor>style:ПоясняющийТекст</TextColor>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Включает использование Заказов на ТС в Путевых листах. Заказы отображаются на закладке "Задание". Выполняется распределение расходов по заказам на ТС в Путевом листе.</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="ДекорацияУчетЗаказовНаТСПодсказкаКонтекстноеМеню" id="714"/>
+															<ExtendedTooltip name="ДекорацияУчетЗаказовНаТСПодсказкаРасширеннаяПодсказка" id="715"/>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаЗакрытиеЗаказовНаТС" id="719">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа закрытие заказов на ТС</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа закрытие заказов на ТС</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<VerticalSpacing>Half</VerticalSpacing>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаЗакрытиеЗаказовНаТСРасширеннаяПодсказка" id="720"/>
+											<ChildItems>
+												<UsualGroup name="ГруппаЗакрытиеЗаказовНаТСКонстанта" id="889">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа закрытие заказов на ТС Константа</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа закрытие заказов на ТСКонстанта</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>AlwaysHorizontal</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>WeakSeparation</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаЗакрытиеЗаказовНаТСКонстантаРасширеннаяПодсказка" id="890"/>
+													<ChildItems>
+														<LabelDecoration name="Декорация34" id="891">
+															<Width>3</Width>
+															<ContextMenu name="Декорация34КонтекстноеМеню" id="892"/>
+															<ExtendedTooltip name="Декорация34РасширеннаяПодсказка" id="893"/>
+														</LabelDecoration>
+														<CheckBoxField name="уатЗакрытиеЗаказовНаТСПутевымиЛистами" id="71">
+															<DataPath>НаборКонстант.уатЗакрытиеЗаказовНаТСПутевымиЛистами</DataPath>
+															<TitleLocation>Right</TitleLocation>
+															<ToolTip>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Включает закрытие Заказов на ТС и изменение статусов грузов при проведении Путевого листа.</v8:content>
+																</v8:item>
+															</ToolTip>
+															<ToolTipRepresentation>None</ToolTipRepresentation>
+															<CheckBoxType>Switcher</CheckBoxType>
+															<ContextMenu name="уатЗакрытиеЗаказовНаТСПутевымиЛистамиКонтекстноеМеню" id="72"/>
+															<ExtendedTooltip name="уатЗакрытиеЗаказовНаТСПутевымиЛистамиРасширеннаяПодсказка" id="73"/>
+														</CheckBoxField>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="ГруппаЗакрытиеЗаказовНаТСПодсказка" id="721">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа закрытие заказов на ТС Подсказка</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа закрытие заказов на ТСПодсказка</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>AlwaysHorizontal</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>WeakSeparation</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаЗакрытиеЗаказовНаТСПодсказкаРасширеннаяПодсказка" id="722"/>
+													<ChildItems>
+														<LabelDecoration name="Декорация23" id="723">
+															<Width>7</Width>
+															<ContextMenu name="Декорация23КонтекстноеМеню" id="724"/>
+															<ExtendedTooltip name="Декорация23РасширеннаяПодсказка" id="725"/>
+														</LabelDecoration>
+														<LabelDecoration name="ДекорацияЗакрытиеЗаказовНаТСПодсказка" id="726">
+															<Width>35</Width>
+															<TextColor>style:ПоясняющийТекст</TextColor>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Включает закрытие Заказов на ТС и изменение статусов грузов при проведении Путевого листа.</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="ДекорацияЗакрытиеЗаказовНаТСПодсказкаКонтекстноеМеню" id="727"/>
+															<ExtendedTooltip name="ДекорацияЗакрытиеЗаказовНаТСПодсказкаРасширеннаяПодсказка" id="728"/>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+								<PictureDecoration name="ГоризонтальныыйРазделитель2" id="1277">
+									<Width>40</Width>
+									<Picture>
+										<xr:Ref>CommonPicture.уатРазделительГруппНастроек</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ContextMenu name="ГоризонтальныыйРазделитель2КонтекстноеМеню" id="1278"/>
+									<ExtendedTooltip name="ГоризонтальныыйРазделитель2РасширеннаяПодсказка" id="1279"/>
+								</PictureDecoration>
+								<UsualGroup name="ГруппаПланФактПоМаршруту" id="1253">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа план-факт по маршруту</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<VerticalSpacing>Half</VerticalSpacing>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаПланФактПоМаршрутуРасширеннаяПодсказка" id="1254"/>
+									<ChildItems>
+										<CheckBoxField name="уатУчетПланФактаПоМаршрутуВМаршрутныхЛистах" id="1266">
+											<DataPath>НаборКонстант.уатУчетПланФактаПоМаршрутуВМаршрутныхЛистах</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Switcher</CheckBoxType>
+											<ContextMenu name="уатУчетПланФактаПоМаршрутуВМаршрутныхЛистахКонтекстноеМеню" id="1267"/>
+											<ExtendedTooltip name="уатУчетПланФактаПоМаршрутуВМаршрутныхЛистахРасширеннаяПодсказка" id="1268"/>
+										</CheckBoxField>
+										<UsualGroup name="ГруппаПланФактПоМаршрутуПодсказка2" id="1269">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа план факт по маршруту подсказка</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа план факт по маршруту подсказка</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаПланФактПоМаршрутуПодсказка2РасширеннаяПодсказка" id="1270"/>
+											<ChildItems>
+												<LabelDecoration name="Декорация78" id="1271">
+													<Width>3</Width>
+													<ContextMenu name="Декорация78КонтекстноеМеню" id="1272"/>
+													<ExtendedTooltip name="Декорация78РасширеннаяПодсказка" id="1273"/>
+												</LabelDecoration>
+												<LabelDecoration name="ГруппаПланФактПоМаршрутуПодсказка3" id="1274">
+													<Width>35</Width>
+													<TextColor>style:ПоясняющийТекст</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Включает возможность указания отдельно плановых и фактических параметров в табличной части "Маршрут" Маршрутного листа.</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ГруппаПланФактПоМаршрутуПодсказка3КонтекстноеМеню" id="1275"/>
+													<ExtendedTooltip name="ГруппаПланФактПоМаршрутуПодсказка3РасширеннаяПодсказка" id="1276"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаЭПД" id="1280">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Электронные перевозочные документы</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<VerticalSpacing>Half</VerticalSpacing>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЭПДРасширеннаяПодсказка" id="1281"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаЗаголовокЭПД" id="1282">
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<Group>AlwaysHorizontal</Group>
+											<VerticalAlign>Center</VerticalAlign>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаЗаголовокЭПДРасширеннаяПодсказка" id="1283"/>
+											<ChildItems>
+												<PictureDecoration name="Декорация92" id="1284">
+													<Width>3</Width>
+													<Picture>
+														<xr:Ref>CommonPicture.уатЭПД</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</Picture>
+													<ContextMenu name="Декорация92КонтекстноеМеню" id="1285"/>
+													<ExtendedTooltip name="Декорация92РасширеннаяПодсказка" id="1286"/>
+												</PictureDecoration>
+												<LabelDecoration name="Декорация94" id="1287">
+													<TextColor>style:ButtonTextColor</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Электронные перевозочные документы</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="Декорация94КонтекстноеМеню" id="1288"/>
+													<ExtendedTooltip name="Декорация94РасширеннаяПодсказка" id="1289"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаЭПДПодсказка" id="1290">
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаЭПДПодсказкаРасширеннаяПодсказка" id="1291"/>
+											<ChildItems>
+												<LabelDecoration name="Декорация90" id="1292">
+													<Width>3</Width>
+													<ContextMenu name="Декорация90КонтекстноеМеню" id="1293"/>
+													<ExtendedTooltip name="Декорация90РасширеннаяПодсказка" id="1294"/>
+												</LabelDecoration>
+												<LabelDecoration name="ДекорацияЭПДПодсказка" id="1295">
+													<Width>35</Width>
+													<TextColor>style:ПоясняющийТекст</TextColor>
+													<Title formatted="true">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>&lt;link https://rarus.ru/1c-transport/article-epd-uat-tle/?utm_source=1c.tle&amp;utm_medium=banner&amp;utm_campaign=DOR-OAA-uat-tle-release-1-1-25-to-article-epd-uat-tle-1c-app&gt;Сервис 1С-ЭПД&lt;/&gt; для обмена электронными перевозочными документами: электронные транспортные накладные, электронные путевые листы, электронные заказы (заявки), электронные заказ-наряды, электронные сопроводительные ведомости и электронные договоры фрахтования. </v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияЭПДПодсказкаКонтекстноеМеню" id="1296"/>
+													<ExtendedTooltip name="ДекорацияЭПДПодсказкаРасширеннаяПодсказка" id="1297"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаЭПДПодсказка2" id="1335">
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаЭПДПодсказка2РасширеннаяПодсказка" id="1336"/>
+											<ChildItems>
+												<LabelDecoration name="Декорация103" id="1337">
+													<Width>3</Width>
+													<ContextMenu name="Декорация103КонтекстноеМеню" id="1338"/>
+													<ExtendedTooltip name="Декорация103РасширеннаяПодсказка" id="1339"/>
+												</LabelDecoration>
+												<LabelDecoration name="ДекорацияЭПДПодсказка2" id="1340">
+													<Width>35</Width>
+													<TextColor>style:ПоясняющийТекст</TextColor>
+													<Title formatted="true">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Настройки способа заполнения наименования груза в ЭПД указываются в форме &lt;link e1cib/command/Обработка.уатУстановкаПравИНастроек.Команда.УстановкаПравИНастроек&gt;"Установка прав и настроек"&lt;/&gt;.
+Группа: ЭЛЕКТРОННЫЕ ПЕРЕВОЗОЧНЫЕ ДОКУМЕНТЫ</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Settings for creating and filling out transport document logs are specified in the "Setting Rights and Settings" form. Group: TRANSPORT DOCUMENT LOGS</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияЭПДПодсказка2КонтекстноеМеню" id="1341"/>
+													<ExtendedTooltip name="ДекорацияЭПДПодсказка2РасширеннаяПодсказка" id="1342"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаЭПДСсылка" id="1298">
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаЭПДСсылкаРасширеннаяПодсказка" id="1299"/>
+											<ChildItems>
+												<LabelDecoration name="Декорация91" id="1300">
+													<Width>3</Width>
+													<ContextMenu name="Декорация91КонтекстноеМеню" id="1301"/>
+													<ExtendedTooltip name="Декорация91РасширеннаяПодсказка" id="1302"/>
+												</LabelDecoration>
+												<Button name="ОткрытьНастройкиЭПД" id="1303">
+													<Type>Hyperlink</Type>
+													<CommandName>Form.Command.ОткрытьНастройкиЭПД</CommandName>
+													<Picture>
+														<xr:Ref>StdPicture.Parameters</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</Picture>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Настройка</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Settings</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ОткрытьНастройкиЭПДРасширеннаяПодсказка" id="1304"/>
+												</Button>
+												<LabelDecoration name="ОткрытьИнструкциюЭПД" id="1305">
+													<Title formatted="true">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>&lt;link https://rarus.ru/downloads/4189/Instruktsiya-po-EPD.pdf&gt;Инструкция&lt;/&gt;</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ОткрытьИнструкциюЭПДКонтекстноеМеню" id="1306"/>
+													<ExtendedTooltip name="ОткрытьИнструкциюЭПДРасширеннаяПодсказка" id="1307"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаИспользоватьСтандартныеМеханизмыЗаполненияБЭД" id="1308">
+											<Group>Vertical</Group>
+											<VerticalSpacing>Half</VerticalSpacing>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаИспользоватьСтандартныеМеханизмыЗаполненияБЭДРасширеннаяПодсказка" id="1309"/>
+											<ChildItems>
+												<UsualGroup name="ГруппаИспользоватьСтандартныеМеханизмыЗаполненияБЭДКонстанта" id="1310">
+													<Group>AlwaysHorizontal</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>WeakSeparation</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаИспользоватьСтандартныеМеханизмыЗаполненияБЭДКонстантаРасширеннаяПодсказка" id="1311"/>
+													<ChildItems>
+														<LabelDecoration name="Декорация89" id="1312">
+															<Width>3</Width>
+															<ContextMenu name="Декорация89КонтекстноеМеню" id="1313"/>
+															<ExtendedTooltip name="Декорация89РасширеннаяПодсказка" id="1314"/>
+														</LabelDecoration>
+														<CheckBoxField name="уатИспользоватьСтандартныеМеханизмыЗаполненияБЭД" id="1315">
+															<DataPath>НаборКонстант.уатИспользоватьСправочникиЭДО</DataPath>
+															<TitleLocation>Right</TitleLocation>
+															<ToolTipRepresentation>None</ToolTipRepresentation>
+															<CheckBoxType>Switcher</CheckBoxType>
+															<ContextMenu name="уатИспользоватьСтандартныеМеханизмыЗаполненияБЭДКонтекстноеМеню" id="1316"/>
+															<ExtendedTooltip name="уатИспользоватьСтандартныеМеханизмыЗаполненияБЭДРасширеннаяПодсказка" id="1317"/>
+														</CheckBoxField>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="ГруппаИспользоватьСтандартныеМеханизмыЗаполненияБЭДПодсказка" id="1318">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа использовать стандартные механизмы заполнения БЭДПодсказка</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа использовать стандартные механизмы заполнения БЭДПодсказка</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>AlwaysHorizontal</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>WeakSeparation</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаИспользоватьСтандартныеМеханизмыЗаполненияБЭДПодсказкаРасширеннаяПодсказка" id="1319"/>
+													<ChildItems>
+														<LabelDecoration name="Декорация93" id="1320">
+															<Width>7</Width>
+															<ContextMenu name="Декорация93КонтекстноеМеню" id="1321"/>
+															<ExtendedTooltip name="Декорация93РасширеннаяПодсказка" id="1322"/>
+														</LabelDecoration>
+														<LabelDecoration name="ДекорацияИспользоватьСтандартныеМеханизмыЗаполненияБЭДПодсказка" id="1323">
+															<Width>35</Width>
+															<TextColor>style:ПоясняющийТекст</TextColor>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Когда настройка отключена, для выбора физических лиц, грузовых мест, адресов, ТС используются справочники подсистем УАТ.</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="ДекорацияИспользоватьСтандартныеМеханизмыЗаполненияБЭДПодсказкаКонтекстноеМеню" id="1324"/>
+															<ExtendedTooltip name="ДекорацияИспользоватьСтандартныеМеханизмыЗаполненияБЭДПодсказкаРасширеннаяПодсказка" id="1325"/>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</Page>
+						<Page name="СтраницаДоходыИРасходы" id="977">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Страница доходы и расходы</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Страница доходы и расходы</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ShowTitle>false</ShowTitle>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="СтраницаДоходыИРасходыРасширеннаяПодсказка" id="978"/>
+							<ChildItems>
+								<LabelDecoration name="Декорация55" id="1250">
+									<TextColor>#008000</TextColor>
+									<Font ref="style:LargeTextFont" height="12" kind="StyleItem"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Доходы и расходы</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="Декорация55КонтекстноеМеню" id="1251"/>
+									<ExtendedTooltip name="Декорация55РасширеннаяПодсказка" id="1252"/>
+								</LabelDecoration>
+								<UsualGroup name="ГруппаУчетДоходовИРасходов" id="981">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Доходы и расходы</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа учет доходов и расходов</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<VerticalSpacing>Half</VerticalSpacing>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаУчетДоходовИРасходовРасширеннаяПодсказка" id="982"/>
+									<ChildItems>
+										<CheckBoxField name="уатИспользоватьУчетДоходовИРасходов" id="987">
+											<DataPath>НаборКонстант.уатИспользоватьУчетДоходовИРасходов</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Учет доходов и расходов</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Switcher</CheckBoxType>
+											<ContextMenu name="уатИспользоватьУчетДоходовИРасходовКонтекстноеМеню" id="988"/>
+											<ExtendedTooltip name="уатИспользоватьУчетДоходовИРасходовРасширеннаяПодсказка" id="989"/>
+											<Events>
+												<Event name="OnChange">уатИспользоватьУчетДоходовИРасходовПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+										<UsualGroup name="УчетДоходовИРасходовСсылка" id="996">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Учет доходов и расходов ссылка</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Учет доходов и расходов ссылка</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="УчетДоходовИРасходовСсылкаРасширеннаяПодсказка" id="997"/>
+											<ChildItems>
+												<LabelDecoration name="Декорация40" id="1009">
+													<Width>3</Width>
+													<ContextMenu name="Декорация40КонтекстноеМеню" id="1010"/>
+													<ExtendedTooltip name="Декорация40РасширеннаяПодсказка" id="1011"/>
+												</LabelDecoration>
+												<Button name="ОткрытьФормуНастройкиУчетаДоходовРасходов" id="998">
+													<Type>Hyperlink</Type>
+													<CommandName>Form.Command.ОткрытьФормуНастройкиУчетаДоходовРасходов</CommandName>
+													<Picture>
+														<xr:Ref>StdPicture.Parameters</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</Picture>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Настройка</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ОткрытьФормуНастройкиУчетаДоходовРасходовРасширеннаяПодсказка" id="999"/>
+												</Button>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</Page>
+					</ChildItems>
+				</Pages>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="НаборКонстант" id="1">
+			<Type>
+				<v8:Type>cfg:ConstantsSet</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ДеревоРазделов" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дерево разделов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTree</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Имя" id="1">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Представление" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Представление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Видимость" id="4">
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЭтоГруппа" id="3">
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ВведеннаяСтрокаПоиска" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Строка поиска настроек</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="НомерВерсииКонфигурацииУАТ" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Версия конфигурации</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Version number of the configuration</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>30</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДопПараметрыОткрытие" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные параметры, используемые для инициализации подсистемы УАТ при открытии формы в объединенных решениях</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Additional parameters used to initialize the subsystem FMS when the form is opened in the joint solutions</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="КэшЭлементовНастроек" id="6">
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ИмяЭлемента" id="1">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Видимость" id="2">
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СловарьПоиска" id="7">
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ИмяЭлемента" id="1">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СтрокаПоиска" id="2">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОткрытьФормуНастройкиУчетаДоходовРасходов" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть форму настройки учета доходов расходов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть форму настройки учета доходов расходов</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьФормуНастройкиУчетаДоходовРасходов</Action>
+		</Command>
+		<Command name="ОткрытьНастройкиЭПД" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть настройки ЭПД</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть настройки ЭПД</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьНастройкиЭПД</Action>
+		</Command>
+		<Command name="ПолучитьТокенПроверкиСервиса" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Получить токен проверки сервиса</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Получить токен проверки сервиса</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПолучитьТокенПроверкиСервиса</Action>
+		</Command>
+		<Command name="ОткрытьУчетнуюПолитику" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть учетную политику</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть учетную политику</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьУчетнуюПолитику</Action>
+		</Command>
+	</Commands>
+</Form>

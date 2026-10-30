@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Период" id="1">
+			<DataPath>Запись.Period</DataPath>
+			<ContextMenu name="ПериодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Документ" id="4">
+			<DataPath>Запись.Документ</DataPath>
+			<ContextMenu name="ДокументКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ДокументРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="Статус" id="7">
+			<DataPath>Запись.Статус</DataPath>
+			<ContextMenu name="СтатусКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="СтатусПодписи" id="30">
+			<DataPath>Запись.СтатусПодписи</DataPath>
+			<ContextMenu name="СтатусПодписиКонтекстноеМеню" id="31"/>
+			<ExtendedTooltip name="СтатусПодписиРасширеннаяПодсказка" id="32"/>
+		</InputField>
+		<InputField name="Пользователь1С" id="22">
+			<DataPath>Запись.Пользователь1С</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пользователь 1С</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="Пользователь1СКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="Пользователь1СРасширеннаяПодсказка" id="24"/>
+		</InputField>
+		<UsualGroup name="ГруппаОшибка" id="28">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа ошибка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа ошибка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОшибкаРасширеннаяПодсказка" id="29"/>
+			<ChildItems>
+				<InputField name="ТипОшибки" id="10">
+					<DataPath>Запись.ТипОшибки</DataPath>
+					<ContextMenu name="ТипОшибкиКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ТипОшибкиРасширеннаяПодсказка" id="12"/>
+				</InputField>
+				<InputField name="КодОшибки" id="13">
+					<DataPath>Запись.КодОшибки</DataPath>
+					<ContextMenu name="КодОшибкиКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="КодОшибкиРасширеннаяПодсказка" id="15"/>
+				</InputField>
+				<InputField name="ОписаниеОшибки" id="16">
+					<DataPath>Запись.ОписаниеОшибки</DataPath>
+					<ContextMenu name="ОписаниеОшибкиКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ОписаниеОшибкиРасширеннаяПодсказка" id="18"/>
+				</InputField>
+				<InputField name="КоличествоОшибок" id="19">
+					<DataPath>Запись.КоличествоОшибок</DataPath>
+					<ContextMenu name="КоличествоОшибокКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="КоличествоОшибокРасширеннаяПодсказка" id="21"/>
+				</InputField>
+				<InputField name="ПодробноеОписаниеОшибки" id="25">
+					<DataPath>Запись.ПодробноеОписаниеОшибки</DataPath>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Height>5</Height>
+					<MultiLine>true</MultiLine>
+					<ContextMenu name="ПодробноеОписаниеОшибкиКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="ПодробноеОписаниеОшибкиРасширеннаяПодсказка" id="27"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Запись" id="1">
+			<Type>
+				<v8:Type>cfg:InformationRegisterRecordManager.КонтурЛогистика_СтатусыТитулов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

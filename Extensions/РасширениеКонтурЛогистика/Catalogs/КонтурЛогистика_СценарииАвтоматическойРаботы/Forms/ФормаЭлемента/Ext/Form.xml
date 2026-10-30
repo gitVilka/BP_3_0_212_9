@@ -1,0 +1,2180 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаПоказатьТекстЗапроса" id="381">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПоказатьТекстЗапроса</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаПоказатьТекстЗапросаРасширеннаяПодсказка" id="382"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="66">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ThroughAlign>DontUse</ThroughAlign>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="67"/>
+			<ChildItems>
+				<CheckBoxField name="Включен" id="77">
+					<DataPath>Объект.Включен</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<CheckBoxType>Tumbler</CheckBoxType>
+					<EditFormat>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>БЛ=Отключен; БИ=Активен</v8:content>
+						</v8:item>
+					</EditFormat>
+					<ContextMenu name="ВключенКонтекстноеМеню" id="78"/>
+					<ExtendedTooltip name="ВключенРасширеннаяПодсказка" id="79"/>
+				</CheckBoxField>
+				<InputField name="Наименование" id="4">
+					<DataPath>Объект.Description</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Название робота</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Название, понятное для вас (и ваших коллег).</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>например: Ночная автоотправка после проведения ТранспортнойНакладной менеджером</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<InputField name="Код" id="1">
+					<DataPath>Объект.Code</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>порядковый номер</v8:content>
+						</v8:item>
+					</ToolTip>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="68">
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ThroughAlign>DontUse</ThroughAlign>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="69"/>
+			<ChildItems>
+				<UsualGroup name="Группа3" id="72">
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="73"/>
+					<ChildItems>
+						<InputField name="Сценарий" id="7">
+							<DataPath>Объект.Сценарий</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<Width>25</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<TextEdit>false</TextEdit>
+							<InputHint>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>выберите</v8:content>
+								</v8:item>
+							</InputHint>
+							<ContextMenu name="СценарийКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="СценарийРасширеннаяПодсказка" id="9"/>
+							<Events>
+								<Event name="OnChange">СценарийПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ТипЛогистическогоДокумента" id="10">
+							<DataPath>Объект.ТипЛогистическогоДокумента</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Тип документов</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<Width>20</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<InputHint>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>выберите</v8:content>
+								</v8:item>
+							</InputHint>
+							<ContextMenu name="ТипЛогистическогоДокументаКонтекстноеМеню" id="11"/>
+							<ExtendedTooltip name="ТипЛогистическогоДокументаРасширеннаяПодсказка" id="12"/>
+							<Events>
+								<Event name="OnChange">ТипЛогистическогоДокументаПриИзменении</Event>
+							</Events>
+						</InputField>
+						<CheckBoxField name="ОбработкаОтказа" id="356">
+							<DataPath>Объект.ОбработкаОтказа</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<ContextMenu name="ОбработкаОтказаКонтекстноеМеню" id="357"/>
+							<ExtendedTooltip name="ОбработкаОтказаРасширеннаяПодсказка" id="358"/>
+							<Events>
+								<Event name="OnChange">ОбработкаОтказаПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<CheckBoxField name="ПерезаполнятьЧерновики" id="292">
+							<DataPath>Объект.ПерезаполнятьЧерновики</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Будут заполнятся документы в статусе "Черновик"</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<ContextMenu name="ПерезаполнятьЧерновикиКонтекстноеМеню" id="293"/>
+							<ExtendedTooltip name="ПерезаполнятьЧерновикиРасширеннаяПодсказка" id="294"/>
+							<Events>
+								<Event name="OnChange">ПерезаполнятьЧерновикиПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<UsualGroup name="ГруппаСпецСценрари" id="367">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа спец сценрари</v8:content>
+								</v8:item>
+							</Title>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаСпецСценрариРасширеннаяПодсказка" id="368"/>
+							<ChildItems>
+								<CheckBoxField name="ТрнТитул3ПослеТитула7" id="372">
+									<DataPath>ТрнТитул3ПослеТитула7</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ТрнТитул3ПослеТитула7КонтекстноеМеню" id="373"/>
+									<ExtendedTooltip name="ТрнТитул3ПослеТитула7РасширеннаяПодсказка" id="374"/>
+									<Events>
+										<Event name="OnChange">СпецСценарийПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<CheckBoxField name="ТрнТитул7ПослеТитула4" id="378">
+									<DataPath>ТрнТитул7ПослеТитула4</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ТрнТитул7ПослеТитула4КонтекстноеМеню" id="379"/>
+									<ExtendedTooltip name="ТрнТитул7ПослеТитула4РасширеннаяПодсказка" id="380"/>
+									<Events>
+										<Event name="OnChange">СпецСценарийПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<CheckBoxField name="ТрнТитул4ПоВозврату" id="375">
+									<DataPath>ТрнТитул4ПоВозврату</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ТрнТитул4ПоВозвратуКонтекстноеМеню" id="376"/>
+									<ExtendedTooltip name="ТрнТитул4ПоВозвратуРасширеннаяПодсказка" id="377"/>
+									<Events>
+										<Event name="OnChange">СпецСценарийПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<CheckBoxField name="ПЛТитул1ПослеСменыВодителя" id="369">
+									<DataPath>ПЛТитул1ПослеСменыВодителя</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ПЛТитул1ПослеСменыВодителяКонтекстноеМеню" id="370"/>
+									<ExtendedTooltip name="ПЛТитул1ПослеСменыВодителяРасширеннаяПодсказка" id="371"/>
+									<Events>
+										<Event name="OnChange">СпецСценарийПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="НастройкаКонвертации" id="13">
+					<DataPath>Объект.НастройкаКонвертации</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Будет дополнительно применяться для фильтрации</v8:content>
+						</v8:item>
+					</ToolTip>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ListChoiceMode>true</ListChoiceMode>
+					<QuickChoice>true</QuickChoice>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>выберите, если задача связана с настройкой конвертации из учетного документа</v8:content>
+						</v8:item>
+					</InputHint>
+					<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+					<ContextMenu name="НастройкаКонвертацииКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="НастройкаКонвертацииРасширеннаяПодсказка" id="15"/>
+				</InputField>
+				<UsualGroup name="Группа8" id="216">
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа8РасширеннаяПодсказка" id="217"/>
+					<ChildItems>
+						<UsualGroup name="Группа7" id="214">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа7РасширеннаяПодсказка" id="215"/>
+							<ChildItems>
+								<InputField name="ПорядокВыполнения" id="80">
+									<DataPath>Объект.ПорядокВыполнения</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Порядок выполнения по отношению к другим роботам</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<ContextMenu name="ПорядокВыполненияКонтекстноеМеню" id="81"/>
+									<ExtendedTooltip name="ПорядокВыполненияРасширеннаяПодсказка" id="82"/>
+								</InputField>
+								<UsualGroup name="ГруппаИнтервалВремениЗадачЧасов" id="362">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа интервал времени задач часов</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаИнтервалВремениЗадачЧасовРасширеннаяПодсказка" id="363"/>
+									<ChildItems>
+										<InputField name="ИнтервалВремениЗадачЧасов" id="83">
+											<DataPath>Объект.ИнтервалВремениЗадачЧасов</DataPath>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<EditFormat>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ЧН='с нач. дня'</v8:content>
+												</v8:item>
+											</EditFormat>
+											<ContextMenu name="ИнтервалВремениЗадачЧасовКонтекстноеМеню" id="84"/>
+											<ExtendedTooltip name="ИнтервалВремениЗадачЧасовРасширеннаяПодсказка" id="85"/>
+										</InputField>
+										<InputField name="ИнтервалВремениЗадачЧасовВБудущее" id="364">
+											<DataPath>Объект.ИнтервалВремениЗадачЧасовВБудущее</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<EditFormat>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ЧН='по тек. время'</v8:content>
+												</v8:item>
+											</EditFormat>
+											<ContextMenu name="ИнтервалВремениЗадачЧасовВБудущееКонтекстноеМеню" id="359"/>
+											<ExtendedTooltip name="ИнтервалВремениЗадачЧасовВБудущееРасширеннаяПодсказка" id="360"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа6" id="212">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>StrongSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="213"/>
+							<ChildItems>
+								<CheckBoxField name="ТолькоБезЗамечанийУчастников" id="209">
+									<DataPath>Объект.ТолькоБезЗамечанийУчастников</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Если есть замечания участников предыдущих титулах, то такие задачи</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Top</TitleLocation>
+									<CheckBoxType>Tumbler</CheckBoxType>
+									<EditFormat>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>БЛ='Обрабатывать все равно'; БИ=Пропускать</v8:content>
+										</v8:item>
+									</EditFormat>
+									<ContextMenu name="ТолькоБезЗамечанийУчастниковКонтекстноеМеню" id="210"/>
+									<ExtendedTooltip name="ТолькоБезЗамечанийУчастниковРасширеннаяПодсказка" id="211"/>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаОтправкаОшибокАвтоматиченскойРаботы" id="307">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Уведомления об ошибках</v8:content>
+						</v8:item>
+					</Title>
+					<TitleTextColor>style:FormTextColor</TitleTextColor>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>WeakSeparation</Representation>
+					<ExtendedTooltip name="ГруппаОтправкаОшибокАвтоматиченскойРаботыРасширеннаяПодсказка" id="308"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаОтправкаОшибокАвтоматиченскойРаботыПодругппа" id="346">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа отправка ошибок автоматиченской работы подругппа</v8:content>
+								</v8:item>
+							</Title>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаОтправкаОшибокАвтоматиченскойРаботыПодругппаРасширеннаяПодсказка" id="347"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаПолучательУведомленияОшибокРоботовВТелеграм" id="309">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>В Телеграм</v8:content>
+										</v8:item>
+									</Title>
+									<TitleTextColor>style:FormTextColor</TitleTextColor>
+									<TitleFont ref="style:NormalTextFont" height="9" kind="StyleItem"/>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа получатель уведомления ошибок роботов в телеграм</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаПолучательУведомленияОшибокРоботовВТелеграмРасширеннаяПодсказка" id="310"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияПолучательУведомленияОшибокРоботовВТелеграм" id="311">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>В телеграм</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияПолучательУведомленияОшибокРоботовВТелеграмКонтекстноеМеню" id="312"/>
+											<ExtendedTooltip name="ДекорацияПолучательУведомленияОшибокРоботовВТелеграмРасширеннаяПодсказка" id="313"/>
+										</LabelDecoration>
+										<UsualGroup name="ГруппаНастройкиТелеграм" id="314">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа настройки телеграм</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа настройки телеграм</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаНастройкиТелеграмРасширеннаяПодсказка" id="315"/>
+											<ChildItems>
+												<Button name="НастроитьОтправкуВТелеграм" id="316">
+													<Type>Hyperlink</Type>
+													<CommandName>Form.Command.НастроитьОтправкуВТелеграм</CommandName>
+													<TextColor>style:FormTextColor</TextColor>
+													<ExtendedTooltip name="НастроитьОтправкуВТелеграмРасширеннаяПодсказка" id="317"/>
+												</Button>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаТелефонУведомленияОшибокРоботов" id="318">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа телефон уведомления ошибок роботов</v8:content>
+												</v8:item>
+											</Title>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаТелефонУведомленияОшибокРоботовРасширеннаяПодсказка" id="319"/>
+											<ChildItems>
+												<InputField name="ТелефонУведомленияОшибокРоботов" id="320">
+													<DataPath>Объект.ТелефонУведомленияОшибокРоботов</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<MaxWidth>20</MaxWidth>
+													<InputHint>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>например: +79990010101</v8:content>
+														</v8:item>
+													</InputHint>
+													<ContextMenu name="ТелефонУведомленияОшибокРоботовКонтекстноеМеню" id="321"/>
+													<ExtendedTooltip name="ТелефонУведомленияОшибокРоботовРасширеннаяПодсказка" id="322"/>
+													<Events>
+														<Event name="OnChange">ТелефонУведомленияОшибокРоботовПриИзменении</Event>
+													</Events>
+												</InputField>
+												<UsualGroup name="ГруппаПроверкаТелеграм" id="323">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа проверка телеграм</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа проверка телеграм</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>AlwaysHorizontal</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>None</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаПроверкаТелеграмРасширеннаяПодсказка" id="324"/>
+													<ChildItems>
+														<PictureDecoration name="ДекорацияИдетПроверкаТелеграм" id="325">
+															<Width>2</Width>
+															<Height>1</Height>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Декорация идет проверка телеграм</v8:content>
+																</v8:item>
+															</Title>
+															<Picture>
+																<xr:Ref>CommonPicture.КонтурЛогистика_Лоадер16</xr:Ref>
+																<xr:LoadTransparent>false</xr:LoadTransparent>
+															</Picture>
+															<ContextMenu name="ДекорацияИдетПроверкаТелеграмКонтекстноеМеню" id="326"/>
+															<ExtendedTooltip name="ДекорацияИдетПроверкаТелеграмРасширеннаяПодсказка" id="327"/>
+														</PictureDecoration>
+														<PictureDecoration name="ДекорацияРезультатУспехТелеграм" id="328">
+															<Width>2</Width>
+															<Height>1</Height>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Декорация результат успех телеграм</v8:content>
+																</v8:item>
+															</Title>
+															<Picture>
+																<xr:Ref>CommonPicture.КонтурЛогистика_Галочка</xr:Ref>
+																<xr:LoadTransparent>false</xr:LoadTransparent>
+															</Picture>
+															<ContextMenu name="ДекорацияРезультатУспехТелеграмКонтекстноеМеню" id="329"/>
+															<ExtendedTooltip name="ДекорацияРезультатУспехТелеграмРасширеннаяПодсказка" id="330"/>
+														</PictureDecoration>
+														<LabelDecoration name="ДекорацияПодключитьТелеграм" id="331">
+															<Width>8</Width>
+															<Height>1</Height>
+															<TextColor>style:FormTextColor</TextColor>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>подключить</v8:content>
+																</v8:item>
+															</Title>
+															<Hyperlink>true</Hyperlink>
+															<ContextMenu name="ДекорацияПодключитьТелеграмКонтекстноеМеню" id="332"/>
+															<ExtendedTooltip name="ДекорацияПодключитьТелеграмРасширеннаяПодсказка" id="333"/>
+															<Events>
+																<Event name="Click">ДекорацияПодключитьТелеграмНажатие</Event>
+															</Events>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаПолучательНаПочту" id="334">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>На почту</v8:content>
+										</v8:item>
+									</Title>
+									<TitleTextColor>style:FormTextColor</TitleTextColor>
+									<TitleFont ref="style:NormalTextFont" height="9" kind="StyleItem"/>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаПолучательНаПочтуРасширеннаяПодсказка" id="335"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияПолучательНаПочту" id="336">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>На почту</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияПолучательНаПочтуКонтекстноеМеню" id="337"/>
+											<ExtendedTooltip name="ДекорацияПолучательНаПочтуРасширеннаяПодсказка" id="338"/>
+										</LabelDecoration>
+										<UsualGroup name="ГруппаНастройкиПочты" id="339">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа настройки почты</v8:content>
+												</v8:item>
+											</Title>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаНастройкиПочтыРасширеннаяПодсказка" id="340"/>
+											<ChildItems>
+												<Button name="НастроитьОтправкуНаПочту" id="341">
+													<Type>Hyperlink</Type>
+													<CommandName>Form.Command.НастроитьОтправкуНаПочту</CommandName>
+													<TextColor>style:FormTextColor</TextColor>
+													<ExtendedTooltip name="НастроитьОтправкуНаПочтуРасширеннаяПодсказка" id="342"/>
+												</Button>
+											</ChildItems>
+										</UsualGroup>
+										<InputField name="АдресЭлектроннойПочтыУведомленияОшибокРоботов" id="343">
+											<DataPath>Объект.АдресЭлектроннойПочтыУведомленияОшибокРоботов</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>20</MaxWidth>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>например my_mail@yandex.ru</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="АдресЭлектроннойПочтыУведомленияОшибокРоботовКонтекстноеМеню" id="344"/>
+											<ExtendedTooltip name="АдресЭлектроннойПочтыУведомленияОшибокРоботовРасширеннаяПодсказка" id="345"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаПояснениеОтправкаОшибокАвтоматиченскойРаботы" id="348">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа пояснение отправка ошибок автоматиченской работы</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа пояснение отправка ошибок автоматиченской работы</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПояснениеОтправкаОшибокАвтоматиченскойРаботыРасширеннаяПодсказка" id="349"/>
+							<ChildItems>
+								<PictureDecoration name="ДекорацияПояснениеОтправкаОшибокАвтоматиченскойРаботы" id="350">
+									<Width>2</Width>
+									<Height>1</Height>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Декорация пояснение отправка ошибок автоматиченской работы</v8:content>
+										</v8:item>
+									</Title>
+									<Picture>
+										<xr:Ref>CommonPicture.КонтурЛогистика_Информация</xr:Ref>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ContextMenu name="ДекорацияПояснениеОтправкаОшибокАвтоматиченскойРаботыКонтекстноеМеню" id="351"/>
+									<ExtendedTooltip name="ДекорацияПояснениеОтправкаОшибокАвтоматиченскойРаботыРасширеннаяПодсказка" id="352"/>
+								</PictureDecoration>
+								<LabelDecoration name="ДекорацияТекстПояснениеОтправкаОшибокАвтоматиченскойРаботы" id="353">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>#999999</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>При отправке ошибки не удастся определить получателя уведомлений по документу, то отправляем на указанные выше</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДекорацияТекстПояснениеОтправкаОшибокАвтоматиченскойРаботыКонтекстноеМеню" id="354"/>
+									<ExtendedTooltip name="ДекорацияТекстПояснениеОтправкаОшибокАвтоматиченскойРаботыРасширеннаяПодсказка" id="355"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаСпискиФильтрации" id="70">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Каким образом отфильтровать задачи:</v8:content>
+				</v8:item>
+			</Title>
+			<TitleTextColor>style:FormTextColor</TitleTextColor>
+			<ToolTipRepresentation>ShowTop</ToolTipRepresentation>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаСпискиФильтрацииРасширеннаяПодсказка" id="71"/>
+			<ChildItems>
+				<Pages name="Группа4" id="86">
+					<PagesRepresentation>TabsOnTop</PagesRepresentation>
+					<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="87"/>
+					<ChildItems>
+						<Page name="ГруппаСписокГрузоотправителейДиадок" id="24">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>По ГО</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа список грузоотправителей диадок</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаСписокГрузоотправителейДиадокРасширеннаяПодсказка" id="25"/>
+							<ChildItems>
+								<RadioButtonField name="СписокГрузоотправителейВариантФильтрации" id="16">
+									<DataPath>Объект.СписокГрузоотправителейВариантФильтрации</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<RadioButtonType>Tumbler</RadioButtonType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все без отбора</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеБезОтбора</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Только указанные</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.УказатьСписок</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все кроме указанных</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеКромеУказанных</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="СписокГрузоотправителейВариантФильтрацииКонтекстноеМеню" id="17"/>
+									<ExtendedTooltip name="СписокГрузоотправителейВариантФильтрацииРасширеннаяПодсказка" id="18"/>
+								</RadioButtonField>
+								<Table name="СписокГрузоотправителейДиадок" id="26">
+									<Representation>List</Representation>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<HeightInTableRows>2</HeightInTableRows>
+									<AutoMaxRowsCount>false</AutoMaxRowsCount>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.СписокГрузоотправителейДиадок</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="СписокГрузоотправителейДиадокКонтекстноеМеню" id="27"/>
+									<AutoCommandBar name="СписокГрузоотправителейДиадокКоманднаяПанель" id="28"/>
+									<ExtendedTooltip name="СписокГрузоотправителейДиадокРасширеннаяПодсказка" id="29"/>
+									<SearchStringAddition name="СписокГрузоотправителейДиадокСтрокаПоиска" id="30">
+										<AdditionSource>
+											<Item>СписокГрузоотправителейДиадок</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокГрузоотправителейДиадокСтрокаПоискаКонтекстноеМеню" id="31"/>
+										<ExtendedTooltip name="СписокГрузоотправителейДиадокСтрокаПоискаРасширеннаяПодсказка" id="32"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="СписокГрузоотправителейДиадокСостояниеПросмотра" id="33">
+										<AdditionSource>
+											<Item>СписокГрузоотправителейДиадок</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокГрузоотправителейДиадокСостояниеПросмотраКонтекстноеМеню" id="34"/>
+										<ExtendedTooltip name="СписокГрузоотправителейДиадокСостояниеПросмотраРасширеннаяПодсказка" id="35"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="СписокГрузоотправителейДиадокУправлениеПоиском" id="36">
+										<AdditionSource>
+											<Item>СписокГрузоотправителейДиадок</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокГрузоотправителейДиадокУправлениеПоискомКонтекстноеМеню" id="37"/>
+										<ExtendedTooltip name="СписокГрузоотправителейДиадокУправлениеПоискомРасширеннаяПодсказка" id="38"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="СписокГрузоотправителейДиадокНомерСтроки" id="39">
+											<DataPath>Объект.СписокГрузоотправителейДиадок.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокГрузоотправителейДиадокНомерСтрокиКонтекстноеМеню" id="40"/>
+											<ExtendedTooltip name="СписокГрузоотправителейДиадокНомерСтрокиРасширеннаяПодсказка" id="41"/>
+										</LabelField>
+										<InputField name="СписокГрузоотправителейДиадокОрганизацияДиадок" id="42">
+											<DataPath>Объект.СписокГрузоотправителейДиадок.ОрганизацияДиадок</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокГрузоотправителейДиадокОрганизацияДиадокКонтекстноеМеню" id="43"/>
+											<ExtendedTooltip name="СписокГрузоотправителейДиадокОрганизацияДиадокРасширеннаяПодсказка" id="44"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаСписокПеревозчиковДиадок" id="88">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>По ПВ</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа список перевозчиков диадок</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаСписокПеревозчиковДиадокРасширеннаяПодсказка" id="89"/>
+							<ChildItems>
+								<LabelDecoration name="БаннерНеРеализованоПоПВ" id="277">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:SpecialTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>НЕ реализованы для текущего типа документов в текущем релизе. Если настроить - не применятся.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="БаннерНеРеализованоПоПВКонтекстноеМеню" id="278"/>
+									<ExtendedTooltip name="БаннерНеРеализованоПоПВРасширеннаяПодсказка" id="279"/>
+								</LabelDecoration>
+								<RadioButtonField name="СписокПеревозчиковВариантФильтрации" id="90">
+									<DataPath>Объект.СписокПеревозчиковВариантФильтрации</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<RadioButtonType>Tumbler</RadioButtonType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все без отбора</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеБезОтбора</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Только указанные</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.УказатьСписок</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все кроме указанных</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеКромеУказанных</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="СписокПеревозчиковВариантФильтрацииКонтекстноеМеню" id="91"/>
+									<ExtendedTooltip name="СписокПеревозчиковВариантФильтрацииРасширеннаяПодсказка" id="92"/>
+								</RadioButtonField>
+								<Table name="СписокПеревозчиковДиадок" id="93">
+									<Representation>List</Representation>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<HeightInTableRows>2</HeightInTableRows>
+									<AutoMaxRowsCount>false</AutoMaxRowsCount>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.СписокПеревозчиковДиадок</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="СписокПеревозчиковДиадокКонтекстноеМеню" id="94"/>
+									<AutoCommandBar name="СписокПеревозчиковДиадокКоманднаяПанель" id="95"/>
+									<ExtendedTooltip name="СписокПеревозчиковДиадокРасширеннаяПодсказка" id="96"/>
+									<SearchStringAddition name="СписокПеревозчиковДиадокСтрокаПоиска" id="97">
+										<AdditionSource>
+											<Item>СписокПеревозчиковДиадок</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокПеревозчиковДиадокСтрокаПоискаКонтекстноеМеню" id="98"/>
+										<ExtendedTooltip name="СписокПеревозчиковДиадокСтрокаПоискаРасширеннаяПодсказка" id="99"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="СписокПеревозчиковДиадокСостояниеПросмотра" id="100">
+										<AdditionSource>
+											<Item>СписокПеревозчиковДиадок</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокПеревозчиковДиадокСостояниеПросмотраКонтекстноеМеню" id="101"/>
+										<ExtendedTooltip name="СписокПеревозчиковДиадокСостояниеПросмотраРасширеннаяПодсказка" id="102"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="СписокПеревозчиковДиадокУправлениеПоиском" id="103">
+										<AdditionSource>
+											<Item>СписокПеревозчиковДиадок</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокПеревозчиковДиадокУправлениеПоискомКонтекстноеМеню" id="104"/>
+										<ExtendedTooltip name="СписокПеревозчиковДиадокУправлениеПоискомРасширеннаяПодсказка" id="105"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="СписокПеревозчиковДиадокНомерСтроки" id="106">
+											<DataPath>Объект.СписокПеревозчиковДиадок.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокПеревозчиковДиадокНомерСтрокиКонтекстноеМеню" id="107"/>
+											<ExtendedTooltip name="СписокПеревозчиковДиадокНомерСтрокиРасширеннаяПодсказка" id="108"/>
+										</LabelField>
+										<InputField name="СписокПеревозчиковДиадокОрганизацияДиадок" id="109">
+											<DataPath>Объект.СписокПеревозчиковДиадок.ОрганизацияДиадок</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокПеревозчиковДиадокОрганизацияДиадокКонтекстноеМеню" id="110"/>
+											<ExtendedTooltip name="СписокПеревозчиковДиадокОрганизацияДиадокРасширеннаяПодсказка" id="111"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаСписокГрузополучателейДиадок" id="112">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>По ГП</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа список грузоотправителей диадок</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаСписокГрузополучателейДиадокРасширеннаяПодсказка" id="113"/>
+							<ChildItems>
+								<LabelDecoration name="БаннерНеРеализованоПоГП" id="280">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:SpecialTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>НЕ реализованы для текущего типа документов в текущем релизе. Если настроить - не применятся.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="БаннерНеРеализованоПоГПКонтекстноеМеню" id="281"/>
+									<ExtendedTooltip name="БаннерНеРеализованоПоГПРасширеннаяПодсказка" id="282"/>
+								</LabelDecoration>
+								<RadioButtonField name="СписокГрузополучателейВариантФильтрации" id="114">
+									<DataPath>Объект.СписокГрузополучателейВариантФильтрации</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<RadioButtonType>Tumbler</RadioButtonType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все без отбора</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеБезОтбора</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Только указанные</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.УказатьСписок</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все кроме указанных</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеКромеУказанных</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="СписокГрузополучателейВариантФильтрацииКонтекстноеМеню" id="115"/>
+									<ExtendedTooltip name="СписокГрузополучателейВариантФильтрацииРасширеннаяПодсказка" id="116"/>
+								</RadioButtonField>
+								<Table name="СписокГрузополучателейДиадок" id="117">
+									<Representation>List</Representation>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<HeightInTableRows>2</HeightInTableRows>
+									<AutoMaxRowsCount>false</AutoMaxRowsCount>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.СписокГрузополучателейДиадок</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="СписокГрузополучателейДиадокКонтекстноеМеню" id="118"/>
+									<AutoCommandBar name="СписокГрузополучателейДиадокКоманднаяПанель" id="119"/>
+									<ExtendedTooltip name="СписокГрузополучателейДиадокРасширеннаяПодсказка" id="120"/>
+									<SearchStringAddition name="СписокГрузополучателейДиадокСтрокаПоиска" id="121">
+										<AdditionSource>
+											<Item>СписокГрузополучателейДиадок</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокГрузополучателейДиадокСтрокаПоискаКонтекстноеМеню" id="122"/>
+										<ExtendedTooltip name="СписокГрузополучателейДиадокСтрокаПоискаРасширеннаяПодсказка" id="123"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="СписокГрузополучателейДиадокСостояниеПросмотра" id="124">
+										<AdditionSource>
+											<Item>СписокГрузополучателейДиадок</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокГрузополучателейДиадокСостояниеПросмотраКонтекстноеМеню" id="125"/>
+										<ExtendedTooltip name="СписокГрузополучателейДиадокСостояниеПросмотраРасширеннаяПодсказка" id="126"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="СписокГрузополучателейДиадокУправлениеПоиском" id="127">
+										<AdditionSource>
+											<Item>СписокГрузополучателейДиадок</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокГрузополучателейДиадокУправлениеПоискомКонтекстноеМеню" id="128"/>
+										<ExtendedTooltip name="СписокГрузополучателейДиадокУправлениеПоискомРасширеннаяПодсказка" id="129"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="СписокГрузополучателейДиадокНомерСтроки" id="130">
+											<DataPath>Объект.СписокГрузополучателейДиадок.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокГрузополучателейДиадокНомерСтрокиКонтекстноеМеню" id="131"/>
+											<ExtendedTooltip name="СписокГрузополучателейДиадокНомерСтрокиРасширеннаяПодсказка" id="132"/>
+										</LabelField>
+										<InputField name="СписокГрузополучателейДиадокОрганизацияДиадок" id="133">
+											<DataPath>Объект.СписокГрузополучателейДиадок.ОрганизацияДиадок</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокГрузополучателейДиадокОрганизацияДиадокКонтекстноеМеню" id="134"/>
+											<ExtendedTooltip name="СписокГрузополучателейДиадокОрганизацияДиадокРасширеннаяПодсказка" id="135"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаСписокПунктовМаршрутаОтправки" id="45">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>По пунктам отправки</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа список пунктов маршрута отправки</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаСписокПунктовМаршрутаОтправкиРасширеннаяПодсказка" id="46"/>
+							<ChildItems>
+								<LabelDecoration name="БаннерНеРеализованоПоПунктамОтправки" id="173">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:SpecialTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>НЕ реализованы для текущего типа документов в текущем релизе. Если настроить - не применятся.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="БаннерНеРеализованоПоПунктамОтправкиКонтекстноеМеню" id="174"/>
+									<ExtendedTooltip name="БаннерНеРеализованоПоПунктамОтправкиРасширеннаяПодсказка" id="175"/>
+								</LabelDecoration>
+								<RadioButtonField name="СписокПунктовМаршрутаОтправкиВариантФильтрации" id="19">
+									<DataPath>Объект.СписокПунктовМаршрутаОтправкиВариантФильтрации</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<RadioButtonType>Tumbler</RadioButtonType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все без отбора</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеБезОтбора</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Только указанные</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.УказатьСписок</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все кроме указанных</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеКромеУказанных</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="СписокПунктовМаршрутаОтправкиВариантФильтрацииКонтекстноеМеню" id="20"/>
+									<ExtendedTooltip name="СписокПунктовМаршрутаОтправкиВариантФильтрацииРасширеннаяПодсказка" id="21"/>
+								</RadioButtonField>
+								<Table name="СписокПунктовМаршрутаОтправки" id="47">
+									<Representation>List</Representation>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<HeightInTableRows>2</HeightInTableRows>
+									<AutoMaxRowsCount>false</AutoMaxRowsCount>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.СписокПунктовМаршрутаОтправки</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="СписокПунктовМаршрутаОтправкиКонтекстноеМеню" id="48"/>
+									<AutoCommandBar name="СписокПунктовМаршрутаОтправкиКоманднаяПанель" id="49"/>
+									<ExtendedTooltip name="СписокПунктовМаршрутаОтправкиРасширеннаяПодсказка" id="50"/>
+									<SearchStringAddition name="СписокПунктовМаршрутаОтправкиСтрокаПоиска" id="51">
+										<AdditionSource>
+											<Item>СписокПунктовМаршрутаОтправки</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокПунктовМаршрутаОтправкиСтрокаПоискаКонтекстноеМеню" id="52"/>
+										<ExtendedTooltip name="СписокПунктовМаршрутаОтправкиСтрокаПоискаРасширеннаяПодсказка" id="53"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="СписокПунктовМаршрутаОтправкиСостояниеПросмотра" id="54">
+										<AdditionSource>
+											<Item>СписокПунктовМаршрутаОтправки</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокПунктовМаршрутаОтправкиСостояниеПросмотраКонтекстноеМеню" id="55"/>
+										<ExtendedTooltip name="СписокПунктовМаршрутаОтправкиСостояниеПросмотраРасширеннаяПодсказка" id="56"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="СписокПунктовМаршрутаОтправкиУправлениеПоиском" id="57">
+										<AdditionSource>
+											<Item>СписокПунктовМаршрутаОтправки</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокПунктовМаршрутаОтправкиУправлениеПоискомКонтекстноеМеню" id="58"/>
+										<ExtendedTooltip name="СписокПунктовМаршрутаОтправкиУправлениеПоискомРасширеннаяПодсказка" id="59"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="СписокПунктовМаршрутаОтправкиНомерСтроки" id="60">
+											<DataPath>Объект.СписокПунктовМаршрутаОтправки.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокПунктовМаршрутаОтправкиНомерСтрокиКонтекстноеМеню" id="61"/>
+											<ExtendedTooltip name="СписокПунктовМаршрутаОтправкиНомерСтрокиРасширеннаяПодсказка" id="62"/>
+										</LabelField>
+										<InputField name="СписокПунктовМаршрутаОтправкиПунктМаршрута" id="63">
+											<DataPath>Объект.СписокПунктовМаршрутаОтправки.ПунктМаршрута</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокПунктовМаршрутаОтправкиПунктМаршрутаКонтекстноеМеню" id="64"/>
+											<ExtendedTooltip name="СписокПунктовМаршрутаОтправкиПунктМаршрутаРасширеннаяПодсказка" id="65"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаСписокПунктовМаршрутаПрибытия" id="149">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>По пунктам прибытия</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаСписокПунктовМаршрутаПрибытияРасширеннаяПодсказка" id="150"/>
+							<ChildItems>
+								<LabelDecoration name="БаннерНеРеализованоПоПунктамПрибытия" id="176">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:SpecialTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>НЕ реализованы для текущего типа документов в текущем релизе. Если настроить - не применятся.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="БаннерНеРеализованоПоПунктамПрибытияКонтекстноеМеню" id="177"/>
+									<ExtendedTooltip name="БаннерНеРеализованоПоПунктамПрибытияРасширеннаяПодсказка" id="178"/>
+								</LabelDecoration>
+								<RadioButtonField name="СписокПунктовМаршрутаПрибытияВариантФильтрации" id="151">
+									<DataPath>Объект.СписокПунктовМаршрутаПрибытияВариантФильтрации</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<RadioButtonType>Tumbler</RadioButtonType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все без отбора</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеБезОтбора</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Только указанные</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.УказатьСписок</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все кроме указанных</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеКромеУказанных</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="СписокПунктовМаршрутаПрибытияВариантФильтрацииКонтекстноеМеню" id="152"/>
+									<ExtendedTooltip name="СписокПунктовМаршрутаПрибытияВариантФильтрацииРасширеннаяПодсказка" id="153"/>
+								</RadioButtonField>
+								<Table name="СписокПунктовМаршрутаПрибытия" id="154">
+									<Representation>List</Representation>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<HeightInTableRows>2</HeightInTableRows>
+									<AutoMaxRowsCount>false</AutoMaxRowsCount>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.СписокПунктовМаршрутаПрибытия</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="СписокПунктовМаршрутаПрибытияКонтекстноеМеню" id="155"/>
+									<AutoCommandBar name="СписокПунктовМаршрутаПрибытияКоманднаяПанель" id="156"/>
+									<ExtendedTooltip name="СписокПунктовМаршрутаПрибытияРасширеннаяПодсказка" id="157"/>
+									<SearchStringAddition name="СписокПунктовМаршрутаПрибытияСтрокаПоиска" id="158">
+										<AdditionSource>
+											<Item>СписокПунктовМаршрутаПрибытия</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокПунктовМаршрутаПрибытияСтрокаПоискаКонтекстноеМеню" id="159"/>
+										<ExtendedTooltip name="СписокПунктовМаршрутаПрибытияСтрокаПоискаРасширеннаяПодсказка" id="160"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="СписокПунктовМаршрутаПрибытияСостояниеПросмотра" id="161">
+										<AdditionSource>
+											<Item>СписокПунктовМаршрутаПрибытия</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокПунктовМаршрутаПрибытияСостояниеПросмотраКонтекстноеМеню" id="162"/>
+										<ExtendedTooltip name="СписокПунктовМаршрутаПрибытияСостояниеПросмотраРасширеннаяПодсказка" id="163"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="СписокПунктовМаршрутаПрибытияУправлениеПоиском" id="164">
+										<AdditionSource>
+											<Item>СписокПунктовМаршрутаПрибытия</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокПунктовМаршрутаПрибытияУправлениеПоискомКонтекстноеМеню" id="165"/>
+										<ExtendedTooltip name="СписокПунктовМаршрутаПрибытияУправлениеПоискомРасширеннаяПодсказка" id="166"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="СписокПунктовМаршрутаПрибытияНомерСтроки" id="167">
+											<DataPath>Объект.СписокПунктовМаршрутаПрибытия.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокПунктовМаршрутаПрибытияНомерСтрокиКонтекстноеМеню" id="168"/>
+											<ExtendedTooltip name="СписокПунктовМаршрутаПрибытияНомерСтрокиРасширеннаяПодсказка" id="169"/>
+										</LabelField>
+										<InputField name="СписокПунктовМаршрутаПрибытияПунктМаршрута" id="170">
+											<DataPath>Объект.СписокПунктовМаршрутаПрибытия.ПунктМаршрута</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокПунктовМаршрутаПрибытияПунктМаршрутаКонтекстноеМеню" id="171"/>
+											<ExtendedTooltip name="СписокПунктовМаршрутаПрибытияПунктМаршрутаРасширеннаяПодсказка" id="172"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаСписокСостоянийДО" id="179">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>По состоянию документооборота</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>По состоянию документооборота</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаСписокСостоянийДОРасширеннаяПодсказка" id="180"/>
+							<ChildItems>
+								<LabelDecoration name="БаннерСостоянияПодписьРанееОтправленного" id="289">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:SpecialTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Для сценария необходимо добавить состояния документооборота</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="БаннерСостоянияПодписьРанееОтправленногоКонтекстноеМеню" id="290"/>
+									<ExtendedTooltip name="БаннерСостоянияПодписьРанееОтправленногоРасширеннаяПодсказка" id="291"/>
+								</LabelDecoration>
+								<LabelDecoration name="БаннерНеРеализованоПоСостояниюЭТрН" id="206">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:SpecialTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>*неприменим для начальной отправки Титула 1 (т.к. состояния документооборота еще нет).  Если настроить - не применятся.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="БаннерНеРеализованоПоСостояниюЭТрНКонтекстноеМеню" id="207"/>
+									<ExtendedTooltip name="БаннерНеРеализованоПоСостояниюЭТрНРасширеннаяПодсказка" id="208"/>
+								</LabelDecoration>
+								<LabelDecoration name="БаннерНеРеализованоПоСостояниюПЛ" id="286">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:SpecialTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>НЕ реализованы для текущего типа документов в текущем релизе. Если настроить - не применятся.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="БаннерНеРеализованоПоСостояниюПЛКонтекстноеМеню" id="287"/>
+									<ExtendedTooltip name="БаннерНеРеализованоПоСостояниюПЛРасширеннаяПодсказка" id="288"/>
+								</LabelDecoration>
+								<RadioButtonField name="СписокСостоянийДокументооборотаВариантФильтрации" id="184">
+									<DataPath>Объект.СписокСостоянийДокументооборотаВариантФильтрации</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<RadioButtonType>Tumbler</RadioButtonType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все без отбора</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеБезОтбора</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Только указанные</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.УказатьСписок</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все кроме указанных</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_ВариантыФильтрации.EnumValue.ВсеКромеУказанных</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="СписокСостоянийДокументооборотаВариантФильтрацииКонтекстноеМеню" id="185"/>
+									<ExtendedTooltip name="СписокСостоянийДокументооборотаВариантФильтрацииРасширеннаяПодсказка" id="186"/>
+								</RadioButtonField>
+								<Table name="СписокСостоянийДокументооборота" id="187">
+									<Representation>List</Representation>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<AutoMaxRowsCount>false</AutoMaxRowsCount>
+									<MaxRowsCount>2</MaxRowsCount>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.СписокСостоянийДокументооборота</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="СписокСостоянийДокументооборотаКонтекстноеМеню" id="188"/>
+									<AutoCommandBar name="СписокСостоянийДокументооборотаКоманднаяПанель" id="189"/>
+									<ExtendedTooltip name="СписокСостоянийДокументооборотаРасширеннаяПодсказка" id="190"/>
+									<SearchStringAddition name="СписокСостоянийДокументооборотаСтрокаПоиска" id="191">
+										<AdditionSource>
+											<Item>СписокСостоянийДокументооборота</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокСостоянийДокументооборотаСтрокаПоискаКонтекстноеМеню" id="192"/>
+										<ExtendedTooltip name="СписокСостоянийДокументооборотаСтрокаПоискаРасширеннаяПодсказка" id="193"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="СписокСостоянийДокументооборотаСостояниеПросмотра" id="194">
+										<AdditionSource>
+											<Item>СписокСостоянийДокументооборота</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокСостоянийДокументооборотаСостояниеПросмотраКонтекстноеМеню" id="195"/>
+										<ExtendedTooltip name="СписокСостоянийДокументооборотаСостояниеПросмотраРасширеннаяПодсказка" id="196"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="СписокСостоянийДокументооборотаУправлениеПоиском" id="197">
+										<AdditionSource>
+											<Item>СписокСостоянийДокументооборота</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="СписокСостоянийДокументооборотаУправлениеПоискомКонтекстноеМеню" id="198"/>
+										<ExtendedTooltip name="СписокСостоянийДокументооборотаУправлениеПоискомРасширеннаяПодсказка" id="199"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnChange">СписокСостоянийДокументооборотаПриИзменении</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="СписокСостоянийДокументооборотаНомерСтроки" id="200">
+											<DataPath>Объект.СписокСостоянийДокументооборота.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокСостоянийДокументооборотаНомерСтрокиКонтекстноеМеню" id="201"/>
+											<ExtendedTooltip name="СписокСостоянийДокументооборотаНомерСтрокиРасширеннаяПодсказка" id="202"/>
+										</LabelField>
+										<InputField name="СписокСостоянийДокументооборотаСостояние" id="203">
+											<DataPath>Объект.СписокСостоянийДокументооборота.Состояние</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СписокСостоянийДокументооборотаСостояниеКонтекстноеМеню" id="204"/>
+											<ExtendedTooltip name="СписокСостоянийДокументооборотаСостояниеРасширеннаяПодсказка" id="205"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаДополнительныеУсловия" id="136">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дополнительные условия</v8:content>
+								</v8:item>
+							</Title>
+							<Group>AlwaysHorizontal</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаДополнительныеУсловияРасширеннаяПодсказка" id="137"/>
+							<ChildItems>
+								<Pages name="СтраницыДополнительныеУсловия" id="295">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Страницы дополнительные условия</v8:content>
+										</v8:item>
+									</Title>
+									<PagesRepresentation>TabsOnTop</PagesRepresentation>
+									<ExtendedTooltip name="СтраницыДополнительныеУсловияРасширеннаяПодсказка" id="296"/>
+									<ChildItems>
+										<Page name="ГруппаДополнительноеУсловиеГДЕ" id="297">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Условие "ГДЕ" в запросе</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа дополнительное условие ГДЕ</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<ScrollOnCompress>false</ScrollOnCompress>
+											<ExtendedTooltip name="ГруппаДополнительноеУсловиеГДЕРасширеннаяПодсказка" id="298"/>
+											<ChildItems>
+												<UsualGroup name="ГруппаУсловиеЗапроса" id="221">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа условие запроса</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа условие запроса</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>Vertical</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>None</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаУсловиеЗапросаРасширеннаяПодсказка" id="222"/>
+													<ChildItems>
+														<InputField name="ДополнительноеУсловиеГДЕ" id="138">
+															<DataPath>Объект.ДополнительноеУсловиеГДЕ</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Условие запроса блока ГДЕ (см. подсказку и примеры)</v8:content>
+																</v8:item>
+															</Title>
+															<ToolTip>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Укажите здесь текст условия для запроса, которое будет вычислено в момент построения запроса к документам в блоке ГДЕ. Например:
+&lt;ИмяТаблицы&gt;.Собран = ИСТИНА
+&lt;ИмяТаблицы&gt;.МойРек = &amp;Параметр
+при этом сбор параметра можно указать в полях рядом.</v8:content>
+																</v8:item>
+															</ToolTip>
+															<ToolTipRepresentation>Button</ToolTipRepresentation>
+															<Width>50</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<Height>2</Height>
+															<AutoMaxHeight>false</AutoMaxHeight>
+															<MultiLine>true</MultiLine>
+															<InputHint>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>смотри пример чуть ниже</v8:content>
+																</v8:item>
+															</InputHint>
+															<ContextMenu name="ДополнительноеУсловиеГДЕКонтекстноеМеню" id="139"/>
+															<ExtendedTooltip name="ДополнительноеУсловиеГДЕРасширеннаяПодсказка" id="140"/>
+														</InputField>
+														<InputField name="ДополнительноеУсловиеГДЕОбработкаОтказа" id="365">
+															<DataPath>Объект.ДополнительноеУсловиеГДЕОбработкаОтказа</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Условие запроса блока ГДЕ при отказе (см. подсказку и примеры)</v8:content>
+																</v8:item>
+															</Title>
+															<ToolTipRepresentation>Button</ToolTipRepresentation>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<Height>2</Height>
+															<MultiLine>true</MultiLine>
+															<InputHint>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>смотри пример чуть ниже</v8:content>
+																</v8:item>
+															</InputHint>
+															<ContextMenu name="ДополнительноеУсловиеГДЕОбработкаОтказаКонтекстноеМеню" id="366"/>
+															<ExtendedTooltip name="ДополнительноеУсловиеГДЕОбработкаОтказаРасширеннаяПодсказка" id="361"/>
+														</InputField>
+														<LabelDecoration name="ДекорацияПримерДляТ1" id="218">
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<HorizontalStretch>true</HorizontalStretch>
+															<Font italic="true" kind="AutoFont"/>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Примеры для этого титула:
+втДокументы.Ссылка.Проведен = Истина // проведен исходный документ-основание
+втДокументы.Ссылка В (&amp;Параметр) // параметр называть именно так</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="ДекорацияПримерДляТ1КонтекстноеМеню" id="219"/>
+															<ExtendedTooltip name="ДекорацияПримерДляТ1РасширеннаяПодсказка" id="220"/>
+														</LabelDecoration>
+														<LabelDecoration name="ДекорацияПримерДляТ2" id="223">
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<HorizontalStretch>true</HorizontalStretch>
+															<Font italic="true" kind="AutoFont"/>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Примеры для этого титула:
+ПодзапросПредыдущийТитул.Ссылка.ДокументОснование.Проведен = Истина
+ПодзапросПредыдущийТитул.МестоПогрузки В (&amp;Параметр) // параметр называть именно так
+ПодзапросПредыдущийТитул.ДокументЭТРН.ЭтоЭкспедиция = Истина
+//ПодзапросПредыдущийТитул - таблица предыдущего документа титула логистики</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="ДекорацияПримерДляТ2КонтекстноеМеню" id="224"/>
+															<ExtendedTooltip name="ДекорацияПримерДляТ2РасширеннаяПодсказка" id="225"/>
+														</LabelDecoration>
+														<LabelDecoration name="ДекорацияПримерДляПЛ" id="283">
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<HorizontalStretch>true</HorizontalStretch>
+															<Font italic="true" kind="AutoFont"/>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Примеры для этого титула:
+ПодзапросПредыдущийТитул.Ссылка.ДокументОснование.Проведен = Истина 
+ПодзапросПредыдущийТитул.МестоПогрузки В (&amp;Параметр) // параметр называть именно так
+//ПодзапросПредыдущийТитул - таблица предыдущего документа титула логистики</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="ДекорацияПримерДляПЛКонтекстноеМеню" id="284"/>
+															<ExtendedTooltip name="ДекорацияПримерДляПЛРасширеннаяПодсказка" id="285"/>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="ГруппаПараметрыДопЗапроса" id="147">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа параметры доп запроса</v8:content>
+														</v8:item>
+													</Title>
+													<Group>Vertical</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>None</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаПараметрыДопЗапросаРасширеннаяПодсказка" id="148"/>
+													<ChildItems>
+														<InputField name="ДополнительноеУсловиеГДЕПараметрИзЗначенияНастройки" id="144">
+															<DataPath>Объект.ДополнительноеУсловиеГДЕПараметрИзЗначенияНастройки</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Параметр - список из настройки (приоритетнее)</v8:content>
+																</v8:item>
+															</Title>
+															<TitleLocation>Top</TitleLocation>
+															<ToolTip>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Для удобного заполнения списка параметров - укажите здесь настройку, внутри которой перечислен список значений (Связанные объекты) для помещения в параметр запроса &amp;Параметр.</v8:content>
+																</v8:item>
+															</ToolTip>
+															<ToolTipRepresentation>Button</ToolTipRepresentation>
+															<Height>1</Height>
+															<AutoMaxHeight>false</AutoMaxHeight>
+															<InputHint>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>укажите "Свою" настройку со значением или списком</v8:content>
+																</v8:item>
+															</InputHint>
+															<ContextMenu name="ДополнительноеУсловиеГДЕПараметрИзЗначенияНастройкиКонтекстноеМеню" id="145"/>
+															<ExtendedTooltip name="ДополнительноеУсловиеГДЕПараметрИзЗначенияНастройкиРасширеннаяПодсказка" id="146"/>
+														</InputField>
+														<InputField name="ДополнительноеУсловиеГДЕВычислениеПараметра" id="141">
+															<DataPath>Объект.ДополнительноеУсловиеГДЕВычислениеПараметра</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>или Параметр вычисляется (если не указана настройка)</v8:content>
+																</v8:item>
+															</Title>
+															<TitleLocation>Top</TitleLocation>
+															<ToolTip>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Напишите как следует заполнить значение параметра для запроса. Например: Вычислить("Обработки.КонтурЛогистика_ПодключаемыйМодуль.МойПараметрЗапросаТ1()")
+Сложные выражения рекомендуется размещать в подключаемом модуле.</v8:content>
+																</v8:item>
+															</ToolTip>
+															<ToolTipRepresentation>Button</ToolTipRepresentation>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<Height>2</Height>
+															<AutoMaxHeight>false</AutoMaxHeight>
+															<MultiLine>true</MultiLine>
+															<ChoiceButton>true</ChoiceButton>
+															<InputHint>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>например: Вычислить("Обработки.КонтурЛогистика_ПодключаемыйМодуль.МойПараметрЗапроса1()")</v8:content>
+																</v8:item>
+															</InputHint>
+															<ContextMenu name="ДополнительноеУсловиеГДЕВычислениеПараметраКонтекстноеМеню" id="142"/>
+															<ExtendedTooltip name="ДополнительноеУсловиеГДЕВычислениеПараметраРасширеннаяПодсказка" id="143"/>
+															<Events>
+																<Event name="StartChoice">ДополнительноеУсловиеГДЕВычислениеПараметраНачалоВыбора</Event>
+															</Events>
+														</InputField>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</Page>
+										<Page name="ГруппаДополнительноеУсловиеНаЯзыке1С" id="299">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Условие на языке 1С</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа дополнительное условие на языке1 С</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<ScrollOnCompress>false</ScrollOnCompress>
+											<ExtendedTooltip name="ГруппаДополнительноеУсловиеНаЯзыке1СРасширеннаяПодсказка" id="300"/>
+											<ChildItems>
+												<InputField name="ДополнительноеУсловиеНа1С" id="301">
+													<DataPath>Объект.ДополнительноеУсловиеНа1С</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Укажите здесь условие на языке 1С, которое будет выполнено для каждого найденного документа. Доступно обращение ко всем данным из запроса: Выборка.*. Например: Выборка.ДокументЛогистика или Выборка.Перевозчик.</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ToolTipRepresentation>Button</ToolTipRepresentation>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<MultiLine>true</MultiLine>
+													<ChoiceButton>true</ChoiceButton>
+													<ClearButton>true</ClearButton>
+													<InputHint>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>смотри пример чуть ниже</v8:content>
+														</v8:item>
+													</InputHint>
+													<ContextMenu name="ДополнительноеУсловиеНа1СКонтекстноеМеню" id="302"/>
+													<ExtendedTooltip name="ДополнительноеУсловиеНа1СРасширеннаяПодсказка" id="303"/>
+													<Events>
+														<Event name="StartChoice">ДополнительноеУсловиеНа1СНачалоВыбора</Event>
+													</Events>
+												</InputField>
+												<LabelDecoration name="ДекорацияДополнительноеУсловиеНа1С" id="304">
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<HorizontalStretch>true</HorizontalStretch>
+													<Font italic="true" kind="AutoFont"/>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Доступны данные из запроса в переменной Выборка.
+Примеры: Выборка.ДокументЛогистика или Выборка.Перевозчик
+
+Необходимо присвоить итоговое значение в переменную РезультатВычисления
+Пример: РезультатВычисления = &lt;мой результат полученный кодом&gt;; //Если РезультатВычисления = Истина - условие выполнено</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияДополнительноеУсловиеНа1СКонтекстноеМеню" id="305"/>
+													<ExtendedTooltip name="ДекорацияДополнительноеУсловиеНа1СРасширеннаяПодсказка" id="306"/>
+												</LabelDecoration>
+											</ChildItems>
+										</Page>
+									</ChildItems>
+								</Pages>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаИнтервалыАктивности" id="226">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Интервалы активности</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа интервалы активности</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Picture>
+								<xr:Ref>CommonPicture.КонтурЛогистика_Выкл</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</Picture>
+							<Group>AlwaysHorizontal</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаИнтервалыАктивностиРасширеннаяПодсказка" id="227"/>
+							<ChildItems>
+								<Table name="ИнтервалыАктивности" id="228">
+									<Width>55</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<HeightInTableRows>2</HeightInTableRows>
+									<AutoMaxRowsCount>false</AutoMaxRowsCount>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<HorizontalStretch>false</HorizontalStretch>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.ИнтервалыАктивности</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Если интервалы не указаны - фильтр не применяется.
+Можно указать несколько интервалов</v8:content>
+										</v8:item>
+									</Title>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ИнтервалыАктивностиКонтекстноеМеню" id="229"/>
+									<AutoCommandBar name="ИнтервалыАктивностиКоманднаяПанель" id="230"/>
+									<ExtendedTooltip name="ИнтервалыАктивностиРасширеннаяПодсказка" id="231"/>
+									<SearchStringAddition name="ИнтервалыАктивностиСтрокаПоиска" id="232">
+										<AdditionSource>
+											<Item>ИнтервалыАктивности</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ИнтервалыАктивностиСтрокаПоискаКонтекстноеМеню" id="233"/>
+										<ExtendedTooltip name="ИнтервалыАктивностиСтрокаПоискаРасширеннаяПодсказка" id="234"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ИнтервалыАктивностиСостояниеПросмотра" id="235">
+										<AdditionSource>
+											<Item>ИнтервалыАктивности</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ИнтервалыАктивностиСостояниеПросмотраКонтекстноеМеню" id="236"/>
+										<ExtendedTooltip name="ИнтервалыАктивностиСостояниеПросмотраРасширеннаяПодсказка" id="237"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ИнтервалыАктивностиУправлениеПоиском" id="238">
+										<AdditionSource>
+											<Item>ИнтервалыАктивности</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ИнтервалыАктивностиУправлениеПоискомКонтекстноеМеню" id="239"/>
+										<ExtendedTooltip name="ИнтервалыАктивностиУправлениеПоискомРасширеннаяПодсказка" id="240"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnStartEdit">ИнтервалыАктивностиПриНачалеРедактирования</Event>
+										<Event name="OnChange">ИнтервалыАктивностиПриИзменении</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ИнтервалыАктивностиНомерСтроки" id="241">
+											<DataPath>Объект.ИнтервалыАктивности.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<Width>1</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<ContextMenu name="ИнтервалыАктивностиНомерСтрокиКонтекстноеМеню" id="242"/>
+											<ExtendedTooltip name="ИнтервалыАктивностиНомерСтрокиРасширеннаяПодсказка" id="243"/>
+										</LabelField>
+										<InputField name="ИнтервалыАктивностиВремяС" id="244">
+											<DataPath>Объект.ИнтервалыАктивности.ВремяС</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>5</MaxWidth>
+											<HorizontalStretch>false</HorizontalStretch>
+											<Format>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ДЛФ=T; ДП=0:00:00</v8:content>
+												</v8:item>
+											</Format>
+											<EditFormat>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ДЛФ=T; ДП=0:00:00</v8:content>
+												</v8:item>
+											</EditFormat>
+											<ContextMenu name="ИнтервалыАктивностиВремяСКонтекстноеМеню" id="245"/>
+											<ExtendedTooltip name="ИнтервалыАктивностиВремяСРасширеннаяПодсказка" id="246"/>
+										</InputField>
+										<InputField name="ИнтервалыАктивностиВремяПо" id="247">
+											<DataPath>Объект.ИнтервалыАктивности.ВремяПо</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Время По</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoEditMode>true</AutoEditMode>
+											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>5</MaxWidth>
+											<HorizontalStretch>false</HorizontalStretch>
+											<Format>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ДЛФ=T</v8:content>
+												</v8:item>
+											</Format>
+											<EditFormat>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ДЛФ=T</v8:content>
+												</v8:item>
+											</EditFormat>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="ИнтервалыАктивностиВремяПоКонтекстноеМеню" id="248"/>
+											<ExtendedTooltip name="ИнтервалыАктивностиВремяПоРасширеннаяПодсказка" id="249"/>
+										</InputField>
+										<CheckBoxField name="ИнтервалыАктивностиПН" id="250">
+											<DataPath>Объект.ИнтервалыАктивности.ПН</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ИнтервалыАктивностиПНКонтекстноеМеню" id="251"/>
+											<ExtendedTooltip name="ИнтервалыАктивностиПНРасширеннаяПодсказка" id="252"/>
+										</CheckBoxField>
+										<CheckBoxField name="ИнтервалыАктивностиВТ" id="253">
+											<DataPath>Объект.ИнтервалыАктивности.ВТ</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ИнтервалыАктивностиВТКонтекстноеМеню" id="254"/>
+											<ExtendedTooltip name="ИнтервалыАктивностиВТРасширеннаяПодсказка" id="255"/>
+										</CheckBoxField>
+										<CheckBoxField name="ИнтервалыАктивностиСР" id="256">
+											<DataPath>Объект.ИнтервалыАктивности.СР</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ИнтервалыАктивностиСРКонтекстноеМеню" id="257"/>
+											<ExtendedTooltip name="ИнтервалыАктивностиСРРасширеннаяПодсказка" id="258"/>
+										</CheckBoxField>
+										<CheckBoxField name="ИнтервалыАктивностиЧТ" id="259">
+											<DataPath>Объект.ИнтервалыАктивности.ЧТ</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ИнтервалыАктивностиЧТКонтекстноеМеню" id="260"/>
+											<ExtendedTooltip name="ИнтервалыАктивностиЧТРасширеннаяПодсказка" id="261"/>
+										</CheckBoxField>
+										<CheckBoxField name="ИнтервалыАктивностиПТ" id="262">
+											<DataPath>Объект.ИнтервалыАктивности.ПТ</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ИнтервалыАктивностиПТКонтекстноеМеню" id="263"/>
+											<ExtendedTooltip name="ИнтервалыАктивностиПТРасширеннаяПодсказка" id="264"/>
+										</CheckBoxField>
+										<CheckBoxField name="ИнтервалыАктивностиСБ" id="265">
+											<DataPath>Объект.ИнтервалыАктивности.СБ</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ИнтервалыАктивностиСБКонтекстноеМеню" id="266"/>
+											<ExtendedTooltip name="ИнтервалыАктивностиСБРасширеннаяПодсказка" id="267"/>
+										</CheckBoxField>
+										<CheckBoxField name="ИнтервалыАктивностиВС" id="268">
+											<DataPath>Объект.ИнтервалыАктивности.ВС</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ИнтервалыАктивностиВСКонтекстноеМеню" id="269"/>
+											<ExtendedTooltip name="ИнтервалыАктивностиВСРасширеннаяПодсказка" id="270"/>
+										</CheckBoxField>
+									</ChildItems>
+								</Table>
+								<PictureDecoration name="ДекорацияИнтервалыПодсказка" id="274">
+									<Width>2</Width>
+									<Height>1</Height>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Декорация интервалы подсказка</v8:content>
+										</v8:item>
+									</Title>
+									<Picture>
+										<xr:Ref>CommonPicture.КонтурЛогистика_Информация</xr:Ref>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ContextMenu name="ДекорацияИнтервалыПодсказкаКонтекстноеМеню" id="275"/>
+									<ExtendedTooltip name="ДекорацияИнтервалыПодсказкаРасширеннаяПодсказка" id="276"/>
+								</PictureDecoration>
+								<LabelDecoration name="ДекорацияИнтервалыПояснение" id="271">
+									<Font italic="true" kind="AutoFont"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Если интервалы не указаны - фильтр не применяется.
+Можно указать несколько интервалов.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДекорацияИнтервалыПояснениеКонтекстноеМеню" id="272"/>
+									<ExtendedTooltip name="ДекорацияИнтервалыПояснениеРасширеннаяПодсказка" id="273"/>
+								</LabelDecoration>
+							</ChildItems>
+						</Page>
+					</ChildItems>
+				</Pages>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КонтурЛогистика_СценарииАвтоматическойРаботы</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ИдетПроверкаТелефонаУведомленияОшибокРоботовВТелеграм" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идет проверка телефона уведомления ошибок роботов в телеграм</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьОтправкуВТелеграм" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать отправку в телеграм</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьОтправкуНаПочту" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать отправку на почту</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТелефонУведомленияОшибокРоботовЗарегестрированВТелеграм" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Телефон уведомления ошибок роботов зарегестрирован в телеграм</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТрнТитул3ПослеТитула7" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>После переадресовки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ТрнТитул7ПослеТитула4" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Неполная приемка / отказ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ТрнТитул4ПоВозврату" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подтверждение возврата</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ПЛТитул1ПослеСменыВодителя" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Новый водитель (продолжение путевого листа)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="НастроитьОтправкуВТелеграм" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Включить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настроить отправку в телеграм</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>НастроитьОтправкуВТелеграм</Action>
+		</Command>
+		<Command name="НастроитьОтправкуНаПочту" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Включить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настроить отправку на почту</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>НастроитьОтправкуНаПочту</Action>
+		</Command>
+		<Command name="ПоказатьТекстЗапроса" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать текст запроса</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать текст запроса</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПоказатьТекстЗапроса</Action>
+		</Command>
+	</Commands>
+</Form>

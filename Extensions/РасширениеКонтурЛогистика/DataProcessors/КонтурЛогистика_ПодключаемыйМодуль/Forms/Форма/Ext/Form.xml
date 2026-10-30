@@ -1,0 +1,398 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Width>140</Width>
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<Group>Vertical</Group>
+	<CommandSet>
+		<ExcludedCommand>Abort</ExcludedCommand>
+		<ExcludedCommand>Cancel</ExcludedCommand>
+		<ExcludedCommand>Close</ExcludedCommand>
+		<ExcludedCommand>CustomizeForm</ExcludedCommand>
+		<ExcludedCommand>Ignore</ExcludedCommand>
+		<ExcludedCommand>No</ExcludedCommand>
+		<ExcludedCommand>OK</ExcludedCommand>
+		<ExcludedCommand>RestoreValues</ExcludedCommand>
+		<ExcludedCommand>Retry</ExcludedCommand>
+		<ExcludedCommand>SaveValues</ExcludedCommand>
+		<ExcludedCommand>Yes</ExcludedCommand>
+	</CommandSet>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаСброситьКэш" id="55">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СброситьКэш</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Инициализировать ПМ заново (если внесли изменения в файл)</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаСброситьКэшРасширеннаяПодсказка" id="56"/>
+			</Button>
+			<Button name="ФормаСправка" id="10">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="11"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа3" id="28">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Что такое Подключаемый модуль?</v8:content>
+				</v8:item>
+			</Title>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="29"/>
+			<ChildItems>
+				<LabelDecoration name="Подсказка" id="1">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="true">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Подключаемый модуль (далее &lt;b&gt;ПМ&lt;/&gt;) - это обработка (или внешняя обработка). Используется для дополнительной кастомизации алгоритмов работы подсистемы под требования конкретного внедрения в случае невозможности использовать механизм расширений конфигурации. Можно дополнить или изменить код заранее определенных разработчиками обработчиков заполнения и управления данными под себя.
+
+&lt;b&gt;&lt;colorstyle -16&gt;Для УФ рекомендуется события ПМ переопределять в расширениях конфигурации. Используйте ПМ &lt;/&gt;&lt;/&gt;&lt;b&gt;&lt;colorstyle -16&gt;&lt;u&gt;т&lt;/&gt;&lt;/&gt;&lt;/&gt;&lt;b&gt;&lt;colorstyle -16&gt;&lt;u&gt;олько&lt;/&gt;&lt;/&gt;&lt;/&gt;&lt;b&gt;&lt;colorstyle -16&gt; &lt;/&gt;&lt;/&gt;&lt;b&gt;&lt;colorstyle -16&gt;для ОФ и при невозможности применить расширения конфигурации:&lt;/&gt;&lt;/&gt;
+- Старые платформы 1С, не поддерживающие расширения (втч. режим совместимости со старыми платформами)
+- Требуется модификация внутри существующего метода (не подходят события расширений &lt;i&gt;П&lt;/&gt;&lt;i&gt;еред &lt;/&gt;и &lt;i&gt;После&lt;/&gt;)
+
+Для удобной кастомизации алгоритмов заполнение данных, в подсистеме заложена &lt;b&gt;событийная модель&lt;/&gt;. В определенных ключевых моментах обработки данных происходит вызов &lt;b&gt;&lt;i&gt;события &lt;/&gt;&lt;/&gt;&lt;b&gt;&lt;i&gt;подключаемого модуля&lt;/&gt;&lt;/&gt; (События ПМ). Событие пробрасывается в обработку (внешнюю обработку). Здесь удобно доработать алгоритм "под себя". 
+
+Рекомендуется по возможности использовать предоставленные события. Однако при необходимости, можно изменять любые модули и формы - за счет использования типового механизма поддержки вы сможете легко обновляться с сохранением изменений. При кастомизации вне подключаемого модуля лучше добавить собственный вызов ПМ, а обработчик реализовать в ПМ.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПодсказкаКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="ПодсказкаРасширеннаяПодсказка" id="3"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="26">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Как использовать?</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="27"/>
+			<ChildItems>
+				<UsualGroup name="Группа5" id="35">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="36"/>
+					<ChildItems>
+						<LabelDecoration name="ПодсказкаTODO" id="4">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Title formatted="true">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Для включения и настройки ПМ используются настройки</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПодсказкаTODOКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="ПодсказкаTODOРасширеннаяПодсказка" id="6"/>
+						</LabelDecoration>
+						<UsualGroup name="Группа6" id="43">
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="44"/>
+							<ChildItems>
+								<UsualGroup name="Группа8" id="47">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа8РасширеннаяПодсказка" id="48"/>
+									<ChildItems>
+										<LabelField name="НастройкаТипПМ" id="37">
+											<DataPath>НастройкаТипПМ</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>20</MaxWidth>
+											<Hiperlink>true</Hiperlink>
+											<ContextMenu name="НастройкаТипПМКонтекстноеМеню" id="38"/>
+											<ExtendedTooltip name="НастройкаТипПМРасширеннаяПодсказка" id="39"/>
+										</LabelField>
+										<LabelField name="НастройкаПутьДоФайла" id="40">
+											<DataPath>НастройкаПутьДоФайла</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>(и для варианта "файл")</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>None</TitleLocation>
+											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>20</MaxWidth>
+											<Hiperlink>true</Hiperlink>
+											<ContextMenu name="НастройкаПутьДоФайлаКонтекстноеМеню" id="41"/>
+											<ExtendedTooltip name="НастройкаПутьДоФайлаРасширеннаяПодсказка" id="42"/>
+										</LabelField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа7" id="45">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>StrongSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа7РасширеннаяПодсказка" id="46"/>
+									<ChildItems>
+										<LabelField name="НастройкаТипПМ1" id="52">
+											<DataPath>НастройкаТипПМЗначение</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<ContextMenu name="НастройкаТипПМ1КонтекстноеМеню" id="53"/>
+											<ExtendedTooltip name="НастройкаТипПМ1РасширеннаяПодсказка" id="54"/>
+										</LabelField>
+										<LabelField name="НастройкаПутьДоФайлаЗначение" id="49">
+											<DataPath>НастройкаПутьДоФайлаЗначение</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<ContextMenu name="НастройкаПутьДоФайлаЗначениеКонтекстноеМеню" id="50"/>
+											<ExtendedTooltip name="НастройкаПутьДоФайлаЗначениеРасширеннаяПодсказка" id="51"/>
+										</LabelField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа9" id="59">
+									<Group>Vertical</Group>
+									<VerticalAlign>Center</VerticalAlign>
+									<Behavior>Usual</Behavior>
+									<Representation>StrongSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа9РасширеннаяПодсказка" id="60"/>
+									<ChildItems>
+										<Button name="СохранитьПМВФайл" id="61">
+											<Type>Hyperlink</Type>
+											<CommandName>Form.Command.СохранитьПМВФайл</CommandName>
+											<Picture>
+												<xr:Ref>StdPicture.Write</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</Picture>
+											<ExtendedTooltip name="СохранитьПМВФайлРасширеннаяПодсказка" id="62"/>
+										</Button>
+										<Button name="ОбновитьДанные" id="57">
+											<Type>Hyperlink</Type>
+											<Height>1</Height>
+											<CommandName>Form.Command.ОбновитьДанные</CommandName>
+											<ExtendedTooltip name="ОбновитьДанныеРасширеннаяПодсказка" id="58"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<LabelDecoration name="ПодсказкаКакИспользовать" id="12">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>На время внедрения (!ТОЛЬКО! на время внедрения) можно подключить ПМ как внешний файл чтобы при многократной его модификации не требовалось частое обновление конфигурации. 
+</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПодсказкаКакИспользоватьКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ПодсказкаКакИспользоватьРасширеннаяПодсказка" id="14"/>
+				</LabelDecoration>
+				<UsualGroup name="Группа1" id="21">
+					<Group>HorizontalIfPossible</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="22"/>
+					<ChildItems>
+						<LabelDecoration name="ПодсказкаОПереносеВКонфигурацию" id="18">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Title formatted="true">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>При переходе в промышленную эксплуатацию &lt;b&gt;обязательно &lt;/&gt;перенесите все используемые обработчики из файла ПМ в обработку конфигурации и переключить использование ПМ на "Из конфигурации". Так Вы еще раз проверите код и при дальнейшем обновлении КонтурЛогистика исключите (маловероятные) ситуации несовместимости событий.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПодсказкаОПереносеВКонфигурациюКонтекстноеМеню" id="19"/>
+							<ExtendedTooltip name="ПодсказкаОПереносеВКонфигурациюРасширеннаяПодсказка" id="20"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<LabelDecoration name="ПодсказкаКакСозранитьВФайл" id="15">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Для подключения ПМ из файла откройте конфигуратор, найдите в дереве конфигурации обработку КонтурЛогистика_ПодключаемыйМодуль, нажмите Сохранить как внешнюю обработку...
+После этого укажите путь по сохраненного файла в настройке Путь до файла обработки epf</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПодсказкаКакСозранитьВФайлКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ПодсказкаКакСозранитьВФайлРасширеннаяПодсказка" id="17"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа4" id="30">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>С чего начать?</v8:content>
+				</v8:item>
+			</Title>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="31"/>
+			<ChildItems>
+				<LabelDecoration name="Декорация2" id="32">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="true">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>1. Откройте Конфигуратор и Сохраните &lt;i&gt;КонтурЛогистика_ПодключаемыйМодуль&lt;/&gt; как внешнюю обработку
+
+2. Укажите путь до сохраненного файла в настройках и включите ПМ (быстро найти настройки можно поиском по &lt;u&gt;ПМ&lt;/&gt;)
+
+3. Запустите конфигурацию в режиме отладки, поставьте точку останова в функции &lt;b&gt;ОбработатьСобытиеКонтурЛогистика &lt;/&gt;убедитесь что отладчик остановился в указанном месте
+
+Для отладки на СЕРВЕРНЫХ базах требуется &lt;link https://yandex.ru/search/?text=1%D1%81%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%B0%20%D0%B2%20%D1%80%D0%B5%D0%B6%D0%B8%D0%BC%D0%B5%20%D0%BE%D1%82%D0%BB%D0%B0%D0%B4%D0%BA%D0%B8&amp;&amp;lr=54&gt;запуск Сервера 1С в режиме отладки&lt;/&gt;. </v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="Декорация2КонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="34"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.КонтурЛогистика_ПодключаемыйМодуль</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="НастройкаТипПМ" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройка тип ПМ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.КонтурЛогистика_Настройки</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="НастройкаПутьДоФайла" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройка путь до файла</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.КонтурЛогистика_Настройки</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="НастройкаПутьДоФайлаЗначение" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройка путь до файла значение</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="НастройкаТипПМЗначение" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройка тип ПМЗначение</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СброситьКэш" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Переинициализировать ПМ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очищает повторно используемые значения общих модулей. При очередном вызове, ПМ будет инициализирован заново</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СброситьКэш</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ОбновитьДанные" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОбновитьДанные</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="СохранитьПМВФайл" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить ПМ в файл и подключить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить ПМВФайл</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СохранитьПМВФайл</Action>
+		</Command>
+	</Commands>
+</Form>

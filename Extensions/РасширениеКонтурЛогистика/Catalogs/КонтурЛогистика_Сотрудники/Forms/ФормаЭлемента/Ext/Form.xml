@@ -1,0 +1,2637 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Width>200</Width>
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="СинхронизироватьОбъектЛогистикиСОбъектомУС" id="95">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_СинхронизироватьОбъектЛогистикиСОбъектомУС</CommandName>
+				<DataPath>Объект.Ref</DataPath>
+				<Picture>
+					<xr:Ref>CommonPicture.КонтурЛогистика_Повторить</xr:Ref>
+					<xr:LoadTransparent>false</xr:LoadTransparent>
+				</Picture>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Обновить из связанного объекта</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="СинхронизироватьОбъектЛогистикиСОбъектомУСРасширеннаяПодсказка" id="96"/>
+			</Button>
+			<Button name="ФормаЗаписать" id="161">
+				<Type>CommandBarHyperlink</Type>
+				<Representation>Picture</Representation>
+				<CommandName>Form.StandardCommand.Write</CommandName>
+				<Picture>
+					<xr:Ref>CommonPicture.КонтурЛогистика_Сохранить</xr:Ref>
+					<xr:LoadTransparent>false</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="162"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ЗаполнитьСправочникЛогистикиИзExcel" id="163">
+				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
+				<CommandName>CommonCommand.КонтурЛогистика_ЗаполнитьСправочникЛогистикиИзExcel</CommandName>
+				<DataPath>Объект.Ref</DataPath>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ЗаполнитьСправочникЛогистикиИзExcelРасширеннаяПодсказка" id="164"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ЗаполнитьСправочникЛогистикиИзУчетного" id="165">
+				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
+				<CommandName>CommonCommand.КонтурЛогистика_ЗаполнитьСправочникЛогистикиИзУчетного</CommandName>
+				<DataPath>Объект.Ref</DataPath>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ЗаполнитьСправочникЛогистикиИзУчетногоРасширеннаяПодсказка" id="166"/>
+			</Button>
+			<Button name="ФормаЗакрытьФорму" id="445">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ЗакрытьФорму</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаЗакрытьФормуРасширеннаяПодсказка" id="446"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаБаннерЕстьРасхождения" id="401">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа баннер есть расхождения</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа баннер есть расхождения</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+			<Group>AlwaysHorizontal</Group>
+			<HorizontalAlign>Left</HorizontalAlign>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<BackColor>#FFE100</BackColor>
+			<ExtendedTooltip name="ГруппаБаннерЕстьРасхожденияРасширеннаяПодсказка" id="402"/>
+			<ChildItems>
+				<PictureDecoration name="ДекорацияЕстьРасхожденияПредупреждение" id="403">
+					<Width>2</Width>
+					<Height>1</Height>
+					<TextColor>#B7B7B7</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Декорация есть расхождения предупреждение</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>CommonPicture.КонтурЛогистика_Восклицание</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<PictureColor>#B7B7B7</PictureColor>
+					<ContextMenu name="ДекорацияЕстьРасхожденияПредупреждениеКонтекстноеМеню" id="404"/>
+					<ExtendedTooltip name="ДекорацияЕстьРасхожденияПредупреждениеРасширеннаяПодсказка" id="405"/>
+				</PictureDecoration>
+				<LabelDecoration name="ДекорацияЕстьРасхожденияТекстПредупреждения" id="406">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Есть расхождения данных сотрудника в 1С и сервисе</v8:content>
+						</v8:item>
+					</Title>
+					<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+					<ContextMenu name="ДекорацияЕстьРасхожденияТекстПредупрежденияКонтекстноеМеню" id="407"/>
+					<ExtendedTooltip name="ДекорацияЕстьРасхожденияТекстПредупрежденияРасширеннаяПодсказка" id="408"/>
+				</LabelDecoration>
+				<LabelDecoration name="ДекорацияЗаписать" id="447">
+					<TextColor>style:FormTextColor</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Записать</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="ДекорацияЗаписатьКонтекстноеМеню" id="448"/>
+					<ExtendedTooltip name="ДекорацияЗаписатьРасширеннаяПодсказка" id="449"/>
+					<Events>
+						<Event name="Click">ДекорацияЗаписатьНажатие</Event>
+					</Events>
+				</LabelDecoration>
+				<LabelDecoration name="ДекорацияПерейтиКРасхождениям" id="409">
+					<TextColor>style:FormTextColor</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Перейти</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="ДекорацияПерейтиКРасхождениямКонтекстноеМеню" id="410"/>
+					<ExtendedTooltip name="ДекорацияПерейтиКРасхождениямРасширеннаяПодсказка" id="411"/>
+					<Events>
+						<Event name="Click">ДекорацияПерейтиКРасхождениямНажатие</Event>
+					</Events>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="ГруппаСтраницы" id="183">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="184"/>
+			<ChildItems>
+				<Page name="ГруппаОбщаяИнформация" id="185">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Общая информация</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаОбщаяИнформацияРасширеннаяПодсказка" id="186"/>
+					<ChildItems>
+						<UsualGroup name="Группа3" id="76">
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ThroughAlign>DontUse</ThroughAlign>
+							<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="77"/>
+							<ChildItems>
+								<InputField name="Наименование" id="4">
+									<DataPath>Объект.Description</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Представление</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Как сотрудник будет отображаться в других формах подсистемы. Можно оставить автоматически сформированное или указать своё.</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<EditMode>EnterOnInput</EditMode>
+									<MarkRequiredComplete>false</MarkRequiredComplete>
+									<AutoEditMode>true</AutoEditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<AutoMarkIncomplete>false</AutoMarkIncomplete>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>сформируем автоматически при вводе ФИО</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+									<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+								</InputField>
+								<InputField name="Код" id="1">
+									<DataPath>Объект.Code</DataPath>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>никуда не отправляется, просто обычный код справочника</v8:content>
+										</v8:item>
+									</ToolTip>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+									<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа4" id="78">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ThroughAlign>DontUse</ThroughAlign>
+							<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="79"/>
+							<ChildItems>
+								<InputField name="Фамилия" id="7">
+									<DataPath>Объект.Фамилия</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<MarkRequiredComplete>true</MarkRequiredComplete>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>5</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Фамилия</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ФамилияКонтекстноеМеню" id="8"/>
+									<ExtendedTooltip name="ФамилияРасширеннаяПодсказка" id="9"/>
+									<Events>
+										<Event name="OnChange">ФамилияПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="Имя" id="10">
+									<DataPath>Объект.Имя</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<MarkRequiredComplete>true</MarkRequiredComplete>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>10</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Имя</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ИмяКонтекстноеМеню" id="11"/>
+									<ExtendedTooltip name="ИмяРасширеннаяПодсказка" id="12"/>
+									<Events>
+										<Event name="OnChange">ИмяПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="Отчество" id="13">
+									<DataPath>Объект.Отчество</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>10</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>необязательно</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ОтчествоКонтекстноеМеню" id="14"/>
+									<ExtendedTooltip name="ОтчествоРасширеннаяПодсказка" id="15"/>
+									<Events>
+										<Event name="OnChange">ОтчествоПриИзменении</Event>
+									</Events>
+								</InputField>
+								<UsualGroup name="ГруппаСнилсИнн" id="117">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа СНИЛС и ИНН</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа СНИЛС и ИНН</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаСнилсИннРасширеннаяПодсказка" id="118"/>
+									<ChildItems>
+										<InputField name="СНИЛС" id="119">
+											<DataPath>Объект.СНИЛС</DataPath>
+											<Width>20</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>20</MaxWidth>
+											<ContextMenu name="СНИЛСКонтекстноеМеню" id="120"/>
+											<ExtendedTooltip name="СНИЛСРасширеннаяПодсказка" id="121"/>
+											<Events>
+												<Event name="OnChange">СНИЛСПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="ИНН" id="16">
+											<DataPath>Объект.ИНН</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<Width>13</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<HorizontalStretch>false</HorizontalStretch>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>необязательно</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="ИННКонтекстноеМеню" id="17"/>
+											<ExtendedTooltip name="ИННРасширеннаяПодсказка" id="18"/>
+											<Events>
+												<Event name="OnChange">ИННПриИзменении</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<InputField name="ДатаРождения" id="84">
+									<DataPath>Объект.ДатаРождения</DataPath>
+									<ContextMenu name="ДатаРожденияКонтекстноеМеню" id="85"/>
+									<ExtendedTooltip name="ДатаРожденияРасширеннаяПодсказка" id="86"/>
+									<Events>
+										<Event name="OnChange">ДатаРожденияПриИзменении</Event>
+									</Events>
+								</InputField>
+								<UsualGroup name="Группа1" id="70">
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="71"/>
+									<ChildItems>
+										<InputField name="ТелефонОсновной" id="28">
+											<DataPath>Объект.ТелефонОсновной</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Телефон</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoEditMode>true</AutoEditMode>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>в ТРН обязателен для водителей</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="ТелефонОсновнойКонтекстноеМеню" id="29"/>
+											<ExtendedTooltip name="ТелефонОсновнойРасширеннаяПодсказка" id="30"/>
+											<Events>
+												<Event name="OnChange">ТелефонОсновнойПриИзменении</Event>
+											</Events>
+										</InputField>
+										<UsualGroup name="ГруппаТелеграм" id="134">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа телеграм</v8:content>
+												</v8:item>
+											</Title>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<BackColor>#FAFAFA</BackColor>
+											<ExtendedTooltip name="ГруппаТелеграмРасширеннаяПодсказка" id="135"/>
+											<ChildItems>
+												<PictureDecoration name="ДекорацияТелеграм" id="131">
+													<Width>2</Width>
+													<Height>1</Height>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Декорация телеграм</v8:content>
+														</v8:item>
+													</Title>
+													<Picture>
+														<xr:Ref>CommonPicture.КонтурЛогистика_Телеграм16</xr:Ref>
+														<xr:LoadTransparent>false</xr:LoadTransparent>
+													</Picture>
+													<ContextMenu name="ДекорацияТелеграмКонтекстноеМеню" id="132"/>
+													<ExtendedTooltip name="ДекорацияТелеграмРасширеннаяПодсказка" id="133"/>
+												</PictureDecoration>
+												<UsualGroup name="ГруппаПроверкаТелеграм" id="153">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа проверка телеграм</v8:content>
+														</v8:item>
+													</Title>
+													<Group>AlwaysHorizontal</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>None</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаПроверкаТелеграмРасширеннаяПодсказка" id="154"/>
+													<ChildItems>
+														<PictureDecoration name="ДекорацияИдетПроверкаТелеграм" id="126">
+															<Width>2</Width>
+															<Height>1</Height>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Декорация идет проверка телеграм</v8:content>
+																</v8:item>
+															</Title>
+															<Picture>
+																<xr:Ref>CommonPicture.КонтурЛогистика_Лоадер16</xr:Ref>
+																<xr:LoadTransparent>false</xr:LoadTransparent>
+															</Picture>
+															<ContextMenu name="ДекорацияИдетПроверкаТелеграмКонтекстноеМеню" id="127"/>
+															<ExtendedTooltip name="ДекорацияИдетПроверкаТелеграмРасширеннаяПодсказка" id="128"/>
+														</PictureDecoration>
+														<PictureDecoration name="ДекорацияРезультатУспехТелеграм" id="144">
+															<Width>2</Width>
+															<Height>1</Height>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Декорация результат успех телеграм</v8:content>
+																</v8:item>
+															</Title>
+															<Picture>
+																<xr:Ref>CommonPicture.КонтурЛогистика_Галочка</xr:Ref>
+																<xr:LoadTransparent>false</xr:LoadTransparent>
+															</Picture>
+															<ContextMenu name="ДекорацияРезультатУспехТелеграмКонтекстноеМеню" id="145"/>
+															<ExtendedTooltip name="ДекорацияРезультатУспехТелеграмРасширеннаяПодсказка" id="146"/>
+														</PictureDecoration>
+														<LabelDecoration name="ДекорацияПодключитьТелеграм" id="150">
+															<Width>8</Width>
+															<Height>1</Height>
+															<TextColor>style:FormTextColor</TextColor>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>подключить</v8:content>
+																</v8:item>
+															</Title>
+															<Hyperlink>true</Hyperlink>
+															<ContextMenu name="ДекорацияПодключитьТелеграмКонтекстноеМеню" id="151"/>
+															<ExtendedTooltip name="ДекорацияПодключитьТелеграмРасширеннаяПодсказка" id="152"/>
+															<Events>
+																<Event name="Click">ДекорацияПодключитьТелеграмНажатие</Event>
+															</Events>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+										<InputField name="ТелефонЗапасной" id="31">
+											<DataPath>Объект.ТелефонЗапасной</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>запасной</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>необязательно</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="ТелефонЗапаснойКонтекстноеМеню" id="32"/>
+											<ExtendedTooltip name="ТелефонЗапаснойРасширеннаяПодсказка" id="33"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа7" id="87">
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа7РасширеннаяПодсказка" id="88"/>
+									<ChildItems>
+										<InputField name="АдресМестаЖительства" id="89">
+											<DataPath>Объект.АдресМестаЖительства</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Проживает</v8:content>
+												</v8:item>
+											</Title>
+											<Width>15</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>необязательно</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="АдресМестаЖительстваКонтекстноеМеню" id="90"/>
+											<ExtendedTooltip name="АдресМестаЖительстваРасширеннаяПодсказка" id="91"/>
+										</InputField>
+										<InputField name="АдресМестаЖительстваСтрана" id="92">
+											<DataPath>Объект.АдресМестаЖительстваСтрана</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>страна</v8:content>
+												</v8:item>
+											</Title>
+											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>необязательно</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="АдресМестаЖительстваСтранаКонтекстноеМеню" id="93"/>
+											<ExtendedTooltip name="АдресМестаЖительстваСтранаРасширеннаяПодсказка" id="94"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа2" id="72">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Связанные с сотрудником объекты в информационной базе</v8:content>
+								</v8:item>
+							</Title>
+							<TitleTextColor>style:FormTextColor</TitleTextColor>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="73"/>
+							<ChildItems>
+								<Table name="СвязанныеОбъекты" id="49">
+									<Representation>List</Representation>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<HeightInTableRows>3</HeightInTableRows>
+									<AutoMaxRowsCount>false</AutoMaxRowsCount>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.СвязанныеОбъекты</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="СвязанныеОбъектыКонтекстноеМеню" id="50"/>
+									<AutoCommandBar name="СвязанныеОбъектыКоманднаяПанель" id="51">
+										<ChildItems>
+											<Button name="СвязанныеОбъектыДобавить" id="155">
+												<Type>CommandBarButton</Type>
+												<Representation>PictureAndText</Representation>
+												<CommandName>Form.Item.СвязанныеОбъекты.StandardCommand.Add</CommandName>
+												<Picture>
+													<xr:Ref>CommonPicture.КонтурЛогистика_Добавить</xr:Ref>
+													<xr:LoadTransparent>false</xr:LoadTransparent>
+												</Picture>
+												<ExtendedTooltip name="СвязанныеОбъектыДобавитьРасширеннаяПодсказка" id="156"/>
+											</Button>
+											<Button name="СвязанныеОбъектыПереместитьВверх" id="157">
+												<Type>CommandBarButton</Type>
+												<Visible>false</Visible>
+												<CommandName>Form.Item.СвязанныеОбъекты.StandardCommand.MoveUp</CommandName>
+												<ExtendedTooltip name="СвязанныеОбъектыПереместитьВверхРасширеннаяПодсказка" id="158"/>
+											</Button>
+											<Button name="СвязанныеОбъектыПереместитьВниз" id="159">
+												<Type>CommandBarButton</Type>
+												<Visible>false</Visible>
+												<CommandName>Form.Item.СвязанныеОбъекты.StandardCommand.MoveDown</CommandName>
+												<ExtendedTooltip name="СвязанныеОбъектыПереместитьВнизРасширеннаяПодсказка" id="160"/>
+											</Button>
+											<Button name="СвязанныеОбъектыСоздатьНаОсновании" id="167">
+												<Type>CommandBarButton</Type>
+												<Enabled>false</Enabled>
+												<CommandName>Form.Command.СоздатьНаОсновании</CommandName>
+												<ExtendedTooltip name="СвязанныеОбъектыСоздатьНаОснованииРасширеннаяПодсказка" id="168"/>
+											</Button>
+										</ChildItems>
+									</AutoCommandBar>
+									<ExtendedTooltip name="СвязанныеОбъектыРасширеннаяПодсказка" id="52"/>
+									<SearchStringAddition name="СвязанныеОбъектыСтрокаПоиска" id="53">
+										<AdditionSource>
+											<Item>СвязанныеОбъекты</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СвязанныеОбъектыСтрокаПоискаКонтекстноеМеню" id="54"/>
+										<ExtendedTooltip name="СвязанныеОбъектыСтрокаПоискаРасширеннаяПодсказка" id="55"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="СвязанныеОбъектыСостояниеПросмотра" id="56">
+										<AdditionSource>
+											<Item>СвязанныеОбъекты</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СвязанныеОбъектыСостояниеПросмотраКонтекстноеМеню" id="57"/>
+										<ExtendedTooltip name="СвязанныеОбъектыСостояниеПросмотраРасширеннаяПодсказка" id="58"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="СвязанныеОбъектыУправлениеПоиском" id="59">
+										<AdditionSource>
+											<Item>СвязанныеОбъекты</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="СвязанныеОбъектыУправлениеПоискомКонтекстноеМеню" id="60"/>
+										<ExtendedTooltip name="СвязанныеОбъектыУправлениеПоискомРасширеннаяПодсказка" id="61"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnEditEnd">СвязанныеОбъектыПриОкончанииРедактирования</Event>
+										<Event name="ChoiceProcessing">СвязанныеОбъектыОбработкаВыбора</Event>
+										<Event name="AfterDeleteRow">СвязанныеОбъектыПослеУдаления</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="СвязанныеОбъектыНомерСтроки" id="62">
+											<DataPath>Объект.СвязанныеОбъекты.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СвязанныеОбъектыНомерСтрокиКонтекстноеМеню" id="63"/>
+											<ExtendedTooltip name="СвязанныеОбъектыНомерСтрокиРасширеннаяПодсказка" id="64"/>
+										</LabelField>
+										<InputField name="СвязанныеОбъектыСвязанныйОбъект" id="65">
+											<DataPath>Объект.СвязанныеОбъекты.СвязанныйОбъект</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<HeaderPicture>
+												<xr:Ref>CommonPicture.КонтурЛогистика_Связь</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</HeaderPicture>
+											<AutoEditMode>true</AutoEditMode>
+											<OpenButton>true</OpenButton>
+											<ContextMenu name="СвязанныеОбъектыСвязанныйОбъектКонтекстноеМеню" id="66"/>
+											<ExtendedTooltip name="СвязанныеОбъектыСвязанныйОбъектРасширеннаяПодсказка" id="67"/>
+											<Events>
+												<Event name="StartChoice">СвязанныеОбъектыСвязанныйОбъектНачалоВыбора</Event>
+												<Event name="Opening">СвязанныеОбъектыСвязанныйОбъектОткрытие</Event>
+											</Events>
+										</InputField>
+										<InputField name="СвязанныеОбъектыУИД" id="177">
+											<DataPath>Объект.СвязанныеОбъекты.УИД</DataPath>
+											<UserVisible>
+												<xr:Common>false</xr:Common>
+											</UserVisible>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<TextEdit>false</TextEdit>
+											<ContextMenu name="СвязанныеОбъектыУИДКонтекстноеМеню" id="179"/>
+											<ExtendedTooltip name="СвязанныеОбъектыУИДРасширеннаяПодсказка" id="180"/>
+										</InputField>
+										<InputField name="СвязанныеОбъектыТипЗначенияУИД" id="178">
+											<DataPath>Объект.СвязанныеОбъекты.ТипЗначенияУИД</DataPath>
+											<UserVisible>
+												<xr:Common>false</xr:Common>
+											</UserVisible>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<TextEdit>false</TextEdit>
+											<ContextMenu name="СвязанныеОбъектыТипЗначенияУИДКонтекстноеМеню" id="181"/>
+											<ExtendedTooltip name="СвязанныеОбъектыТипЗначенияУИДРасширеннаяПодсказка" id="182"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаРоли" id="187">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Роли</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаРолиРасширеннаяПодсказка" id="188"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаВодитель" id="469">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа водитель</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа водитель</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<VerticalSpacing>OneAndHalf</VerticalSpacing>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаВодительРасширеннаяПодсказка" id="470"/>
+							<ChildItems>
+								<UsualGroup name="Группа5" id="80">
+									<HorizontalStretch>true</HorizontalStretch>
+									<Group>HorizontalIfPossible</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<BackColor>#FAFAFA</BackColor>
+									<ThroughAlign>DontUse</ThroughAlign>
+									<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="81"/>
+									<ChildItems>
+										<CheckBoxField name="РольВодитель" id="34">
+											<DataPath>Объект.РольВодитель</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content> может ли сотрудник выступать в документах как водитель?</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="РольВодительКонтекстноеМеню" id="35"/>
+											<ExtendedTooltip name="РольВодительРасширеннаяПодсказка" id="36"/>
+											<Events>
+												<Event name="OnChange">РольВодительПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаВУ" id="68">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Водительское удостоверение (для ТРН обязательно)</v8:content>
+										</v8:item>
+									</Title>
+									<TitleTextColor>style:FormTextColor</TitleTextColor>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Водительское удостоверение</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>AlwaysHorizontal</Group>
+									<ChildrenAlign>ItemsLeftTitlesRight</ChildrenAlign>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ThroughAlign>DontUse</ThroughAlign>
+									<ExtendedTooltip name="ГруппаВУРасширеннаяПодсказка" id="69"/>
+									<ChildItems>
+										<InputField name="ВУСерия" id="19">
+											<DataPath>Объект.ВУСерия</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Серия</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoEditMode>true</AutoEditMode>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>5</MaxWidth>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="ВУСерияКонтекстноеМеню" id="20"/>
+											<ExtendedTooltip name="ВУСерияРасширеннаяПодсказка" id="21"/>
+											<Events>
+												<Event name="OnChange">ВУСерияПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="ВУНомер" id="22">
+											<DataPath>Объект.ВУНомер</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>номер</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoEditMode>true</AutoEditMode>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>8</MaxWidth>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="ВУНомерКонтекстноеМеню" id="23"/>
+											<ExtendedTooltip name="ВУНомерРасширеннаяПодсказка" id="24"/>
+											<Events>
+												<Event name="OnChange">ВУНомерПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="ВУДатаВыдачи" id="25">
+											<DataPath>Объект.ВУДатаВыдачи</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>выдано</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoEditMode>true</AutoEditMode>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="ВУДатаВыдачиКонтекстноеМеню" id="26"/>
+											<ExtendedTooltip name="ВУДатаВыдачиРасширеннаяПодсказка" id="27"/>
+											<Events>
+												<Event name="OnChange">ВУДатаВыдачиПриИзменении</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаДОПОГ" id="455">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Свидетельство ДОПОГ (для ПЛ)</v8:content>
+										</v8:item>
+									</Title>
+									<TitleTextColor>style:FormTextColor</TitleTextColor>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ThroughAlign>DontUse</ThroughAlign>
+									<ExtendedTooltip name="ГруппаДОПОГРасширеннаяПодсказка" id="456"/>
+									<ChildItems>
+										<InputField name="ДОПОГСерия" id="457">
+											<DataPath>Объект.ДОПОГСерия</DataPath>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>5</MaxWidth>
+											<ContextMenu name="ДОПОГСерияКонтекстноеМеню" id="458"/>
+											<ExtendedTooltip name="ДОПОГСерияРасширеннаяПодсказка" id="459"/>
+										</InputField>
+										<InputField name="ДОПОГНомер" id="460">
+											<DataPath>Объект.ДОПОГНомер</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>номер</v8:content>
+												</v8:item>
+											</Title>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>8</MaxWidth>
+											<ContextMenu name="ДОПОГНомерКонтекстноеМеню" id="461"/>
+											<ExtendedTooltip name="ДОПОГНомерРасширеннаяПодсказка" id="462"/>
+										</InputField>
+										<InputField name="ДОПОГДатаОкончания" id="463">
+											<DataPath>Объект.ДОПОГДатаОкончания</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>заканчивается</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Свидетельство о дорожной перевозке опасных грузов</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<ContextMenu name="ДОПОГДатаОкончанияКонтекстноеМеню" id="464"/>
+											<ExtendedTooltip name="ДОПОГДатаОкончанияРасширеннаяПодсказка" id="465"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаАдресЭП" id="112">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа адрес ЭП</v8:content>
+								</v8:item>
+							</Title>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаАдресЭПРасширеннаяПодсказка" id="113"/>
+							<ChildItems>
+								<InputField name="АдресЭлектроннойПочты" id="114">
+									<DataPath>Объект.АдресЭлектроннойПочты</DataPath>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>необязательно</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="АдресЭлектроннойПочтыКонтекстноеМеню" id="115"/>
+									<ExtendedTooltip name="АдресЭлектроннойПочтыРасширеннаяПодсказка" id="116"/>
+									<Events>
+										<Event name="OnChange">АдресЭлектроннойПочтыПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="ИныеКонтактныеДанные" id="466">
+									<DataPath>Объект.ИныеКонтактныеДанные</DataPath>
+									<ContextMenu name="ИныеКонтактныеДанныеКонтекстноеМеню" id="467"/>
+									<ExtendedTooltip name="ИныеКонтактныеДанныеРасширеннаяПодсказка" id="468"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа6" id="82">
+							<HorizontalStretch>true</HorizontalStretch>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<BackColor>#FAFAFA</BackColor>
+							<ThroughAlign>DontUse</ThroughAlign>
+							<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="83"/>
+							<ChildItems>
+								<CheckBoxField name="РольКладовщик" id="37">
+									<DataPath>Объект.РольКладовщик</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content> может ли сотрудник выступать в документах как кладовщик?</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="РольКладовщикКонтекстноеМеню" id="38"/>
+									<ExtendedTooltip name="РольКладовщикРасширеннаяПодсказка" id="39"/>
+									<Events>
+										<Event name="OnChange">РольКладовщикПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаКладовщик" id="74">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа кладовщик</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа кладовщик</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ChildrenAlign>ItemsLeftTitlesRight</ChildrenAlign>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаКладовщикРасширеннаяПодсказка" id="75"/>
+							<ChildItems>
+								<InputField name="Должность" id="40">
+									<DataPath>Объект.Должность</DataPath>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Будет отправляться в документах</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<EditMode>EnterOnInput</EditMode>
+									<MarkRequiredComplete>true</MarkRequiredComplete>
+									<AutoEditMode>true</AutoEditMode>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>например, заведующий складом</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ДолжностьКонтекстноеМеню" id="41"/>
+									<ExtendedTooltip name="ДолжностьРасширеннаяПодсказка" id="42"/>
+								</InputField>
+								<InputField name="ИныеСведения" id="43">
+									<DataPath>Объект.ИныеСведения</DataPath>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Иные сведения, идентифицирующие физическое лицо</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>необязательно</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ИныеСведенияКонтекстноеМеню" id="44"/>
+									<ExtendedTooltip name="ИныеСведенияРасширеннаяПодсказка" id="45"/>
+								</InputField>
+								<UsualGroup name="ГруппаОснованиеПолномочий" id="171">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Основание полномочий</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа основание полномочий</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаОснованиеПолномочийРасширеннаяПодсказка" id="175"/>
+									<ChildItems>
+										<RadioButtonField name="ПереключательОснованиеПолномочий" id="176">
+											<DataPath>ПереключательОснованиеПолномочий</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Основание полномочий</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Left</TitleLocation>
+											<RadioButtonType>Tumbler</RadioButtonType>
+											<ChoiceList>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation/>
+														<Value xsi:type="xs:string">Должностные обязанности</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation/>
+														<Value xsi:type="xs:string">Иные основания</Value>
+													</xr:Value>
+												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="ПереключательОснованиеПолномочийКонтекстноеМеню" id="169"/>
+											<ExtendedTooltip name="ПереключательОснованиеПолномочийРасширеннаяПодсказка" id="170"/>
+											<Events>
+												<Event name="OnChange">ПереключательОснованиеПолномочийПриИзменении</Event>
+											</Events>
+										</RadioButtonField>
+										<InputField name="ОснованиеПолномочийДоговор" id="172">
+											<DataPath>Объект.ОснованиеПолномочийДоговор</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Основание полномочий</v8:content>
+												</v8:item>
+											</Title>
+											<TitleTextColor>style:FormBackColor</TitleTextColor>
+											<TitleLocation>Left</TitleLocation>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Основание полномочий (доверия) на осуществление действий по погрузке груза в транспортное средство, иные основания</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>выберите из списка</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="ОснованиеПолномочийДоговорКонтекстноеМеню" id="173"/>
+											<ExtendedTooltip name="ОснованиеПолномочийДоговорРасширеннаяПодсказка" id="174"/>
+										</InputField>
+										<InputField name="ОснованиеПолномочий" id="46">
+											<DataPath>Объект.ОснованиеПолномочий</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Основание полномочий</v8:content>
+												</v8:item>
+											</Title>
+											<TitleTextColor>style:FormBackColor</TitleTextColor>
+											<TitleLocation>Left</TitleLocation>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Основание полномочий (доверия) на осуществление действий по погрузке груза в транспортное средство</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>если не указать, отправим "должностные обязанности"</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="ОснованиеПолномочийКонтекстноеМеню" id="47"/>
+											<ExtendedTooltip name="ОснованиеПолномочийРасширеннаяПодсказка" id="48"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаМедик" id="97">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа медик</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа медик</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<BackColor>#FAFAFA</BackColor>
+							<ThroughAlign>DontUse</ThroughAlign>
+							<ExtendedTooltip name="ГруппаМедикРасширеннаяПодсказка" id="98"/>
+							<ChildItems>
+								<CheckBoxField name="РольМедик" id="99">
+									<DataPath>Объект.РольМедик</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Медик</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Right</TitleLocation>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content> может ли сотрудник выступать в путевом листе как мед. работник?</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="РольМедикКонтекстноеМеню" id="100"/>
+									<ExtendedTooltip name="РольМедикРасширеннаяПодсказка" id="101"/>
+									<Events>
+										<Event name="OnChange">РольКладовщикПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаМедикРеквизиты" id="107">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа кладовщик</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа кладовщик</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>HorizontalIfPossible</Group>
+							<ChildrenAlign>ItemsLeftTitlesRight</ChildrenAlign>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаМедикРеквизитыРасширеннаяПодсказка" id="108"/>
+							<ChildItems>
+								<InputField name="МедЛицензия" id="109">
+									<DataPath>Объект.МедЛицензия</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Лицензия по умолчанию</v8:content>
+										</v8:item>
+									</Title>
+									<MarkRequiredComplete>true</MarkRequiredComplete>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<ContextMenu name="МедЛицензияКонтекстноеМеню" id="110"/>
+									<ExtendedTooltip name="МедЛицензияРасширеннаяПодсказка" id="111"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаМеханик" id="102">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа медик</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа медик</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<BackColor>#FAFAFA</BackColor>
+							<ThroughAlign>DontUse</ThroughAlign>
+							<ExtendedTooltip name="ГруппаМеханикРасширеннаяПодсказка" id="103"/>
+							<ChildItems>
+								<CheckBoxField name="РольМеханик" id="104">
+									<DataPath>Объект.РольМеханик</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Механик</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Right</TitleLocation>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content> может ли сотрудник выступать в путевом листе как механик?</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="РольМеханикКонтекстноеМеню" id="105"/>
+									<ExtendedTooltip name="РольМеханикРасширеннаяПодсказка" id="106"/>
+									<Events>
+										<Event name="OnChange">РольКладовщикПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаФизическиеЛица" id="441">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа физические лица</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа физические лица</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаФизическиеЛицаРасширеннаяПодсказка" id="442"/>
+							<ChildItems>
+								<LabelDecoration name="ФизическиеЛицаЗаголовок" id="412">
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem" scale="100"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Добавлен в организации:</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ФизическиеЛицаЗаголовокКонтекстноеМеню" id="413"/>
+									<ExtendedTooltip name="ФизическиеЛицаЗаголовокРасширеннаяПодсказка" id="414"/>
+								</LabelDecoration>
+								<Table name="ФизическиеЛица" id="224">
+									<ReadOnly>true</ReadOnly>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<EnableStartDrag>true</EnableStartDrag>
+									<DataPath>ФизическиеЛица</DataPath>
+									<AutoRefresh>false</AutoRefresh>
+									<AutoRefreshPeriod>60</AutoRefreshPeriod>
+									<Period>
+										<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+										<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+										<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+									</Period>
+									<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+									<RestoreCurrentRow>false</RestoreCurrentRow>
+									<TopLevelParent xsi:nil="true"/>
+									<ShowRoot>true</ShowRoot>
+									<AllowRootChoice>false</AllowRootChoice>
+									<UpdateOnDataChange>Auto</UpdateOnDataChange>
+									<AllowGettingCurrentRowURL>false</AllowGettingCurrentRowURL>
+									<ContextMenu name="ФизическиеЛицаКонтекстноеМеню" id="225">
+										<Autofill>false</Autofill>
+										<ChildItems>
+											<Button name="ФизическиеЛицаКонтекстноеМенюНайти" id="419">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.ФизическиеЛица.StandardCommand.Find</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаКонтекстноеМенюНайтиРасширеннаяПодсказка" id="420"/>
+											</Button>
+											<Button name="ФизическиеЛицаКонтекстноеМенюОтменитьПоиск" id="421">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.ФизическиеЛица.StandardCommand.CancelSearch</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаКонтекстноеМенюОтменитьПоискРасширеннаяПодсказка" id="422"/>
+											</Button>
+											<Button name="ФизическиеЛицаКонтекстноеМенюПоискПоТекущемуЗначению" id="423">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.ФизическиеЛица.StandardCommand.FindByCurrentValue</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаКонтекстноеМенюПоискПоТекущемуЗначениюРасширеннаяПодсказка" id="424"/>
+											</Button>
+											<Button name="ФизическиеЛицаКонтекстноеМенюНастройкаСписка" id="425">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.ФизическиеЛица.StandardCommand.ListSettings</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаКонтекстноеМенюНастройкаСпискаРасширеннаяПодсказка" id="426"/>
+											</Button>
+											<Button name="ФизическиеЛицаКонтекстноеМенюВывестиСписок" id="427">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.ФизическиеЛица.StandardCommand.OutputList</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаКонтекстноеМенюВывестиСписокРасширеннаяПодсказка" id="428"/>
+											</Button>
+											<Button name="ФизическиеЛицаКонтекстноеМенюОбновить" id="429">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.ФизическиеЛица.StandardCommand.Refresh</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаКонтекстноеМенюОбновитьРасширеннаяПодсказка" id="430"/>
+											</Button>
+											<Button name="ФизическиеЛицаКонтекстноеМенюУдалитьФизическоеЛицо" id="443">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.УдалитьФизическоеЛицо</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаКонтекстноеМенюУдалитьФизическоеЛицоРасширеннаяПодсказка" id="444"/>
+											</Button>
+										</ChildItems>
+									</ContextMenu>
+									<AutoCommandBar name="ФизическиеЛицаКоманднаяПанель" id="226">
+										<Autofill>false</Autofill>
+										<ChildItems>
+											<Button name="ФизическиеЛицаДобавитьФизическоеЛицоВОрганизацию" id="267">
+												<Type>CommandBarButton</Type>
+												<Representation>PictureAndText</Representation>
+												<CommandName>Form.Command.ДобавитьФизическоеЛицо</CommandName>
+												<Picture>
+													<xr:Ref>CommonPicture.КонтурЛогистика_Добавить</xr:Ref>
+													<xr:LoadTransparent>false</xr:LoadTransparent>
+												</Picture>
+												<Title>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Добавить в организацию</v8:content>
+													</v8:item>
+												</Title>
+												<ExtendedTooltip name="ФизическиеЛицаДобавитьФизическоеЛицоВОрганизациюРасширеннаяПодсказка" id="268"/>
+											</Button>
+											<Button name="ФизическиеЛицаСинхронизироватьФизическоеЛицо" id="286">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.СинхронизироватьФизическоеЛицо</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаСинхронизироватьФизическоеЛицоРасширеннаяПодсказка" id="287"/>
+											</Button>
+											<Button name="ФизическиеЛицаОткрытьНастройкуМастерДанные" id="380">
+												<Type>CommandBarHyperlink</Type>
+												<CommandName>Form.Command.ОткрытьНастройкуМастерДанные</CommandName>
+												<TextColor>style:FormTextColor</TextColor>
+												<ExtendedTooltip name="ФизическиеЛицаОткрытьНастройкуМастерДанныеРасширеннаяПодсказка" id="381"/>
+											</Button>
+											<Button name="ФизическиеЛицаОбновить" id="431">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.ФизическиеЛица.StandardCommand.Refresh</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаОбновитьРасширеннаяПодсказка" id="432"/>
+											</Button>
+											<Button name="ФизическиеЛицаНайти" id="433">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.ФизическиеЛица.StandardCommand.Find</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаНайтиРасширеннаяПодсказка" id="434"/>
+											</Button>
+											<Button name="ФизическиеЛицаОтменитьПоиск" id="435">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.ФизическиеЛица.StandardCommand.CancelSearch</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаОтменитьПоискРасширеннаяПодсказка" id="436"/>
+											</Button>
+											<Button name="ФизическиеЛицаНастройкаСписка" id="437">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.ФизическиеЛица.StandardCommand.ListSettings</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаНастройкаСпискаРасширеннаяПодсказка" id="438"/>
+											</Button>
+											<Button name="ФизическиеЛицаВывестиСписок" id="439">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.ФизическиеЛица.StandardCommand.OutputList</CommandName>
+												<ExtendedTooltip name="ФизическиеЛицаВывестиСписокРасширеннаяПодсказка" id="440"/>
+											</Button>
+										</ChildItems>
+									</AutoCommandBar>
+									<ExtendedTooltip name="ФизическиеЛицаРасширеннаяПодсказка" id="227"/>
+									<SearchStringAddition name="ФизическиеЛицаСтрокаПоиска" id="228">
+										<AdditionSource>
+											<Item>ФизическиеЛица</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ФизическиеЛицаСтрокаПоискаКонтекстноеМеню" id="229"/>
+										<ExtendedTooltip name="ФизическиеЛицаСтрокаПоискаРасширеннаяПодсказка" id="230"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ФизическиеЛицаСостояниеПросмотра" id="231">
+										<AdditionSource>
+											<Item>ФизическиеЛица</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ФизическиеЛицаСостояниеПросмотраКонтекстноеМеню" id="232"/>
+										<ExtendedTooltip name="ФизическиеЛицаСостояниеПросмотраРасширеннаяПодсказка" id="233"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ФизическиеЛицаУправлениеПоиском" id="234">
+										<AdditionSource>
+											<Item>ФизическиеЛица</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ФизическиеЛицаУправлениеПоискомКонтекстноеМеню" id="235"/>
+										<ExtendedTooltip name="ФизическиеЛицаУправлениеПоискомРасширеннаяПодсказка" id="236"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="Selection">ФизическиеЛицаВыбор</Event>
+										<Event name="OnActivateField">ФизическиеЛицаПриАктивизацииПоля</Event>
+									</Events>
+									<ChildItems>
+										<ColumnGroup name="ФизическиеЛицаРасхождения" id="288">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Расхождения реквизитов (1С/Сервис)</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Физические лица расхождения</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+											<ExtendedTooltip name="ФизическиеЛицаРасхожденияРасширеннаяПодсказка" id="289"/>
+											<ChildItems>
+												<ColumnGroup name="ФизическиеЛицаРасхожденияФамилия" id="320">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Фамилия</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения фамилия</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="ФизическиеЛицаРасхожденияФамилияРасширеннаяПодсказка" id="321"/>
+													<ChildItems>
+														<LabelField name="ФизическиеЛицаСотрудникФамилия" id="317">
+															<DataPath>ФизическиеЛица.Сотрудник.Фамилия</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Фамилия в 1С</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСотрудникФамилияКонтекстноеМеню" id="318"/>
+															<ExtendedTooltip name="ФизическиеЛицаСотрудникФамилияРасширеннаяПодсказка" id="319"/>
+														</LabelField>
+														<LabelField name="ФизическиеЛицаФамилия" id="290">
+															<DataPath>ФизическиеЛица.Фамилия</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Фамилия в сервисе</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаФамилияКонтекстноеМеню" id="291"/>
+															<ExtendedTooltip name="ФизическиеЛицаФамилияРасширеннаяПодсказка" id="292"/>
+														</LabelField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ФизическиеЛицаРасхожденияИмя" id="322">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Имя</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения имя</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Width>10</Width>
+													<ExtendedTooltip name="ФизическиеЛицаРасхожденияИмяРасширеннаяПодсказка" id="323"/>
+													<ChildItems>
+														<LabelField name="ФизическиеЛицаСотрудникИмя" id="324">
+															<DataPath>ФизическиеЛица.Сотрудник.Имя</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Имя в 1С</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСотрудникИмяКонтекстноеМеню" id="325"/>
+															<ExtendedTooltip name="ФизическиеЛицаСотрудникИмяРасширеннаяПодсказка" id="326"/>
+														</LabelField>
+														<LabelField name="ФизическиеЛицаИмя" id="293">
+															<DataPath>ФизическиеЛица.Имя</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Имя в сервисе</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаИмяКонтекстноеМеню" id="294"/>
+															<ExtendedTooltip name="ФизическиеЛицаИмяРасширеннаяПодсказка" id="295"/>
+														</LabelField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ФизическиеЛицаРасхожденияОтчество" id="327">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Отчество (1С, Сервис)</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения отчество</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="ФизическиеЛицаРасхожденияОтчествоРасширеннаяПодсказка" id="328"/>
+													<ChildItems>
+														<LabelField name="ФизическиеЛицаСотрудникОтчество" id="329">
+															<DataPath>ФизическиеЛица.Сотрудник.Отчество</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Отчество в 1С</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>5</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСотрудникОтчествоКонтекстноеМеню" id="330"/>
+															<ExtendedTooltip name="ФизическиеЛицаСотрудникОтчествоРасширеннаяПодсказка" id="331"/>
+														</LabelField>
+														<LabelField name="ФизическиеЛицаОтчество" id="296">
+															<DataPath>ФизическиеЛица.Отчество</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Отчество в сервисе</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>5</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаОтчествоКонтекстноеМеню" id="297"/>
+															<ExtendedTooltip name="ФизическиеЛицаОтчествоРасширеннаяПодсказка" id="298"/>
+														</LabelField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ФизическиеЛицаРасхожденияДатаРождения" id="332">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Дата рождения</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения дата рождения</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="ФизическиеЛицаРасхожденияДатаРожденияРасширеннаяПодсказка" id="333"/>
+													<ChildItems>
+														<LabelField name="ФизическиеЛицаСотрудникДатаРождения" id="344">
+															<DataPath>ФизическиеЛица.Сотрудник.ДатаРождения</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Дата рождения в 1С</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСотрудникДатаРожденияКонтекстноеМеню" id="345"/>
+															<ExtendedTooltip name="ФизическиеЛицаСотрудникДатаРожденияРасширеннаяПодсказка" id="346"/>
+														</LabelField>
+														<LabelField name="ФизическиеЛицаДатаРождения" id="347">
+															<DataPath>ФизическиеЛица.ДатаРождения</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Дата рождения в сервисе</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаДатаРожденияКонтекстноеМеню" id="348"/>
+															<ExtendedTooltip name="ФизическиеЛицаДатаРожденияРасширеннаяПодсказка" id="349"/>
+														</LabelField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ФизическиеЛицаРасхожденияИНН" id="334">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>ИНН</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения ИНН</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="ФизическиеЛицаРасхожденияИННРасширеннаяПодсказка" id="335"/>
+													<ChildItems>
+														<LabelField name="ФизическиеЛицаСотрудникИНН" id="353">
+															<DataPath>ФизическиеЛица.Сотрудник.ИНН</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>ИНН в 1С</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСотрудникИННКонтекстноеМеню" id="354"/>
+															<ExtendedTooltip name="ФизическиеЛицаСотрудникИННРасширеннаяПодсказка" id="355"/>
+														</LabelField>
+														<LabelField name="ФизическиеЛицаИНН" id="350">
+															<DataPath>ФизическиеЛица.ИНН</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>ИНН в сервисе</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаИННКонтекстноеМеню" id="351"/>
+															<ExtendedTooltip name="ФизическиеЛицаИННРасширеннаяПодсказка" id="352"/>
+														</LabelField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ФизическиеЛицаРасхожденияСНИЛС" id="336">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>СНИЛС</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения СНИЛС</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="ФизическиеЛицаРасхожденияСНИЛСРасширеннаяПодсказка" id="337"/>
+													<ChildItems>
+														<LabelField name="ФизическиеЛицаСотрудникСНИЛС" id="359">
+															<DataPath>ФизическиеЛица.Сотрудник.СНИЛС</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>СНИЛС в 1С</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСотрудникСНИЛСКонтекстноеМеню" id="360"/>
+															<ExtendedTooltip name="ФизическиеЛицаСотрудникСНИЛСРасширеннаяПодсказка" id="361"/>
+														</LabelField>
+														<LabelField name="ФизическиеЛицаСНИЛС" id="356">
+															<DataPath>ФизическиеЛица.СНИЛС</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>СНИЛС в сервисе</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСНИЛСКонтекстноеМеню" id="357"/>
+															<ExtendedTooltip name="ФизическиеЛицаСНИЛСРасширеннаяПодсказка" id="358"/>
+														</LabelField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ФизическиеЛицаРасхожденияТелефонОсновной" id="382">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения телефон основной</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения телефон основной</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="ФизическиеЛицаРасхожденияТелефонОсновнойРасширеннаяПодсказка" id="383"/>
+													<ChildItems>
+														<LabelField name="ФизическиеЛицаСотрудникТелефонОсновной" id="384">
+															<DataPath>ФизическиеЛица.Сотрудник.ТелефонОсновной</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Телефон в 1С</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСотрудникТелефонОсновнойКонтекстноеМеню" id="385"/>
+															<ExtendedTooltip name="ФизическиеЛицаСотрудникТелефонОсновнойРасширеннаяПодсказка" id="386"/>
+														</LabelField>
+														<LabelField name="ФизическиеЛицаТелефонОсновной" id="387">
+															<DataPath>ФизическиеЛица.ТелефонОсновной</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Телефон в сервисе</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаТелефонОсновнойКонтекстноеМеню" id="388"/>
+															<ExtendedTooltip name="ФизическиеЛицаТелефонОсновнойРасширеннаяПодсказка" id="389"/>
+														</LabelField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ФизическиеЛицаРасхожденияАдресЭлектроннойПочты" id="390">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения адрес электронной почты</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения адрес электронной почты</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="ФизическиеЛицаРасхожденияАдресЭлектроннойПочтыРасширеннаяПодсказка" id="391"/>
+													<ChildItems>
+														<LabelField name="ФизическиеЛицаСотрудникАдресЭлектроннойПочты" id="395">
+															<DataPath>ФизическиеЛица.Сотрудник.АдресЭлектроннойПочты</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>email в 1С</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСотрудникАдресЭлектроннойПочтыКонтекстноеМеню" id="396"/>
+															<ExtendedTooltip name="ФизическиеЛицаСотрудникАдресЭлектроннойПочтыРасширеннаяПодсказка" id="397"/>
+														</LabelField>
+														<LabelField name="ФизическиеЛицаАдресЭлектроннойПочты" id="392">
+															<DataPath>ФизическиеЛица.АдресЭлектроннойПочты</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>email в сервисе</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаАдресЭлектроннойПочтыКонтекстноеМеню" id="393"/>
+															<ExtendedTooltip name="ФизическиеЛицаАдресЭлектроннойПочтыРасширеннаяПодсказка" id="394"/>
+														</LabelField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ФизическиеЛицаРасхожденияВУСерия" id="338">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>ВУ серия</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения ВУСерия</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="ФизическиеЛицаРасхожденияВУСерияРасширеннаяПодсказка" id="339"/>
+													<ChildItems>
+														<LabelField name="ФизическиеЛицаСотрудникВУСерия" id="362">
+															<DataPath>ФизическиеЛица.Сотрудник.ВУСерия</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Серия ВУ в 1С</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСотрудникВУСерияКонтекстноеМеню" id="363"/>
+															<ExtendedTooltip name="ФизическиеЛицаСотрудникВУСерияРасширеннаяПодсказка" id="364"/>
+														</LabelField>
+														<LabelField name="ФизическиеЛицаВУСерия" id="371">
+															<DataPath>ФизическиеЛица.ВУСерия</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Серия ВУ в сервисе</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаВУСерияКонтекстноеМеню" id="372"/>
+															<ExtendedTooltip name="ФизическиеЛицаВУСерияРасширеннаяПодсказка" id="373"/>
+														</LabelField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ФизическиеЛицаРасхожденияВУНомер" id="340">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Серия ВУ</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения ВУНомер</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="ФизическиеЛицаРасхожденияВУНомерРасширеннаяПодсказка" id="341"/>
+													<ChildItems>
+														<LabelField name="ФизическиеЛицаСотрудникВУНомер" id="365">
+															<DataPath>ФизическиеЛица.Сотрудник.ВУНомер</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Номер ВУ в 1С</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСотрудникВУНомерКонтекстноеМеню" id="366"/>
+															<ExtendedTooltip name="ФизическиеЛицаСотрудникВУНомерРасширеннаяПодсказка" id="367"/>
+														</LabelField>
+														<LabelField name="ФизическиеЛицаВУНомер" id="374">
+															<DataPath>ФизическиеЛица.ВУНомер</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Номер ВУ в сервисе</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаВУНомерКонтекстноеМеню" id="375"/>
+															<ExtendedTooltip name="ФизическиеЛицаВУНомерРасширеннаяПодсказка" id="376"/>
+														</LabelField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ФизическиеЛицаРасхожденияВУДатаВыдачи" id="342">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>ВУ Дата выдачи</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Физические лица расхождения ВУДата выдачи</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="ФизическиеЛицаРасхожденияВУДатаВыдачиРасширеннаяПодсказка" id="343"/>
+													<ChildItems>
+														<LabelField name="ФизическиеЛицаСотрудникВУДатаВыдачи" id="368">
+															<DataPath>ФизическиеЛица.Сотрудник.ВУДатаВыдачи</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Дата выдачи ВУ в 1С</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаСотрудникВУДатаВыдачиКонтекстноеМеню" id="369"/>
+															<ExtendedTooltip name="ФизическиеЛицаСотрудникВУДатаВыдачиРасширеннаяПодсказка" id="370"/>
+														</LabelField>
+														<LabelField name="ФизическиеЛицаВУДатаВыдачи" id="377">
+															<DataPath>ФизическиеЛица.ВУДатаВыдачи</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Дата выдачи ВУ в сервисе</v8:content>
+																</v8:item>
+															</Title>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ФизическиеЛицаВУДатаВыдачиКонтекстноеМеню" id="378"/>
+															<ExtendedTooltip name="ФизическиеЛицаВУДатаВыдачиРасширеннаяПодсказка" id="379"/>
+														</LabelField>
+													</ChildItems>
+												</ColumnGroup>
+											</ChildItems>
+										</ColumnGroup>
+										<ColumnGroup name="ФизическиеЛицаГруппаДействия" id="278">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Действие</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Физические лица группа действия</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<ShowInHeader>true</ShowInHeader>
+											<ExtendedTooltip name="ФизическиеЛицаГруппаДействияРасширеннаяПодсказка" id="279"/>
+											<ChildItems>
+												<LabelField name="ФизическиеЛицаДействиеЗагрузитьИзСервиса" id="283">
+													<DataPath>ФизическиеЛица.ДействиеЗагрузитьИзСервиса</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<CellHyperlink>true</CellHyperlink>
+													<ShowInHeader>false</ShowInHeader>
+													<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
+													<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
+													<ContextMenu name="ФизическиеЛицаДействиеЗагрузитьИзСервисаКонтекстноеМеню" id="284"/>
+													<ExtendedTooltip name="ФизическиеЛицаДействиеЗагрузитьИзСервисаРасширеннаяПодсказка" id="285"/>
+												</LabelField>
+												<LabelField name="ФизическиеЛицаДействиеВыгрузитьВСервис" id="280">
+													<DataPath>ФизическиеЛица.ДействиеВыгрузитьВСервис</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Действие</v8:content>
+														</v8:item>
+													</Title>
+													<CellHyperlink>true</CellHyperlink>
+													<ShowInHeader>false</ShowInHeader>
+													<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
+													<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
+													<ContextMenu name="ФизическиеЛицаДействиеВыгрузитьВСервисКонтекстноеМеню" id="281"/>
+													<ExtendedTooltip name="ФизическиеЛицаДействиеВыгрузитьВСервисРасширеннаяПодсказка" id="282"/>
+												</LabelField>
+											</ChildItems>
+										</ColumnGroup>
+										<LabelField name="ФизическиеЛицаСтатус" id="258">
+											<DataPath>ФизическиеЛица.Статус</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Статус в сервисе</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ФизическиеЛицаСтатусКонтекстноеМеню" id="259"/>
+											<ExtendedTooltip name="ФизическиеЛицаСтатусРасширеннаяПодсказка" id="260"/>
+										</LabelField>
+										<LabelField name="ФизическиеЛицаОрганизация" id="252">
+											<DataPath>ФизическиеЛица.Организация</DataPath>
+											<ContextMenu name="ФизическиеЛицаОрганизацияКонтекстноеМеню" id="253"/>
+											<ExtendedTooltip name="ФизическиеЛицаОрганизацияРасширеннаяПодсказка" id="254"/>
+										</LabelField>
+										<ColumnGroup name="ФизическиеЛицаГруппаТелефон" id="450">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Физические лица группа телефон</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Физические лица группа телефон</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>InCell</Group>
+											<ExtendedTooltip name="ФизическиеЛицаГруппаТелефонРасширеннаяПодсказка" id="451"/>
+											<ChildItems>
+												<PictureField name="ФизическиеЛицаКартинкаИзменитьТелефон" id="452">
+													<DataPath>ФизическиеЛица.КартинкаИзменитьТелефон</DataPath>
+													<ShowInHeader>false</ShowInHeader>
+													<ValuesPicture>
+														<xr:Ref>CommonPicture.КонтурЛогистика_КоллекцияИзменитьТелефон</xr:Ref>
+														<xr:LoadTransparent>false</xr:LoadTransparent>
+													</ValuesPicture>
+													<ContextMenu name="ФизическиеЛицаКартинкаИзменитьТелефонКонтекстноеМеню" id="453"/>
+													<ExtendedTooltip name="ФизическиеЛицаКартинкаИзменитьТелефонРасширеннаяПодсказка" id="454"/>
+												</PictureField>
+												<LabelField name="ФизическиеЛицаТелефон" id="398">
+													<DataPath>ФизическиеЛица.Телефон</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Телефон</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ФизическиеЛицаТелефонКонтекстноеМеню" id="399"/>
+													<ExtendedTooltip name="ФизическиеЛицаТелефонРасширеннаяПодсказка" id="400"/>
+												</LabelField>
+											</ChildItems>
+										</ColumnGroup>
+										<LabelField name="ФизическиеЛицаСценарийПриглашения" id="261">
+											<DataPath>ФизическиеЛица.СценарийПриглашения</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Роль</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ФизическиеЛицаСценарийПриглашенияКонтекстноеМеню" id="262"/>
+											<ExtendedTooltip name="ФизическиеЛицаСценарийПриглашенияРасширеннаяПодсказка" id="263"/>
+										</LabelField>
+										<LabelField name="ФизическиеЛицаPersonId" id="240">
+											<DataPath>ФизическиеЛица.PersonId</DataPath>
+											<UserVisible>
+												<xr:Common>false</xr:Common>
+											</UserVisible>
+											<ContextMenu name="ФизическиеЛицаPersonIdКонтекстноеМеню" id="241"/>
+											<ExtendedTooltip name="ФизическиеЛицаPersonIdРасширеннаяПодсказка" id="242"/>
+										</LabelField>
+										<LabelField name="ФизическиеЛицаUserId" id="243">
+											<DataPath>ФизическиеЛица.UserId</DataPath>
+											<UserVisible>
+												<xr:Common>false</xr:Common>
+											</UserVisible>
+											<ContextMenu name="ФизическиеЛицаUserIdКонтекстноеМеню" id="244"/>
+											<ExtendedTooltip name="ФизическиеЛицаUserIdРасширеннаяПодсказка" id="245"/>
+										</LabelField>
+										<LabelField name="ФизическиеЛицаОписаниеОшибки" id="249">
+											<DataPath>ФизическиеЛица.ОписаниеОшибки</DataPath>
+											<ContextMenu name="ФизическиеЛицаОписаниеОшибкиКонтекстноеМеню" id="250"/>
+											<ExtendedTooltip name="ФизическиеЛицаОписаниеОшибкиРасширеннаяПодсказка" id="251"/>
+										</LabelField>
+										<LabelField name="ФизическиеЛицаInviteId" id="237">
+											<DataPath>ФизическиеЛица.InviteId</DataPath>
+											<UserVisible>
+												<xr:Common>false</xr:Common>
+											</UserVisible>
+											<ContextMenu name="ФизическиеЛицаInviteIdКонтекстноеМеню" id="238"/>
+											<ExtendedTooltip name="ФизическиеЛицаInviteIdРасширеннаяПодсказка" id="239"/>
+										</LabelField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаРазрешенияРаботыСДокументами" id="189">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Разрешения работы с документами</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаРазрешенияРаботыСДокументамиРасширеннаяПодсказка" id="190"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаРазрешенияРаботыСДокументамиПояснение" id="216">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа разрешения работы с документами пояснение</v8:content>
+								</v8:item>
+							</Title>
+							<Group>AlwaysHorizontal</Group>
+							<VerticalAlign>Center</VerticalAlign>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаРазрешенияРаботыСДокументамиПояснениеРасширеннаяПодсказка" id="217"/>
+							<ChildItems>
+								<PictureDecoration name="ДекорацияРазрешенияРаботыСДокументамиПояснение" id="218">
+									<Width>2</Width>
+									<Height>1</Height>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Декорация разрешения работы с документами пояснение</v8:content>
+										</v8:item>
+									</Title>
+									<Picture>
+										<xr:Ref>CommonPicture.КонтурЛогистика_Информация</xr:Ref>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ContextMenu name="ДекорацияРазрешенияРаботыСДокументамиПояснениеКонтекстноеМеню" id="219"/>
+									<ExtendedTooltip name="ДекорацияРазрешенияРаботыСДокументамиПояснениеРасширеннаяПодсказка" id="220"/>
+								</PictureDecoration>
+								<LabelDecoration name="ДекорацияТекстРазрешенияРаботыСДокументамиПояснение" id="221">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>#999999</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Разрешения доступны для Т1 и Т3 ЭТрН. Работа с черновиками разрешена всем пользователям</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДекорацияТекстРазрешенияРаботыСДокументамиПояснениеКонтекстноеМеню" id="222"/>
+									<ExtendedTooltip name="ДекорацияТекстРазрешенияРаботыСДокументамиПояснениеРасширеннаяПодсказка" id="223"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="РазрешенияРаботыСДокументами" id="191">
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.РазрешенияРаботыСДокументами</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="РазрешенияРаботыСДокументамиКонтекстноеМеню" id="192"/>
+							<AutoCommandBar name="РазрешенияРаботыСДокументамиКоманднаяПанель" id="193"/>
+							<ExtendedTooltip name="РазрешенияРаботыСДокументамиРасширеннаяПодсказка" id="194"/>
+							<SearchStringAddition name="РазрешенияРаботыСДокументамиСтрокаПоиска" id="195">
+								<AdditionSource>
+									<Item>РазрешенияРаботыСДокументами</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РазрешенияРаботыСДокументамиСтрокаПоискаКонтекстноеМеню" id="196"/>
+								<ExtendedTooltip name="РазрешенияРаботыСДокументамиСтрокаПоискаРасширеннаяПодсказка" id="197"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="РазрешенияРаботыСДокументамиСостояниеПросмотра" id="198">
+								<AdditionSource>
+									<Item>РазрешенияРаботыСДокументами</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РазрешенияРаботыСДокументамиСостояниеПросмотраКонтекстноеМеню" id="199"/>
+								<ExtendedTooltip name="РазрешенияРаботыСДокументамиСостояниеПросмотраРасширеннаяПодсказка" id="200"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="РазрешенияРаботыСДокументамиУправлениеПоиском" id="201">
+								<AdditionSource>
+									<Item>РазрешенияРаботыСДокументами</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="РазрешенияРаботыСДокументамиУправлениеПоискомКонтекстноеМеню" id="202"/>
+								<ExtendedTooltip name="РазрешенияРаботыСДокументамиУправлениеПоискомРасширеннаяПодсказка" id="203"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnStartEdit">РазрешенияРаботыСДокументамиПриНачалеРедактирования</Event>
+								<Event name="OnChange">РазрешенияРаботыСДокументамиПриИзменении</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="РазрешенияРаботыСДокументамиНомерСтроки" id="204">
+									<DataPath>Объект.РазрешенияРаботыСДокументами.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="РазрешенияРаботыСДокументамиНомерСтрокиКонтекстноеМеню" id="205"/>
+									<ExtendedTooltip name="РазрешенияРаботыСДокументамиНомерСтрокиРасширеннаяПодсказка" id="206"/>
+								</LabelField>
+								<InputField name="РазрешенияРаботыСДокументамиОрганизация" id="207">
+									<DataPath>Объект.РазрешенияРаботыСДокументами.Организация</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="РазрешенияРаботыСДокументамиОрганизацияКонтекстноеМеню" id="208"/>
+									<ExtendedTooltip name="РазрешенияРаботыСДокументамиОрганизацияРасширеннаяПодсказка" id="209"/>
+									<Events>
+										<Event name="OnChange">РазрешенияРаботыСДокументамиОрганизацияПриИзменении</Event>
+									</Events>
+								</InputField>
+								<CheckBoxField name="РазрешенияРаботыСДокументамиМожетПодписывать" id="210">
+									<DataPath>Объект.РазрешенияРаботыСДокументами.МожетПодписывать</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="РазрешенияРаботыСДокументамиМожетПодписыватьКонтекстноеМеню" id="211"/>
+									<ExtendedTooltip name="РазрешенияРаботыСДокументамиМожетПодписыватьРасширеннаяПодсказка" id="212"/>
+								</CheckBoxField>
+								<CheckBoxField name="РазрешенияРаботыСДокументамиМожетПередаватьНаПодпись" id="213">
+									<DataPath>Объект.РазрешенияРаботыСДокументами.МожетПередаватьНаПодпись</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="РазрешенияРаботыСДокументамиМожетПередаватьНаПодписьКонтекстноеМеню" id="214"/>
+									<ExtendedTooltip name="РазрешенияРаботыСДокументамиМожетПередаватьНаПодписьРасширеннаяПодсказка" id="215"/>
+								</CheckBoxField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КонтурЛогистика_Сотрудники</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ИдетПроверкаТелефонаВТелеграм" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идет проверка телефона в телеграм</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьОтправкуВТелеграм" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать отправку в телеграм</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПереключательОснованиеПолномочий" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Переключатель основание полномочий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ФизическиеЛица" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Физические лица</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<UseAlways>
+				<Field>~ФизическиеЛица.ЕстьРасхождения</Field>
+				<Field>ФизическиеЛица.IdentityDocumentId</Field>
+				<Field>ФизическиеЛица.PersonId</Field>
+				<Field>ФизическиеЛица.ВУДатаВыдачи</Field>
+				<Field>ФизическиеЛица.ВУНомер</Field>
+				<Field>ФизическиеЛица.ВУСерия</Field>
+				<Field>ФизическиеЛица.ДатаРождения</Field>
+				<Field>ФизическиеЛица.ДействиеВыгрузитьВСервис</Field>
+				<Field>ФизическиеЛица.ДействиеЗагрузитьИзСервиса</Field>
+				<Field>ФизическиеЛица.ЕстьРасхожденияАдресЭлектроннойПочты</Field>
+				<Field>ФизическиеЛица.ЕстьРасхожденияВУДатаВыдачи</Field>
+				<Field>ФизическиеЛица.ЕстьРасхожденияВУНомер</Field>
+				<Field>ФизическиеЛица.ЕстьРасхожденияВУСерия</Field>
+				<Field>ФизическиеЛица.ЕстьРасхожденияДатаРождения</Field>
+				<Field>ФизическиеЛица.ЕстьРасхожденияИНН</Field>
+				<Field>ФизическиеЛица.ЕстьРасхожденияИмя</Field>
+				<Field>ФизическиеЛица.ЕстьРасхожденияОтчество</Field>
+				<Field>ФизическиеЛица.ЕстьРасхожденияСНИЛС</Field>
+				<Field>ФизическиеЛица.ЕстьРасхожденияТелефонОсновной</Field>
+				<Field>ФизическиеЛица.ЕстьРасхожденияФамилия</Field>
+				<Field>ФизическиеЛица.Организация</Field>
+				<Field>ФизическиеЛица.Сотрудник</Field>
+				<Field>ФизическиеЛица.Статус</Field>
+				<Field>ФизическиеЛица.СценарийПриглашения</Field>
+				<Field>ФизическиеЛица.Телефон</Field>
+				<Field>ФизическиеЛица.ТелефонОсновной</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник КАК Сотрудник,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Организация КАК Организация,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.СценарийПриглашения КАК СценарийПриглашения,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.PersonId КАК PersonId,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.UserId КАК UserId,                  
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Телефон КАК Телефон,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ТелефонОсновной КАК ТелефонОсновной,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус КАК Статус,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ОписаниеОшибки КАК ОписаниеОшибки,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ЕстьОшибка КАК ЕстьОшибка,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.InviteId КАК InviteId,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Фамилия КАК Фамилия,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Имя КАК Имя,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Отчество КАК Отчество,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ДатаРождения КАК ДатаРождения,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ИНН КАК ИНН,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.СНИЛС КАК СНИЛС,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.АдресЭлектроннойПочты КАК АдресЭлектроннойПочты,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ВУДатаВыдачи КАК ВУДатаВыдачи,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ВУНомер КАК ВУНомер,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ВУСерия КАК ВУСерия,
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.IdentityDocumentId КАК IdentityDocumentId,
+	ВЫБОР 	
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			ТОГДА 1 
+		ИНАЧЕ 0
+	КОНЕЦ КАК КартинкаИзменитьТелефон,	
+	ВЫБОР 	
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Фамилия &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.Фамилия &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Фамилия &lt;&gt; РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.Фамилия				
+			ТОГДА Истина		
+		ИНАЧЕ Ложь		
+	КОНЕЦ КАК ЕстьРасхожденияФамилия,
+	ВЫБОР 	
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Имя &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.Имя &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Имя &lt;&gt; РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.Имя				
+			ТОГДА Истина		
+		ИНАЧЕ Ложь		
+	КОНЕЦ КАК ЕстьРасхожденияИмя,
+	ВЫБОР 	
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Отчество &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.Отчество &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Отчество &lt;&gt; РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.Отчество				
+			ТОГДА Истина		
+		ИНАЧЕ Ложь		
+	КОНЕЦ КАК ЕстьРасхожденияОтчество,
+	ВЫБОР 	
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ДатаРождения &lt;&gt; ДАТАВРЕМЯ(1, 1, 1)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.ДатаРождения &lt;&gt; ДАТАВРЕМЯ(1, 1, 1)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ДатаРождения &lt;&gt; РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.ДатаРождения				
+			ТОГДА Истина		
+		ИНАЧЕ Ложь		
+	КОНЕЦ КАК ЕстьРасхожденияДатаРождения,
+	ВЫБОР 	
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ИНН &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.ИНН &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ИНН &lt;&gt; РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.ИНН				
+			ТОГДА Истина		
+		ИНАЧЕ Ложь		
+	КОНЕЦ КАК ЕстьРасхожденияИНН,
+	ВЫБОР 	
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.СНИЛС &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.СНИЛС &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.СНИЛС &lt;&gt; РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.СНИЛС				
+			ТОГДА Истина		
+		ИНАЧЕ Ложь		
+	КОНЕЦ КАК ЕстьРасхожденияСНИЛС,
+	ВЫБОР
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			И НЕ РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ТелефонСовпадает				
+			ТОГДА Истина		
+		ИНАЧЕ Ложь
+	КОНЕЦ КАК ЕстьРасхожденияТелефонОсновной,
+	ВЫБОР 	
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.АдресЭлектроннойПочты &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.АдресЭлектроннойПочты &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.АдресЭлектроннойПочты &lt;&gt; РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.АдресЭлектроннойПочты				
+			ТОГДА Истина		
+		ИНАЧЕ Ложь		
+	КОНЕЦ КАК ЕстьРасхожденияАдресЭлектроннойПочты,
+	ВЫБОР 	
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ВУСерия &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.ВУСерия &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ВУСерия &lt;&gt; РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.ВУСерия				
+			ТОГДА Истина		
+		ИНАЧЕ Ложь		
+	КОНЕЦ КАК ЕстьРасхожденияВУСерия,
+	ВЫБОР 	
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ВУНомер &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.ВУНомер &lt;&gt; ""
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ВУНомер &lt;&gt; РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.ВУНомер				
+			ТОГДА Истина		
+		ИНАЧЕ Ложь		
+	КОНЕЦ КАК ЕстьРасхожденияВУНомер,
+	ВЫБОР 	
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ВУДатаВыдачи &lt;&gt; ДАТАВРЕМЯ(1, 1, 1)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.ВУДатаВыдачи &lt;&gt; ДАТАВРЕМЯ(1, 1, 1)
+			И РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.ВУДатаВыдачи &lt;&gt; РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник.ВУДатаВыдачи				
+			ТОГДА Истина		
+		ИНАЧЕ Ложь		
+	КОНЕЦ КАК ЕстьРасхожденияВУДатаВыдачи,	
+	ВЫБОР
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)
+			ТОГДА "ЗагрузитьИзСервиса"
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ОтправленоПриглашение) 
+			ТОГДА "ПроверитьПриглашение"
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.НеСоздано)
+			ИЛИ РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.НеОтправленоПриглашение) 
+			ТОГДА "Переотправить" 
+		ИНАЧЕ ""
+	КОНЕЦ КАК ДействиеЗагрузитьИзСервиса,
+	ВЫБОР
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ПринятоПриглашение)			
+			ТОГДА "ВыгрузитьВСервис"
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.ОтправленоПриглашение)
+			ТОГДА "ПроверитьПриглашение"
+		КОГДА РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.НеСоздано)
+			ИЛИ РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Статус = ЗНАЧЕНИЕ(Перечисление.КонтурЛогистика_СтатусыФизическихЛиц.НеОтправленоПриглашение) 
+			ТОГДА "Переотправить" 
+		ИНАЧЕ ""
+	КОНЕЦ КАК ДействиеВыгрузитьВСервис
+ИЗ
+	РегистрСведений.КонтурЛогистика_СервисФизическихЛиц КАК РегистрСведенийКонтурЛогистика_СервисФизическихЛиц
+ГДЕ
+	РегистрСведенийКонтурЛогистика_СервисФизическихЛиц.Сотрудник = &amp;Сотрудник</QueryText>
+				<MainTable>InformationRegister.КонтурЛогистика_СервисФизическихЛиц</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ДоступенСервисФизЛиц" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Доступен сервис физ лиц</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЕстьРасхождения" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Есть расхождения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗакрытьСРасхождениями" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрыть с расхождениями</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОткрытьПриглашение" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть приглашение</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОрганизацияВПриглашение" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация в приглашение</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.КонтурЛогистика_ОрганизацииДиадок</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ДокументЭТРН" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документ ЭТРН</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DocumentRef.КонтурЛогистика_ЭлектроннаяТранспортнаяНакладная</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СоздатьНаОсновании" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать на основании</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать на основании</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьНаОсновании</Action>
+		</Command>
+		<Command name="ДобавитьФизическоеЛицо" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить физическое лицо</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить приглашение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДобавитьФизическоеЛицо</Action>
+		</Command>
+		<Command name="СинхронизироватьФизическоеЛицо" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Синхронизировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команда завист от настройки обмена с сервисом</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СинхронизироватьФизическоеЛицо</Action>
+		</Command>
+		<Command name="ОткрытьНастройкуМастерДанные" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть настройку обмена</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройка, указывающая какой источник данных будет принять за основной при исправление расхождений сотрудников между 1С и сервисом</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьНастройкуМастерДанные</Action>
+		</Command>
+		<Command name="УдалитьФизическоеЛицо" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить сотрудника из организации</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить физическое лицо</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УдалитьФизическоеЛицо</Action>
+		</Command>
+		<Command name="ЗакрытьФорму" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрыть форму</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗакрытьФорму</Action>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>Catalog.КонтурЛогистика_Лицензии.StandardCommand.OpenByValue</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</NavigationPanel>
+		<CommandBar>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ЗаполнитьСправочникЛогистикиИзExcel</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ЗаполнитьСправочникЛогистикиИзУчетного</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

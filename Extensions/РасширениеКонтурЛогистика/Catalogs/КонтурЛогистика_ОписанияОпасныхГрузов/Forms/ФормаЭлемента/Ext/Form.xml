@@ -1,0 +1,488 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Код в справочнике</v8:content>
+				</v8:item>
+			</Title>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="ТипДокумента" id="82">
+			<DataPath>Объект.ТипДокумента</DataPath>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<ContextMenu name="ТипДокументаКонтекстноеМеню" id="83"/>
+			<ExtendedTooltip name="ТипДокументаРасширеннаяПодсказка" id="84"/>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Представление ссылки на элемент. Введите удобное и понятное для себя название шаблона.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<InputHint>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Название для вас. Не будет отправляться</v8:content>
+				</v8:item>
+			</InputHint>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="НомерООН" id="7">
+			<DataPath>Объект.НомерООН</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обязательно указывается значение в формате «UN XXXX», где:
+
+«UN » – неизменяемое значение,
+
+ХХХХ - идентификационный номер по списку опасных веществ по номерам ООН в соответствии с подпунктом 3.2.1 (таблица А) главы 3.2 части 3 приложения А ДОПОГ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<InputHint>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>UN ХХХХ</v8:content>
+				</v8:item>
+			</InputHint>
+			<ContextMenu name="НомерООНКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="НомерООНРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="НадлежащееОтгрузочноеНаименование" id="10">
+			<DataPath>Объект.НадлежащееОтгрузочноеНаименование</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>В качестве надлежащего отгрузочного наименования обязательно указывается наименование опасного груза, которое соответствует номеру ООН в соответствии с подпунктом 3.1.2 главы 3.1 части 3 приложения А ДОГОП колонка 2</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<InputHint>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>например: БЕНЗИН МОТОРНЫЙ</v8:content>
+				</v8:item>
+			</InputHint>
+			<ContextMenu name="НадлежащееОтгрузочноеНаименованиеКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="НадлежащееОтгрузочноеНаименованиеРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="ТехническоеНаименование" id="13">
+			<DataPath>Объект.ТехническоеНаименование</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Указывается техническое наименование, определенное в соответствии с подпунктом 3.2.1 (таблица А) главы 3.2 части 3 приложения А (Колонка 2 «Наименование и написание») и пункта 3.1.2 главы 3.1 приложения А Соглашения ДОПОГ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<InputHint>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>например: БЕНЗИН МОТОРНЫЙ</v8:content>
+				</v8:item>
+			</InputHint>
+			<ContextMenu name="ТехническоеНаименованиеКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ТехническоеНаименованиеРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="Описание" id="16">
+			<DataPath>Объект.Описание</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Содержит описание, уточняющее сферу охвата соотв. позиции в тех случаях, когда классификация, условия перевозки и (или) химическая совместимость вещества могут варьироваться в соответствии с подпунктом 3.2.1 (таблица А) гл. 3.2 части 3 прил. А и п. 3.1.2</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<InputHint>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>например: БЕНЗИН МОТОРНЫЙ</v8:content>
+				</v8:item>
+			</InputHint>
+			<ContextMenu name="ОписаниеКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ОписаниеРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="Класс" id="19">
+			<DataPath>Объект.Класс</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обязательно указывается значение класса опасности грузов в соответствии с подпунктом 3.2.1 (таблица А) главы 3.2 части 3 приложения А (Колонка 3a «Класс») и главы 2.2 части 2 приложения А Соглашения о международной дорожной перевозке опасных грузов ДОПОГ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<InputHint>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>выберите из списка</v8:content>
+				</v8:item>
+			</InputHint>
+			<ContextMenu name="КлассКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="КлассРасширеннаяПодсказка" id="21"/>
+			<Events>
+				<Event name="OnChange">КлассПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="КлассификационныйКод" id="22">
+			<DataPath>Объект.КлассификационныйКод</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обязательно указывается значение классификационного кода опасных грузов в соответствии с подпунктом 3.2.1 (таблица А) главы 3.2 части 3 приложения А (Колонка 3b «Классификационный код») и главы 2.2 части 2 приложения А ДОПОГ или "-"</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<InputHint>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>например: F1</v8:content>
+				</v8:item>
+			</InputHint>
+			<ContextMenu name="КлассификационныйКодКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="КлассификационныйКодРасширеннаяПодсказка" id="24"/>
+		</InputField>
+		<InputField name="ГруппаУпаковки" id="25">
+			<DataPath>Объект.ГруппаУпаковки</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обязательно указывается значение группы упаковки в соответствии с подпунктом 3.2.1 (таблица А) главы 3.2 части 3 приложения А (Колонка 4). В случае, если значение группы упаковки в справочнике отсутствует, должно быть указано значение "-"</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<InputHint>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>например: II</v8:content>
+				</v8:item>
+			</InputHint>
+			<ContextMenu name="ГруппаУпаковкиКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="ГруппаУпаковкиРасширеннаяПодсказка" id="27"/>
+		</InputField>
+		<InputField name="ЗнакОпасности" id="28">
+			<DataPath>Объект.ЗнакОпасности</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обязательно указывается значение знака опасности в соответствии с подпунктом 3.2.1 (таблица А) главы 3.2 части 3 приложения А (Колонка 5 «Знак опасности») и подпункта 5.2.2 пункта 5.2.2 главы 5.2 части 5 приложения А Соглашения ДОПОГ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<InputHint>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>например: 3</v8:content>
+				</v8:item>
+			</InputHint>
+			<ContextMenu name="ЗнакОпасностиКонтекстноеМеню" id="29"/>
+			<ExtendedTooltip name="ЗнакОпасностиРасширеннаяПодсказка" id="30"/>
+		</InputField>
+		<InputField name="КодОграниченияТуннели" id="31">
+			<DataPath>Объект.КодОграниченияТуннели</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обязательно указывается значение кода ограничения проезда через туннели в соответствии с подпунктом 3.2.1 (таблица А) главы 3.2 части 3 приложения А (Колонка 15 «Трансп. Категория (Код ограничения проезда через туннели)») и главы 8.6 части 8 приложения B</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<InputHint>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>например: D/E</v8:content>
+				</v8:item>
+			</InputHint>
+			<ContextMenu name="КодОграниченияТуннелиКонтекстноеМеню" id="32"/>
+			<ExtendedTooltip name="КодОграниченияТуннелиРасширеннаяПодсказка" id="33"/>
+		</InputField>
+		<UsualGroup name="ГруппаДляКласса1" id="80">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Для класса 1</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа для класса1</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ГруппаДляКласса1РасширеннаяПодсказка" id="81"/>
+			<ChildItems>
+				<InputField name="ОбМасНетВзрСод" id="58">
+					<DataPath>Объект.ОбМасНетВзрСод</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ОбМасНетВзрСодКонтекстноеМеню" id="59"/>
+					<ExtendedTooltip name="ОбМасНетВзрСодРасширеннаяПодсказка" id="60"/>
+				</InputField>
+				<InputField name="ОбМасНетВзрСодВсех" id="61">
+					<DataPath>Объект.ОбМасНетВзрСодВсех</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ОбМасНетВзрСодВсехКонтекстноеМеню" id="62"/>
+					<ExtendedTooltip name="ОбМасНетВзрСодВсехРасширеннаяПодсказка" id="63"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаДляКласса7" id="76">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Для класса 7</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа для класса7</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ГруппаДляКласса7РасширеннаяПодсказка" id="77"/>
+			<ChildItems>
+				<InputField name="Радионуклиды" id="34">
+					<DataPath>Объект.Радионуклиды</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Название или символ каждого радионуклида</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="РадионуклидыКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="РадионуклидыРасширеннаяПодсказка" id="36"/>
+				</InputField>
+				<InputField name="ОписаниеФизХимФормы" id="37">
+					<DataPath>Объект.ОписаниеФизХимФормы</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Описание физической и химической формы</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ОписаниеФизХимФормыКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="ОписаниеФизХимФормыРасширеннаяПодсказка" id="39"/>
+				</InputField>
+				<InputField name="МаксАктивностьРадиации" id="40">
+					<DataPath>Объект.МаксАктивностьРадиации</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Максимальная активность радиоактивного содержимого</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="МаксАктивностьРадиацииКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="МаксАктивностьРадиацииРасширеннаяПодсказка" id="42"/>
+				</InputField>
+				<InputField name="КатегорияУпаковки" id="43">
+					<DataPath>Объект.КатегорияУпаковки</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Категория упаковки, транспортного пакета или контейнера</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="КатегорияУпаковкиКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="КатегорияУпаковкиРасширеннаяПодсказка" id="45"/>
+				</InputField>
+				<InputField name="ТранспортныйИндекс" id="46">
+					<DataPath>Объект.ТранспортныйИндекс</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Транспортный индекс</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ТранспортныйИндексКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="ТранспортныйИндексРасширеннаяПодсказка" id="48"/>
+				</InputField>
+				<InputField name="ИндексБезопасности" id="49">
+					<DataPath>Объект.ИндексБезопасности</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Индекс безопасности</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ИндексБезопасностиКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="ИндексБезопасностиРасширеннаяПодсказка" id="51"/>
+				</InputField>
+				<InputField name="ОпознавательныйЗнакСертификатов" id="52">
+					<DataPath>Объект.ОпознавательныйЗнакСертификатов</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Опознавательный знак сертификатов</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ОпознавательныйЗнакСертификатовКонтекстноеМеню" id="53"/>
+					<ExtendedTooltip name="ОпознавательныйЗнакСертификатовРасширеннаяПодсказка" id="54"/>
+				</InputField>
+				<InputField name="ПолнаяАктивностьГруза" id="55">
+					<DataPath>Объект.ПолнаяАктивностьГруза</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Полная активность груза</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ПолнаяАктивностьГрузаКонтекстноеМеню" id="56"/>
+					<ExtendedTooltip name="ПолнаяАктивностьГрузаРасширеннаяПодсказка" id="57"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаДляКласса2" id="78">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Для класса 2</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа для класса2</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ГруппаДляКласса2РасширеннаяПодсказка" id="79"/>
+			<ChildItems>
+				<InputField name="ПроцСмеси" id="64">
+					<DataPath>Объект.ПроцСмеси</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ПроцСмесиКонтекстноеМеню" id="65"/>
+					<ExtendedTooltip name="ПроцСмесиРасширеннаяПодсказка" id="66"/>
+				</InputField>
+				<InputField name="ДатаИстеченияВремениУдержания" id="67">
+					<DataPath>Объект.ДатаИстеченияВремениУдержания</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обязательно заполнять для самореактивных веществ и полимеризующихся веществ класса 4.1 и органических пероксидов класса 5.2, требующих регулирования температуры в ходе перевозки в соответствии с подпунктом 5.4.1.2.3.1 подпункта 5.4.1.2.3 пункта 5.4.1</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ДатаИстеченияВремениУдержанияКонтекстноеМеню" id="68"/>
+					<ExtendedTooltip name="ДатаИстеченияВремениУдержанияРасширеннаяПодсказка" id="69"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="КонтрольнаяТемпература" id="70">
+			<DataPath>Объект.КонтрольнаяТемпература</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обязательно заполнять для самореактивных веществ и полимеризующихся веществ класса 4.1 и органических пероксидов класса 5.2, требующих регулирования температуры в ходе перевозки в соответствии с подпунктом 5.4.1.2.3.1 п/п 5.4.1.2.3 пункта 5.4.1  или "-"</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ContextMenu name="КонтрольнаяТемператураКонтекстноеМеню" id="71"/>
+			<ExtendedTooltip name="КонтрольнаяТемператураРасширеннаяПодсказка" id="72"/>
+		</InputField>
+		<InputField name="АварийнаяТемпература" id="73">
+			<DataPath>Объект.АварийнаяТемпература</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обязательно заполнять для самореактивных веществ и полимеризующихся веществ класса 4.1 и органических пероксидов класса 5.2, требующих регулирования температуры в ходе перевозки в соответствии с подпунктом 5.4.1.2.3.1 п/п 5.4.1.2.3 пункта 5.4.1 или "-"</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ContextMenu name="АварийнаяТемператураКонтекстноеМеню" id="74"/>
+			<ExtendedTooltip name="АварийнаяТемператураРасширеннаяПодсказка" id="75"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КонтурЛогистика_ОписанияОпасныхГрузов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

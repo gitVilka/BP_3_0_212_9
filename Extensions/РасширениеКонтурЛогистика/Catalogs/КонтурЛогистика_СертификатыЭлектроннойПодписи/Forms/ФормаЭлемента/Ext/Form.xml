@@ -1,0 +1,824 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаЗаписатьИЗакрыть" id="118">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.WriteAndClose</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьИЗакрытьРасширеннаяПодсказка" id="119"/>
+			</Button>
+			<Button name="ФормаЗаписать" id="120">
+				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
+				<CommandName>Form.StandardCommand.Write</CommandName>
+				<Picture>
+					<xr:Ref>CommonPicture.КонтурЛогистика_Сохранить</xr:Ref>
+					<xr:LoadTransparent>false</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="121"/>
+			</Button>
+			<Button name="ФормаПеречитать" id="122">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Reread</CommandName>
+				<ExtendedTooltip name="ФормаПеречитатьРасширеннаяПодсказка" id="123"/>
+			</Button>
+			<Button name="ФормаПоказатьВСписке" id="124">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.ShowInList</CommandName>
+				<ExtendedTooltip name="ФормаПоказатьВСпискеРасширеннаяПодсказка" id="125"/>
+			</Button>
+			<Button name="ФормаИзменитьФорму" id="126">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="127"/>
+			</Button>
+			<Button name="ФормаСправочникКонтурЛогистика_СертификатыЭлектроннойПодписиПометитьНаУдаление" id="130">
+				<Type>CommandBarButton</Type>
+				<CommandName>Catalog.КонтурЛогистика_СертификатыЭлектроннойПодписи.Command.ПометитьНаУдаление</CommandName>
+				<DataPath>Объект.Ref</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправочникКонтурЛогистика_СертификатыЭлектроннойПодписиПометитьНаУдалениеРасширеннаяПодсказка" id="131"/>
+			</Button>
+			<Button name="ФормаЗакрыть" id="128">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Close</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="129"/>
+			</Button>
+			<Button name="ФормаПерезаполнитьПоОтпечатку" id="93">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПерезаполнитьПоОтпечатку</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаПерезаполнитьПоОтпечаткуРасширеннаяПодсказка" id="94"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+		<Event name="OnWriteAtServer">ПриЗаписиНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаПометкаУдаление" id="113">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа пометка удаление</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа пометка удаление</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПометкаУдалениеРасширеннаяПодсказка" id="114"/>
+			<ChildItems>
+				<PictureDecoration name="ПометкаУдаленияКартинка" id="115">
+					<Width>2</Width>
+					<Height>1</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Пометка удаления картинка</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сертификат помечен на удаление. Подписание невозможно. Для подписания снимите пометку удаления.</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+					<Picture>
+						<xr:Ref>StdPicture.MarkToDelete</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ПометкаУдаленияКартинкаКонтекстноеМеню" id="116"/>
+					<ExtendedTooltip name="ПометкаУдаленияКартинкаРасширеннаяПодсказка" id="117"/>
+				</PictureDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаТипПодписи" id="153">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа тип подписи</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа тип подписи</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<VerticalAlign>Center</VerticalAlign>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаТипПодписиРасширеннаяПодсказка" id="154"/>
+			<ChildItems>
+				<InputField name="ТипПодписи" id="148">
+					<DataPath>Объект.ТипПодписи</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>КЭП - сертификат квалифицированной электронной подписи
+НЭП - сертификат неквалифицированной электронной подписи
+Тестовый - сертификат, выпущенный с помощью EasyCert
+Не известен - получение типа выполнить не удалось</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="ТипПодписиКонтекстноеМеню" id="149"/>
+					<ExtendedTooltip name="ТипПодписиРасширеннаяПодсказка" id="150"/>
+				</InputField>
+				<LabelDecoration name="ТекстДатаПроверкиТипаПодписи" id="157">
+					<ContextMenu name="ТекстДатаПроверкиТипаПодписиКонтекстноеМеню" id="158"/>
+					<ExtendedTooltip name="ТекстДатаПроверкиТипаПодписиРасширеннаяПодсказка" id="159"/>
+				</LabelDecoration>
+				<Button name="ОбновитьТипСертификатаИзДиадока" id="155">
+					<Type>Hyperlink</Type>
+					<Representation>Picture</Representation>
+					<Width>2</Width>
+					<Height>1</Height>
+					<CommandName>Form.Command.ОбновитьТипСертификатаИзДиадока</CommandName>
+					<Picture>
+						<xr:Ref>CommonPicture.КонтурЛогистика_Повторить</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ExtendedTooltip name="ОбновитьТипСертификатаИзДиадокаРасширеннаяПодсказка" id="156"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Наименование" id="29">
+			<DataPath>Объект.Description</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Представление</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Представление сертификата в программе. Пользователь может изменить представление.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="30"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="31"/>
+		</InputField>
+		<UsualGroup name="ГруппаОсновныеДанные" id="57">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа основные данные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа основные данные</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОсновныеДанныеРасширеннаяПодсказка" id="58"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаДанныеСертификата" id="18">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные сертификата</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа данные сертификата</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>WeakSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаДанныеСертификатаРасширеннаяПодсказка" id="19"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаМестоположениеСертификата" id="105">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа местоположение сертификата</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа местоположение сертификата</v8:content>
+								</v8:item>
+							</ToolTip>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаМестоположениеСертификатаРасширеннаяПодсказка" id="106"/>
+							<ChildItems>
+								<PictureField name="СертификатНаСервере" id="107">
+									<DataPath>Объект.СертификатНаСервере</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<Width>2</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Height>1</Height>
+									<HorizontalStretch>false</HorizontalStretch>
+									<ValuesPicture>
+										<xr:Ref>CommonPicture.КонтурЛогистика_КлиентСерверКоллекция</xr:Ref>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</ValuesPicture>
+									<Border width="1">
+										<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
+									</Border>
+									<ContextMenu name="СертификатНаСервереКонтекстноеМеню" id="108"/>
+									<ExtendedTooltip name="СертификатНаСервереРасширеннаяПодсказка" id="109"/>
+								</PictureField>
+								<LabelDecoration name="МестоположениеСертификата" id="110">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Местоположение сертификата</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="МестоположениеСертификатаКонтекстноеМеню" id="111"/>
+									<ExtendedTooltip name="МестоположениеСертификатаРасширеннаяПодсказка" id="112"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="КомуВыдан" id="32">
+							<DataPath>КомуВыдан</DataPath>
+							<TextEdit>false</TextEdit>
+							<BorderColor>#FFFFFF</BorderColor>
+							<ContextMenu name="КомуВыданКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="КомуВыданРасширеннаяПодсказка" id="34"/>
+						</InputField>
+						<InputField name="ИНН" id="35">
+							<DataPath>Объект.ИНН</DataPath>
+							<TextEdit>false</TextEdit>
+							<BorderColor>#FFFFFF</BorderColor>
+							<ContextMenu name="ИННКонтекстноеМеню" id="36"/>
+							<ExtendedTooltip name="ИННРасширеннаяПодсказка" id="37"/>
+						</InputField>
+						<InputField name="СНИЛС" id="135">
+							<DataPath>Объект.СНИЛС</DataPath>
+							<TextEdit>false</TextEdit>
+							<BorderColor>#FFFFFF</BorderColor>
+							<ContextMenu name="СНИЛСКонтекстноеМеню" id="136"/>
+							<ExtendedTooltip name="СНИЛСРасширеннаяПодсказка" id="137"/>
+						</InputField>
+						<InputField name="Организация" id="41">
+							<DataPath>Объект.Организация</DataPath>
+							<TextEdit>false</TextEdit>
+							<BorderColor>#FFFFFF</BorderColor>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="42"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="43"/>
+						</InputField>
+						<InputField name="ИННЮЛ" id="44">
+							<DataPath>Объект.ИННЮЛ</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ИНН ЮЛ</v8:content>
+								</v8:item>
+							</Title>
+							<TextEdit>false</TextEdit>
+							<BorderColor>#FFFFFF</BorderColor>
+							<ContextMenu name="ИННЮЛКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="ИННЮЛРасширеннаяПодсказка" id="46"/>
+						</InputField>
+						<InputField name="ОГРНИП" id="38">
+							<DataPath>Объект.ОГРНИП</DataPath>
+							<TextEdit>false</TextEdit>
+							<BorderColor>#FFFFFF</BorderColor>
+							<ContextMenu name="ОГРНИПКонтекстноеМеню" id="39"/>
+							<ExtendedTooltip name="ОГРНИПРасширеннаяПодсказка" id="40"/>
+						</InputField>
+						<InputField name="Издатель" id="12">
+							<DataPath>Объект.Издатель</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Кем выдан</v8:content>
+								</v8:item>
+							</Title>
+							<TextEdit>false</TextEdit>
+							<BorderColor>#FFFFFF</BorderColor>
+							<ContextMenu name="ИздательКонтекстноеМеню" id="13"/>
+							<ExtendedTooltip name="ИздательРасширеннаяПодсказка" id="14"/>
+						</InputField>
+						<UsualGroup name="ГруппаСрокДействия" id="95">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа срок действия</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа срок действия</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаСрокДействияРасширеннаяПодсказка" id="96"/>
+							<ChildItems>
+								<InputField name="СрокДействия" id="15">
+									<DataPath>Объект.СрокДействия</DataPath>
+									<ChoiceButton>false</ChoiceButton>
+									<TextEdit>false</TextEdit>
+									<BorderColor>#FFFFFF</BorderColor>
+									<ContextMenu name="СрокДействияКонтекстноеМеню" id="16"/>
+									<ExtendedTooltip name="СрокДействияРасширеннаяПодсказка" id="17"/>
+								</InputField>
+								<UsualGroup name="ГруппаПредупреждениеСрокДействия" id="97">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа предупреждение срок действия</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа предупреждение срок действия</v8:content>
+										</v8:item>
+									</ToolTip>
+									<HorizontalStretch>true</HorizontalStretch>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<BackColor>#FFFF00</BackColor>
+									<ExtendedTooltip name="ГруппаПредупреждениеСрокДействияРасширеннаяПодсказка" id="98"/>
+									<ChildItems>
+										<PictureDecoration name="КартинкаСрокДействия" id="99">
+											<Width>2</Width>
+											<Height>1</Height>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Картинка срок действия</v8:content>
+												</v8:item>
+											</Title>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<Picture>
+												<xr:Ref>CommonPicture.КонтурЛогистика_Восклицание</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ContextMenu name="КартинкаСрокДействияКонтекстноеМеню" id="100"/>
+											<ExtendedTooltip name="КартинкаСрокДействияРасширеннаяПодсказка" id="101"/>
+										</PictureDecoration>
+										<LabelDecoration name="ПредупреждениеСрокДействия" id="102">
+											<HorizontalStretch>true</HorizontalStretch>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<ContextMenu name="ПредупреждениеСрокДействияКонтекстноеМеню" id="103"/>
+											<ExtendedTooltip name="ПредупреждениеСрокДействияРасширеннаяПодсказка" id="104"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<Button name="ПоказатьДанныеСертификата" id="59">
+					<Type>Hyperlink</Type>
+					<Representation>Text</Representation>
+					<CommandName>Form.Command.ПоказатьДанныеСертификата</CommandName>
+					<TextColor>style:FormTextColor</TextColor>
+					<Picture>
+						<xr:Ref>CommonPicture.КонтурЛогистика_Сертификат</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные сертификата</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ПоказатьДанныеСертификатаРасширеннаяПодсказка" id="60"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Должность" id="132">
+			<DataPath>Объект.Должность</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>укажите, какую должность использовать при подписании документов</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<ContextMenu name="ДолжностьКонтекстноеМеню" id="133"/>
+			<ExtendedTooltip name="ДолжностьРасширеннаяПодсказка" id="134"/>
+		</InputField>
+		<Button name="ПоказатьНастройкиПодписания" id="86">
+			<Type>Hyperlink</Type>
+			<CommandName>Form.Command.ПоказатьНастройкиПодписания</CommandName>
+			<TextColor>style:FormTextColor</TextColor>
+			<ExtendedTooltip name="ПоказатьНастройкиПодписанияРасширеннаяПодсказка" id="87"/>
+		</Button>
+		<CheckBoxField name="ВводитьПарольВПрограммеЭлектроннойПодписи" id="23">
+			<DataPath>Объект.ВводитьПарольВПрограммеЭлектроннойПодписи</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обязательно для сертификатов, у которых в ОС включена усиленная защита. Отключается запрос пароля в форме 1С:Предприятия.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+			<ContextMenu name="ВводитьПарольВПрограммеЭлектроннойПодписиКонтекстноеМеню" id="24"/>
+			<ExtendedTooltip name="ВводитьПарольВПрограммеЭлектроннойПодписиРасширеннаяПодсказка" id="25"/>
+			<Events>
+				<Event name="OnChange">ВводитьПарольВПрограммеЭлектроннойПодписиПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<InputField name="ПЗК" id="83">
+			<DataPath>ПЗК</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пароль</v8:content>
+				</v8:item>
+			</Title>
+			<PasswordMode>true</PasswordMode>
+			<ContextMenu name="ПЗККонтекстноеМеню" id="84"/>
+			<ExtendedTooltip name="ПЗКРасширеннаяПодсказка" id="85"/>
+			<Events>
+				<Event name="OnChange">ПЗКПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаПрограммаЭП" id="146">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа программа ЭП</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа программа ЭП</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПрограммаЭПРасширеннаяПодсказка" id="147"/>
+			<ChildItems>
+				<InputField name="ТипПрограммыЭП" id="26">
+					<DataPath>ТипПрограммыЭП</DataPath>
+					<DropListButton>true</DropListButton>
+					<ContextMenu name="ТипПрограммыЭПКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ТипПрограммыЭПРасширеннаяПодсказка" id="28"/>
+					<Events>
+						<Event name="ChoiceProcessing">ТипПрограммыЭПОбработкаВыбора</Event>
+					</Events>
+				</InputField>
+				<Button name="ИнформацияПоПрограммамЭП" id="91">
+					<Type>Hyperlink</Type>
+					<CommandName>Form.Command.ИнформацияПоПрограммамЭП</CommandName>
+					<TextColor>style:FormTextColor</TextColor>
+					<ExtendedTooltip name="ИнформацияПоПрограммамЭПРасширеннаяПодсказка" id="92"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаПредупреждение" id="49">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа предупреждение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа предупреждение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<BackColor>#FBED9E</BackColor>
+			<ExtendedTooltip name="ГруппаПредупреждениеРасширеннаяПодсказка" id="50"/>
+			<ChildItems>
+				<PictureDecoration name="ПредупреждениеКартинка" id="51">
+					<Width>2</Width>
+					<Height>1</Height>
+					<GroupVerticalAlign>Center</GroupVerticalAlign>
+					<Picture>
+						<xr:Ref>CommonPicture.КонтурЛогистика_Восклицание</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ПредупреждениеКартинкаКонтекстноеМеню" id="52"/>
+					<ExtendedTooltip name="ПредупреждениеКартинкаРасширеннаяПодсказка" id="53"/>
+				</PictureDecoration>
+				<PictureDecoration name="ПроверкаПройденаКартинка" id="88">
+					<Width>2</Width>
+					<Height>1</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проверка пройдена картинка</v8:content>
+						</v8:item>
+					</Title>
+					<GroupVerticalAlign>Center</GroupVerticalAlign>
+					<Picture>
+						<xr:Ref>CommonPicture.КонтурЛогистика_Галочка</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ПроверкаПройденаКартинкаКонтекстноеМеню" id="89"/>
+					<ExtendedTooltip name="ПроверкаПройденаКартинкаРасширеннаяПодсказка" id="90"/>
+				</PictureDecoration>
+				<LabelDecoration name="Предупреждение" id="54">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>false</VerticalStretch>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Предупреждение</v8:content>
+						</v8:item>
+					</Title>
+					<GroupVerticalAlign>Center</GroupVerticalAlign>
+					<ContextMenu name="ПредупреждениеКонтекстноеМеню" id="55"/>
+					<ExtendedTooltip name="ПредупреждениеРасширеннаяПодсказка" id="56"/>
+					<Events>
+						<Event name="URLProcessing">ПредупреждениеОбработкаНавигационнойСсылки</Event>
+					</Events>
+				</LabelDecoration>
+				<Button name="ФормаПроверитьСертификат" id="47">
+					<Type>UsualButton</Type>
+					<GroupVerticalAlign>Center</GroupVerticalAlign>
+					<CommandName>Form.Command.ПроверитьСертификат</CommandName>
+					<ExtendedTooltip name="ФормаПроверитьСертификатРасширеннаяПодсказка" id="48"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КонтурЛогистика_СертификатыЭлектроннойПодписи</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ТипПрограммыЭП" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип программы ЭП</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КомуВыдан" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кому выдан</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПроверкаПройдена" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверка пройдена</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекстПредупреждения" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текст предупреждения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ЭтоНовый" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Это новый</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресСертификата" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес сертификата</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПЗК" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ПЗК</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПарольИзменен" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пароль изменен</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИстекаетЧерез" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Истекает через</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ПроверитьСертификат" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить сертификат</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить сертификат</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПроверитьСертификат</Action>
+		</Command>
+		<Command name="ПоказатьДанныеСертификата" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать данные сертификата</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать данные сертификата</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.КонтурЛогистика_Сертификат</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
+			<Action>ПоказатьДанныеСертификата</Action>
+		</Command>
+		<Command name="ПоказатьНастройкиПодписания" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать настройки подписания</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать настройки подписания</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПоказатьНастройкиПодписания</Action>
+		</Command>
+		<Command name="ИнформацияПоПрограммамЭП" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Информация по программам ЭП</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Информация по программам ЭП</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ИнформацияПоПрограммамЭП</Action>
+		</Command>
+		<Command name="ПерезаполнитьПоОтпечатку" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перезаполнить по отпечатку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перезаполнить по отпечатку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПерезаполнитьПоОтпечатку</Action>
+		</Command>
+		<Command name="ОбновитьТипСертификатаИзДиадока" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить тип сертификата из диадока</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить тип сертификата из диадока</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьТипСертификатаИзДиадока</Action>
+		</Command>
+	</Commands>
+</Form>

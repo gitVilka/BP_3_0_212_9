@@ -1,0 +1,1156 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Width>100</Width>
+	<Height>40</Height>
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа2" id="30">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="31"/>
+			<ChildItems>
+				<InputField name="ОбъектЛогистика" id="27">
+					<DataPath>ОбъектЛогистика</DataPath>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ОбъектЛогистикаКонтекстноеМеню" id="28"/>
+					<ExtendedTooltip name="ОбъектЛогистикаРасширеннаяПодсказка" id="29"/>
+					<Events>
+						<Event name="OnChange">ОбъектБДПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа3" id="239">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="240"/>
+			<ChildItems>
+				<LabelDecoration name="ТипОбъекта1С" id="248">
+					<TextColor>#339966</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип объекта 1С</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ТипОбъекта1СКонтекстноеМеню" id="249"/>
+					<ExtendedTooltip name="ТипОбъекта1СРасширеннаяПодсказка" id="250"/>
+				</LabelDecoration>
+				<LabelDecoration name="Объект1С" id="241">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Объект 1С</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="Объект1СКонтекстноеМеню" id="242"/>
+					<ExtendedTooltip name="Объект1СРасширеннаяПодсказка" id="243"/>
+				</LabelDecoration>
+				<Button name="Сформировать" id="32">
+					<Type>UsualButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.Сформировать</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проверить</v8:content>
+						</v8:item>
+					</Title>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="СформироватьРасширеннаяПодсказка" id="33"/>
+				</Button>
+				<LabelDecoration name="ТекстОписаниеВыполненияКонвертации" id="125">
+					<TextColor>#009646</TextColor>
+					<ContextMenu name="ТекстОписаниеВыполненияКонвертацииКонтекстноеМеню" id="126"/>
+					<ExtendedTooltip name="ТекстОписаниеВыполненияКонвертацииРасширеннаяПодсказка" id="127"/>
+				</LabelDecoration>
+				<LabelDecoration name="ТекстОписанияПроведения" id="236">
+					<ContextMenu name="ТекстОписанияПроведенияКонтекстноеМеню" id="237"/>
+					<ExtendedTooltip name="ТекстОписанияПроведенияРасширеннаяПодсказка" id="238"/>
+					<Events>
+						<Event name="Click">ТекстОписанияПроведенияНажатие</Event>
+					</Events>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="Группа1" id="1">
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<Page name="СтраницаРеквизиты" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Реквизиты</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница реквизиты</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаРеквизитыРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<Table name="Реквизиты" id="5">
+							<Representation>List</Representation>
+							<Height>1</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Реквизиты</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="РеквизитыКонтекстноеМеню" id="6">
+								<Autofill>false</Autofill>
+								<ChildItems>
+									<Button name="РеквизитыКонтекстноеМенюНайти" id="152">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Товары.StandardCommand.Find</CommandName>
+										<ExtendedTooltip name="РеквизитыКонтекстноеМенюНайтиРасширеннаяПодсказка" id="153"/>
+									</Button>
+									<Button name="РеквизитыКонтекстноеМенюОтменитьПоиск" id="150">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Товары.StandardCommand.CancelSearch</CommandName>
+										<ExtendedTooltip name="РеквизитыКонтекстноеМенюОтменитьПоискРасширеннаяПодсказка" id="151"/>
+									</Button>
+									<Button name="РеквизитыКонтекстноеМенюСортироватьСписокПоВозрастанию" id="234">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Реквизиты.StandardCommand.SortListAsc</CommandName>
+										<ExtendedTooltip name="РеквизитыКонтекстноеМенюСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="235"/>
+									</Button>
+									<Button name="РеквизитыКонтекстноеМенюСортироватьСписокПоУбыванию" id="232">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Реквизиты.StandardCommand.SortListDesc</CommandName>
+										<ExtendedTooltip name="РеквизитыКонтекстноеМенюСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="233"/>
+									</Button>
+								</ChildItems>
+							</ContextMenu>
+							<AutoCommandBar name="РеквизитыКоманднаяПанель" id="7">
+								<Autofill>false</Autofill>
+								<ChildItems>
+									<Button name="РеквизитыНайти" id="134">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Реквизиты.StandardCommand.Find</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="РеквизитыНайтиРасширеннаяПодсказка" id="135"/>
+									</Button>
+									<Button name="РеквизитыОтменитьПоиск" id="136">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Реквизиты.StandardCommand.CancelSearch</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="РеквизитыОтменитьПоискРасширеннаяПодсказка" id="137"/>
+									</Button>
+									<Button name="РеквизитыСортироватьСписокПоВозрастанию" id="244">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Реквизиты.StandardCommand.SortListAsc</CommandName>
+										<ExtendedTooltip name="РеквизитыСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="245"/>
+									</Button>
+									<Button name="РеквизитыСортироватьСписокПоУбыванию" id="246">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Реквизиты.StandardCommand.SortListDesc</CommandName>
+										<ExtendedTooltip name="РеквизитыСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="247"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="РеквизитыРасширеннаяПодсказка" id="8"/>
+							<SearchStringAddition name="РеквизитыСтрокаПоиска" id="9">
+								<AdditionSource>
+									<Item>Реквизиты</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыСтрокаПоискаКонтекстноеМеню" id="10"/>
+								<ExtendedTooltip name="РеквизитыСтрокаПоискаРасширеннаяПодсказка" id="11"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="РеквизитыСостояниеПросмотра" id="12">
+								<AdditionSource>
+									<Item>Реквизиты</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыСостояниеПросмотраКонтекстноеМеню" id="13"/>
+								<ExtendedTooltip name="РеквизитыСостояниеПросмотраРасширеннаяПодсказка" id="14"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="РеквизитыУправлениеПоиском" id="15">
+								<AdditionSource>
+									<Item>Реквизиты</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыУправлениеПоискомКонтекстноеМеню" id="16"/>
+								<ExtendedTooltip name="РеквизитыУправлениеПоискомРасширеннаяПодсказка" id="17"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="РеквизитыНаименование" id="18">
+									<DataPath>Реквизиты.Наименование</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>15</Width>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="РеквизитыНаименованиеКонтекстноеМеню" id="19"/>
+									<ExtendedTooltip name="РеквизитыНаименованиеРасширеннаяПодсказка" id="20"/>
+								</InputField>
+								<InputField name="РеквизитыТипРеквизита" id="24">
+									<DataPath>Реквизиты.ТипРеквизита</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>15</Width>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="РеквизитыТипРеквизитаКонтекстноеМеню" id="25"/>
+									<ExtendedTooltip name="РеквизитыТипРеквизитаРасширеннаяПодсказка" id="26"/>
+								</InputField>
+								<InputField name="РеквизитыЗначение" id="21">
+									<DataPath>Реквизиты.Значение</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>20</Width>
+									<DropListButton>false</DropListButton>
+									<ChoiceButton>false</ChoiceButton>
+									<OpenButton>true</OpenButton>
+									<QuickChoice>false</QuickChoice>
+									<TextEdit>false</TextEdit>
+									<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+									<ContextMenu name="РеквизитыЗначениеКонтекстноеМеню" id="22"/>
+									<ExtendedTooltip name="РеквизитыЗначениеРасширеннаяПодсказка" id="23"/>
+								</InputField>
+								<InputField name="РеквизитыТекстОшибки" id="119">
+									<DataPath>Реквизиты.ТекстОшибки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="РеквизитыТекстОшибкиКонтекстноеМеню" id="120"/>
+									<ExtendedTooltip name="РеквизитыТекстОшибкиРасширеннаяПодсказка" id="121"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаТовары" id="34">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Табл. часть товары</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница товары</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаТоварыРасширеннаяПодсказка" id="35"/>
+					<ChildItems>
+						<Table name="Товары" id="36">
+							<Representation>List</Representation>
+							<Height>1</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Товары</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ТоварыКонтекстноеМеню" id="37">
+								<Autofill>false</Autofill>
+								<ChildItems>
+									<Button name="ТоварыКонтекстноеМенюНайти" id="146">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Товары.StandardCommand.Find</CommandName>
+										<ExtendedTooltip name="ТоварыКонтекстноеМенюНайтиРасширеннаяПодсказка" id="147"/>
+									</Button>
+									<Button name="ТоварыКонтекстноеМенюОтменитьПоиск" id="148">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Товары.StandardCommand.CancelSearch</CommandName>
+										<ExtendedTooltip name="ТоварыКонтекстноеМенюОтменитьПоискРасширеннаяПодсказка" id="149"/>
+									</Button>
+									<Button name="ТоварыКонтекстноеМенюСортироватьСписокПоВозрастанию" id="226">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Товары.StandardCommand.SortListAsc</CommandName>
+										<ExtendedTooltip name="ТоварыКонтекстноеМенюСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="227"/>
+									</Button>
+									<Button name="ТоварыКонтекстноеМенюСортироватьСписокПоУбыванию" id="224">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Товары.StandardCommand.SortListDesc</CommandName>
+										<ExtendedTooltip name="ТоварыКонтекстноеМенюСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="225"/>
+									</Button>
+								</ChildItems>
+							</ContextMenu>
+							<AutoCommandBar name="ТоварыКоманднаяПанель" id="38">
+								<Autofill>false</Autofill>
+								<ChildItems>
+									<Button name="ТоварыНайти" id="142">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Товары.StandardCommand.Find</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="ТоварыНайтиРасширеннаяПодсказка" id="143"/>
+									</Button>
+									<Button name="ТоварыОтменитьПоиск" id="144">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Товары.StandardCommand.CancelSearch</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="ТоварыОтменитьПоискРасширеннаяПодсказка" id="145"/>
+									</Button>
+									<Button name="ТоварыСортироватьСписокПоВозрастанию" id="220">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Товары.StandardCommand.SortListAsc</CommandName>
+										<ExtendedTooltip name="ТоварыСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="221"/>
+									</Button>
+									<Button name="ТоварыСортироватьСписокПоУбыванию" id="222">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Товары.StandardCommand.SortListDesc</CommandName>
+										<ExtendedTooltip name="ТоварыСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="223"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ТоварыРасширеннаяПодсказка" id="39"/>
+							<SearchStringAddition name="ТоварыСтрокаПоиска" id="40">
+								<AdditionSource>
+									<Item>Товары</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТоварыСтрокаПоискаКонтекстноеМеню" id="41"/>
+								<ExtendedTooltip name="ТоварыСтрокаПоискаРасширеннаяПодсказка" id="42"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ТоварыСостояниеПросмотра" id="43">
+								<AdditionSource>
+									<Item>Товары</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТоварыСостояниеПросмотраКонтекстноеМеню" id="44"/>
+								<ExtendedTooltip name="ТоварыСостояниеПросмотраРасширеннаяПодсказка" id="45"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ТоварыУправлениеПоиском" id="46">
+								<AdditionSource>
+									<Item>Товары</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ТоварыУправлениеПоискомКонтекстноеМеню" id="47"/>
+								<ExtendedTooltip name="ТоварыУправлениеПоискомРасширеннаяПодсказка" id="48"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="ТоварыНомерСтроки" id="58">
+									<DataPath>Товары.НомерСтроки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>3</Width>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ТоварыНомерСтрокиКонтекстноеМеню" id="59"/>
+									<ExtendedTooltip name="ТоварыНомерСтрокиРасширеннаяПодсказка" id="60"/>
+								</InputField>
+								<InputField name="ТоварыНаименование" id="49">
+									<DataPath>Товары.Наименование</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>15</Width>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ТоварыНаименованиеКонтекстноеМеню" id="50"/>
+									<ExtendedTooltip name="ТоварыНаименованиеРасширеннаяПодсказка" id="51"/>
+								</InputField>
+								<InputField name="ТоварыТипРеквизита" id="55">
+									<DataPath>Товары.ТипРеквизита</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>15</Width>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ТоварыТипРеквизитаКонтекстноеМеню" id="56"/>
+									<ExtendedTooltip name="ТоварыТипРеквизитаРасширеннаяПодсказка" id="57"/>
+								</InputField>
+								<InputField name="ТоварыЗначение" id="52">
+									<DataPath>Товары.Значение</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<QuickChoice>false</QuickChoice>
+									<TextEdit>false</TextEdit>
+									<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+									<ContextMenu name="ТоварыЗначениеКонтекстноеМеню" id="53"/>
+									<ExtendedTooltip name="ТоварыЗначениеРасширеннаяПодсказка" id="54"/>
+								</InputField>
+								<InputField name="ТоварыТексОшибки" id="122">
+									<DataPath>Товары.ТекстОшибки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ТоварыТексОшибкиКонтекстноеМеню" id="123"/>
+									<ExtendedTooltip name="ТоварыТексОшибкиРасширеннаяПодсказка" id="124"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаПрочиеТЧ" id="61">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Прочие табл. части</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница прочие ТЧ</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаПрочиеТЧРасширеннаяПодсказка" id="62"/>
+					<ChildItems>
+						<Table name="ПрочиеТЧ" id="63">
+							<Representation>List</Representation>
+							<Height>1</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>ПрочиеТЧ</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПрочиеТЧКонтекстноеМеню" id="64">
+								<Autofill>false</Autofill>
+								<ChildItems>
+									<Button name="ПрочиеТЧКонтекстноеМенюНайти" id="202">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.ПрочиеТЧ.StandardCommand.Find</CommandName>
+										<ExtendedTooltip name="ПрочиеТЧКонтекстноеМенюНайтиРасширеннаяПодсказка" id="203"/>
+									</Button>
+									<Button name="ПрочиеТЧКонтекстноеМенюОтменитьПоиск" id="200">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.ПрочиеТЧ.StandardCommand.CancelSearch</CommandName>
+										<ExtendedTooltip name="ПрочиеТЧКонтекстноеМенюОтменитьПоискРасширеннаяПодсказка" id="201"/>
+									</Button>
+									<Button name="ПрочиеТЧКонтекстноеМенюСортироватьСписокПоВозрастанию" id="206">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.ПрочиеТЧ.StandardCommand.SortListAsc</CommandName>
+										<ExtendedTooltip name="ПрочиеТЧКонтекстноеМенюСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="207"/>
+									</Button>
+									<Button name="ПрочиеТЧКонтекстноеМенюСортироватьСписокПоУбыванию" id="204">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.ПрочиеТЧ.StandardCommand.SortListDesc</CommandName>
+										<ExtendedTooltip name="ПрочиеТЧКонтекстноеМенюСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="205"/>
+									</Button>
+								</ChildItems>
+							</ContextMenu>
+							<AutoCommandBar name="ПрочиеТЧКоманднаяПанель" id="65">
+								<Autofill>false</Autofill>
+								<ChildItems>
+									<Button name="ПрочиеТЧНайти" id="138">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.ПрочиеТЧ.StandardCommand.Find</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="ПрочиеТЧНайтиРасширеннаяПодсказка" id="139"/>
+									</Button>
+									<Button name="ПрочиеТЧОтменитьПоиск" id="140">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.ПрочиеТЧ.StandardCommand.CancelSearch</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="ПрочиеТЧОтменитьПоискРасширеннаяПодсказка" id="141"/>
+									</Button>
+									<Button name="ПрочиеТЧСортироватьСписокПоВозрастанию" id="210">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.ПрочиеТЧ.StandardCommand.SortListAsc</CommandName>
+										<ExtendedTooltip name="ПрочиеТЧСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="211"/>
+									</Button>
+									<Button name="ПрочиеТЧСортироватьСписокПоУбыванию" id="208">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.ПрочиеТЧ.StandardCommand.SortListDesc</CommandName>
+										<ExtendedTooltip name="ПрочиеТЧСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="209"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ПрочиеТЧРасширеннаяПодсказка" id="66"/>
+							<SearchStringAddition name="ПрочиеТЧСтрокаПоиска" id="67">
+								<AdditionSource>
+									<Item>ПрочиеТЧ</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПрочиеТЧСтрокаПоискаКонтекстноеМеню" id="68"/>
+								<ExtendedTooltip name="ПрочиеТЧСтрокаПоискаРасширеннаяПодсказка" id="69"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПрочиеТЧСостояниеПросмотра" id="70">
+								<AdditionSource>
+									<Item>ПрочиеТЧ</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПрочиеТЧСостояниеПросмотраКонтекстноеМеню" id="71"/>
+								<ExtendedTooltip name="ПрочиеТЧСостояниеПросмотраРасширеннаяПодсказка" id="72"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПрочиеТЧУправлениеПоиском" id="73">
+								<AdditionSource>
+									<Item>ПрочиеТЧ</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПрочиеТЧУправлениеПоискомКонтекстноеМеню" id="74"/>
+								<ExtendedTooltip name="ПрочиеТЧУправлениеПоискомРасширеннаяПодсказка" id="75"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="ПрочиеТЧИмяТЧ" id="88">
+									<DataPath>ПрочиеТЧ.ИмяТЧ</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>15</Width>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ПрочиеТЧИмяТЧКонтекстноеМеню" id="89"/>
+									<ExtendedTooltip name="ПрочиеТЧИмяТЧРасширеннаяПодсказка" id="90"/>
+								</InputField>
+								<InputField name="ПрочиеТЧНомерСтроки" id="85">
+									<DataPath>ПрочиеТЧ.НомерСтроки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>5</Width>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ПрочиеТЧНомерСтрокиКонтекстноеМеню" id="86"/>
+									<ExtendedTooltip name="ПрочиеТЧНомерСтрокиРасширеннаяПодсказка" id="87"/>
+								</InputField>
+								<InputField name="ПрочиеТЧНаименование" id="76">
+									<DataPath>ПрочиеТЧ.Наименование</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>15</Width>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ПрочиеТЧНаименованиеКонтекстноеМеню" id="77"/>
+									<ExtendedTooltip name="ПрочиеТЧНаименованиеРасширеннаяПодсказка" id="78"/>
+								</InputField>
+								<InputField name="ПрочиеТЧТипРеквизита" id="82">
+									<DataPath>ПрочиеТЧ.ТипРеквизита</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>15</Width>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ПрочиеТЧТипРеквизитаКонтекстноеМеню" id="83"/>
+									<ExtendedTooltip name="ПрочиеТЧТипРеквизитаРасширеннаяПодсказка" id="84"/>
+								</InputField>
+								<InputField name="ПрочиеТЧЗначение" id="79">
+									<DataPath>ПрочиеТЧ.Значение</DataPath>
+									<HorizontalAlign>Right</HorizontalAlign>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>20</Width>
+									<QuickChoice>false</QuickChoice>
+									<TextEdit>false</TextEdit>
+									<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+									<ContextMenu name="ПрочиеТЧЗначениеКонтекстноеМеню" id="80"/>
+									<ExtendedTooltip name="ПрочиеТЧЗначениеРасширеннаяПодсказка" id="81"/>
+								</InputField>
+								<InputField name="ПрочиеТЧТекстОшибки" id="154">
+									<DataPath>ПрочиеТЧ.ТекстОшибки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ПрочиеТЧТекстОшибкиКонтекстноеМеню" id="155"/>
+									<ExtendedTooltip name="ПрочиеТЧТекстОшибкиРасширеннаяПодсказка" id="156"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаПеременные" id="157">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Переменные</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница переменные</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаПеременныеРасширеннаяПодсказка" id="158"/>
+					<ChildItems>
+						<Table name="Переменные" id="159">
+							<Representation>List</Representation>
+							<Height>1</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Переменные</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПеременныеКонтекстноеМеню" id="160">
+								<Autofill>false</Autofill>
+								<ChildItems>
+									<Button name="ПеременныеКонтекстноеМенюНайти" id="188">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Переменные.StandardCommand.Find</CommandName>
+										<ExtendedTooltip name="ПеременныеКонтекстноеМенюНайтиРасширеннаяПодсказка" id="189"/>
+									</Button>
+									<Button name="ПеременныеКонтекстноеМенюОтменитьПоиск" id="190">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Переменные.StandardCommand.CancelSearch</CommandName>
+										<ExtendedTooltip name="ПеременныеКонтекстноеМенюОтменитьПоискРасширеннаяПодсказка" id="191"/>
+									</Button>
+									<Button name="ПеременныеКонтекстноеМенюСортироватьСписокПоВозрастанию" id="196">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Переменные.StandardCommand.SortListAsc</CommandName>
+										<ExtendedTooltip name="ПеременныеКонтекстноеМенюСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="197"/>
+									</Button>
+									<Button name="ПеременныеКонтекстноеМенюСортироватьСписокПоУбыванию" id="198">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Переменные.StandardCommand.SortListDesc</CommandName>
+										<ExtendedTooltip name="ПеременныеКонтекстноеМенюСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="199"/>
+									</Button>
+								</ChildItems>
+							</ContextMenu>
+							<AutoCommandBar name="ПеременныеКоманднаяПанель" id="161">
+								<Autofill>false</Autofill>
+								<ChildItems>
+									<Button name="ПеременныеНайти" id="184">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Переменные.StandardCommand.Find</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="ПеременныеНайтиРасширеннаяПодсказка" id="185"/>
+									</Button>
+									<Button name="ПеременныеОтменитьПоиск" id="186">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Переменные.StandardCommand.CancelSearch</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="ПеременныеОтменитьПоискРасширеннаяПодсказка" id="187"/>
+									</Button>
+									<Button name="ПеременныеСортироватьСписокПоВозрастанию" id="192">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Переменные.StandardCommand.SortListAsc</CommandName>
+										<ExtendedTooltip name="ПеременныеСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="193"/>
+									</Button>
+									<Button name="ПеременныеСортироватьСписокПоУбыванию" id="194">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Переменные.StandardCommand.SortListDesc</CommandName>
+										<ExtendedTooltip name="ПеременныеСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="195"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ПеременныеРасширеннаяПодсказка" id="162"/>
+							<SearchStringAddition name="ПеременныеСтрокаПоиска" id="163">
+								<AdditionSource>
+									<Item>Переменные</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПеременныеСтрокаПоискаКонтекстноеМеню" id="164"/>
+								<ExtendedTooltip name="ПеременныеСтрокаПоискаРасширеннаяПодсказка" id="165"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПеременныеСостояниеПросмотра" id="166">
+								<AdditionSource>
+									<Item>Переменные</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПеременныеСостояниеПросмотраКонтекстноеМеню" id="167"/>
+								<ExtendedTooltip name="ПеременныеСостояниеПросмотраРасширеннаяПодсказка" id="168"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПеременныеУправлениеПоиском" id="169">
+								<AdditionSource>
+									<Item>Переменные</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПеременныеУправлениеПоискомКонтекстноеМеню" id="170"/>
+								<ExtendedTooltip name="ПеременныеУправлениеПоискомРасширеннаяПодсказка" id="171"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="ПеременныеНаименование" id="172">
+									<DataPath>Переменные.Наименование</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ПеременныеНаименованиеКонтекстноеМеню" id="173"/>
+									<ExtendedTooltip name="ПеременныеНаименованиеРасширеннаяПодсказка" id="174"/>
+								</InputField>
+								<InputField name="ПеременныеТипРеквизита" id="178">
+									<DataPath>Переменные.ТипРеквизита</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ПеременныеТипРеквизитаКонтекстноеМеню" id="179"/>
+									<ExtendedTooltip name="ПеременныеТипРеквизитаРасширеннаяПодсказка" id="180"/>
+								</InputField>
+								<InputField name="ПеременныеЗначение" id="175">
+									<DataPath>Переменные.Значение</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<DropListButton>false</DropListButton>
+									<ChoiceButton>false</ChoiceButton>
+									<OpenButton>true</OpenButton>
+									<QuickChoice>false</QuickChoice>
+									<TextEdit>false</TextEdit>
+									<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+									<ContextMenu name="ПеременныеЗначениеКонтекстноеМеню" id="176"/>
+									<ExtendedTooltip name="ПеременныеЗначениеРасширеннаяПодсказка" id="177"/>
+								</InputField>
+								<InputField name="ПеременныеТекстОшибки" id="181">
+									<DataPath>Переменные.ТекстОшибки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ПеременныеТекстОшибкиКонтекстноеМеню" id="182"/>
+									<ExtendedTooltip name="ПеременныеТекстОшибкиРасширеннаяПодсказка" id="183"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Реквизиты" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Реквизиты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Наименование" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Значение" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значение</v8:content>
+						</v8:item>
+					</Title>
+					<Type/>
+				</Column>
+				<Column name="ТипРеквизита" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип реквизита</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ТекстОшибки" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст ошибки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ОбъектЛогистика" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объект логистика</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="НастройкаКонвертации" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройка конвертации</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.КонтурЛогистика_НастройкиКонвертацииДокументов</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Товары" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Реквизиты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Наименование" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Значение" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значение</v8:content>
+						</v8:item>
+					</Title>
+					<Type/>
+				</Column>
+				<Column name="ТипРеквизита" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип реквизита</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НомерСтроки" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер строки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ТекстОшибки" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст ошибки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ПрочиеТЧ" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Реквизиты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Наименование" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Значение" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значение</v8:content>
+						</v8:item>
+					</Title>
+					<Type/>
+				</Column>
+				<Column name="ТипРеквизита" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип реквизита</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НомерСтроки" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер строки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ИмяТЧ" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя ТЧ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ТекстОшибки" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст ошибки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ОписаниеВыполненияКонвертации" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Описание выполнения конвертации</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Переменные" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Реквизиты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Наименование" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Значение" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значение</v8:content>
+						</v8:item>
+					</Title>
+					<Type/>
+				</Column>
+				<Column name="ТипРеквизита" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип реквизита</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ТекстОшибки" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст ошибки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ОписаниеОшибкиПроведения" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Описание ошибки проведения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Реквизиты</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Реквизиты.ТекстОшибки</dcsset:left>
+						<dcsset:comparisonType>Filled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Товары</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Товары.ТекстОшибки</dcsset:left>
+						<dcsset:comparisonType>Filled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПрочиеТЧ</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ПрочиеТЧ.ТекстОшибки</dcsset:left>
+						<dcsset:comparisonType>Filled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="Сформировать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сформировать</Action>
+		</Command>
+	</Commands>
+</Form>

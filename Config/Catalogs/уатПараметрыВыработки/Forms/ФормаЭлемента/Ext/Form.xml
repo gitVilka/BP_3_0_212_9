@@ -1,0 +1,396 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Шапка" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ШапкаРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<InputField name="Наименование" id="3">
+					<DataPath>Объект.Description</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование параметра выработки</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="5"/>
+					<Events>
+						<Event name="OnChange">НаименованиеПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="Код" id="6">
+					<DataPath>Объект.Code</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код параметра выработки</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ContextMenu name="КодКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="8"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<CheckBoxField name="Временный" id="9">
+			<DataPath>Объект.Временный</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Временной параметр</v8:content>
+				</v8:item>
+			</Title>
+			<TitleLocation>Right</TitleLocation>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<ContextMenu name="ВременныйКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="ВременныйРасширеннаяПодсказка" id="11"/>
+		</CheckBoxField>
+		<UsualGroup name="ГруппаОсновныеНастройки" id="20">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расчет выработки в документах</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки ТС</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ГруппаОсновныеНастройкиРасширеннаяПодсказка" id="21"/>
+			<ChildItems>
+				<CheckBoxField name="ДействуетНаТС" id="22">
+					<DataPath>Объект.ДействуетНаТС</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выработка ТС и оборудования в Путевых листах</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Right</TitleLocation>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="ДействуетНаТСКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ДействуетНаТСРасширеннаяПодсказка" id="24"/>
+					<Events>
+						<Event name="OnChange">ДействуетНаТСПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<CheckBoxField name="ДействуетНаСотрудников" id="30">
+					<DataPath>Объект.ДействуетНаСотрудников</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выработка водителей в Путевых листах</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Right</TitleLocation>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="ДействуетНаСотрудниковКонтекстноеМеню" id="31"/>
+					<ExtendedTooltip name="ДействуетНаСотрудниковРасширеннаяПодсказка" id="32"/>
+					<Events>
+						<Event name="OnChange">ДействуетНаСотрудниковПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<UsualGroup name="ГруппаСпособРасчетаПоНомеруЭтапа" id="50">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Способ расчета по номеру этапа</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа способ расчета по номеру этапа</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<VerticalSpacing>Half</VerticalSpacing>
+					<Behavior>Usual</Behavior>
+					<Representation>WeakSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаСпособРасчетаПоНомеруЭтапаРасширеннаяПодсказка" id="51"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация1" id="52">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:FormTextColor</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Для строк задания с одинаковым номером этапа значение выработки:</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="Декорация1КонтекстноеМеню" id="53"/>
+							<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="54"/>
+						</LabelDecoration>
+						<RadioButtonField name="СпособРасчетаПоНомеруЭтапа" id="47">
+							<DataPath>Объект.СпособРасчетаПоНомеруЭтапа</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Для строк задания с одинаковым номером этапа значение выработки</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>None</TitleLocation>
+							<RadioButtonType>Tumbler</RadioButtonType>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Суммировать</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">0</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Выбирать максимальное</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">1</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="СпособРасчетаПоНомеруЭтапаКонтекстноеМеню" id="48"/>
+							<ExtendedTooltip name="СпособРасчетаПоНомеруЭтапаРасширеннаяПодсказка" id="49"/>
+						</RadioButtonField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаНаценкаПояснение" id="58">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа наценка пояснение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа наценка пояснение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ThroughAlign>Use</ThroughAlign>
+			<ExtendedTooltip name="ГруппаНаценкаПояснениеРасширеннаяПодсказка" id="59"/>
+			<ChildItems>
+				<PictureDecoration name="ДекорацияИнформацияНаценка" id="60">
+					<Width>2</Width>
+					<Height>1</Height>
+					<PictureSize>AutoSize</PictureSize>
+					<Picture>
+						<xr:Ref>CommonPicture.Информация32</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<FileDragMode>AsFile</FileDragMode>
+					<ContextMenu name="ДекорацияИнформацияНаценкаКонтекстноеМеню" id="61"/>
+					<ExtendedTooltip name="ДекорацияИнформацияНаценкаРасширеннаяПодсказка" id="62"/>
+				</PictureDecoration>
+				<LabelDecoration name="ДекорацияНаценкаПояснение" id="63">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:ПоясняющийТекст</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данный параметр выработки автоматически подставляется в строку стоимости услуг документа ТТД при расчете по тарифу "Процентом от суммы"</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияНаценкаПояснениеКонтекстноеМеню" id="64"/>
+					<ExtendedTooltip name="ДекорацияНаценкаПояснениеРасширеннаяПодсказка" id="65"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаОстальныеНастройки" id="33">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительно</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<United>false</United>
+			<ExtendedTooltip name="ГруппаОстальныеНастройкиРасширеннаяПодсказка" id="34"/>
+			<ChildItems>
+				<InputField name="ВесовойКоэффициентЗатрат" id="35">
+					<DataPath>Объект.ВесовойКоэффициентДоходовРасходов</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Весовой коэффициент</v8:content>
+						</v8:item>
+					</Title>
+					<TitleHeight>1</TitleHeight>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ChoiceButton>false</ChoiceButton>
+					<EditFormat>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧДЦ=4</v8:content>
+						</v8:item>
+					</EditFormat>
+					<ContextMenu name="ВесовойКоэффициентЗатратКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ВесовойКоэффициентЗатратРасширеннаяПодсказка" id="37"/>
+				</InputField>
+				<InputField name="НаименованиеДляДокументов" id="38">
+					<DataPath>Объект.НаименованиеДляДокументов</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Название для документов</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ContextMenu name="НаименованиеДляДокументовКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="НаименованиеДляДокументовРасширеннаяПодсказка" id="40"/>
+				</InputField>
+				<InputField name="ЕдиницаИзмерения" id="41">
+					<DataPath>Объект.ЕдиницаИзмерения</DataPath>
+					<ContextMenu name="ЕдиницаИзмеренияКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="ЕдиницаИзмеренияРасширеннаяПодсказка" id="43"/>
+				</InputField>
+				<CheckBoxField name="УвеличитьОбщийПробегНаПробегСпец" id="55">
+					<DataPath>Объект.УвеличитьОбщийПробегНаПробегСпец</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="УвеличитьОбщийПробегНаПробегСпецКонтекстноеМеню" id="56"/>
+					<ExtendedTooltip name="УвеличитьОбщийПробегНаПробегСпецРасширеннаяПодсказка" id="57"/>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаТиповаяПодсистема" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки формирования типовых документов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Типовая подсистема</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<United>false</United>
+			<ExtendedTooltip name="ГруппаТиповаяПодсистемаРасширеннаяПодсказка" id="13"/>
+			<ChildItems>
+				<InputField name="ВидРаботыСотрудника" id="44">
+					<DataPath>Объект.ВидРаботыСотрудника</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Используется для выгрузки выработки сотрудников через универсальный формат</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="ВидРаботыСотрудникаКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ВидРаботыСотрудникаРасширеннаяПодсказка" id="46"/>
+				</InputField>
+				<InputField name="ПараметрВыработкиОС" id="14">
+					<DataPath>Объект.ПараметрВыработкиОС</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Параметр выработки ОС</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ChoiceButton>true</ChoiceButton>
+					<ClearButton>true</ClearButton>
+					<OpenButton>true</OpenButton>
+					<ContextMenu name="ПараметрВыработкиОСКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="ПараметрВыработкиОСРасширеннаяПодсказка" id="16"/>
+				</InputField>
+				<InputField name="Коэффициент" id="17">
+					<DataPath>Объект.Коэффициент</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Коэффициент пересчета</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Коэффициент для пересчета в документах "Выработка ОС"</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ChoiceButton>false</ChoiceButton>
+					<ContextMenu name="КоэффициентКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="КоэффициентРасширеннаяПодсказка" id="19"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.уатПараметрыВыработки</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ДопПараметрыОткрытие" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные параметры, используемые для инициализации подсистемы УАТ при открытии формы в объединенных решениях</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+	</Attributes>
+</Form>

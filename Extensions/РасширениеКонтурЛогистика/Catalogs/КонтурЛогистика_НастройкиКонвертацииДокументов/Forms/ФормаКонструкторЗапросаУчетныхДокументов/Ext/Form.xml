@@ -1,0 +1,1060 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаОбщая" id="53">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа общая</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОбщаяРасширеннаяПодсказка" id="54"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаОбщаяЛево" id="55">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа общая лево</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаОбщаяЛевоРасширеннаяПодсказка" id="56"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаЗапросТаблицыВтДокументы" id="45">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Запрос таблицы втДокументы</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаЗапросТаблицыВтДокументыРасширеннаяПодсказка" id="46"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаЗапросКонструктор" id="62">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа запрос конструктор</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЗапросКонструкторРасширеннаяПодсказка" id="63"/>
+									<ChildItems>
+										<Button name="КонструкторЗапроса" id="64">
+											<Type>UsualButton</Type>
+											<DefaultButton>true</DefaultButton>
+											<CommandName>Form.Command.КонструкторЗапроса</CommandName>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Редактировать</v8:content>
+												</v8:item>
+											</Title>
+											<ButtonImportance>Main</ButtonImportance>
+											<ExtendedTooltip name="КонструкторЗапросаРасширеннаяПодсказка" id="65"/>
+										</Button>
+										<LabelDecoration name="ДекорацияПоясненияРедактированияЗапроса" id="59">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>В конструкторе не будут выведены обязательные условия запроса. Для добавления дополнительного реквизита необходимо назвать его по маске: "Доп" + &lt;порядковый номер доп. реквизита&gt;.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияПоясненияРедактированияЗапросаКонтекстноеМеню" id="60"/>
+											<ExtendedTooltip name="ДекорацияПоясненияРедактированияЗапросаРасширеннаяПодсказка" id="61"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<InputField name="ТекстЗапросаТаблицыВтДокументы" id="50">
+									<DataPath>ТекстЗапросаТаблицыВтДокументы</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Предпросмотр результата</v8:content>
+										</v8:item>
+									</Title>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MultiLine>true</MultiLine>
+									<ContextMenu name="ТекстЗапросаТаблицыВтДокументыКонтекстноеМеню" id="51"/>
+									<ExtendedTooltip name="ТекстЗапросаТаблицыВтДокументыРасширеннаяПодсказка" id="52"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаОбщаяПраво" id="57">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа общая право</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаОбщаяПравоРасширеннаяПодсказка" id="58"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаДополнительныеКолонки" id="66">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дополнительные колонки</v8:content>
+								</v8:item>
+							</Title>
+							<TitleTextColor>style:FormTextColor</TitleTextColor>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаДополнительныеКолонкиРасширеннаяПодсказка" id="67"/>
+							<ChildItems>
+								<LabelDecoration name="ДекорацияГруппыКолонкиСписка" id="90">
+									<TextColor>style:FormTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Колонки списка</v8:content>
+										</v8:item>
+									</Title>
+									<Hyperlink>true</Hyperlink>
+									<ContextMenu name="ДекорацияГруппыКолонкиСпискаКонтекстноеМеню" id="91"/>
+									<ExtendedTooltip name="ДекорацияГруппыКолонкиСпискаРасширеннаяПодсказка" id="92"/>
+									<Events>
+										<Event name="Click">ДекорацияГруппыКолонкиСпискаНажатие</Event>
+									</Events>
+								</LabelDecoration>
+								<Table name="КолонкиСписка" id="158">
+									<Representation>List</Representation>
+									<ReadOnly>true</ReadOnly>
+									<ChangeRowSet>false</ChangeRowSet>
+									<ChangeRowOrder>false</ChangeRowOrder>
+									<HeightInTableRows>3</HeightInTableRows>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>КолонкиСписка</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="КолонкиСпискаКонтекстноеМеню" id="159"/>
+									<AutoCommandBar name="КолонкиСпискаКоманднаяПанель" id="160">
+										<Autofill>false</Autofill>
+									</AutoCommandBar>
+									<ExtendedTooltip name="КолонкиСпискаРасширеннаяПодсказка" id="161"/>
+									<SearchStringAddition name="КолонкиСпискаСтрокаПоиска" id="162">
+										<AdditionSource>
+											<Item>КолонкиСписка</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="КолонкиСпискаСтрокаПоискаКонтекстноеМеню" id="163"/>
+										<ExtendedTooltip name="КолонкиСпискаСтрокаПоискаРасширеннаяПодсказка" id="164"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="КолонкиСпискаСостояниеПросмотра" id="165">
+										<AdditionSource>
+											<Item>КолонкиСписка</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="КолонкиСпискаСостояниеПросмотраКонтекстноеМеню" id="166"/>
+										<ExtendedTooltip name="КолонкиСпискаСостояниеПросмотраРасширеннаяПодсказка" id="167"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="КолонкиСпискаУправлениеПоиском" id="168">
+										<AdditionSource>
+											<Item>КолонкиСписка</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="КолонкиСпискаУправлениеПоискомКонтекстноеМеню" id="169"/>
+										<ExtendedTooltip name="КолонкиСпискаУправлениеПоискомРасширеннаяПодсказка" id="170"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<InputField name="КолонкиСпискаЗаголовок" id="171">
+											<DataPath>КолонкиСписка.Заголовок</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="КолонкиСпискаЗаголовокКонтекстноеМеню" id="172"/>
+											<ExtendedTooltip name="КолонкиСпискаЗаголовокРасширеннаяПодсказка" id="173"/>
+										</InputField>
+										<InputField name="КолонкиСпискаПутьКДанным" id="174">
+											<DataPath>КолонкиСписка.ПутьКДанным</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="КолонкиСпискаПутьКДаннымКонтекстноеМеню" id="175"/>
+											<ExtendedTooltip name="КолонкиСпискаПутьКДаннымРасширеннаяПодсказка" id="176"/>
+										</InputField>
+										<CheckBoxField name="КолонкиСпискаЭтоДополнительная" id="177">
+											<DataPath>КолонкиСписка.ЭтоДополнительная</DataPath>
+											<UserVisible>
+												<xr:Common>false</xr:Common>
+											</UserVisible>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="КолонкиСпискаЭтоДополнительнаяКонтекстноеМеню" id="178"/>
+											<ExtendedTooltip name="КолонкиСпискаЭтоДополнительнаяРасширеннаяПодсказка" id="179"/>
+										</CheckBoxField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаУсловияЗапроса" id="1">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Условия запроса</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаУсловияЗапросаРасширеннаяПодсказка" id="2"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаУсловияЗапросаОбязательные" id="3">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаУсловияЗапросаОбязательныеРасширеннаяПодсказка" id="4"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияГруппыУсловияЗапросаОбязательные" id="23">
+											<TextColor>style:FormTextColor</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Условия запроса - обязательные</v8:content>
+												</v8:item>
+											</Title>
+											<Hyperlink>true</Hyperlink>
+											<ContextMenu name="ДекорацияГруппыУсловияЗапросаОбязательныеКонтекстноеМеню" id="24"/>
+											<ExtendedTooltip name="ДекорацияГруппыУсловияЗапросаОбязательныеРасширеннаяПодсказка" id="25"/>
+											<Events>
+												<Event name="Click">ДекорацияГруппыУсловияЗапросаОбязательныеНажатие</Event>
+											</Events>
+										</LabelDecoration>
+										<Table name="УсловияЗапросаОбязательные" id="7">
+											<Representation>List</Representation>
+											<ReadOnly>true</ReadOnly>
+											<ChangeRowSet>false</ChangeRowSet>
+											<ChangeRowOrder>false</ChangeRowOrder>
+											<HeightInTableRows>3</HeightInTableRows>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<Header>false</Header>
+											<HorizontalLinesBWA>false</HorizontalLinesBWA>
+											<VerticalLinesBWA>false</VerticalLinesBWA>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<DataPath>УсловияЗапросаОбязательные</DataPath>
+											<RowPictureDataPath>УсловияЗапросаОбязательные.Picture</RowPictureDataPath>
+											<ContextMenu name="УсловияЗапросаОбязательныеКонтекстноеМеню" id="8"/>
+											<AutoCommandBar name="УсловияЗапросаОбязательныеКоманднаяПанель" id="9">
+												<Autofill>false</Autofill>
+											</AutoCommandBar>
+											<ExtendedTooltip name="УсловияЗапросаОбязательныеРасширеннаяПодсказка" id="10"/>
+											<SearchStringAddition name="УсловияЗапросаОбязательныеСтрокаПоиска" id="11">
+												<AdditionSource>
+													<Item>УсловияЗапросаОбязательные</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="УсловияЗапросаОбязательныеСтрокаПоискаКонтекстноеМеню" id="12"/>
+												<ExtendedTooltip name="УсловияЗапросаОбязательныеСтрокаПоискаРасширеннаяПодсказка" id="13"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="УсловияЗапросаОбязательныеСостояниеПросмотра" id="14">
+												<AdditionSource>
+													<Item>УсловияЗапросаОбязательные</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="УсловияЗапросаОбязательныеСостояниеПросмотраКонтекстноеМеню" id="15"/>
+												<ExtendedTooltip name="УсловияЗапросаОбязательныеСостояниеПросмотраРасширеннаяПодсказка" id="16"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="УсловияЗапросаОбязательныеУправлениеПоиском" id="17">
+												<AdditionSource>
+													<Item>УсловияЗапросаОбязательные</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="УсловияЗапросаОбязательныеУправлениеПоискомКонтекстноеМеню" id="18"/>
+												<ExtendedTooltip name="УсловияЗапросаОбязательныеУправлениеПоискомРасширеннаяПодсказка" id="19"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<InputField name="УсловияЗапросаОбязательныеЗначение" id="20">
+													<DataPath>УсловияЗапросаОбязательные.Value</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<MaxHeight>7</MaxHeight>
+													<ContextMenu name="УсловияЗапросаОбязательныеЗначениеКонтекстноеМеню" id="21"/>
+													<ExtendedTooltip name="УсловияЗапросаОбязательныеЗначениеРасширеннаяПодсказка" id="22"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаУсловияЗапросаДополнительные" id="5">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дополнительные</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаУсловияЗапросаДополнительныеРасширеннаяПодсказка" id="6"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияГруппаУсловияЗапросаДополнительные" id="42">
+											<TextColor>style:FormTextColor</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Условия запроса - дополнительные</v8:content>
+												</v8:item>
+											</Title>
+											<Hyperlink>true</Hyperlink>
+											<ContextMenu name="ДекорацияГруппаУсловияЗапросаДополнительныеКонтекстноеМеню" id="43"/>
+											<ExtendedTooltip name="ДекорацияГруппаУсловияЗапросаДополнительныеРасширеннаяПодсказка" id="44"/>
+											<Events>
+												<Event name="Click">ДекорацияГруппаУсловияЗапросаДополнительныеНажатие</Event>
+											</Events>
+										</LabelDecoration>
+										<Table name="ДополнительныеУсловия" id="127">
+											<Representation>List</Representation>
+											<ReadOnly>true</ReadOnly>
+											<ChangeRowSet>false</ChangeRowSet>
+											<ChangeRowOrder>false</ChangeRowOrder>
+											<HeightInTableRows>3</HeightInTableRows>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>ДополнительныеУсловия</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ДополнительныеУсловияКонтекстноеМеню" id="128"/>
+											<AutoCommandBar name="ДополнительныеУсловияКоманднаяПанель" id="129">
+												<Autofill>false</Autofill>
+											</AutoCommandBar>
+											<ExtendedTooltip name="ДополнительныеУсловияРасширеннаяПодсказка" id="130"/>
+											<SearchStringAddition name="ДополнительныеУсловияСтрокаПоиска" id="131">
+												<AdditionSource>
+													<Item>ДополнительныеУсловия</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДополнительныеУсловияСтрокаПоискаКонтекстноеМеню" id="132"/>
+												<ExtendedTooltip name="ДополнительныеУсловияСтрокаПоискаРасширеннаяПодсказка" id="133"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ДополнительныеУсловияСостояниеПросмотра" id="134">
+												<AdditionSource>
+													<Item>ДополнительныеУсловия</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДополнительныеУсловияСостояниеПросмотраКонтекстноеМеню" id="135"/>
+												<ExtendedTooltip name="ДополнительныеУсловияСостояниеПросмотраРасширеннаяПодсказка" id="136"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ДополнительныеУсловияУправлениеПоиском" id="137">
+												<AdditionSource>
+													<Item>ДополнительныеУсловия</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ДополнительныеУсловияУправлениеПоискомКонтекстноеМеню" id="138"/>
+												<ExtendedTooltip name="ДополнительныеУсловияУправлениеПоискомРасширеннаяПодсказка" id="139"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<InputField name="ДополнительныеУсловияТекстУсловия" id="140">
+													<DataPath>ДополнительныеУсловия.ТекстУсловия</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДополнительныеУсловияТекстУсловияКонтекстноеМеню" id="141"/>
+													<ExtendedTooltip name="ДополнительныеУсловияТекстУсловияРасширеннаяПодсказка" id="142"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаДополнительныеПараметры" id="93">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа дополнительные параметры</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаДополнительныеПараметрыРасширеннаяПодсказка" id="94"/>
+							<ChildItems>
+								<LabelDecoration name="ДекорацияГруппыДополнительныеПараметры" id="117">
+									<TextColor>style:FormTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дополнительные параметры</v8:content>
+										</v8:item>
+									</Title>
+									<Hyperlink>true</Hyperlink>
+									<ContextMenu name="ДекорацияГруппыДополнительныеПараметрыКонтекстноеМеню" id="118"/>
+									<ExtendedTooltip name="ДекорацияГруппыДополнительныеПараметрыРасширеннаяПодсказка" id="119"/>
+									<Events>
+										<Event name="Click">ДекорацияГруппыДополнительныеПараметрыНажатие</Event>
+									</Events>
+								</LabelDecoration>
+								<Table name="ДополнительныеПараметры" id="95">
+									<Representation>List</Representation>
+									<HeightInTableRows>3</HeightInTableRows>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>ДополнительныеПараметры</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ДополнительныеПараметрыКонтекстноеМеню" id="96"/>
+									<AutoCommandBar name="ДополнительныеПараметрыКоманднаяПанель" id="97"/>
+									<ExtendedTooltip name="ДополнительныеПараметрыРасширеннаяПодсказка" id="98"/>
+									<SearchStringAddition name="ДополнительныеПараметрыСтрокаПоиска" id="99">
+										<AdditionSource>
+											<Item>ДополнительныеПараметры</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ДополнительныеПараметрыСтрокаПоискаКонтекстноеМеню" id="100"/>
+										<ExtendedTooltip name="ДополнительныеПараметрыСтрокаПоискаРасширеннаяПодсказка" id="101"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ДополнительныеПараметрыСостояниеПросмотра" id="102">
+										<AdditionSource>
+											<Item>ДополнительныеПараметры</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ДополнительныеПараметрыСостояниеПросмотраКонтекстноеМеню" id="103"/>
+										<ExtendedTooltip name="ДополнительныеПараметрыСостояниеПросмотраРасширеннаяПодсказка" id="104"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ДополнительныеПараметрыУправлениеПоиском" id="105">
+										<AdditionSource>
+											<Item>ДополнительныеПараметры</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ДополнительныеПараметрыУправлениеПоискомКонтекстноеМеню" id="106"/>
+										<ExtendedTooltip name="ДополнительныеПараметрыУправлениеПоискомРасширеннаяПодсказка" id="107"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnChange">ДополнительныеПараметрыПриИзменении</Event>
+									</Events>
+									<ChildItems>
+										<InputField name="ДополнительныеПараметрыИмя" id="108">
+											<DataPath>ДополнительныеПараметры.Имя</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ДополнительныеПараметрыИмяКонтекстноеМеню" id="109"/>
+											<ExtendedTooltip name="ДополнительныеПараметрыИмяРасширеннаяПодсказка" id="110"/>
+										</InputField>
+										<InputField name="ДополнительныеПараметрыЗначение" id="111">
+											<DataPath>ДополнительныеПараметры.Значение</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ДополнительныеПараметрыЗначениеКонтекстноеМеню" id="112"/>
+											<ExtendedTooltip name="ДополнительныеПараметрыЗначениеРасширеннаяПодсказка" id="113"/>
+										</InputField>
+										<InputField name="ДополнительныеПараметрыВычисление" id="114">
+											<DataPath>ДополнительныеПараметры.Вычисление</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ChoiceButton>true</ChoiceButton>
+											<ContextMenu name="ДополнительныеПараметрыВычислениеКонтекстноеМеню" id="115"/>
+											<ExtendedTooltip name="ДополнительныеПараметрыВычислениеРасширеннаяПодсказка" id="116"/>
+											<Events>
+												<Event name="StartChoice">ДополнительныеПараметрыВычислениеНачалоВыбора</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ДополнительныеИсточники" id="143">
+							<DataPath>ДополнительныеИсточники</DataPath>
+							<UserVisible>
+								<xr:Common>false</xr:Common>
+							</UserVisible>
+							<ReadOnly>true</ReadOnly>
+							<MultiLine>true</MultiLine>
+							<ContextMenu name="ДополнительныеИсточникиКонтекстноеМеню" id="144"/>
+							<ExtendedTooltip name="ДополнительныеИсточникиРасширеннаяПодсказка" id="145"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<CommandBar name="ГруппаКоманднаяПанель" id="146">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа командная панель</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ГруппаКоманднаяПанельРасширеннаяПодсказка" id="147"/>
+			<ChildItems>
+				<Button name="СохранитьИзмененияИЗакрыть" id="148">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.СохранитьИзмененияИЗакрыть</CommandName>
+					<ExtendedTooltip name="СохранитьИзмененияИЗакрытьРасширеннаяПодсказка" id="149"/>
+				</Button>
+				<Button name="СохранитьИзменения" id="150">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.СохранитьИзменения</CommandName>
+					<ExtendedTooltip name="СохранитьИзмененияРасширеннаяПодсказка" id="151"/>
+				</Button>
+				<Button name="ЗакрытьБезИзменений" id="152">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.ЗакрытьБезИзменений</CommandName>
+					<ExtendedTooltip name="ЗакрытьБезИзмененийРасширеннаяПодсказка" id="153"/>
+				</Button>
+				<Button name="ИзменитьФорму" id="154">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+					<ExtendedTooltip name="ИзменитьФормуРасширеннаяПодсказка" id="155"/>
+				</Button>
+				<Button name="Справка" id="156">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Help</CommandName>
+					<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="157"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="НастройкиКонвертацииДокументов" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки конвертации документов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.КонтурЛогистика_НастройкиКонвертацииДокументов</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="УсловияЗапросаОбязательные" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Условия запроса обязательные</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription"/>
+		</Attribute>
+		<Attribute name="ТекстЗапросаТаблицыВтДокументы" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текст запроса таблицы вт документы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДополнительныеПараметры" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные параметры</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Columns>
+				<Column name="Имя" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Значение" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Фиксированное значение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_КлассификаторУпаковок</v8:Type>
+						<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Сотрудники</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ОрганизацииДиадок</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ТипыПрокси</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ЕдиницыИзмеренияГСМ</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Настройки</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ТипыЛогистическихДокументов</v8:Type>
+						<v8:Type>cfg:CatalogRef.уатПунктыНазначения</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ГорючеСмазочныеМатериалы</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Лицензии</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ТипыТранспортныхСредств</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ФункцииЗаказаЗаявки</v8:Type>
+						<v8:Type>cfg:CatalogRef.Пользователи</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_МастерДанныеСотрудников</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_СпособыПередачиМЧД</v8:Type>
+						<v8:Type>xs:boolean</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ВидыТранспорта</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ТранспортныеСредства</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ВидыПутейСообщений</v8:Type>
+						<v8:Type>cfg:CatalogRef.УпаковкиНоменклатуры</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ТипИсполненияЭкспСвоихОбязательст</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СтраныМира</v8:Type>
+						<v8:Type>cfg:CatalogRef.Валюты</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ТипСтоимостиГруза</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ВариантыПроверкиПолномочийМЧД</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ВидыВладенияТранспортнымСредством</v8:Type>
+						<v8:Type>cfg:CatalogRef.Склады</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_МетодыОпределенияМассы</v8:Type>
+						<v8:Type>cfg:CatalogRef.уатТС</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ТипыПМ</v8:Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_РежимыАвторизации</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Договоры</v8:Type>
+						<v8:Type>cfg:CatalogRef.Контрагенты</v8:Type>
+						<v8:Type>cfg:CatalogRef.Сотрудники</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_СпособыСопоставленияТоваровТитул3</v8:Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ВидыЛицензий</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_СценарииПодписанияТитулов</v8:Type>
+						<v8:Type>cfg:CatalogRef.ЕдиницыИзмерения</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ОбщиеСпособыПодтвержденияПолномочий</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ВариантыВалидации</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ПунктыМаршрута</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СостоянияДвиженияДокументооборота</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ТипыПоказанийТоплива</v8:Type>
+						<v8:Type>cfg:CatalogRef.ДополнительныеОтчетыИОбработки</v8:Type>
+						<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+						<v8:Type>cfg:CatalogRef.ДоговорыКонтрагентов</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ПодразделенияДиадок</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ВидыПеревозки</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_НаименованиеГИСа</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ТипыСопроводительныхДокументов</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_СценарииРедактированияШаблона</v8:Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_ВидыКоммерческихПеревозок</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>5</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+						<v8:StringQualifiers>
+							<v8:Length>255</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Вычисление" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вычислить выражение на языке 1С</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ДополнительныеУсловия" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные условия</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ТекстУсловия" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст условия</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ЭталонныйТекстЗапроса" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Эталонный текст запроса</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДополнительныеИсточники" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные источники</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КолонкиСписка" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Колонки списка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Заголовок" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заголовок</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПутьКДанным" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Путь к данным</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЭтоДополнительная" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Это дополнительная</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Тип" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ЭтоПервыйТитул" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Это первый титул</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="КолонкиСпискаБазовогоЗапроса" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Колонки списка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Заголовок" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заголовок</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПутьКДанным" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Путь к данным</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЭтоДополнительная" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Это дополнительная</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ЭталонныйПолныйТекстЗапроса" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Эталонный полный текст запроса</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СпецСценарий" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Спец сценарий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.КонтурЛогистика_СпецСценарииЗадач</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДополнительныеПараметрыВычисление</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДополнительныеПараметры.Значение</dcsset:left>
+						<dcsset:comparisonType>Filled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C0C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>&lt;недоступно&gt;</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДополнительныеПараметрыЗначение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДополнительныеПараметры.Вычисление</dcsset:left>
+						<dcsset:comparisonType>Filled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C0C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>&lt;недоступно&gt;</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="КонструкторЗапроса" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Конструктор</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Конструктор запроса</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КонструкторЗапроса</Action>
+		</Command>
+		<Command name="СохранитьИзмененияИЗакрыть" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить и закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить изменения и закрыть</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СохранитьИзмененияИЗакрыть</Action>
+		</Command>
+		<Command name="ЗакрытьБезИзменений" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрыть без изменений</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗакрытьБезИзменений</Action>
+		</Command>
+		<Command name="СохранитьИзменения" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить изменения</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SaveFile</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СохранитьИзменения</Action>
+			<Representation>Picture</Representation>
+		</Command>
+	</Commands>
+</Form>

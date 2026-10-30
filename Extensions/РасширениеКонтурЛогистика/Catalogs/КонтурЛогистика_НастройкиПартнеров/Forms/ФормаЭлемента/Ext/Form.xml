@@ -1,0 +1,175 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<LabelField name="Кастомная" id="41">
+			<DataPath>Объект.Кастомная</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<TitleLocation>None</TitleLocation>
+			<HorizontalAlign>Right</HorizontalAlign>
+			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+			<Width>20</Width>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Format>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>БЛ=Типовая; БИ='Добавлена вручную'</v8:content>
+				</v8:item>
+			</Format>
+			<ContextMenu name="КастомнаяКонтекстноеМеню" id="42"/>
+			<ExtendedTooltip name="КастомнаяРасширеннаяПодсказка" id="43"/>
+		</LabelField>
+		<InputField name="ИмяПредопределенногоДляРасширения" id="13">
+			<DataPath>Объект.ИмяПредопределенногоДляРасширения</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ContextMenu name="ИмяПредопределенногоДляРасширенияКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ИмяПредопределенногоДляРасширенияРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="ТипЗначения" id="7">
+			<DataPath>Объект.ТипЗначения</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<DropListButton>false</DropListButton>
+			<ChoiceButton>true</ChoiceButton>
+			<ContextMenu name="ТипЗначенияКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ТипЗначенияРасширеннаяПодсказка" id="9"/>
+			<Events>
+				<Event name="StartChoice">ТипЗначенияНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="Значение" id="16">
+			<DataPath>Объект.Значение</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Значение по умолч.</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Для отдельных партнеров могут быть установлены другие умолчания</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ContextMenu name="ЗначениеКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ЗначениеРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="Описание" id="10">
+			<DataPath>Объект.Описание</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>3</Height>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="ОписаниеКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ОписаниеРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<Table name="ПрименимостьКПартнерам" id="19">
+			<Representation>List</Representation>
+			<Visible>false</Visible>
+			<TitleLocation>Top</TitleLocation>
+			<ReadOnly>true</ReadOnly>
+			<Height>3</Height>
+			<AutoMaxHeight>false</AutoMaxHeight>
+			<HeightInTableRows>3</HeightInTableRows>
+			<AutoMaxRowsCount>false</AutoMaxRowsCount>
+			<RowSelectionMode>Cell</RowSelectionMode>
+			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.ПрименимостьКПартнерам</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>(задел на будущее) Применимость настройки к партнерам</v8:content>
+				</v8:item>
+			</Title>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ПрименимостьКПартнерамКонтекстноеМеню" id="20"/>
+			<AutoCommandBar name="ПрименимостьКПартнерамКоманднаяПанель" id="21">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ПрименимостьКПартнерамРасширеннаяПодсказка" id="22"/>
+			<SearchStringAddition name="ПрименимостьКПартнерамСтрокаПоиска" id="23">
+				<AdditionSource>
+					<Item>ПрименимостьКПартнерам</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПрименимостьКПартнерамСтрокаПоискаКонтекстноеМеню" id="24"/>
+				<ExtendedTooltip name="ПрименимостьКПартнерамСтрокаПоискаРасширеннаяПодсказка" id="25"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ПрименимостьКПартнерамСостояниеПросмотра" id="26">
+				<AdditionSource>
+					<Item>ПрименимостьКПартнерам</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПрименимостьКПартнерамСостояниеПросмотраКонтекстноеМеню" id="27"/>
+				<ExtendedTooltip name="ПрименимостьКПартнерамСостояниеПросмотраРасширеннаяПодсказка" id="28"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ПрименимостьКПартнерамУправлениеПоиском" id="29">
+				<AdditionSource>
+					<Item>ПрименимостьКПартнерам</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ПрименимостьКПартнерамУправлениеПоискомКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="ПрименимостьКПартнерамУправлениеПоискомРасширеннаяПодсказка" id="31"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ПрименимостьКПартнерамНомерСтроки" id="32">
+					<DataPath>Объект.ПрименимостьКПартнерам.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ПрименимостьКПартнерамНомерСтрокиКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ПрименимостьКПартнерамНомерСтрокиРасширеннаяПодсказка" id="34"/>
+				</LabelField>
+				<InputField name="ПрименимостьКПартнерамКодПартнераКонтур" id="35">
+					<DataPath>Объект.ПрименимостьКПартнерам.КодПартнераКонтур</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код партнера</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ПрименимостьКПартнерамКодПартнераКонтурКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ПрименимостьКПартнерамКодПартнераКонтурРасширеннаяПодсказка" id="37"/>
+				</InputField>
+				<InputField name="ПрименимостьКПартнерамЗначениеПоУмолчанию" id="38">
+					<DataPath>Объект.ПрименимостьКПартнерам.ЗначениеПоУмолчанию</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ПрименимостьКПартнерамЗначениеПоУмолчаниюКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ПрименимостьКПартнерамЗначениеПоУмолчаниюРасширеннаяПодсказка" id="40"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КонтурЛогистика_НастройкиПартнеров</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

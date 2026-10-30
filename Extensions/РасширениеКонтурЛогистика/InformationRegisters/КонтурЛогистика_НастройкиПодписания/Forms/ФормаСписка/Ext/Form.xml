@@ -1,0 +1,671 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаСоздать" id="84">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.StandardCommand.Create</CommandName>
+				<Picture>
+					<xr:Ref>CommonPicture.КонтурЛогистика_Добавить</xr:Ref>
+					<xr:LoadTransparent>false</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ФормаСоздатьРасширеннаяПодсказка" id="85"/>
+			</Button>
+			<Button name="ФормаСкопировать" id="86">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Copy</CommandName>
+				<Picture>
+					<xr:Ref>CommonPicture.КонтурЛогистика_Скопировать</xr:Ref>
+					<xr:LoadTransparent>false</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ФормаСкопироватьРасширеннаяПодсказка" id="87"/>
+			</Button>
+			<SearchStringAddition name="СтрокаПоискаСписок" id="88">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Строка поиска список</v8:content>
+					</v8:item>
+				</Title>
+				<ContextMenu name="СтрокаПоискаСписокКонтекстноеМеню" id="89"/>
+				<ExtendedTooltip name="СтрокаПоискаСписокРасширеннаяПодсказка" id="90"/>
+			</SearchStringAddition>
+			<SearchControlAddition name="УправлениеПоискомСписок" id="91">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Управление поиском список</v8:content>
+					</v8:item>
+				</Title>
+				<ContextMenu name="УправлениеПоискомСписокКонтекстноеМеню" id="92"/>
+				<ExtendedTooltip name="УправлениеПоискомСписокРасширеннаяПодсказка" id="93"/>
+			</SearchControlAddition>
+			<ButtonGroup name="КонтурЛогистикаПодключаемыйГруппаПомощь" id="110">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Контур логистика подключаемый группа помощь</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Контур логистика подключаемый группа помощь</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="КонтурЛогистикаПодключаемыйГруппаПомощьРасширеннаяПодсказка" id="111"/>
+			</ButtonGroup>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="OnClose">ПриЗакрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="СертификатОтбор" id="81">
+			<DataPath>СертификатОтбор</DataPath>
+			<Visible>false</Visible>
+			<ReadOnly>true</ReadOnly>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сертификат</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="СертификатОтборКонтекстноеМеню" id="82"/>
+			<ExtendedTooltip name="СертификатОтборРасширеннаяПодсказка" id="83"/>
+		</InputField>
+		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа пользовательских настроек</v8:content>
+				</v8:item>
+			</Title>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="2"/>
+		</UsualGroup>
+		<Table name="Список" id="3">
+			<Representation>List</Representation>
+			<TitleLocation>Auto</TitleLocation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<RowSelectionMode>Cell</RowSelectionMode>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<DataPath>Список</DataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
+			<AllowGettingCurrentRowURL>false</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="8"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="10">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="11"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="12"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="13">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="14"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="15"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeAddRow">СписокПередНачаломДобавления</Event>
+				<Event name="OnChange">СписокПриИзменении</Event>
+			</Events>
+			<ChildItems>
+				<ColumnGroup name="ГруппаОрганизация" id="120">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа организация</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа организация</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>InCell</Group>
+					<ExtendedTooltip name="ГруппаОрганизацияРасширеннаяПодсказка" id="121"/>
+					<ChildItems>
+						<PictureField name="СертификатНаСервере" id="64">
+							<DataPath>Список.СертификатНаСервере</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Серверный или клиентский сертификат</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Width>1</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ValuesPicture>
+								<xr:Ref>CommonPicture.КонтурЛогистика_КлиентСерверКоллекцияНовая</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</ValuesPicture>
+							<ContextMenu name="СертификатНаСервереКонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="СертификатНаСервереРасширеннаяПодсказка" id="66"/>
+						</PictureField>
+						<LabelField name="ОрганизацияДиадок" id="19">
+							<DataPath>Список.ОрганизацияДиадок</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>      Организация</v8:content>
+								</v8:item>
+							</Title>
+							<Width>20</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ОрганизацияДиадокКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="ОрганизацияДиадокРасширеннаяПодсказка" id="21"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="Пользователь1С" id="22">
+					<DataPath>Список.Пользователь1С</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Пользователь 1С</v8:content>
+						</v8:item>
+					</Title>
+					<Width>23</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="Пользователь1СКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="Пользователь1СРасширеннаяПодсказка" id="24"/>
+				</LabelField>
+				<LabelField name="Должность" id="40">
+					<DataPath>Список.Должность</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Должность</v8:content>
+						</v8:item>
+					</Title>
+					<Width>10</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<HorizontalStretch>false</HorizontalStretch>
+					<ContextMenu name="ДолжностьКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="ДолжностьРасширеннаяПодсказка" id="42"/>
+				</LabelField>
+				<ColumnGroup name="ГруппаСпособПодтверждения" id="118">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Способ подтверждения полномочий</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа способ подтверждения</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Width>15</Width>
+					<Group>Horizontal</Group>
+					<ShowInHeader>true</ShowInHeader>
+					<ExtendedTooltip name="ГруппаСпособПодтвержденияРасширеннаяПодсказка" id="119"/>
+					<ChildItems>
+						<LabelField name="ОбщийСпособПодтвержденияПолномочий" id="112">
+							<DataPath>Список.ОбщийСпособПодтвержденияПолномочий</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Основной способ</v8:content>
+								</v8:item>
+							</Title>
+							<Width>16</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="ОбщийСпособПодтвержденияПолномочийКонтекстноеМеню" id="113"/>
+							<ExtendedTooltip name="ОбщийСпособПодтвержденияПолномочийРасширеннаяПодсказка" id="114"/>
+						</LabelField>
+						<LabelField name="ИсключениеДляОтдельныхДокументов" id="115">
+							<DataPath>Список.ИсключениеДляОтдельныхДокументов</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дополнительно</v8:content>
+								</v8:item>
+							</Title>
+							<Width>8</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="ИсключениеДляОтдельныхДокументовКонтекстноеМеню" id="116"/>
+							<ExtendedTooltip name="ИсключениеДляОтдельныхДокументовРасширеннаяПодсказка" id="117"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="Сертификат" id="78">
+					<DataPath>Список.Сертификат</DataPath>
+					<Width>27</Width>
+					<ContextMenu name="СертификатКонтекстноеМеню" id="79"/>
+					<ExtendedTooltip name="СертификатРасширеннаяПодсказка" id="80"/>
+				</LabelField>
+				<LabelField name="Период" id="16">
+					<DataPath>Список.Период</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Действует с</v8:content>
+						</v8:item>
+					</Title>
+					<Width>11</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<HorizontalStretch>false</HorizontalStretch>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ='dd.MM.yyyy HH:mm'</v8:content>
+						</v8:item>
+					</Format>
+					<ContextMenu name="ПериодКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="18"/>
+				</LabelField>
+				<LabelField name="ДопПараметр" id="75">
+					<DataPath>Список.ДопПараметр</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Параметр подписания</v8:content>
+						</v8:item>
+					</Title>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ДопПараметрКонтекстноеМеню" id="76"/>
+					<ExtendedTooltip name="ДопПараметрРасширеннаяПодсказка" id="77"/>
+				</LabelField>
+				<LabelField name="Представление" id="28">
+					<DataPath>~Список.Представление</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Использовать сертификат</v8:content>
+						</v8:item>
+					</Title>
+					<Width>25</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ПредставлениеКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ПредставлениеРасширеннаяПодсказка" id="30"/>
+				</LabelField>
+				<LabelField name="СтатусПодписанта" id="49">
+					<DataPath>~Список.СтатусПодписанта</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="СтатусПодписантаКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="СтатусПодписантаРасширеннаяПодсказка" id="51"/>
+				</LabelField>
+				<LabelField name="СпосПодтПолном" id="72">
+					<DataPath>~Список.СпосПодтПолном</DataPath>
+					<Visible>false</Visible>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Способ подтв. полномочий</v8:content>
+						</v8:item>
+					</Title>
+					<Width>10</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="СпосПодтПолномКонтекстноеМеню" id="73"/>
+					<ExtendedTooltip name="СпосПодтПолномРасширеннаяПодсказка" id="74"/>
+				</LabelField>
+				<LabelField name="ОтпечатокСертификата" id="25">
+					<DataPath>~Список.ОтпечатокСертификата</DataPath>
+					<Width>20</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ОтпечатокСертификатаКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="ОтпечатокСертификатаРасширеннаяПодсказка" id="27"/>
+				</LabelField>
+				<LabelField name="МЧД" id="46">
+					<DataPath>Список.МЧД</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="МЧДКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="МЧДРасширеннаяПодсказка" id="48"/>
+				</LabelField>
+				<LabelField name="ИдСистХран" id="43">
+					<DataPath>~Список.ИдСистХран</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Идент. свед. МЧД</v8:content>
+						</v8:item>
+					</Title>
+					<Width>15</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ИдСистХранКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="ИдСистХранРасширеннаяПодсказка" id="45"/>
+				</LabelField>
+				<LabelField name="ДатаВыдачи" id="52">
+					<DataPath>~Список.ДатаВыдачи</DataPath>
+					<ContextMenu name="ДатаВыдачиКонтекстноеМеню" id="53"/>
+					<ExtendedTooltip name="ДатаВыдачиРасширеннаяПодсказка" id="54"/>
+				</LabelField>
+				<LabelField name="СрокДействия" id="55">
+					<DataPath>~Список.СрокДействия</DataPath>
+					<ContextMenu name="СрокДействияКонтекстноеМеню" id="56"/>
+					<ExtendedTooltip name="СрокДействияРасширеннаяПодсказка" id="57"/>
+				</LabelField>
+				<LabelField name="Организация" id="58">
+					<DataPath>~Список.Организация</DataPath>
+					<Width>20</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="59"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="60"/>
+				</LabelField>
+				<LabelField name="Издатель" id="61">
+					<DataPath>~Список.Издатель</DataPath>
+					<Width>20</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ИздательКонтекстноеМеню" id="62"/>
+					<ExtendedTooltip name="ИздательРасширеннаяПодсказка" id="63"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+		<UsualGroup name="ГруппаЛегенда" id="67">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа легенда</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа легенда</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаЛегендаРасширеннаяПодсказка" id="68"/>
+			<ChildItems>
+				<PictureDecoration name="ЛегеднаМестоположениеСертификата" id="69">
+					<Width>4</Width>
+					<Height>1</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сертификат на Сервере / Клиенте</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content> - сертификат на Сервере / Клиенте</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+					<Picture>
+						<xr:Ref>CommonPicture.КонтурЛогистика_КлиентСерверКоллекцияНовая</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ЛегеднаМестоположениеСертификатаКонтекстноеМеню" id="70"/>
+					<ExtendedTooltip name="ЛегеднаМестоположениеСертификатаРасширеннаяПодсказка" id="71"/>
+				</PictureDecoration>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.Период КАК Период,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.ОрганизацияДиадок КАК ОрганизацияДиадок,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.Пользователь1С КАК Пользователь1С,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.СертификатНаСервере КАК СертификатНаСервере,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.ДопПараметр КАК ДопПараметр,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьОтпечатокСертификата КАК УдалитьОтпечатокСертификата,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьПредставление КАК УдалитьПредставление,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.Фамилия КАК Фамилия,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.Имя КАК Имя,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.Отчество КАК Отчество,
+	ВЫБОР
+		КОГДА РегистрСведенийКонтурЛогистика_НастройкиПодписания.Сертификат.Должность &lt;&gt; ""
+			ТОГДА РегистрСведенийКонтурЛогистика_НастройкиПодписания.Сертификат.Должность
+		ИНАЧЕ РегистрСведенийКонтурЛогистика_НастройкиПодписания.Должность
+	КОНЕЦ КАК Должность,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьДатаВыдачи КАК УдалитьДатаВыдачи,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьСрокДействия КАК УдалитьСрокДействия,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьМЧД КАК УдалитьМЧД,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьХранилище КАК УдалитьХранилище,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьИдСистХран КАК УдалитьИдСистХран,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьОрганизация КАК УдалитьОрганизация,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьИздатель КАК УдалитьИздатель,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьДатаВыпускаМЧД КАК УдалитьДатаВыпускаМЧД,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.СвДоверБум_ДатаДовер КАК СвДоверБум_ДатаДовер,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.СвДоверБум_ВнНомДовер КАК СвДоверБум_ВнНомДовер,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьИНН КАК УдалитьИНН,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьОГРНИП КАК УдалитьОГРНИП,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьТипМодуляКриптографии КАК УдалитьТипМодуляКриптографии,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьИмяМодуляКриптографии КАК УдалитьИмяМодуляКриптографии,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.УдалитьВводитьПарольВПрограммеЭлектроннойПодписи КАК УдалитьВводитьПарольВПрограммеЭлектроннойПодписи,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.Сертификат КАК Сертификат,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.МЧД КАК МЧД,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.СтатусПроверки КАК СтатусПроверки,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.ПЗК КАК ПЗК,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.ДатаПроверки КАК ДатаПроверки,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.ТекстСтатусаПроверки КАК ТекстСтатусаПроверки,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.ОшибкиПроверки КАК ОшибкиПроверки,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.taskIdRegisterPOA КАК taskIdRegisterPOA,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.ОбщийСпособПодтвержденияПолномочий КАК ОбщийСпособПодтвержденияПолномочий,
+	РегистрСведенийКонтурЛогистика_НастройкиПодписания.ИсключениеДляОтдельныхДокументов КАК ИсключениеДляОтдельныхДокументов
+ИЗ
+	РегистрСведений.КонтурЛогистика_НастройкиПодписания КАК РегистрСведенийКонтурЛогистика_НастройкиПодписания</QueryText>
+				<MainTable>InformationRegister.КонтурЛогистика_НастройкиПодписания</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="СертификатОтбор" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сертификат отбор</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.КонтурЛогистика_СертификатыЭлектроннойПодписи</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОрганизацияДиадок</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.ОрганизацияДиадок</dcsset:left>
+						<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#808080</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>&lt;все организации&gt;</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Пользователь1С</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.Пользователь1С</dcsset:left>
+						<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#808080</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Все пользователи</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ИсключениеДляОтдельныхДокументов</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.ИсключениеДляОтдельныхДокументов</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>—</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ИсключениеДляОтдельныхДокументов</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.ИсключениеДляОтдельныхДокументов</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Внутр. док.</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбщийСпособПодтвержденияПолномочий</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.ОбщийСпособПодтвержденияПолномочий</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.КонтурЛогистика_ОбщиеСпособыПодтвержденияПолномочий.МЧД</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>МЧД</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+</Form>

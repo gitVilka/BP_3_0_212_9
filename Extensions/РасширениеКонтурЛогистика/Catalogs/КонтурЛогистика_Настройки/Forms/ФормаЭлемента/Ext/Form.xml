@@ -1,0 +1,427 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="OnClose">ПриЗакрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="ИмяПредопределенныхДанных" id="7">
+			<DataPath>Объект.ИмяПредопределенногоДляРасширения</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идентификатор</v8:content>
+				</v8:item>
+			</Title>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ContextMenu name="ИмяПредопределенныхДанныхКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ИмяПредопределенныхДанныхРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<LabelField name="Родитель" id="4">
+			<DataPath>Объект.Parent</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа настроек</v8:content>
+				</v8:item>
+			</Title>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ContextMenu name="РодительКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="6"/>
+		</LabelField>
+		<InputField name="ТипЗначения" id="13">
+			<DataPath>Объект.ТипЗначения</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<DropListButton>false</DropListButton>
+			<ChoiceButton>true</ChoiceButton>
+			<ContextMenu name="ТипЗначенияКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ТипЗначенияРасширеннаяПодсказка" id="15"/>
+			<Events>
+				<Event name="OnChange">ТипЗначенияПриИзменении</Event>
+				<Event name="StartChoice">ТипЗначенияНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="Наименование" id="1">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<TextEdit>false</TextEdit>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<UsualGroup name="ГруппаТумблер" id="25">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа тумблер</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа тумблер</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаТумблерРасширеннаяПодсказка" id="26"/>
+			<ChildItems>
+				<LabelDecoration name="ЗначениеБулевоЗаголовок" id="36">
+					<Width>10</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MaxWidth>10</MaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Положение</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ЗначениеБулевоЗаголовокКонтекстноеМеню" id="37"/>
+					<ExtendedTooltip name="ЗначениеБулевоЗаголовокРасширеннаяПодсказка" id="38"/>
+				</LabelDecoration>
+				<PictureDecoration name="Вкл" id="27">
+					<Height>1</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вкл</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<Picture>
+						<xr:Ref>CommonPicture.КонтурЛогистика_Вкл</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ВклКонтекстноеМеню" id="28"/>
+					<ExtendedTooltip name="ВклРасширеннаяПодсказка" id="29"/>
+					<Events>
+						<Event name="Click">ВклНажатие</Event>
+					</Events>
+				</PictureDecoration>
+				<PictureDecoration name="Выкл" id="30">
+					<Height>1</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выкл</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<Picture>
+						<xr:Ref>CommonPicture.КонтурЛогистика_Выкл</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ВыклКонтекстноеМеню" id="31"/>
+					<ExtendedTooltip name="ВыклРасширеннаяПодсказка" id="32"/>
+					<Events>
+						<Event name="Click">ВыклНажатие</Event>
+					</Events>
+				</PictureDecoration>
+				<LabelDecoration name="Состояние" id="33">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>включено</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СостояниеКонтекстноеМеню" id="34"/>
+					<ExtendedTooltip name="СостояниеРасширеннаяПодсказка" id="35"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаЗначение" id="79">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа значение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа значение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаЗначениеРасширеннаяПодсказка" id="80"/>
+			<ChildItems>
+				<InputField name="Значение" id="19">
+					<DataPath>Объект.Значение</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<DropListButton>false</DropListButton>
+					<ChoiceButton>true</ChoiceButton>
+					<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+					<QuickChoice>false</QuickChoice>
+					<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+					<ContextMenu name="ЗначениеКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ЗначениеРасширеннаяПодсказка" id="21"/>
+					<Events>
+						<Event name="OnChange">ЗначениеПриИзменении</Event>
+						<Event name="StartChoice">ЗначениеНачалоВыбора</Event>
+						<Event name="StartListChoice">ЗначениеНачалоВыбораИзСписка</Event>
+					</Events>
+				</InputField>
+				<UsualGroup name="ГруппаПроверкаТелеграм" id="81">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа проверка телеграм</v8:content>
+						</v8:item>
+					</Title>
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаПроверкаТелеграмРасширеннаяПодсказка" id="82"/>
+					<ChildItems>
+						<PictureDecoration name="ДекорацияИдетПроверкаТелеграм" id="83">
+							<Width>2</Width>
+							<Height>1</Height>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Декорация идет проверка телеграм</v8:content>
+								</v8:item>
+							</Title>
+							<Picture>
+								<xr:Ref>CommonPicture.КонтурЛогистика_Лоадер16</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</Picture>
+							<ContextMenu name="ДекорацияИдетПроверкаТелеграмКонтекстноеМеню" id="84"/>
+							<ExtendedTooltip name="ДекорацияИдетПроверкаТелеграмРасширеннаяПодсказка" id="85"/>
+						</PictureDecoration>
+						<PictureDecoration name="ДекорацияРезультатУспехТелеграм" id="86">
+							<Width>2</Width>
+							<Height>1</Height>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Декорация результат успех телеграм</v8:content>
+								</v8:item>
+							</Title>
+							<Picture>
+								<xr:Ref>CommonPicture.КонтурЛогистика_Галочка</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</Picture>
+							<ContextMenu name="ДекорацияРезультатУспехТелеграмКонтекстноеМеню" id="87"/>
+							<ExtendedTooltip name="ДекорацияРезультатУспехТелеграмРасширеннаяПодсказка" id="88"/>
+						</PictureDecoration>
+						<LabelDecoration name="ДекорацияПодключитьТелеграм" id="89">
+							<Width>8</Width>
+							<Height>1</Height>
+							<TextColor>style:FormTextColor</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>подключить</v8:content>
+								</v8:item>
+							</Title>
+							<Hyperlink>true</Hyperlink>
+							<ContextMenu name="ДекорацияПодключитьТелеграмКонтекстноеМеню" id="90"/>
+							<ExtendedTooltip name="ДекорацияПодключитьТелеграмРасширеннаяПодсказка" id="91"/>
+							<Events>
+								<Event name="Click">ДекорацияПодключитьТелеграмНажатие</Event>
+							</Events>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Описание" id="16">
+			<DataPath>Объект.Описание</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>3</Height>
+			<AutoMaxHeight>false</AutoMaxHeight>
+			<MultiLine>true</MultiLine>
+			<TextEdit>false</TextEdit>
+			<HeightControlVariant>UseHeightInFormRows</HeightControlVariant>
+			<ContextMenu name="ОписаниеКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ОписаниеРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<UsualGroup name="ГруппаСписокНастройки" id="58">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Связанные объекты</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа список настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаСписокНастройкиРасширеннаяПодсказка" id="59"/>
+			<ChildItems>
+				<Table name="СписокЗначений" id="60">
+					<RowSelectionMode>Cell</RowSelectionMode>
+					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>Объект.СписокЗначений</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="СписокЗначенийКонтекстноеМеню" id="61"/>
+					<AutoCommandBar name="СписокЗначенийКоманднаяПанель" id="62"/>
+					<ExtendedTooltip name="СписокЗначенийРасширеннаяПодсказка" id="63"/>
+					<SearchStringAddition name="СписокЗначенийСтрокаПоиска" id="64">
+						<AdditionSource>
+							<Item>СписокЗначений</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокЗначенийСтрокаПоискаКонтекстноеМеню" id="65"/>
+						<ExtendedTooltip name="СписокЗначенийСтрокаПоискаРасширеннаяПодсказка" id="66"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="СписокЗначенийСостояниеПросмотра" id="67">
+						<AdditionSource>
+							<Item>СписокЗначений</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<HorizontalLocation>Left</HorizontalLocation>
+						<ContextMenu name="СписокЗначенийСостояниеПросмотраКонтекстноеМеню" id="68"/>
+						<ExtendedTooltip name="СписокЗначенийСостояниеПросмотраРасширеннаяПодсказка" id="69"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="СписокЗначенийУправлениеПоиском" id="70">
+						<AdditionSource>
+							<Item>СписокЗначений</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокЗначенийУправлениеПоискомКонтекстноеМеню" id="71"/>
+						<ExtendedTooltip name="СписокЗначенийУправлениеПоискомРасширеннаяПодсказка" id="72"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<LabelField name="СписокЗначенийНомерСтроки" id="73">
+							<DataPath>Объект.СписокЗначений.LineNumber</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="СписокЗначенийНомерСтрокиКонтекстноеМеню" id="74"/>
+							<ExtendedTooltip name="СписокЗначенийНомерСтрокиРасширеннаяПодсказка" id="75"/>
+						</LabelField>
+						<InputField name="СписокЗначенийЗначение" id="76">
+							<DataPath>Объект.СписокЗначений.Значение</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="СписокЗначенийЗначениеКонтекстноеМеню" id="77"/>
+							<ExtendedTooltip name="СписокЗначенийЗначениеРасширеннаяПодсказка" id="78"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КонтурЛогистика_Настройки</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ЗначениеБулево" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Значение булево</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СтруктураПредопределенных" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Структура предопределенных</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="ЭтоНастройкаАвтоконвертации" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Это настройка автоконвертации</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЭтоПользовательскаяНастройка" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Это пользовательская настройка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекПользовательПродвинутый" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тек пользователь продвинутый</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИдетПроверкаТелефонаВТелеграм" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идет проверка телефона в телеграм</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьОтправкуВТелеграм" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать отправку в телеграм</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТелефонЗарегестрированВТелеграм" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Телефон зарегестрирован в телеграм</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+</Form>

@@ -1,0 +1,729 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаШапка" id="111">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="112"/>
+			<ChildItems>
+				<InputField name="Наименование" id="4">
+					<DataPath>Объект.Description</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<InputField name="Родитель" id="131">
+					<DataPath>Объект.Parent</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа (папка)</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="РодительКонтекстноеМеню" id="132"/>
+					<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="133"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаИнформацияПолныеПрава" id="123">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа информация полные права</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<VerticalAlign>Center</VerticalAlign>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаИнформацияПолныеПраваРасширеннаяПодсказка" id="124"/>
+			<ChildItems>
+				<PictureDecoration name="ДекорацияИнтервалыПодсказка" id="125">
+					<Width>2</Width>
+					<Height>1</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Декорация интервалы подсказка</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>CommonPicture.КонтурЛогистика_Информация</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ДекорацияИнтервалыПодсказкаКонтекстноеМеню" id="126"/>
+					<ExtendedTooltip name="ДекорацияИнтервалыПодсказкаРасширеннаяПодсказка" id="127"/>
+				</PictureDecoration>
+				<LabelDecoration name="ДекорацияПолныеПрава" id="120">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Пользователи этой группы имеют полный доступ. Другие группы доступа игнорируются.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияПолныеПраваКонтекстноеМеню" id="121"/>
+					<ExtendedTooltip name="ДекорацияПолныеПраваРасширеннаяПодсказка" id="122"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="Страницы" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="8"/>
+			<ChildItems>
+				<Page name="ГруппаПользователи" id="90">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Участники группы</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаПользователиРасширеннаяПодсказка" id="91"/>
+					<ChildItems>
+						<CheckBoxField name="ВсеПользователи" id="117">
+							<DataPath>Объект.ВсеПользователи</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<ContextMenu name="ВсеПользователиКонтекстноеМеню" id="118"/>
+							<ExtendedTooltip name="ВсеПользователиРасширеннаяПодсказка" id="119"/>
+							<Events>
+								<Event name="OnChange">ВсеПользователиПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<Table name="Пользователи" id="92">
+							<Representation>List</Representation>
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.Пользователи</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПользователиКонтекстноеМеню" id="93"/>
+							<AutoCommandBar name="ПользователиКоманднаяПанель" id="94"/>
+							<ExtendedTooltip name="ПользователиРасширеннаяПодсказка" id="95"/>
+							<SearchStringAddition name="ПользователиСтрокаПоиска" id="96">
+								<AdditionSource>
+									<Item>Пользователи</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПользователиСтрокаПоискаКонтекстноеМеню" id="97"/>
+								<ExtendedTooltip name="ПользователиСтрокаПоискаРасширеннаяПодсказка" id="98"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПользователиСостояниеПросмотра" id="99">
+								<AdditionSource>
+									<Item>Пользователи</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПользователиСостояниеПросмотраКонтекстноеМеню" id="100"/>
+								<ExtendedTooltip name="ПользователиСостояниеПросмотраРасширеннаяПодсказка" id="101"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПользователиУправлениеПоиском" id="102">
+								<AdditionSource>
+									<Item>Пользователи</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПользователиУправлениеПоискомКонтекстноеМеню" id="103"/>
+								<ExtendedTooltip name="ПользователиУправлениеПоискомРасширеннаяПодсказка" id="104"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ПользователиНомерСтроки" id="105">
+									<DataPath>Объект.Пользователи.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="ПользователиНомерСтрокиКонтекстноеМеню" id="106"/>
+									<ExtendedTooltip name="ПользователиНомерСтрокиРасширеннаяПодсказка" id="107"/>
+								</LabelField>
+								<InputField name="ПользователиПользователь1С" id="108">
+									<DataPath>Объект.Пользователи.Пользователь1С</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="ПользователиПользователь1СКонтекстноеМеню" id="109"/>
+									<ExtendedTooltip name="ПользователиПользователь1СРасширеннаяПодсказка" id="110"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаДоступы" id="113">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ограничения доступа</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаДоступыРасширеннаяПодсказка" id="114"/>
+					<ChildItems>
+						<Pages name="СтраницыДоступа" id="115">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Страницы доступа</v8:content>
+								</v8:item>
+							</Title>
+							<PagesRepresentation>TabsOnTop</PagesRepresentation>
+							<ExtendedTooltip name="СтраницыДоступаРасширеннаяПодсказка" id="116"/>
+							<ChildItems>
+								<Page name="ГруппаДоступКСправочникам" id="36">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Справочники</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="ГруппаДоступКСправочникамРасширеннаяПодсказка" id="37"/>
+									<ChildItems>
+										<RadioButtonField name="ФильтрПомеченных" id="128">
+											<DataPath>ФильтрПомеченных</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<RadioButtonType>Tumbler</RadioButtonType>
+											<ChoiceList>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Только выбранные</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:string">ТолькоВыбранные</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Все</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:string">Все</Value>
+													</xr:Value>
+												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="ФильтрПомеченныхКонтекстноеМеню" id="129"/>
+											<ExtendedTooltip name="ФильтрПомеченныхРасширеннаяПодсказка" id="130"/>
+											<Events>
+												<Event name="OnChange">ФильтрПомеченныхПриИзменении</Event>
+											</Events>
+										</RadioButtonField>
+										<Table name="ДоступКСправочникам" id="38">
+											<Representation>List</Representation>
+											<ChangeRowSet>false</ChangeRowSet>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>Объект.ДоступКСправочникам</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ДоступКСправочникамКонтекстноеМеню" id="39"/>
+											<AutoCommandBar name="ДоступКСправочникамКоманднаяПанель" id="40"/>
+											<ExtendedTooltip name="ДоступКСправочникамРасширеннаяПодсказка" id="41"/>
+											<SearchStringAddition name="ДоступКСправочникамСтрокаПоиска" id="42">
+												<AdditionSource>
+													<Item>ДоступКСправочникам</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступКСправочникамСтрокаПоискаКонтекстноеМеню" id="43"/>
+												<ExtendedTooltip name="ДоступКСправочникамСтрокаПоискаРасширеннаяПодсказка" id="44"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ДоступКСправочникамСостояниеПросмотра" id="45">
+												<AdditionSource>
+													<Item>ДоступКСправочникам</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступКСправочникамСостояниеПросмотраКонтекстноеМеню" id="46"/>
+												<ExtendedTooltip name="ДоступКСправочникамСостояниеПросмотраРасширеннаяПодсказка" id="47"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ДоступКСправочникамУправлениеПоиском" id="48">
+												<AdditionSource>
+													<Item>ДоступКСправочникам</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступКСправочникамУправлениеПоискомКонтекстноеМеню" id="49"/>
+												<ExtendedTooltip name="ДоступКСправочникамУправлениеПоискомРасширеннаяПодсказка" id="50"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<LabelField name="ДоступКСправочникамНомерСтроки" id="51">
+													<DataPath>Объект.ДоступКСправочникам.LineNumber</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКСправочникамНомерСтрокиКонтекстноеМеню" id="52"/>
+													<ExtendedTooltip name="ДоступКСправочникамНомерСтрокиРасширеннаяПодсказка" id="53"/>
+												</LabelField>
+												<InputField name="ДоступКСправочникамИмяСправочника" id="54">
+													<DataPath>Объект.ДоступКСправочникам.ИмяСправочника</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКСправочникамИмяСправочникаКонтекстноеМеню" id="55"/>
+													<ExtendedTooltip name="ДоступКСправочникамИмяСправочникаРасширеннаяПодсказка" id="56"/>
+												</InputField>
+												<CheckBoxField name="ДоступКСправочникамТолькоПросмотр" id="57">
+													<DataPath>Объект.ДоступКСправочникам.ТолькоПросмотр</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКСправочникамТолькоПросмотрКонтекстноеМеню" id="58"/>
+													<ExtendedTooltip name="ДоступКСправочникамТолькоПросмотрРасширеннаяПодсказка" id="59"/>
+													<Events>
+														<Event name="OnChange">ДоступКСправочникамТолькоПросмотрПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<CheckBoxField name="ДоступКСправочникамСозданиеРедактирование" id="60">
+													<DataPath>Объект.ДоступКСправочникам.СозданиеРедактирование</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКСправочникамСозданиеРедактированиеКонтекстноеМеню" id="61"/>
+													<ExtendedTooltip name="ДоступКСправочникамСозданиеРедактированиеРасширеннаяПодсказка" id="62"/>
+													<Events>
+														<Event name="OnChange">ДоступКСправочникамСозданиеРедактированиеПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</Page>
+								<Page name="ГруппаДоступКТитулам" id="63">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Титулы</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="ГруппаДоступКТитуламРасширеннаяПодсказка" id="64"/>
+									<ChildItems>
+										<RadioButtonField name="ФильтрПомеченных1" id="134">
+											<DataPath>ФильтрПомеченных</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<RadioButtonType>Tumbler</RadioButtonType>
+											<ChoiceList>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Только выбранные</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:string">ТолькоВыбранные</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Все</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:string">Все</Value>
+													</xr:Value>
+												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="ФильтрПомеченных1КонтекстноеМеню" id="135"/>
+											<ExtendedTooltip name="ФильтрПомеченных1РасширеннаяПодсказка" id="136"/>
+											<Events>
+												<Event name="OnChange">ФильтрПомеченныхПриИзменении</Event>
+											</Events>
+										</RadioButtonField>
+										<Table name="ДоступКТитулам" id="65">
+											<Representation>List</Representation>
+											<ChangeRowSet>false</ChangeRowSet>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>Объект.ДоступКТитулам</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ДоступКТитуламКонтекстноеМеню" id="66"/>
+											<AutoCommandBar name="ДоступКТитуламКоманднаяПанель" id="67"/>
+											<ExtendedTooltip name="ДоступКТитуламРасширеннаяПодсказка" id="68"/>
+											<SearchStringAddition name="ДоступКТитуламСтрокаПоиска" id="69">
+												<AdditionSource>
+													<Item>ДоступКТитулам</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступКТитуламСтрокаПоискаКонтекстноеМеню" id="70"/>
+												<ExtendedTooltip name="ДоступКТитуламСтрокаПоискаРасширеннаяПодсказка" id="71"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ДоступКТитуламСостояниеПросмотра" id="72">
+												<AdditionSource>
+													<Item>ДоступКТитулам</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступКТитуламСостояниеПросмотраКонтекстноеМеню" id="73"/>
+												<ExtendedTooltip name="ДоступКТитуламСостояниеПросмотраРасширеннаяПодсказка" id="74"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ДоступКТитуламУправлениеПоиском" id="75">
+												<AdditionSource>
+													<Item>ДоступКТитулам</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступКТитуламУправлениеПоискомКонтекстноеМеню" id="76"/>
+												<ExtendedTooltip name="ДоступКТитуламУправлениеПоискомРасширеннаяПодсказка" id="77"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<LabelField name="ДоступКТитуламНомерСтроки" id="78">
+													<DataPath>Объект.ДоступКТитулам.LineNumber</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКТитуламНомерСтрокиКонтекстноеМеню" id="79"/>
+													<ExtendedTooltip name="ДоступКТитуламНомерСтрокиРасширеннаяПодсказка" id="80"/>
+												</LabelField>
+												<InputField name="ДоступКТитуламТипЛогистика" id="81">
+													<DataPath>Объект.ДоступКТитулам.ТипЛогистика</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКТитуламТипЛогистикаКонтекстноеМеню" id="82"/>
+													<ExtendedTooltip name="ДоступКТитуламТипЛогистикаРасширеннаяПодсказка" id="83"/>
+												</InputField>
+												<CheckBoxField name="ДоступКТитуламТолькоПросмотр" id="84">
+													<DataPath>Объект.ДоступКТитулам.ТолькоПросмотр</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКТитуламТолькоПросмотрКонтекстноеМеню" id="85"/>
+													<ExtendedTooltip name="ДоступКТитуламТолькоПросмотрРасширеннаяПодсказка" id="86"/>
+													<Events>
+														<Event name="OnChange">ДоступКТитуламТолькоПросмотрПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<CheckBoxField name="ДоступКТитуламСозданиеРедактирование" id="87">
+													<DataPath>Объект.ДоступКТитулам.СозданиеРедактирование</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКТитуламСозданиеРедактированиеКонтекстноеМеню" id="88"/>
+													<ExtendedTooltip name="ДоступКТитуламСозданиеРедактированиеРасширеннаяПодсказка" id="89"/>
+													<Events>
+														<Event name="OnChange">ДоступКТитуламСозданиеРедактированиеПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</Page>
+								<Page name="ГруппаДоступКМеханизмам" id="9">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Механизмы</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="ГруппаДоступКМеханизмамРасширеннаяПодсказка" id="10"/>
+									<ChildItems>
+										<RadioButtonField name="ФильтрПомеченных2" id="137">
+											<DataPath>ФильтрПомеченных</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<RadioButtonType>Tumbler</RadioButtonType>
+											<ChoiceList>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Только выбранные</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:string">ТолькоВыбранные</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Все</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:string">Все</Value>
+													</xr:Value>
+												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="ФильтрПомеченных2КонтекстноеМеню" id="138"/>
+											<ExtendedTooltip name="ФильтрПомеченных2РасширеннаяПодсказка" id="139"/>
+											<Events>
+												<Event name="OnChange">ФильтрПомеченныхПриИзменении</Event>
+											</Events>
+										</RadioButtonField>
+										<Table name="ДоступКМеханизмам" id="11">
+											<Representation>List</Representation>
+											<ChangeRowSet>false</ChangeRowSet>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>Объект.ДоступКМеханизмам</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ДоступКМеханизмамКонтекстноеМеню" id="12"/>
+											<AutoCommandBar name="ДоступКМеханизмамКоманднаяПанель" id="13"/>
+											<ExtendedTooltip name="ДоступКМеханизмамРасширеннаяПодсказка" id="14"/>
+											<SearchStringAddition name="ДоступКМеханизмамСтрокаПоиска" id="15">
+												<AdditionSource>
+													<Item>ДоступКМеханизмам</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступКМеханизмамСтрокаПоискаКонтекстноеМеню" id="16"/>
+												<ExtendedTooltip name="ДоступКМеханизмамСтрокаПоискаРасширеннаяПодсказка" id="17"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ДоступКМеханизмамСостояниеПросмотра" id="18">
+												<AdditionSource>
+													<Item>ДоступКМеханизмам</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступКМеханизмамСостояниеПросмотраКонтекстноеМеню" id="19"/>
+												<ExtendedTooltip name="ДоступКМеханизмамСостояниеПросмотраРасширеннаяПодсказка" id="20"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ДоступКМеханизмамУправлениеПоиском" id="21">
+												<AdditionSource>
+													<Item>ДоступКМеханизмам</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступКМеханизмамУправлениеПоискомКонтекстноеМеню" id="22"/>
+												<ExtendedTooltip name="ДоступКМеханизмамУправлениеПоискомРасширеннаяПодсказка" id="23"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<LabelField name="ДоступКМеханизмамНомерСтроки" id="24">
+													<DataPath>Объект.ДоступКМеханизмам.LineNumber</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКМеханизмамНомерСтрокиКонтекстноеМеню" id="25"/>
+													<ExtendedTooltip name="ДоступКМеханизмамНомерСтрокиРасширеннаяПодсказка" id="26"/>
+												</LabelField>
+												<InputField name="ДоступКМеханизмамВидМеханизма" id="27">
+													<DataPath>Объект.ДоступКМеханизмам.ВидМеханизма</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКМеханизмамВидМеханизмаКонтекстноеМеню" id="28"/>
+													<ExtendedTooltip name="ДоступКМеханизмамВидМеханизмаРасширеннаяПодсказка" id="29"/>
+												</InputField>
+												<CheckBoxField name="ДоступКМеханизмамТолькоПросмотр" id="30">
+													<DataPath>Объект.ДоступКМеханизмам.ТолькоПросмотр</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКМеханизмамТолькоПросмотрКонтекстноеМеню" id="31"/>
+													<ExtendedTooltip name="ДоступКМеханизмамТолькоПросмотрРасширеннаяПодсказка" id="32"/>
+													<Events>
+														<Event name="OnChange">ДоступКМеханизмамТолькоПросмотрПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<CheckBoxField name="ДоступКМеханизмамСозданиеРедактирование" id="33">
+													<DataPath>Объект.ДоступКМеханизмам.СозданиеРедактирование</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступКМеханизмамСозданиеРедактированиеКонтекстноеМеню" id="34"/>
+													<ExtendedTooltip name="ДоступКМеханизмамСозданиеРедактированиеРасширеннаяПодсказка" id="35"/>
+													<Events>
+														<Event name="OnChange">ДоступКМеханизмамСозданиеРедактированиеПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</Page>
+								<Page name="ГруппаДоступКОрганизациям" id="140">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Организации</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="ГруппаДоступКОрганизациямРасширеннаяПодсказка" id="141"/>
+									<ChildItems>
+										<CheckBoxField name="ДоступныВсеОрганизации" id="161">
+											<DataPath>Объект.ВсеОрганизации</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Все разрешены</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<ContextMenu name="ДоступныВсеОрганизацииКонтекстноеМеню" id="162"/>
+											<ExtendedTooltip name="ДоступныВсеОрганизацииРасширеннаяПодсказка" id="163"/>
+											<Events>
+												<Event name="OnChange">ДоступныВсеОрганизацииПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+										<Table name="ДоступныеОрганизации" id="142">
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>Объект.ДоступныеОрганизации</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ДоступныеОрганизацииКонтекстноеМеню" id="143"/>
+											<AutoCommandBar name="ДоступныеОрганизацииКоманднаяПанель" id="144"/>
+											<ExtendedTooltip name="ДоступныеОрганизацииРасширеннаяПодсказка" id="145"/>
+											<SearchStringAddition name="ДоступныеОрганизацииСтрокаПоиска" id="146">
+												<AdditionSource>
+													<Item>ДоступныеОрганизации</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступныеОрганизацииСтрокаПоискаКонтекстноеМеню" id="147"/>
+												<ExtendedTooltip name="ДоступныеОрганизацииСтрокаПоискаРасширеннаяПодсказка" id="148"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ДоступныеОрганизацииСостояниеПросмотра" id="149">
+												<AdditionSource>
+													<Item>ДоступныеОрганизации</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступныеОрганизацииСостояниеПросмотраКонтекстноеМеню" id="150"/>
+												<ExtendedTooltip name="ДоступныеОрганизацииСостояниеПросмотраРасширеннаяПодсказка" id="151"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ДоступныеОрганизацииУправлениеПоиском" id="152">
+												<AdditionSource>
+													<Item>ДоступныеОрганизации</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ДоступныеОрганизацииУправлениеПоискомКонтекстноеМеню" id="153"/>
+												<ExtendedTooltip name="ДоступныеОрганизацииУправлениеПоискомРасширеннаяПодсказка" id="154"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="OnChange">ДоступныеОрганизацииПриИзменении</Event>
+											</Events>
+											<ChildItems>
+												<LabelField name="ДоступныеОрганизацииНомерСтроки" id="155">
+													<DataPath>Объект.ДоступныеОрганизации.LineNumber</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступныеОрганизацииНомерСтрокиКонтекстноеМеню" id="156"/>
+													<ExtendedTooltip name="ДоступныеОрганизацииНомерСтрокиРасширеннаяПодсказка" id="157"/>
+												</LabelField>
+												<InputField name="ДоступныеОрганизацииОрганизация" id="158">
+													<DataPath>Объект.ДоступныеОрганизации.Организация</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДоступныеОрганизацииОрганизацияКонтекстноеМеню" id="159"/>
+													<ExtendedTooltip name="ДоступныеОрганизацииОрганизацияРасширеннаяПодсказка" id="160"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</Page>
+							</ChildItems>
+						</Pages>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КонтурЛогистика_ГруппыДоступа</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<Columns>
+				<AdditionalColumns table="Объект.ДоступКТитулам">
+					<Column name="ТолькоВыбранные" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Только выбранные</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+				<AdditionalColumns table="Объект.ДоступКСправочникам">
+					<Column name="ТолькоВыбранные" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Только выбранные</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+				<AdditionalColumns table="Объект.ДоступКМеханизмам">
+					<Column name="ТолькоВыбранные" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Только выбранные</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="ФильтрПомеченных" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фильтр помеченных</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+</Form>

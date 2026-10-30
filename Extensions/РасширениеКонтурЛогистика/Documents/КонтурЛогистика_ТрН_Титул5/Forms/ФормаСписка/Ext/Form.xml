@@ -1,0 +1,356 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<CommandSet>
+		<ExcludedCommand>Copy</ExcludedCommand>
+		<ExcludedCommand>Create</ExcludedCommand>
+	</CommandSet>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ЗаполнитьДокументУчетнойСистемыПоТитулу" id="87">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ЗаполнитьДокументУчетнойСистемыПоТитулу</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ЗаполнитьДокументУчетнойСистемыПоТитулуРасширеннаяПодсказка" id="88"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_СохранитьФайлыОбмена" id="89">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_СохранитьФайлыОбмена</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_СохранитьФайлыОбменаРасширеннаяПодсказка" id="90"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа пользовательских настроек</v8:content>
+				</v8:item>
+			</Title>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="2"/>
+		</UsualGroup>
+		<Table name="Список" id="3">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<RowSelectionMode>Cell</RowSelectionMode>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<CommandSet>
+				<ExcludedCommand>Copy</ExcludedCommand>
+				<ExcludedCommand>Create</ExcludedCommand>
+			</CommandSet>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
+			<AllowGettingCurrentRowURL>false</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="8"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="10">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="11"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="12"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="13">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="14"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="15"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="СтатусТитула" id="81">
+					<DataPath>Список.СтатусТитула</DataPath>
+					<ContextMenu name="СтатусТитулаКонтекстноеМеню" id="82"/>
+					<ExtendedTooltip name="СтатусТитулаРасширеннаяПодсказка" id="83"/>
+				</LabelField>
+				<LabelField name="СтатусДокументооборота" id="84">
+					<DataPath>Список.СтатусДокументооборота</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состояние документооборота</v8:content>
+						</v8:item>
+					</Title>
+					<Width>25</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MaxWidth>25</MaxWidth>
+					<ContextMenu name="СтатусДокументооборотаКонтекстноеМеню" id="85"/>
+					<ExtendedTooltip name="СтатусДокументооборотаРасширеннаяПодсказка" id="86"/>
+				</LabelField>
+				<LabelField name="ДокументЭТРН" id="22">
+					<DataPath>Список.ДокументЭТРН</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДокументЭТРНКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ДокументЭТРНРасширеннаяПодсказка" id="24"/>
+				</LabelField>
+				<LabelField name="НовГрузПол" id="60">
+					<DataPath>~Список.НовГрузПол</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Новый грузополучатель</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НовГрузПолКонтекстноеМеню" id="61"/>
+					<ExtendedTooltip name="НовГрузПолРасширеннаяПодсказка" id="62"/>
+				</LabelField>
+				<LabelField name="АдрВыгруз" id="63">
+					<DataPath>~Список.АдрВыгруз</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Новое место доставки</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="АдрВыгрузКонтекстноеМеню" id="64"/>
+					<ExtendedTooltip name="АдрВыгрузРасширеннаяПодсказка" id="65"/>
+				</LabelField>
+				<LabelField name="ДатВрПА" id="69">
+					<DataPath>~Список.ДатВрПА</DataPath>
+					<ContextMenu name="ДатВрПАКонтекстноеМеню" id="70"/>
+					<ExtendedTooltip name="ДатВрПАРасширеннаяПодсказка" id="71"/>
+				</LabelField>
+				<LabelField name="ДатВрНовВыгрПА" id="66">
+					<DataPath>~Список.ДатВрНовВыгрПА</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Новая дата и время доставки</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДатВрНовВыгрПАКонтекстноеМеню" id="67"/>
+					<ExtendedTooltip name="ДатВрНовВыгрПАРасширеннаяПодсказка" id="68"/>
+				</LabelField>
+				<LabelField name="ДокументОснование" id="19">
+					<DataPath>Список.ДокументОснование</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ 1С</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДокументОснованиеКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ДокументОснованиеРасширеннаяПодсказка" id="21"/>
+				</LabelField>
+				<LabelField name="ДатИнфПрвПрием" id="40">
+					<DataPath>~Список.ДатИнфПрвПрием</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата Т2</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДатИнфПрвПриемКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="ДатИнфПрвПриемРасширеннаяПодсказка" id="42"/>
+				</LabelField>
+				<LabelField name="ВрИнфПрвПрием" id="43">
+					<DataPath>~Список.ВрИнфПрвПрием</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Время Т2</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВрИнфПрвПриемКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="ВрИнфПрвПриемРасширеннаяПодсказка" id="45"/>
+				</LabelField>
+				<LabelField name="ВодительСтрока" id="28">
+					<DataPath>~Список.ВодительСтрока</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Водитель</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВодительСтрокаКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ВодительСтрокаРасширеннаяПодсказка" id="30"/>
+				</LabelField>
+				<LabelField name="ЗамечанияВодителя" id="31">
+					<DataPath>~Список.ЗамечанияВодителя</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ЗамечанияВодителяКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ЗамечанияВодителяРасширеннаяПодсказка" id="33"/>
+				</LabelField>
+				<LabelField name="Комментарий" id="25">
+					<DataPath>Список.Комментарий</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="27"/>
+				</LabelField>
+				<LabelField name="УИД_ТрН" id="16">
+					<DataPath>Список.УИД_ТрН</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>УИД ТрН</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="УИД_ТрНКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="УИД_ТрНРасширеннаяПодсказка" id="18"/>
+				</LabelField>
+				<LabelField name="ПредГрузополучатель" id="72">
+					<DataPath>~Список.ПредГрузополучатель</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Исходный грузополучатель</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПредГрузополучательКонтекстноеМеню" id="73"/>
+					<ExtendedTooltip name="ПредГрузополучательРасширеннаяПодсказка" id="74"/>
+				</LabelField>
+				<LabelField name="ПредМестоВыгрузки" id="78">
+					<DataPath>~Список.ПредМестоВыгрузки</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Исходное место выгрузки</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПредМестоВыгрузкиКонтекстноеМеню" id="79"/>
+					<ExtendedTooltip name="ПредМестоВыгрузкиРасширеннаяПодсказка" id="80"/>
+				</LabelField>
+				<LabelField name="ПредЗаявДатВрПриб" id="75">
+					<DataPath>~Список.ПредЗаявДатВрПриб</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Исходная дата время доставки</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПредЗаявДатВрПрибКонтекстноеМеню" id="76"/>
+					<ExtendedTooltip name="ПредЗаявДатВрПрибРасширеннаяПодсказка" id="77"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	КонтурЛогистика_ДвижениеДокументооборотаСрезПоследних.Состояние КАК СтатусДокументооборота,
+	КонтурЛогистика_СтатусыТитуловСрезПоследних.Статус КАК СтатусТитула,
+	КонтурЛогистика_ТрН_Титул5.Ссылка КАК Ссылка,
+	КонтурЛогистика_ТрН_Титул5.ВерсияДанных КАК ВерсияДанных,
+	КонтурЛогистика_ТрН_Титул5.ПометкаУдаления КАК ПометкаУдаления,
+	КонтурЛогистика_ТрН_Титул5.Номер КАК Номер,
+	КонтурЛогистика_ТрН_Титул5.Дата КАК Дата,
+	КонтурЛогистика_ТрН_Титул5.Проведен КАК Проведен,
+	КонтурЛогистика_ТрН_Титул5.ДокументЭТРН.УИД КАК УИД_ТрН,
+	КонтурЛогистика_ТрН_Титул5.ДокументОснование КАК ДокументОснование,
+	КонтурЛогистика_ТрН_Титул5.ДокументЭТРН КАК ДокументЭТРН,
+	КонтурЛогистика_ТрН_Титул5.Комментарий КАК Комментарий,
+	КонтурЛогистика_ТрН_Титул5.ДатПУДИнфПрв КАК ДатПУДИнфПрв,
+	КонтурЛогистика_ТрН_Титул5.ВрПУДИнфПрв КАК ВрПУДИнфПрв,
+	КонтурЛогистика_ТрН_Титул5.ПользовательПодписант КАК ПользовательПодписант,
+	КонтурЛогистика_ТрН_Титул5.НомИспр КАК НомИспр,
+	КонтурЛогистика_ТрН_Титул5.ДатаИспр КАК ДатаИспр,
+	КонтурЛогистика_ТрН_Титул5.НаимДокОснДовОргСост КАК НаимДокОснДовОргСост,
+	КонтурЛогистика_ТрН_Титул5.НомерДокОснДовОргСост КАК НомерДокОснДовОргСост,
+	КонтурЛогистика_ТрН_Титул5.ДатаДокОснДовОргСост КАК ДатаДокОснДовОргСост,
+	КонтурЛогистика_ТрН_Титул5.ДопСведДокОснДовОргСост КАК ДопСведДокОснДовОргСост,
+	КонтурЛогистика_ТрН_Титул5.СтороныСостДокОснДовОргСост КАК СтороныСостДокОснДовОргСост,
+	КонтурЛогистика_ТрН_Титул5.ДопСостДокОснДовОргСост КАК ДопСостДокОснДовОргСост,
+	КонтурЛогистика_ТрН_Титул5.ИдДокОснДовОргСост КАК ИдДокОснДовОргСост,
+	КонтурЛогистика_ТрН_Титул5.Фамилия КАК Фамилия,
+	КонтурЛогистика_ТрН_Титул5.Имя КАК Имя,
+	КонтурЛогистика_ТрН_Титул5.Отчество КАК Отчество,
+	КонтурЛогистика_ТрН_Титул5.Должность КАК Должность,
+	КонтурЛогистика_ТрН_Титул5.СтатПодп КАК СтатПодп,
+	КонтурЛогистика_ТрН_Титул5.ИдФайлПрвВыд КАК ИдФайлПрвВыд,
+	КонтурЛогистика_ТрН_Титул5.ДатФайлПрвВыд КАК ДатФайлПрвВыд,
+	КонтурЛогистика_ТрН_Титул5.ВрФайлПрвВыд КАК ВрФайлПрвВыд,
+	КонтурЛогистика_ТрН_Титул5.ЭП КАК ЭП,
+	КонтурЛогистика_ТрН_Титул5.СтоимостьБезНДС КАК СтоимостьБезНДС,
+	КонтурЛогистика_ТрН_Титул5.СтавкаНДС КАК СтавкаНДС,
+	КонтурЛогистика_ТрН_Титул5.СтоимостьСНДС КАК СтоимостьСНДС,
+	КонтурЛогистика_ТрН_Титул5.ПорядокРасчета КАК ПорядокРасчета,
+	КонтурЛогистика_ТрН_Титул5.СуммаНДС КАК СуммаНДС,
+	КонтурЛогистика_ТрН_Титул5.ОКПО КАК ОКПО,
+	КонтурЛогистика_ТрН_Титул5.СтруктурноеПодразделение КАК СтруктурноеПодразделение,
+	КонтурЛогистика_ТрН_Титул5.ПорядокИспользованияФайлаОбмена КАК ПорядокИспользованияФайлаОбмена,
+	КонтурЛогистика_ТрН_Титул5.КраткоеНазвание КАК КраткоеНазвание,
+	КонтурЛогистика_ТрН_Титул5.НомерСчета КАК НомерСчета,
+	КонтурЛогистика_ТрН_Титул5.НаименованиеБанка КАК НаименованиеБанка,
+	КонтурЛогистика_ТрН_Титул5.БИК КАК БИК,
+	КонтурЛогистика_ТрН_Титул5.КорСчет КАК КорСчет
+ИЗ
+	Документ.КонтурЛогистика_ТрН_Титул5 КАК КонтурЛогистика_ТрН_Титул5
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.КонтурЛогистика_ДвижениеДокументооборота.СрезПоследних КАК КонтурЛогистика_ДвижениеДокументооборотаСрезПоследних
+		ПО КонтурЛогистика_ТрН_Титул5.ДокументЭТРН = КонтурЛогистика_ДвижениеДокументооборотаСрезПоследних.Документ
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.КонтурЛогистика_СтатусыТитулов.СрезПоследних КАК КонтурЛогистика_СтатусыТитуловСрезПоследних
+		ПО КонтурЛогистика_ТрН_Титул5.ДокументОснование = КонтурЛогистика_СтатусыТитуловСрезПоследних.Документ</QueryText>
+				<MainTable>Document.КонтурЛогистика_ТрН_Титул5</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+</Form>

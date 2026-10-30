@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаНоваяВерсия" id="1">
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа новая версия</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНоваяВерсияРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<LabelDecoration name="СообщениеНоваяВерсия" id="3">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Доступна новая версия 1.0.0</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СообщениеНоваяВерсияКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="СообщениеНоваяВерсияРасширеннаяПодсказка" id="5"/>
+				</LabelDecoration>
+				<Button name="ОткрытьСправкуДляНовойВерсии" id="6">
+					<Type>Hyperlink</Type>
+					<CommandName>Form.Command.ОткрытьСправкуДляНовойВерсии</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Информация об обновление</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ОткрытьСправкуДляНовойВерсииРасширеннаяПодсказка" id="7"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<LabelDecoration name="СообщениеУдаление" id="8">
+			<TextColor>#FF0000</TextColor>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Внимание! При удалении расширения все дополнительные реквизиты и введенные данные будут удалены! Для безопастности удаление осуществляется средствами 1С.</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="СообщениеУдалениеКонтекстноеМеню" id="9"/>
+			<ExtendedTooltip name="СообщениеУдалениеРасширеннаяПодсказка" id="10"/>
+		</LabelDecoration>
+		<UsualGroup name="ГруппаУстановка" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа установка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа установка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаУстановкаРасширеннаяПодсказка" id="12"/>
+			<ChildItems>
+				<LabelDecoration name="ЗаголовокУстановка" id="13">
+					<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Расширение "Дополнительные реквизиты"</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ЗаголовокУстановкаКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="ЗаголовокУстановкаРасширеннаяПодсказка" id="15"/>
+				</LabelDecoration>
+				<LabelDecoration name="СообщениеУстановка" id="16">
+					<Title formatted="true">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>&lt;fontsize 10&gt;&lt;bgcolor #ffffff&gt;&lt;color #333333&gt;1. Нажмите "Установить" и модуль автоматически добавит реквизиты в справочники и документы типовой конфигурации. Список реквизитов и справочников см. в&lt;/&gt;&lt;/&gt;&lt;/&gt;&lt;fontsize 10&gt; &lt;/&gt;&lt;link https://support.kontur.ru/logistika-1s/53789-rasshirenie_s_dopolnitelnymi_rekvizitami&gt;&lt;fontsize 10&gt;справке&lt;/&gt;&lt;/&gt;.
+&lt;font Arial&gt;&lt;fontsize 10&gt;2. После перезапуска 1С настройте отображение реквизитов в настройках конвертации документов -&gt;&gt; настройки дополнительных реквизитов.&lt;/&gt;&lt;/&gt;
+
+</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СообщениеУстановкаКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="СообщениеУстановкаРасширеннаяПодсказка" id="18"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаКоманды" id="19">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа команды</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа команды</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКомандыРасширеннаяПодсказка" id="20"/>
+			<ChildItems>
+				<Button name="УстановитьРасширение" id="21">
+					<Type>UsualButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.УстановитьРасширение</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Установить</v8:content>
+						</v8:item>
+					</Title>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="УстановитьРасширениеРасширеннаяПодсказка" id="22"/>
+				</Button>
+				<Button name="Закрыть" id="25">
+					<Type>UsualButton</Type>
+					<CommandName>Form.StandardCommand.Close</CommandName>
+					<ExtendedTooltip name="ЗакрытьРасширеннаяПодсказка" id="26"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes/>
+	<Commands>
+		<Command name="ОткрытьСправкуДляНовойВерсии" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть справку для новой версии</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть справку для новой версии</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьСправкуДляНовойВерсии</Action>
+		</Command>
+		<Command name="УстановитьРасширение" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить расширение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить расширение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьРасширение</Action>
+		</Command>
+	</Commands>
+</Form>

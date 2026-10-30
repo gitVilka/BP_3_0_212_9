@@ -1,0 +1,986 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Width>62</Width>
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаЗакрыть" id="24">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Close</CommandName>
+				<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="25"/>
+			</Button>
+			<Button name="ФормаСправка" id="26">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="27"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ОбновлениеПутевыеЛисты_1_1_37_1" id="154">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обработка документов "Путевой лист"</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ОбновлениеПутевыеЛисты_1_1_37_1РасширеннаяПодсказка" id="155"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаПутевыеЛисты11371Период" id="156">
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаПутевыеЛисты11371ПериодРасширеннаяПодсказка" id="157"/>
+					<ChildItems>
+						<InputField name="ПериодПутевыеЛистыДатаНачала" id="158">
+							<DataPath>ПериодПутевыеЛисты.StartDate</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Период с</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Period from</v8:content>
+								</v8:item>
+							</Title>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ПериодПутевыеЛистыДатаНачалаКонтекстноеМеню" id="159"/>
+							<ExtendedTooltip name="ПериодПутевыеЛистыДатаНачалаРасширеннаяПодсказка" id="160"/>
+						</InputField>
+						<InputField name="ПериодПутевыеЛистыДатаОкончания" id="161">
+							<DataPath>ПериодПутевыеЛисты.EndDate</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>по</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>By</v8:content>
+								</v8:item>
+							</Title>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ПериодПутевыеЛистыДатаОкончанияКонтекстноеМеню" id="162"/>
+							<ExtendedTooltip name="ПериодПутевыеЛистыДатаОкончанияРасширеннаяПодсказка" id="163"/>
+						</InputField>
+						<Button name="ВыбратьПериодПутевыеЛисты1_1_37_1" id="164">
+							<Type>UsualButton</Type>
+							<Width>3</Width>
+							<CommandName>Form.Command.ВыбратьПериодПутевыеЛисты1_1_37_1</CommandName>
+							<ExtendedTooltip name="ВыбратьПериодПутевыеЛисты1_1_37_1РасширеннаяПодсказка" id="165"/>
+						</Button>
+						<Button name="ОбработатьПутевыеЛисты1_1_37_1" id="166">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ОбработатьПутевыеЛисты1_1_37_1</CommandName>
+							<ExtendedTooltip name="ОбработатьПутевыеЛисты1_1_37_1РасширеннаяПодсказка" id="167"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<LabelDecoration name="ОбновлениеПутевыеЛисты1_1_37_1Подсказка" id="168">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:ПоясняющийТекст</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выполняется заполнение служебных реквизитов "Остаток при выезде", "Остаток при возвращении", "Расход по норме", "Расход по факту", отображаемых в форме списка Путевых листов. Будут обработаны все не помеченные на удаление документы, дата которых попадает в указанный период.
+При обработке документы записываются в режиме загрузки данных без проведения по регистрам.
+После обработки следует переоткрыть список Путевых листов.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ОбновлениеПутевыеЛисты1_1_37_1ПодсказкаКонтекстноеМеню" id="169"/>
+					<ExtendedTooltip name="ОбновлениеПутевыеЛисты1_1_37_1ПодсказкаРасширеннаяПодсказка" id="170"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1" id="131">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнение Расшифровки расхода ГСМ</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1РасширеннаяПодсказка" id="132"/>
+			<ChildItems>
+				<UsualGroup name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1Период" id="139">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1ПериодРасширеннаяПодсказка" id="140"/>
+					<ChildItems>
+						<InputField name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1_ДатаНачала" id="141">
+							<DataPath>ПериодРасшифровкаГСМ.StartDate</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Период с</v8:content>
+								</v8:item>
+							</Title>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1_ДатаНачалаКонтекстноеМеню" id="142"/>
+							<ExtendedTooltip name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1_ДатаНачалаРасширеннаяПодсказка" id="143"/>
+						</InputField>
+						<InputField name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1_ДатаОкончания" id="144">
+							<DataPath>ПериодРасшифровкаГСМ.EndDate</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>по</v8:content>
+								</v8:item>
+							</Title>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1_ДатаОкончанияКонтекстноеМеню" id="145"/>
+							<ExtendedTooltip name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1_ДатаОкончанияРасширеннаяПодсказка" id="146"/>
+						</InputField>
+						<Button name="ВыбратьПериодЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1" id="147">
+							<Type>UsualButton</Type>
+							<Width>3</Width>
+							<CommandName>Form.Command.ВыбратьПериодРасшифровкаГСМ_1_1_31_1</CommandName>
+							<ExtendedTooltip name="ВыбратьПериодЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1РасширеннаяПодсказка" id="148"/>
+						</Button>
+						<Button name="ОбработатьЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1" id="149">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ОбработатьРасшифровкаГСМ_1_1_31_1</CommandName>
+							<ExtendedTooltip name="ОбработатьЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1РасширеннаяПодсказка" id="150"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<LabelDecoration name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1_Подсказка" id="151">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:ПоясняющийТекст</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выполняется заполнение табличной части "Расшифровка расхода ГСМ" документов "Путевой лист", данные которой используются в отчетах "Расшифровка расхода ГСМ" и "Расшифровка расхода ГСМ (расширенный)". Остальные данные документов не изменяются, проведение документов выполняется только по регистру "Расшифровка расхода ГСМ".
+Будут обработаны все документы в указанном периоде.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1_ПодсказкаКонтекстноеМеню" id="152"/>
+					<ExtendedTooltip name="ЗаполнениеРасшифровкаРасходаГСМ_1_1_31_1_ПодсказкаРасширеннаяПодсказка" id="153"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ПереносПартииТоваров_1_1_27_1" id="124">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перенос остатков партий товаров на организации</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перенос партии товаров 1 1 27 1</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ПереносПартииТоваров_1_1_27_1РасширеннаяПодсказка" id="125"/>
+			<ChildItems>
+				<Button name="ОбработатьПереносПартииТоваров_1_1_27_1" id="126">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ОбработатьПереносПартииТоваров_1_1_27_1</CommandName>
+					<ExtendedTooltip name="ОбработатьПереносПартииТоваров_1_1_27_1РасширеннаяПодсказка" id="127"/>
+				</Button>
+				<LabelDecoration name="ПереносПартииТоваров_1_1_27_1Подсказка" id="128">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:ПоясняющийТекст</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выполняется заполнение измерения "Организация" регистра накопления "Партий товаров на складах" по данным партий. Обрабатываются только текущие остатки. Все остатки, уже списанные на данный момент времени, не учитываются.
+Заполнение организации в регистре выполняется путем создания пар документов "Списание товаров" и "Ввод остатков (партии товаров)": "Списание товаров" выполняет расход по партиям с незаполненной организацией, "Ввод остатков" выполняет приход по партиям с заполнением значения организации из документа-партии.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПереносПартииТоваров_1_1_27_1ПодсказкаКонтекстноеМеню" id="129"/>
+					<ExtendedTooltip name="ПереносПартииТоваров_1_1_27_1ПодсказкаРасширеннаяПодсказка" id="130"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ЗаполнениеНДСУпр_1_1_24_1" id="28">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнение полей регистров "Сумма НДС (упр.)" и "Менеджер"</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1РасширеннаяПодсказка" id="29"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаЗаполнениеНДСУпр_1_1_24_1Документы" id="30">
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаЗаполнениеНДСУпр_1_1_24_1ДокументыРасширеннаяПодсказка" id="31"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаЗаполнениеНДСУпр_1_1_24_1Документы1" id="32">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаЗаполнениеНДСУпр_1_1_24_1Документы1РасширеннаяПодсказка" id="33"/>
+							<ChildItems>
+								<CheckBoxField name="ЗаполнениеНДСУпр_1_1_24_1_уатВыдачаРасходныхМатериалов" id="40">
+									<DataPath>ЗаполнениеНДСУпр_1_1_24_1_уатВыдачаРасходныхМатериалов</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ЗаполнениеНДСУпр_1_1_24_1_уатВыдачаРасходныхМатериаловКонтекстноеМеню" id="41"/>
+									<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1_уатВыдачаРасходныхМатериаловРасширеннаяПодсказка" id="42"/>
+								</CheckBoxField>
+								<CheckBoxField name="ЗаполнениеНДСУпр_1_1_24_1_уатПутевойЛист" id="43">
+									<DataPath>ЗаполнениеНДСУпр_1_1_24_1_уатПутевойЛист</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ЗаполнениеНДСУпр_1_1_24_1_уатПутевойЛистКонтекстноеМеню" id="44"/>
+									<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1_уатПутевойЛистРасширеннаяПодсказка" id="45"/>
+								</CheckBoxField>
+								<CheckBoxField name="ЗаполнениеНДСУпр_1_1_24_1_уатРемонтныйЛист" id="49">
+									<DataPath>ЗаполнениеНДСУпр_1_1_24_1_уатРемонтныйЛист</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ЗаполнениеНДСУпр_1_1_24_1_уатРемонтныйЛистКонтекстноеМеню" id="50"/>
+									<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1_уатРемонтныйЛистРасширеннаяПодсказка" id="51"/>
+								</CheckBoxField>
+								<CheckBoxField name="ЗаполнениеНДСУпр_1_1_24_1_уатТТД" id="69">
+									<DataPath>ЗаполнениеНДСУпр_1_1_24_1_уатТТД</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ЗаполнениеНДСУпр_1_1_24_1_уатТТДКонтекстноеМеню" id="70"/>
+									<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1_уатТТДРасширеннаяПодсказка" id="71"/>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаЗаполнениеНДСУпр_1_1_24_1Документы2" id="52">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаЗаполнениеНДСУпр_1_1_24_1Документы2РасширеннаяПодсказка" id="53"/>
+							<ChildItems>
+								<CheckBoxField name="ЗаполнениеНДСУпр_1_1_24_1_уатПрочиеДоходыРасходы" id="80">
+									<DataPath>ЗаполнениеНДСУпр_1_1_24_1_уатПрочиеДоходыРасходы</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ЗаполнениеНДСУпр_1_1_24_1_уатПрочиеДоходыРасходыКонтекстноеМеню" id="81"/>
+									<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1_уатПрочиеДоходыРасходыРасширеннаяПодсказка" id="82"/>
+								</CheckBoxField>
+								<CheckBoxField name="ЗаполнениеНДСУпр_1_1_24_1_уатРаспределениеДоходовРасходов" id="83">
+									<DataPath>ЗаполнениеНДСУпр_1_1_24_1_уатРаспределениеДоходовРасходов</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ЗаполнениеНДСУпр_1_1_24_1_уатРаспределениеДоходовРасходовКонтекстноеМеню" id="84"/>
+									<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1_уатРаспределениеДоходовРасходовРасширеннаяПодсказка" id="85"/>
+								</CheckBoxField>
+								<CheckBoxField name="ЗаполнениеНДСУпр_1_1_24_1_уатВводОстатков" id="74">
+									<DataPath>ЗаполнениеНДСУпр_1_1_24_1_уатВводОстатков</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ЗаполнениеНДСУпр_1_1_24_1_уатВводОстатковКонтекстноеМеню" id="75"/>
+									<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1_уатВводОстатковРасширеннаяПодсказка" id="76"/>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ЗаполнениеНДСУпр_1_1_24_1Период1" id="92">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа планирование работы т с1123 период</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1Период1РасширеннаяПодсказка" id="93"/>
+					<ChildItems>
+						<InputField name="ЗаполнениеНДСУпр_1_1_24_1_ДатаНачала" id="94">
+							<DataPath>ПериодНДСУпр.StartDate</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Период с</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ЗаполнениеНДСУпр_1_1_24_1_ДатаНачалаКонтекстноеМеню" id="95"/>
+							<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1_ДатаНачалаРасширеннаяПодсказка" id="96"/>
+						</InputField>
+						<InputField name="ЗаполнениеНДСУпр_1_1_24_1_ДатаОкончания" id="97">
+							<DataPath>ПериодНДСУпр.EndDate</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>по</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ЗаполнениеНДСУпр_1_1_24_1_ДатаОкончанияКонтекстноеМеню" id="98"/>
+							<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1_ДатаОкончанияРасширеннаяПодсказка" id="99"/>
+						</InputField>
+						<Button name="ВыбратьПериодЗаполнениеНДСУпр_1_1_24_1" id="100">
+							<Type>UsualButton</Type>
+							<Width>3</Width>
+							<CommandName>Form.Command.ВыбратьПериодЗаполнениеНДСУпр_1_1_24_1</CommandName>
+							<ExtendedTooltip name="ВыбратьПериодЗаполнениеНДСУпр_1_1_24_1РасширеннаяПодсказка" id="101"/>
+						</Button>
+						<Button name="ОбработатьЗаполнениеНДСУпр_1_1_24_1" id="102">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ОбработатьЗаполнениеНДСУпр_1_1_24_1</CommandName>
+							<ExtendedTooltip name="ОбработатьЗаполнениеНДСУпр_1_1_24_1РасширеннаяПодсказка" id="103"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<LabelDecoration name="ЗаполнениеНДСУпр_1_1_24_1Подсказка1" id="104">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:ПоясняющийТекст</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выполняется перепроведение документов и заполнение новых полей "Сумма НДС (упр.)", "Сумма без НДС (упр.)" регистров накопления "Оперативные доходы", "Оперативные расходы", "Финансовый результат".
+Новые поля используются в отчетах раздела "Доходы и расходы", а также при распределении доходов и расходов.
+Документ "Распределение доходов и расходов" использует данные предыдущих периодов, при перепроведении возможно изменение данных регистра "Финансовый результат" и отображаемых данных в отчетах, поэтому перепроведение этого документа следует выполнять с осторожностью.
+Будут обработаны все документы в указанном периоде. Если период не указан, то будут обработаны все документы.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ЗаполнениеНДСУпр_1_1_24_1Подсказка1КонтекстноеМеню" id="105"/>
+					<ExtendedTooltip name="ЗаполнениеНДСУпр_1_1_24_1Подсказка1РасширеннаяПодсказка" id="106"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ОбновлениеЗаказыНаТС_1_1_23_1" id="107">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнение состояний документов "Заказ на ТС"</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ОбновлениеЗаказыНаТС_1_1_23_1РасширеннаяПодсказка" id="108"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаЗаказыНаТС1123Период" id="109">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаЗаказыНаТС1123ПериодРасширеннаяПодсказка" id="110"/>
+					<ChildItems>
+						<InputField name="ЗаказыНаТС_СостоянияДатаНачала" id="111">
+							<DataPath>ЗаказыНаТС_Состояния.StartDate</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Период с</v8:content>
+								</v8:item>
+							</Title>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ЗаказыНаТС_СостоянияДатаНачалаКонтекстноеМеню" id="112"/>
+							<ExtendedTooltip name="ЗаказыНаТС_СостоянияДатаНачалаРасширеннаяПодсказка" id="113"/>
+						</InputField>
+						<InputField name="ЗаказыНаТС_СостоянияДатаОкончания" id="114">
+							<DataPath>ЗаказыНаТС_Состояния.EndDate</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>по</v8:content>
+								</v8:item>
+							</Title>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ЗаказыНаТС_СостоянияДатаОкончанияКонтекстноеМеню" id="115"/>
+							<ExtendedTooltip name="ЗаказыНаТС_СостоянияДатаОкончанияРасширеннаяПодсказка" id="116"/>
+						</InputField>
+						<Button name="ВыбратьПериодЗаказыНаТС1123" id="117">
+							<Type>UsualButton</Type>
+							<Width>3</Width>
+							<CommandName>Form.Command.ВыбратьПериодЗаказыНаТС1123</CommandName>
+							<ExtendedTooltip name="ВыбратьПериодЗаказыНаТС1123РасширеннаяПодсказка" id="118"/>
+						</Button>
+						<Button name="ОбработатьЗаказыНаТС1123" id="119">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ОбработатьЗаказыНаТС1123</CommandName>
+							<ExtendedTooltip name="ОбработатьЗаказыНаТС1123РасширеннаяПодсказка" id="120"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<LabelDecoration name="ОбновлениеЗаказыНаТС_1_1_23_1Подсказка" id="121">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:ПоясняющийТекст</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выполняется заполнение текущего состояния выполнения заказов. Будут обработаны все не помеченные на удаление документы, дата которых попадает в указанный выше период.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ОбновлениеЗаказыНаТС_1_1_23_1ПодсказкаКонтекстноеМеню" id="122"/>
+					<ExtendedTooltip name="ОбновлениеЗаказыНаТС_1_1_23_1ПодсказкаРасширеннаяПодсказка" id="123"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ОбновлениеРемонтныеЛисты_1_0_9_1" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обработка документов "Ремонтный лист"</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновление ремонтные листы 1 0 9 1</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ОбновлениеРемонтныеЛисты_1_0_9_1РасширеннаяПодсказка" id="11"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаРемЛисты1091Период" id="18">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа рем листы1091 период</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаРемЛисты1091ПериодРасширеннаяПодсказка" id="19"/>
+					<ChildItems>
+						<InputField name="ПериодРемЛистыДатаНачала" id="4">
+							<DataPath>ПериодРемЛисты.StartDate</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Период с</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Period from</v8:content>
+								</v8:item>
+							</Title>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ПериодРемЛистыДатаНачалаКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="ПериодРемЛистыДатаНачалаРасширеннаяПодсказка" id="6"/>
+						</InputField>
+						<InputField name="ПериодРемЛистыДатаОкончания" id="7">
+							<DataPath>ПериодРемЛисты.EndDate</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>по</v8:content>
+								</v8:item>
+							</Title>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ПериодРемЛистыДатаОкончанияКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ПериодРемЛистыДатаОкончанияРасширеннаяПодсказка" id="9"/>
+						</InputField>
+						<Button name="ВыбратьПериодРемЛисты1091" id="22">
+							<Type>UsualButton</Type>
+							<Width>3</Width>
+							<CommandName>Form.Command.ВыбратьПериодРемЛисты1091</CommandName>
+							<ExtendedTooltip name="ВыбратьПериодРемЛисты1091РасширеннаяПодсказка" id="23"/>
+						</Button>
+						<Button name="ОбработатьРемЛисты1091" id="20">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ОбработатьРемЛисты1091</CommandName>
+							<ExtendedTooltip name="ОбработатьРемЛисты1091РасширеннаяПодсказка" id="21"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<LabelDecoration name="ОбновлениеРемонтныеЛисты_1_0_9_1Подсказка" id="15">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:ПоясняющийТекст</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выполняется заполнение нового реквизита "Сумма документа", используемого в форме списка документов. Будут обработаны все не помеченные на удаление документы, дата которых попадает в указанный выше период:
+1) Если вид ремонта "Автосервис", то сумма документа будет составлять итоговую сумму работ и материалов автосервиса. Сумма будет записана в валюте документа.
+2) Если вид ремонта "Ремонтная зона", то сумма документа рассчитывается по стоимости списанных запчастей и материалов со склада компании. Сумма будет записана в валюте регламентированного учета.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ОбновлениеРемонтныеЛисты_1_0_9_1ПодсказкаКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ОбновлениеРемонтныеЛисты_1_0_9_1ПодсказкаРасширеннаяПодсказка" id="17"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.уатОтложенноеОбновлениеИБ</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ПериодРемЛисты" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период рем листы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:StandardPeriod</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресХранилищаДО" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес хранилища длит. операции</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Address storage duration. operation</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИдентификаторЗадания" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идентификатор задания</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Job ID</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:UUID</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ФоновоеЗаданиеВыполнено" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фоновое задание выполнено</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Distribution is made</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ДопПараметрыОткрытие" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные параметры, используемые для инициализации при открытии формы</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="ЗаполнениеНДСУпр_1_1_24_1_уатВводОстатков" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ввод остатков</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаполнениеНДСУпр_1_1_24_1_уатВыдачаРасходныхМатериалов" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выдача расходных материалов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаполнениеНДСУпр_1_1_24_1_уатПрочиеДоходыРасходы" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прочие доходы и расходы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаполнениеНДСУпр_1_1_24_1_уатПутевойЛист" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Путевой лист</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаполнениеНДСУпр_1_1_24_1_уатРаспределениеДоходовРасходов" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Распределение доходов и расходов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаполнениеНДСУпр_1_1_24_1_уатРемонтныйЛист" id="20">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ремонтный лист</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаполнениеНДСУпр_1_1_24_1_уатТТД" id="23">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ТТД</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПериодНДСУпр" id="25">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период НДС (упр.)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:StandardPeriod</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаказыНаТС_Состояния" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заказы на ТС</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:StandardPeriod</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПериодРасшифровкаГСМ" id="10">
+			<Type>
+				<v8:Type>v8:StandardPeriod</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПериодПутевыеЛисты" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период путевые листы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:StandardPeriod</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОбработатьРемЛисты1091" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Complete</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОбработатьРемЛисты1091</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ВыбратьПериодРемЛисты1091" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать период</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select period</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать период</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select period</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SetDateInterval</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыбратьПериодРемЛисты1091</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ВыбратьПериодЗаполнениеНДСУпр_1_1_24_1" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать период</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select period</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать период</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select period</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SetDateInterval</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыбратьПериодЗаполнениеНДСУпр_1_1_24_1</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбработатьЗаполнениеНДСУпр_1_1_24_1" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Complete</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Complete</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбработатьЗаполнениеНДСУпр_1_1_24_1</Action>
+		</Command>
+		<Command name="ВыбратьПериодЗаказыНаТС1123" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать период</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select period</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать период</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select period</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SetDateInterval</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыбратьПериодЗаказыНаТС1123</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбработатьЗаказыНаТС1123" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Complete</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОбработатьЗаказыНаТС1123</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбработатьПереносПартииТоваров_1_1_27_1" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОбработатьПереносПартииТоваров_1_1_27_1</Action>
+		</Command>
+		<Command name="ВыбратьПериодРасшифровкаГСМ_1_1_31_1" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать период</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select period</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать период</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select period</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SetDateInterval</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыбратьПериодРасшифровкаГСМ_1_1_31_1</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбработатьРасшифровкаГСМ_1_1_31_1" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОбработатьРасшифровкаГСМ_1_1_31_1</Action>
+		</Command>
+		<Command name="ОбработатьПутевыеЛисты1_1_37_1" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Complete</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОбработатьПутевыеЛисты1_1_37_1</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ВыбратьПериодПутевыеЛисты1_1_37_1" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать период</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select period</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать период</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select period</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SetDateInterval</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыбратьПериодПутевыеЛисты1_1_37_1</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

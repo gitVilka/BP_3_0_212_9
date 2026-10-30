@@ -1,0 +1,840 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Электронные путевые листы</v8:content>
+		</v8:item>
+	</Title>
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаСоздать" id="120">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.StandardCommand.Create</CommandName>
+				<Picture>
+					<xr:Ref>CommonPicture.КонтурЛогистика_Добавить</xr:Ref>
+					<xr:LoadTransparent>false</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ФормаСоздатьРасширеннаяПодсказка" id="121"/>
+			</Button>
+			<Button name="ФормаСкопировать" id="122">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Copy</CommandName>
+				<Picture>
+					<xr:Ref>CommonPicture.КонтурЛогистика_Скопировать</xr:Ref>
+					<xr:LoadTransparent>false</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ФормаСкопироватьРасширеннаяПодсказка" id="123"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ИзменитьСтатусДокумента" id="88">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ИзменитьСтатусДокумента</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ИзменитьСтатусДокументаРасширеннаяПодсказка" id="89"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ИзменитьСостояниеДокумента" id="104">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ИзменитьСостояниеДокумента</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ИзменитьСостояниеДокументаРасширеннаяПодсказка" id="105"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ОбновитьСостояниеТитулаИзДиадока" id="90">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ОбновитьСостояниеТитулаИзДиадока</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ОбновитьСостояниеТитулаИзДиадокаРасширеннаяПодсказка" id="91"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ОткрытьВВебДиадок" id="92">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ОткрытьВВебДиадок</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ОткрытьВВебДиадокРасширеннаяПодсказка" id="93"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_РаспечататьТранспортнуюНакладную" id="94">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_РаспечататьТранспортнуюНакладную</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_РаспечататьТранспортнуюНакладнуюРасширеннаяПодсказка" id="95"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ПоказатьПечатнуюФормуТранспортнойНакладной" id="96">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ПоказатьПечатнуюФормуТранспортнойНакладной</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ПоказатьПечатнуюФормуТранспортнойНакладнойРасширеннаяПодсказка" id="97"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ИсторияСостоянийДокумента" id="124">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ИсторияСостоянийДокумента</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ИсторияСостоянийДокументаРасширеннаяПодсказка" id="125"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_УдалитьДокументыДиадок" id="106">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_УдалитьДокументыДиадок</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_УдалитьДокументыДиадокРасширеннаяПодсказка" id="107"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_УдалитьДокументыЛогистика" id="98">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_УдалитьДокументыЛогистика</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_УдалитьДокументыЛогистикаРасширеннаяПодсказка" id="99"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ПоказатьФайлыОбмена" id="108">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ПоказатьФайлыОбмена</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ПоказатьФайлыОбменаРасширеннаяПодсказка" id="109"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_СформироватьФайлыОбмена" id="100">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_СформироватьФайлыОбмена</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_СформироватьФайлыОбменаРасширеннаяПодсказка" id="101"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ПропуститьДокумент" id="102">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ПропуститьДокумент</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Пропустить все действия (завершить процесс)</v8:content>
+					</v8:item>
+				</Title>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ПропуститьДокументРасширеннаяПодсказка" id="103"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ЗаполнитьДокументУчетнойСистемыПоТитулу" id="126">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ЗаполнитьДокументУчетнойСистемыПоТитулу</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ЗаполнитьДокументУчетнойСистемыПоТитулуРасширеннаяПодсказка" id="127"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ДобавитьПечатнуюФормуЭПДВПрикрепленныеФайлы" id="164">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ДобавитьПечатнуюФормуЭПДВПрикрепленныеФайлы</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ДобавитьПечатнуюФормуЭПДВПрикрепленныеФайлыРасширеннаяПодсказка" id="165"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_СохранитьАрхивДокументооборота" id="162">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_СохранитьАрхивДокументооборота</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_СохранитьАрхивДокументооборотаРасширеннаяПодсказка" id="163"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ОбработатьВходящийДокумент" id="171">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ОбработатьВходящийДокумент</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ОбработатьВходящийДокументРасширеннаяПодсказка" id="172"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_СохранитьФайлыОбмена" id="157">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_СохранитьФайлыОбмена</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_СохранитьФайлыОбменаРасширеннаяПодсказка" id="158"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_Заправки" id="169">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_Заправки</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ЗаправкиРасширеннаяПодсказка" id="170"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ПропуститьОбработкуВходящегоДокумента" id="179">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ПропуститьОбработкуВходящегоДокумента</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ПропуститьОбработкуВходящегоДокументаРасширеннаяПодсказка" id="180"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_СкопироватьТитул" id="173">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_СкопироватьТитул</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_СкопироватьТитулРасширеннаяПодсказка" id="174"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ОткрытьВВебЛогиситка" id="177">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ОткрытьВВебЛогиситка</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ОткрытьВВебЛогиситкаРасширеннаяПодсказка" id="178"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ОтправитьQRКод" id="175">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ОтправитьQRКод</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ОтправитьQRКодРасширеннаяПодсказка" id="176"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ПередатьНаСогласованиеВодителю" id="183">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ПередатьНаСогласованиеВодителю</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ПередатьНаСогласованиеВодителюРасширеннаяПодсказка" id="184"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ПередатьНаПодписание" id="181">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ПередатьНаПодписание</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ПередатьНаПодписаниеРасширеннаяПодсказка" id="182"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа пользовательских настроек</v8:content>
+				</v8:item>
+			</Title>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="2"/>
+		</UsualGroup>
+		<UsualGroup name="ГруппаОтбор" id="155">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа отбор</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа отбор</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОтборРасширеннаяПодсказка" id="156"/>
+			<ChildItems>
+				<InputField name="ОтборПериод" id="152">
+					<DataPath>ОтборПериод</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период</v8:content>
+						</v8:item>
+					</Title>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="ОтборПериодКонтекстноеМеню" id="153"/>
+					<ExtendedTooltip name="ОтборПериодРасширеннаяПодсказка" id="154"/>
+					<Events>
+						<Event name="OnChange">ОтборПериодПриИзменении</Event>
+					</Events>
+				</InputField>
+				<RadioButtonField name="ОтборСостояние" id="110">
+					<DataPath>ОтборСостояние</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<RadioButtonType>Tumbler</RadioButtonType>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">Активные</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">Медосмотр до</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">Техосмотр</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">В пути</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">Медосмотр после</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">Завершенные</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">Все</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="ОтборСостояниеКонтекстноеМеню" id="111"/>
+					<ExtendedTooltip name="ОтборСостояниеРасширеннаяПодсказка" id="112"/>
+					<Events>
+						<Event name="OnChange">ОтборСостояниеПриИзменении</Event>
+					</Events>
+				</RadioButtonField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Список" id="3">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<RowSelectionMode>Cell</RowSelectionMode>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<SearchStringLocation>CommandBar</SearchStringLocation>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
+			<AllowGettingCurrentRowURL>false</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="4">
+				<ChildItems>
+					<Button name="СписокКонтекстноеМенюОбщаяКомандаКонтурЛогистика_ОтправитьQRКод" id="118">
+						<Type>CommandBarButton</Type>
+						<CommandName>CommonCommand.КонтурЛогистика_ОтправитьQRКод</CommandName>
+						<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+						<ExtendedTooltip name="СписокКонтекстноеМенюОбщаяКомандаКонтурЛогистика_ОтправитьQRКодРасширеннаяПодсказка" id="119"/>
+					</Button>
+				</ChildItems>
+			</ContextMenu>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="8"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="10">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="11"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="12"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="13">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="14"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="15"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="НомерПЛ" id="28">
+					<DataPath>Список.НомерПЛ</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер ПЛ</v8:content>
+						</v8:item>
+					</Title>
+					<Width>10</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="НомерПЛКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="НомерПЛРасширеннаяПодсказка" id="30"/>
+				</LabelField>
+				<LabelField name="ДатаПЛ" id="31">
+					<DataPath>Список.ДатаПЛ</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата ПЛ</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДатаПЛКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ДатаПЛРасширеннаяПодсказка" id="33"/>
+				</LabelField>
+				<ColumnGroup name="ГруппаСтатус" id="86">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа статус</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа статус</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>InCell</Group>
+					<ExtendedTooltip name="ГруппаСтатусРасширеннаяПодсказка" id="87"/>
+					<ChildItems>
+						<PictureField name="СтатусДокументооборотаКартинка" id="83">
+							<DataPath>Список.СтатусДокументооборота.Картинка</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<Width>15</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ValuesPicture>
+								<xr:Ref>CommonPicture.КонтурЛогистика_СтатусыДокументооборотаКоллекция</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</ValuesPicture>
+							<ContextMenu name="СтатусДокументооборотаКартинкаКонтекстноеМеню" id="84"/>
+							<ExtendedTooltip name="СтатусДокументооборотаКартинкаРасширеннаяПодсказка" id="85"/>
+						</PictureField>
+						<LabelField name="СтатусДокументооборота" id="78">
+							<DataPath>Список.СтатусДокументооборота</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Состояние</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СтатусДокументооборотаКонтекстноеМеню" id="79"/>
+							<ExtendedTooltip name="СтатусДокументооборотаРасширеннаяПодсказка" id="80"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="ЛицоОформившееПЛ" id="75">
+					<DataPath>Список.ЛицоОформившееПЛ</DataPath>
+					<ContextMenu name="ЛицоОформившееПЛКонтекстноеМеню" id="76"/>
+					<ExtendedTooltip name="ЛицоОформившееПЛРасширеннаяПодсказка" id="77"/>
+				</LabelField>
+				<ColumnGroup name="ГруппаВодители" id="81">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа водители</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа водители</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>InCell</Group>
+					<ExtendedTooltip name="ГруппаВодителиРасширеннаяПодсказка" id="82"/>
+					<ChildItems>
+						<LabelField name="Водитель" id="49">
+							<DataPath>Список.Водитель</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Водители</v8:content>
+								</v8:item>
+							</Title>
+							<Width>9</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ВодительКонтекстноеМеню" id="50"/>
+							<ExtendedTooltip name="ВодительРасширеннаяПодсказка" id="51"/>
+						</LabelField>
+						<LabelField name="Водитель2" id="115">
+							<DataPath>Список.Водитель2</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<Width>9</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="Водитель2КонтекстноеМеню" id="116"/>
+							<ExtendedTooltip name="Водитель2РасширеннаяПодсказка" id="117"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="ТранспортноеСредство" id="52">
+					<DataPath>Список.ТранспортноеСредство</DataPath>
+					<ContextMenu name="ТранспортноеСредствоКонтекстноеМеню" id="53"/>
+					<ExtendedTooltip name="ТранспортноеСредствоРасширеннаяПодсказка" id="54"/>
+				</LabelField>
+				<LabelField name="Прицеп" id="55">
+					<DataPath>Список.Прицеп</DataPath>
+					<ContextMenu name="ПрицепКонтекстноеМеню" id="56"/>
+					<ExtendedTooltip name="ПрицепРасширеннаяПодсказка" id="57"/>
+				</LabelField>
+				<ColumnGroup name="ГруппаСрок" id="73">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период действия</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа срок</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>InCell</Group>
+					<ExtendedTooltip name="ГруппаСрокРасширеннаяПодсказка" id="74"/>
+					<ChildItems>
+						<LabelField name="СрокПЛИнтервал" id="46">
+							<DataPath>Список.СрокПЛИнтервал</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Период действия</v8:content>
+								</v8:item>
+							</Title>
+							<Width>5</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="СрокПЛИнтервалКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="СрокПЛИнтервалРасширеннаяПодсказка" id="48"/>
+						</LabelField>
+						<LabelField name="СрокПЛ" id="43">
+							<DataPath>Список.СрокПЛ</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<Width>5</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="СрокПЛКонтекстноеМеню" id="44"/>
+							<ExtendedTooltip name="СрокПЛРасширеннаяПодсказка" id="45"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="МестоОтправления" id="40">
+					<DataPath>~Список.МестоОтправления</DataPath>
+					<ContextMenu name="МестоОтправленияКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="МестоОтправленияРасширеннаяПодсказка" id="42"/>
+				</LabelField>
+				<LabelField name="ВидПеревозки" id="37">
+					<DataPath>Список.ВидПеревозки</DataPath>
+					<ContextMenu name="ВидПеревозкиКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="ВидПеревозкиРасширеннаяПодсказка" id="39"/>
+				</LabelField>
+				<CheckBoxField name="ОбязМедосмотрПосле" id="159">
+					<DataPath>Список.ОбязМедосмотрПосле</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>МО после</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обязательный послерейсовый медосмотр (Т6)</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ContextMenu name="ОбязМедосмотрПослеКонтекстноеМеню" id="160"/>
+					<ExtendedTooltip name="ОбязМедосмотрПослеРасширеннаяПодсказка" id="161"/>
+				</CheckBoxField>
+				<LabelField name="Дата" id="16">
+					<DataPath>Список.Дата</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата создания</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="18"/>
+				</LabelField>
+				<LabelField name="ОрганизацияМедик" id="64">
+					<DataPath>Список.ОрганизацияМедик</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Орг. Медик</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ОрганизацияМедикКонтекстноеМеню" id="65"/>
+					<ExtendedTooltip name="ОрганизацияМедикРасширеннаяПодсказка" id="66"/>
+				</LabelField>
+				<LabelField name="УИД_ПЛ" id="22">
+					<DataPath>Список.УИД_ПЛ</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>УИД</v8:content>
+						</v8:item>
+					</Title>
+					<Width>10</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="УИД_ПЛКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="УИД_ПЛРасширеннаяПодсказка" id="24"/>
+				</LabelField>
+				<LabelField name="Комментарий" id="61">
+					<DataPath>Список.Комментарий</DataPath>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="62"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="63"/>
+				</LabelField>
+				<LabelField name="Ссылка" id="166">
+					<DataPath>Список.Ссылка</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="СсылкаКонтекстноеМеню" id="167"/>
+					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="168"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<UseAlways>
+				<Field>Список.Ссылка</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	ДокументКонтурЛогистика_ПЛ_Титул1.Ссылка КАК Ссылка,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ПометкаУдаления КАК ПометкаУдаления,
+	ДокументКонтурЛогистика_ПЛ_Титул1.Номер КАК Номер,
+	ДокументКонтурЛогистика_ПЛ_Титул1.Дата КАК Дата,
+	ДокументКонтурЛогистика_ПЛ_Титул1.Проведен КАК Проведен,	
+	ДокументКонтурЛогистика_ПЛ_Титул1.УИД_ПЛ КАК УИД_ПЛ,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ДатИнфСоб КАК ДатИнфСоб,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ВрИнфСоб КАК ВрИнфСоб,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ЛицоОформившееПЛ КАК ЛицоОформившееПЛ,	
+	ДокументКонтурЛогистика_ПЛ_Титул1.НомерПЛ КАК НомерПЛ,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ДатаПЛ КАК ДатаПЛ,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ОбязМедосмотрПосле КАК ОбязМедосмотрПосле,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ВидПеревозки КАК ВидПеревозки,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ВидКоммерческойПеревозки КАК ВидКоммерческойПеревозки,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ВидСообщения КАК ВидСообщения,	
+	ДокументКонтурЛогистика_ПЛ_Титул1.СрокПЛ КАК СрокПЛ,
+	ДокументКонтурЛогистика_ПЛ_Титул1.СрокПЛИнтервал КАК СрокПЛИнтервал,
+	ДокументКонтурЛогистика_ПЛ_Титул1.Водитель КАК Водитель,
+	ДокументКонтурЛогистика_ПЛ_Титул1.Водитель2 КАК Водитель2,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ТранспортноеСредство КАК ТранспортноеСредство,
+	ДокументКонтурЛогистика_ПЛ_Титул1.Прицеп КАК Прицеп,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ПользовательПодписант КАК ПользовательПодписант,
+	ДокументКонтурЛогистика_ПЛ_Титул1.Комментарий КАК Комментарий,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ОрганизацияМедик КАК ОрганизацияМедик,		
+	ДокументКонтурЛогистика_ПЛ_Титул1.ДополнительныеВодители.(
+		Ссылка КАК Ссылка,
+		НомерСтроки КАК НомерСтроки,
+		Водитель КАК Водитель
+	) КАК ДополнительныеВодители,	
+	ДокументКонтурЛогистика_ПЛ_Титул1.ДополнительныеПолучателиФайла.(
+		Ссылка КАК Ссылка,
+		НомерСтроки КАК НомерСтроки,
+		ОрганизацияДиадок КАК ОрганизацияДиадок
+	) КАК ДополнительныеПолучателиФайла,
+	ДокументКонтурЛогистика_ПЛ_Титул1.ИнфПол.(
+		Ссылка КАК Ссылка,
+		НомерСтроки КАК НомерСтроки,
+		ИдФайлИнфПол КАК ИдФайлИнфПол,
+		Идентиф КАК Идентиф,
+		Значение КАК Значение
+	) КАК ИнфПол,
+	ДокументКонтурЛогистика_ПЛ_Титул1.МоментВремени КАК МоментВремени,
+	ЕСТЬNULL(КонтурЛогистика_ДвижениеДокументооборотаСрезПоследних.Состояние, ЗНАЧЕНИЕ(Справочник.КонтурЛогистика_СостоянияДвиженияДокументооборота.ПустаяСсылка)) КАК СтатусДокументооборота,
+	КонтурЛогистика_СтатусыТитуловСрезПоследних.Статус КАК СтатусТитула
+ИЗ
+	Документ.КонтурЛогистика_ПЛ_Титул1_5_02 КАК ДокументКонтурЛогистика_ПЛ_Титул1
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.КонтурЛогистика_СтатусыТитулов.СрезПоследних КАК КонтурЛогистика_СтатусыТитуловСрезПоследних
+		ПО ДокументКонтурЛогистика_ПЛ_Титул1.Ссылка = КонтурЛогистика_СтатусыТитуловСрезПоследних.Документ
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.КонтурЛогистика_ДвижениеДокументооборота.СрезПоследних КАК КонтурЛогистика_ДвижениеДокументооборотаСрезПоследних
+		ПО ДокументКонтурЛогистика_ПЛ_Титул1.Ссылка = КонтурЛогистика_ДвижениеДокументооборотаСрезПоследних.Документ</QueryText>
+				<MainTable>Document.КонтурЛогистика_ПЛ_Титул1_5_02</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ОтборСостояние" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор состояние</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборПериод" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор период</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:StandardPeriod</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ВвестиСледующийТитул</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ВыполнитьДействияПоУмолчанию</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_НайтиДокументУчетнойСистемы</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ОтправитьНеподписанный</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ПодготовитьНеподписанныйКОтправке</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ПодписатьИОтправить</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ПодписатьИПодготовитьКОтправке</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ПропуститьДокумент</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ПередатьНаПодписание</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ПоказатьПечатнуюФормуТранспортнойНакладной</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_РаспечататьТранспортнуюНакладную</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ПередатьНаСогласованиеВодителю</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

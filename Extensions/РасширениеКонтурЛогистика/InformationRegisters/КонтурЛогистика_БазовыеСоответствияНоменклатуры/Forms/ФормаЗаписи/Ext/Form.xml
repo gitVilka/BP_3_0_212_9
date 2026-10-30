@@ -1,0 +1,957 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="64">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ключевые реквизиты груза:</v8:content>
+				</v8:item>
+			</Title>
+			<TitleTextColor>style:FormTextColor</TitleTextColor>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ThroughAlign>DontUse</ThroughAlign>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="65"/>
+			<ChildItems>
+				<InputField name="Номенклатура" id="1">
+					<DataPath>Запись.Номенклатура</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>К какой номенклатуре будет относиться соответствие</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>из справочника Номенклатура основной конфигурации</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="НоменклатураКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НоменклатураРасширеннаяПодсказка" id="3"/>
+				</InputField>
+				<UsualGroup name="Группа13" id="120">
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа13РасширеннаяПодсказка" id="121"/>
+					<ChildItems>
+						<InputField name="УпаковкаЕдиницаИзмерения" id="4">
+							<DataPath>Запись.УпаковкаЕдиницаИзмерения</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Единица измерения</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Единица измерения (упаковка) для которой вводим соответствие. (Коэффициенты пересчета для разных единиц измерения(упаковок) могут отличаться.</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<Width>13</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<HorizontalStretch>false</HorizontalStretch>
+							<DropListButton>false</DropListButton>
+							<ChoiceButton>true</ChoiceButton>
+							<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+							<QuickChoice>false</QuickChoice>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<InputHint>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ед. изм номенклатуры</v8:content>
+								</v8:item>
+							</InputHint>
+							<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+							<ContextMenu name="УпаковкаЕдиницаИзмеренияКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="УпаковкаЕдиницаИзмеренияРасширеннаяПодсказка" id="6"/>
+							<Events>
+								<Event name="StartChoice">УпаковкаЕдиницаИзмеренияНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<Button name="КоВсемСоответствиям" id="122">
+							<Type>Hyperlink</Type>
+							<CommandName>Form.Command.КоВсемСоответствиям</CommandName>
+							<TextColor>style:FormTextColor</TextColor>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ко всем соответствиям</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="КоВсемСоответствиямРасширеннаяПодсказка" id="123"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="Характеристика" id="7">
+					<DataPath>Запись.Характеристика</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Если не указать характеристику - будет считаться для всех характеристик</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<DropListButton>false</DropListButton>
+					<ChoiceButton>true</ChoiceButton>
+					<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>из характеристик этой номенклатуры</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="ХарактеристикаКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="ХарактеристикаРасширеннаяПодсказка" id="9"/>
+					<Events>
+						<Event name="StartChoice">ХарактеристикаНачалоВыбора</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа9" id="83">
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ThroughAlign>DontUse</ThroughAlign>
+			<ExtendedTooltip name="Группа9РасширеннаяПодсказка" id="84"/>
+			<ChildItems>
+				<CheckBoxField name="Учитывать" id="10">
+					<DataPath>Запись.Учитывать</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Учитывать?</v8:content>
+						</v8:item>
+					</Title>
+					<TitleFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Если указать НЕ учитывать - товар будет исключаться из грузов при сборке сообщения. Так можно избавиться от позиций которые не должны отражаться как грузы в ТрН, например от документов или услуг.</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<CheckBoxType>Tumbler</CheckBoxType>
+					<EditFormat>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>БЛ='Не учитывать, выбрасывать из грузов'; БИ='Да, это груз'</v8:content>
+						</v8:item>
+					</EditFormat>
+					<EqualItemsWidth>false</EqualItemsWidth>
+					<ContextMenu name="УчитыватьКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="УчитыватьРасширеннаяПодсказка" id="12"/>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="66">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обязательные</v8:content>
+				</v8:item>
+			</Title>
+			<TitleFont ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="67"/>
+			<ChildItems>
+				<UsualGroup name="Группа10" id="88">
+					<Group>Vertical</Group>
+					<HorizontalSpacing>Half</HorizontalSpacing>
+					<VerticalSpacing>Double</VerticalSpacing>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа10РасширеннаяПодсказка" id="89"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаКоэффициентПересчетаМест" id="118">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа коэффициент пересчета мест</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа коэффициент пересчета мест</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаКоэффициентПересчетаМестРасширеннаяПодсказка" id="119"/>
+							<ChildItems>
+								<UsualGroup name="Группа14" id="130">
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа14РасширеннаяПодсказка" id="131"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияОтступ" id="146">
+											<Width>9</Width>
+											<ContextMenu name="ДекорацияОтступКонтекстноеМеню" id="147"/>
+											<ExtendedTooltip name="ДекорацияОтступРасширеннаяПодсказка" id="148"/>
+										</LabelDecoration>
+										<UsualGroup name="МестСлева" id="140">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Мест слева</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Мест слева</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>HorizontalIfPossible</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="МестСлеваРасширеннаяПодсказка" id="141"/>
+											<ChildItems>
+												<LabelDecoration name="НадписьМест2" id="132">
+													<Width>7</Width>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>1   место</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTipRepresentation>Button</ToolTipRepresentation>
+													<ContextMenu name="НадписьМест2КонтекстноеМеню" id="133"/>
+													<ExtendedTooltip name="НадписьМест2РасширеннаяПодсказка" id="134"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="УпаковкаСлева" id="138">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Упаковка слева</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Упаковка слева</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="УпаковкаСлеваРасширеннаяПодсказка" id="139"/>
+											<ChildItems>
+												<LabelDecoration name="Декорация5" id="101">
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>1</v8:content>
+														</v8:item>
+													</Title>
+													<HorizontalAlign>Right</HorizontalAlign>
+													<ContextMenu name="Декорация5КонтекстноеМеню" id="102"/>
+													<ExtendedTooltip name="Декорация5РасширеннаяПодсказка" id="103"/>
+												</LabelDecoration>
+												<LabelField name="УпаковкаЕдиницаИзмерения1" id="90">
+													<DataPath>Запись.УпаковкаЕдиницаИзмерения</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<HorizontalAlign>Right</HorizontalAlign>
+													<Width>6</Width>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<MaxWidth>6</MaxWidth>
+													<ContextMenu name="УпаковкаЕдиницаИзмерения1КонтекстноеМеню" id="91"/>
+													<ExtendedTooltip name="УпаковкаЕдиницаИзмерения1РасширеннаяПодсказка" id="92"/>
+												</LabelField>
+											</ChildItems>
+										</UsualGroup>
+										<LabelDecoration name="ДекорацияРавно" id="93">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>=</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияРавноКонтекстноеМеню" id="94"/>
+											<ExtendedTooltip name="ДекорацияРавноРасширеннаяПодсказка" id="95"/>
+										</LabelDecoration>
+										<InputField name="КоэффициентПересчетаМест" id="13">
+											<DataPath>Запись.КоэффициентПересчетаМест</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Укажите сколько мест в 1 единице измерения (упаковке) 1С</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>Balloon</ToolTipRepresentation>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="КоэффициентПересчетаМестКонтекстноеМеню" id="14"/>
+											<ExtendedTooltip name="КоэффициентПересчетаМестРасширеннаяПодсказка" id="15"/>
+										</InputField>
+										<UsualGroup name="МестСправа" id="144">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Мест справа</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Мест справа</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>HorizontalIfPossible</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="МестСправаРасширеннаяПодсказка" id="145"/>
+											<ChildItems>
+												<LabelDecoration name="НадписьМест1" id="85">
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Мест</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTipRepresentation>Button</ToolTipRepresentation>
+													<ContextMenu name="НадписьМест1КонтекстноеМеню" id="86"/>
+													<ExtendedTooltip name="НадписьМест1РасширеннаяПодсказка" id="87"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="УпаковкаСправа" id="142">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Упаковка справа</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Упаковка справа</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="УпаковкаСправаРасширеннаяПодсказка" id="143"/>
+											<ChildItems>
+												<LabelField name="УпаковкаЕдиницаИзмерения2" id="135">
+													<DataPath>Запись.УпаковкаЕдиницаИзмерения</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<Width>6</Width>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<MaxWidth>6</MaxWidth>
+													<ContextMenu name="УпаковкаЕдиницаИзмерения2КонтекстноеМеню" id="136"/>
+													<ExtendedTooltip name="УпаковкаЕдиницаИзмерения2РасширеннаяПодсказка" id="137"/>
+												</LabelField>
+											</ChildItems>
+										</UsualGroup>
+										<CheckBoxField name="КоэффициентПересчетаМестИПаллетОбратный" id="127">
+											<DataPath>Запись.КоэффициентПересчетаМестОбратный</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Указываются</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>None</TitleLocation>
+											<CheckBoxType>Tumbler</CheckBoxType>
+											<EditFormat>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>БЛ='Мест в штуке'; БИ='Штук в месте'</v8:content>
+												</v8:item>
+											</EditFormat>
+											<ContextMenu name="КоэффициентПересчетаМестИПаллетОбратныйКонтекстноеМеню" id="128"/>
+											<ExtendedTooltip name="КоэффициентПересчетаМестИПаллетОбратныйРасширеннаяПодсказка" id="129"/>
+											<Events>
+												<Event name="OnChange">КоэффициентПересчетаМестИПаллетОбратныйПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа11" id="96">
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа11РасширеннаяПодсказка" id="97"/>
+							<ChildItems>
+								<InputField name="МассаБруттоКг" id="28">
+									<DataPath>Запись.МассаБруттоКг</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Масса Брутто</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сколько Брутто (с упаковкой) весит одна единица товара (указанная выше) Технически является коэффициентом пересчета штуки в килограммы</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<MarkRequiredComplete>true</MarkRequiredComplete>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<ContextMenu name="МассаБруттоКгКонтекстноеМеню" id="29"/>
+									<ExtendedTooltip name="МассаБруттоКгРасширеннаяПодсказка" id="30"/>
+								</InputField>
+								<LabelDecoration name="Декорация4" id="98">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>кг</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="Декорация4КонтекстноеМеню" id="99"/>
+									<ExtendedTooltip name="Декорация4РасширеннаяПодсказка" id="100"/>
+								</LabelDecoration>
+								<CheckBoxField name="МассаОбъемМеста" id="149">
+									<DataPath>Запись.МассаОбъемМеста</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>на</v8:content>
+										</v8:item>
+									</Title>
+									<CheckBoxType>Tumbler</CheckBoxType>
+									<EditFormat>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>БЛ=Штуку; БИ=Место</v8:content>
+										</v8:item>
+									</EditFormat>
+									<ContextMenu name="МассаОбъемМестаКонтекстноеМеню" id="150"/>
+									<ExtendedTooltip name="МассаОбъемМестаРасширеннаяПодсказка" id="151"/>
+									<Events>
+										<Event name="OnChange">МассаОбъемМестаПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа8" id="78">
+							<Group>HorizontalIfPossible</Group>
+							<VerticalAlign>Center</VerticalAlign>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа8РасширеннаяПодсказка" id="79"/>
+							<ChildItems>
+								<InputField name="ОтгрузочноеНаименование" id="22">
+									<DataPath>Запись.ОтгрузочноеНаименование</DataPath>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>название груза как оно будет отправлено в ТрН</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<MarkRequiredComplete>true</MarkRequiredComplete>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>например, мебель в ассоритменте или Пюре ФрутоНяня из яблок 90 г</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ОтгрузочноеНаименованиеКонтекстноеМеню" id="23"/>
+									<ExtendedTooltip name="ОтгрузочноеНаименованиеРасширеннаяПодсказка" id="24"/>
+								</InputField>
+								<PictureDecoration name="Декорация1" id="80">
+									<Width>2</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Height>1</Height>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<Hyperlink>true</Hyperlink>
+									<Picture>
+										<xr:Ref>CommonPicture.КонтурЛогистика_Восклицание</xr:Ref>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ContextMenu name="Декорация1КонтекстноеМеню" id="81"/>
+									<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="82"/>
+									<Events>
+										<Event name="Click">Декорация1Нажатие</Event>
+									</Events>
+								</PictureDecoration>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="СостояниеГруза" id="25">
+					<DataPath>Запись.СостояниеГруза</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текстовое описание:
+Состояние груза, тары, упаковки, маркировки и опломбирования</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>например, новый</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="СостояниеГрузаКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="СостояниеГрузаРасширеннаяПодсказка" id="27"/>
+				</InputField>
+				<InputField name="ВидТары" id="49">
+					<DataPath>Запись.ВидТары</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Принимает значение в соответствии с классификатором видов груза, упаковки и упаковочных материалов, утвержденным
+решением Комиссии Таможенного союза от 20.09.2010 № 378 «О классификаторах, используемых для заполнения таможенных документов»</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ВидТарыКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="ВидТарыРасширеннаяПодсказка" id="51"/>
+				</InputField>
+				<InputField name="СпособУпаковки" id="46">
+					<DataPath>Запись.СпособУпаковки</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текстовое описание способа упаковки груза</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>например, в коробках, обернутых пленкой</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="СпособУпаковкиКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="СпособУпаковкиРасширеннаяПодсказка" id="48"/>
+				</InputField>
+				<CheckBoxField name="Насыпной" id="115">
+					<DataPath>Запись.Насыпной</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>При выполнении конвертации в таблице товаров ставится количество мест = 1 при любом количестве 1С</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="НасыпнойКонтекстноеМеню" id="116"/>
+					<ExtendedTooltip name="НасыпнойРасширеннаяПодсказка" id="117"/>
+					<Events>
+						<Event name="OnChange">НасыпнойПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа6" id="74">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные</v8:content>
+				</v8:item>
+			</Title>
+			<TitleFont ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<BackColor>#FAFAFA</BackColor>
+			<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="75"/>
+			<ChildItems>
+				<InputField name="ОписаниеОпасногоГруза" id="61">
+					<DataPath>Запись.ОписаниеОпасногоГруза</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Если Груз в Соответствии с ДОПОГ опасный - в Титуле обязательно потребуется указать реквизиты опасного груза.</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>выберите из шаблонного описания</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="ОписаниеОпасногоГрузаКонтекстноеМеню" id="62"/>
+					<ExtendedTooltip name="ОписаниеОпасногоГрузаРасширеннаяПодсказка" id="63"/>
+				</InputField>
+				<InputField name="СтранаПроисхождения" id="158">
+					<DataPath>Запись.СтранаПроисхождения</DataPath>
+					<ContextMenu name="СтранаПроисхожденияКонтекстноеМеню" id="159"/>
+					<ExtendedTooltip name="СтранаПроисхожденияРасширеннаяПодсказка" id="160"/>
+				</InputField>
+				<UsualGroup name="Группа4" id="70">
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="71"/>
+					<ChildItems>
+						<CheckBoxField name="УчетГрузаВГИС" id="55">
+							<DataPath>Запись.УчетГрузаВГИС</DataPath>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Если товар подлежит учёту в одной из ГИС (Меркурий, ЕГАИС, Маркировка итд)</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<ContextMenu name="УчетГрузаВГИСКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="УчетГрузаВГИСРасширеннаяПодсказка" id="57"/>
+						</CheckBoxField>
+						<InputField name="КодТНВЭД" id="19">
+							<DataPath>Запись.КодТНВЭД</DataPath>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>первые 4 цифры кода ТНВЭД</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<ContextMenu name="КодТНВЭДКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="КодТНВЭДРасширеннаяПодсказка" id="21"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа15" id="152">
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа15РасширеннаяПодсказка" id="153"/>
+					<ChildItems>
+						<UsualGroup name="Группа16" id="154">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа16РасширеннаяПодсказка" id="155"/>
+							<ChildItems>
+								<InputField name="МассаНеттоКг" id="34">
+									<DataPath>Запись.МассаНеттоКг</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Масса нетто 1 единицы (кг)</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сколько Нетто (без упаковки) весит одна единица товара (указанная выше) Технически является коэффициентом пересчета штуки в килограммы</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<Width>11</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<EditFormat>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧН='Не введено'</v8:content>
+										</v8:item>
+									</EditFormat>
+									<ContextMenu name="МассаНеттоКгКонтекстноеМеню" id="35"/>
+									<ExtendedTooltip name="МассаНеттоКгРасширеннаяПодсказка" id="36"/>
+								</InputField>
+								<InputField name="КоэффициентПересчетаКоличествоПаллет" id="16">
+									<DataPath>Запись.КоэффициентПересчетаКоличествоПаллет</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сколько единиц в 1 Паллете</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Если вы хотите автоматически рассчитывать и указывать количество паллет, укажите сколько единиц товара находится в 1 паллете. Система разделит количество товара из строки документа 1С и получит кол-во паллет. Пустое значение отключает авторасчет паллет</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<EditFormat>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧН='Не введено'</v8:content>
+										</v8:item>
+									</EditFormat>
+									<ContextMenu name="КоэффициентПересчетаКоличествоПаллетКонтекстноеМеню" id="17"/>
+									<ExtendedTooltip name="КоэффициентПересчетаКоличествоПаллетРасширеннаяПодсказка" id="18"/>
+								</InputField>
+								<InputField name="ОбъявленнаяЦенность" id="40">
+									<DataPath>Запись.ОбъявленнаяЦенность</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Объявленная ценность 1 ед</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Объявленная стоимость (ценность) груза</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<Width>11</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<EditFormat>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧН='Не введено'</v8:content>
+										</v8:item>
+									</EditFormat>
+									<ContextMenu name="ОбъявленнаяЦенностьКонтекстноеМеню" id="41"/>
+									<ExtendedTooltip name="ОбъявленнаяЦенностьРасширеннаяПодсказка" id="42"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа17" id="156">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа17РасширеннаяПодсказка" id="157"/>
+							<ChildItems>
+								<InputField name="ОбъемКубМ" id="31">
+									<DataPath>Запись.ОбъемКубМ</DataPath>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Какой объем (в куб. метрах) у единицы товара (указанная выше) Технически является коэффициентом пересчета штуки в кубометры</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<Width>11</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<EditFormat>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧН='Не введено'</v8:content>
+										</v8:item>
+									</EditFormat>
+									<ContextMenu name="ОбъемКубМКонтекстноеМеню" id="32"/>
+									<ExtendedTooltip name="ОбъемКубМРасширеннаяПодсказка" id="33"/>
+								</InputField>
+								<InputField name="Плотность" id="52">
+									<DataPath>Запись.Плотность</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Плотность (кг/куб.м)</v8:content>
+										</v8:item>
+									</Title>
+									<Width>11</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<EditFormat>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧН='Не введено'</v8:content>
+										</v8:item>
+									</EditFormat>
+									<ContextMenu name="ПлотностьКонтекстноеМеню" id="53"/>
+									<ExtendedTooltip name="ПлотностьРасширеннаяПодсказка" id="54"/>
+									<Events>
+										<Event name="OnChange">ПлотностьПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="ОбъявленнаяЦенностьВалюта" id="43">
+									<DataPath>Запись.ОбъявленнаяЦенностьВалюта</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>валюта</v8:content>
+										</v8:item>
+									</Title>
+									<Width>11</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>9</MaxWidth>
+									<ContextMenu name="ОбъявленнаяЦенностьВалютаКонтекстноеМеню" id="44"/>
+									<ExtendedTooltip name="ОбъявленнаяЦенностьВалютаРасширеннаяПодсказка" id="45"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа5" id="72">
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="73"/>
+				</UsualGroup>
+				<UsualGroup name="Группа7" id="76">
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа7РасширеннаяПодсказка" id="77"/>
+				</UsualGroup>
+				<UsualGroup name="Группа3" id="68">
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="69"/>
+				</UsualGroup>
+				<InputField name="ЗначениеМаркировки" id="58">
+					<DataPath>Запись.ЗначениеМаркировки</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Маркировки (через запятую)</v8:content>
+						</v8:item>
+					</Title>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>4325815154514, Р-09475</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="ЗначениеМаркировкиКонтекстноеМеню" id="59"/>
+					<ExtendedTooltip name="ЗначениеМаркировкиРасширеннаяПодсказка" id="60"/>
+				</InputField>
+				<UsualGroup name="Группа12" id="104" DisplayImportance="Usual">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Габариты 1 места</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обязательны для Заказа (заявки)</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ThroughAlign>DontUse</ThroughAlign>
+					<ExtendedTooltip name="Группа12РасширеннаяПодсказка" id="105"/>
+					<ChildItems>
+						<InputField name="Высота" id="106">
+							<DataPath>Запись.Высота</DataPath>
+							<Width>11</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ВысотаКонтекстноеМеню" id="107"/>
+							<ExtendedTooltip name="ВысотаРасширеннаяПодсказка" id="108"/>
+							<Events>
+								<Event name="OnChange">ВысотаПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Длина" id="109">
+							<DataPath>Запись.Длина</DataPath>
+							<Width>11</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ДлинаКонтекстноеМеню" id="110"/>
+							<ExtendedTooltip name="ДлинаРасширеннаяПодсказка" id="111"/>
+							<Events>
+								<Event name="OnChange">ДлинаПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Ширина" id="112">
+							<DataPath>Запись.Ширина</DataPath>
+							<Width>11</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ШиринаКонтекстноеМеню" id="113"/>
+							<ExtendedTooltip name="ШиринаРасширеннаяПодсказка" id="114"/>
+							<Events>
+								<Event name="OnChange">ШиринаПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<CheckBoxField name="Крупногабаритный" id="124">
+					<DataPath>Запись.Крупногабаритный</DataPath>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="КрупногабаритныйКонтекстноеМеню" id="125"/>
+					<ExtendedTooltip name="КрупногабаритныйРасширеннаяПодсказка" id="126"/>
+				</CheckBoxField>
+				<InputField name="ДопИнформация" id="37">
+					<DataPath>Запись.ДопИнформация</DataPath>
+					<TitleLocation>Top</TitleLocation>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Height>2</Height>
+					<AutoMaxHeight>false</AutoMaxHeight>
+					<HorizontalStretch>true</HorizontalStretch>
+					<MultiLine>true</MultiLine>
+					<ContextMenu name="ДопИнформацияКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="ДопИнформацияРасширеннаяПодсказка" id="39"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Запись" id="1">
+			<Type>
+				<v8:Type>cfg:InformationRegisterRecordManager.КонтурЛогистика_БазовыеСоответствияНоменклатуры</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="КоВсемСоответствиям" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ко всем соответствиям</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ко всем соответствиям</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КоВсемСоответствиям</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,760 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаНаименованиеКод" id="74">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа наименование код</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНаименованиеКодРасширеннаяПодсказка" id="75"/>
+			<ChildItems>
+				<InputField name="Наименование" id="4">
+					<DataPath>Объект.Description</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<InputField name="Код" id="1">
+					<DataPath>Объект.Code</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаТипыДокументов" id="76">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа типы документов</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаТипыДокументовРасширеннаяПодсказка" id="77"/>
+			<ChildItems>
+				<InputField name="ТипДокументаОсновной" id="7">
+					<DataPath>Объект.ТипДокументаОсновной</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ТипДокументаОсновнойКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="ТипДокументаОсновнойРасширеннаяПодсказка" id="9"/>
+					<Events>
+						<Event name="OnChange">ТипДокументаОсновнойПриИзменении</Event>
+					</Events>
+				</InputField>
+				<PictureDecoration name="Декорация2" id="161">
+					<Width>4</Width>
+					<Height>1</Height>
+					<GroupVerticalAlign>Center</GroupVerticalAlign>
+					<Picture>
+						<xr:Ref>CommonPicture.КонтурЛогистика_ТреугольникВправо</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="Декорация2КонтекстноеМеню" id="162"/>
+					<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="163"/>
+				</PictureDecoration>
+				<InputField name="ТипДокументаПодчиненный" id="10">
+					<DataPath>Объект.ТипДокументаПодчиненный</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>подчиненный</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>None</TitleLocation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ТипДокументаПодчиненныйКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ТипДокументаПодчиненныйРасширеннаяПодсказка" id="12"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаПоискПодчиненного" id="78">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа поиск подчиненного</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПоискПодчиненногоРасширеннаяПодсказка" id="79"/>
+			<ChildItems>
+				<CheckBoxField name="ПоискПодчиненного" id="13">
+					<DataPath>Объект.ПоискПодчиненного</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ПоискПодчиненногоКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="ПоискПодчиненногоРасширеннаяПодсказка" id="15"/>
+					<Events>
+						<Event name="OnChange">ПоискПодчиненногоПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<InputField name="ПоискаПодчиненногоВыражениеВычисления" id="16">
+					<DataPath>Объект.ПоискаПодчиненногоВыражениеВычисления</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Доступно: ДокументОсновной. Можно написать оператор, который вернет конкретное значение.
+Можно сделать многострочное вычисление и присвоить итоговое значение в переменную РезультатВычисления.</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MultiLine>true</MultiLine>
+					<ExtendedEdit>true</ExtendedEdit>
+					<ChoiceButton>true</ChoiceButton>
+					<ChooseType>false</ChooseType>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>&lt;код на языке 1С&gt;</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="ПоискаПодчиненногоВыражениеВычисленияКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ПоискаПодчиненногоВыражениеВычисленияРасширеннаяПодсказка" id="18"/>
+					<Events>
+						<Event name="StartChoice">ПоискаПодчиненногоВыражениеВычисленияНачалоВыбора</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаВводНаОсновании" id="80">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа ввод на основании</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаВводНаОснованииРасширеннаяПодсказка" id="81"/>
+			<ChildItems>
+				<CheckBoxField name="ВводитьНаОсновании" id="19">
+					<DataPath>Объект.ВводитьНаОсновании</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ВводитьНаОснованииКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ВводитьНаОснованииРасширеннаяПодсказка" id="21"/>
+					<Events>
+						<Event name="OnChange">ВводитьНаОснованииПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<UsualGroup name="ГруппаВводНаОснованииЭтап1" id="164">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа ввод на основании этап1</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаВводНаОснованииЭтап1РасширеннаяПодсказка" id="165"/>
+					<ChildItems>
+						<LabelDecoration name="ДекорацияВводНаОснованииЭтап1" id="168">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Этап 1: вводим документ и заполняем его на основании источника заполнения.
+Настройка конвертации будет найдена в зависимости от типа вводимого документа и типа источника заполнения.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДекорацияВводНаОснованииЭтап1КонтекстноеМеню" id="169"/>
+							<ExtendedTooltip name="ДекорацияВводНаОснованииЭтап1РасширеннаяПодсказка" id="170"/>
+						</LabelDecoration>
+						<RadioButtonField name="КонвертироватьИзДокумента" id="155">
+							<DataPath>КонвертироватьИзДокумента</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Источник заполнения</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Top</TitleLocation>
+							<RadioButtonType>RadioButtons</RadioButtonType>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>основной</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">0</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="КонвертироватьИзДокументаКонтекстноеМеню" id="156"/>
+							<ExtendedTooltip name="КонвертироватьИзДокументаРасширеннаяПодсказка" id="157"/>
+							<Events>
+								<Event name="OnChange">КонвертироватьИзДокументаПриИзменении</Event>
+							</Events>
+						</RadioButtonField>
+						<UsualGroup name="ГруппаРасчетОснованияЗаполненияМапиинг" id="150">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа расчет основания заполнения мапиинг</v8:content>
+								</v8:item>
+							</Title>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаРасчетОснованияЗаполненияМапиингРасширеннаяПодсказка" id="151"/>
+							<ChildItems>
+								<RadioButtonField name="КонвертироватьИзДокумента1" id="158">
+									<DataPath>КонвертироватьИзДокумента</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<RadioButtonType>RadioButtons</RadioButtonType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Вычислить:</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">1</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="КонвертироватьИзДокумента1КонтекстноеМеню" id="159"/>
+									<ExtendedTooltip name="КонвертироватьИзДокумента1РасширеннаяПодсказка" id="160"/>
+									<Events>
+										<Event name="OnChange">КонвертироватьИзДокумента1ПриИзменении</Event>
+									</Events>
+								</RadioButtonField>
+								<InputField name="РасчетОснованияЗаполнения_СпособМаппинга" id="141">
+									<DataPath>Объект.РасчетОснованияЗаполнения_СпособМаппинга</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>способ маппинга</v8:content>
+										</v8:item>
+									</Title>
+									<ListChoiceMode>true</ListChoiceMode>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_СпособыМаппингаПоля.EnumValue.РеквизитДокументаОснования</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_СпособыМаппингаПоля.EnumValue.ВычислитьВыражение</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="РасчетОснованияЗаполнения_СпособМаппингаКонтекстноеМеню" id="142"/>
+									<ExtendedTooltip name="РасчетОснованияЗаполнения_СпособМаппингаРасширеннаяПодсказка" id="143"/>
+									<Events>
+										<Event name="OnChange">РасчетОснованияЗаполнения_СпособМаппингаПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="РасчетОснованияЗаполнения_ВыражениеВычисления" id="144">
+									<DataPath>Объект.РасчетОснованияЗаполнения_ВыражениеВычисления</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>выражение вычисления</v8:content>
+										</v8:item>
+									</Title>
+									<ChooseType>false</ChooseType>
+									<ContextMenu name="РасчетОснованияЗаполнения_ВыражениеВычисленияКонтекстноеМеню" id="145"/>
+									<ExtendedTooltip name="РасчетОснованияЗаполнения_ВыражениеВычисленияРасширеннаяПодсказка" id="146"/>
+									<Events>
+										<Event name="StartChoice">РасчетОснованияЗаполнения_ВыражениеВычисленияНачалоВыбора</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаВводНаОснованииЭтап2" id="166">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа ввод на основании этап2</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаВводНаОснованииЭтап2РасширеннаяПодсказка" id="167"/>
+					<ChildItems>
+						<LabelDecoration name="ДекорацияВводНаОснованииЭтап2" id="171">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Этап 2: заполним введенный документ подчиненным по выбранной настройке конвертации.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДекорацияВводНаОснованииЭтап2КонтекстноеМеню" id="172"/>
+							<ExtendedTooltip name="ДекорацияВводНаОснованииЭтап2РасширеннаяПодсказка" id="173"/>
+						</LabelDecoration>
+						<InputField name="НастройкиКонвертацииПодчиненного" id="22">
+							<DataPath>Объект.НастройкиКонвертацииПодчиненного</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Настройка конвертации</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<InputHint>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>&lt;пусто - не заполняем&gt;</v8:content>
+								</v8:item>
+							</InputHint>
+							<ContextMenu name="НастройкиКонвертацииПодчиненногоКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="НастройкиКонвертацииПодчиненногоРасширеннаяПодсказка" id="24"/>
+							<Events>
+								<Event name="StartChoice">НастройкиКонвертацииПодчиненногоНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаУсловияСозданияПоиска" id="72">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Условия выполнения поиска и ввода документа основания</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаУсловияСозданияПоискаРасширеннаяПодсказка" id="73"/>
+			<ChildItems>
+				<LabelDecoration name="ДекорацияОбщееУсловие" id="133">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Условия выполняются при записи статуса титула или документооборота. Обязательно должен быть указан один из статусов.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияОбщееУсловиеКонтекстноеМеню" id="134"/>
+					<ExtendedTooltip name="ДекорацияОбщееУсловиеРасширеннаяПодсказка" id="135"/>
+				</LabelDecoration>
+				<Pages name="Страницы" id="28">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страницы</v8:content>
+						</v8:item>
+					</Title>
+					<PagesRepresentation>TabsOnTop</PagesRepresentation>
+					<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="29"/>
+					<ChildItems>
+						<Page name="ГруппаОтборСтатусыТитулов" id="30">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Статусы титулов</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<TitleDataPath>Объект.ОтборСтатусыТитулов.RowsCount</TitleDataPath>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаОтборСтатусыТитуловРасширеннаяПодсказка" id="31"/>
+							<ChildItems>
+								<LabelDecoration name="ОтборСтатусыТитуловПояснение" id="124">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Font ref="style:NormalTextFont" bold="false" italic="true" underline="false" strikeout="false" kind="StyleItem"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Если не выбран ни один статус, то условие считается выполненным.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ОтборСтатусыТитуловПояснениеКонтекстноеМеню" id="125"/>
+									<ExtendedTooltip name="ОтборСтатусыТитуловПояснениеРасширеннаяПодсказка" id="126"/>
+								</LabelDecoration>
+								<Table name="ОтборСтатусыТитулов" id="32">
+									<Representation>List</Representation>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.ОтборСтатусыТитулов</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ОтборСтатусыТитуловКонтекстноеМеню" id="33"/>
+									<AutoCommandBar name="ОтборСтатусыТитуловКоманднаяПанель" id="34"/>
+									<ExtendedTooltip name="ОтборСтатусыТитуловРасширеннаяПодсказка" id="35"/>
+									<SearchStringAddition name="ОтборСтатусыТитуловСтрокаПоиска" id="36">
+										<AdditionSource>
+											<Item>ОтборСтатусыТитулов</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ОтборСтатусыТитуловСтрокаПоискаКонтекстноеМеню" id="37"/>
+										<ExtendedTooltip name="ОтборСтатусыТитуловСтрокаПоискаРасширеннаяПодсказка" id="38"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ОтборСтатусыТитуловСостояниеПросмотра" id="39">
+										<AdditionSource>
+											<Item>ОтборСтатусыТитулов</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ОтборСтатусыТитуловСостояниеПросмотраКонтекстноеМеню" id="40"/>
+										<ExtendedTooltip name="ОтборСтатусыТитуловСостояниеПросмотраРасширеннаяПодсказка" id="41"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ОтборСтатусыТитуловУправлениеПоиском" id="42">
+										<AdditionSource>
+											<Item>ОтборСтатусыТитулов</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ОтборСтатусыТитуловУправлениеПоискомКонтекстноеМеню" id="43"/>
+										<ExtendedTooltip name="ОтборСтатусыТитуловУправлениеПоискомРасширеннаяПодсказка" id="44"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="ОтборСтатусыТитуловНомерСтроки" id="45">
+											<DataPath>Объект.ОтборСтатусыТитулов.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ОтборСтатусыТитуловНомерСтрокиКонтекстноеМеню" id="46"/>
+											<ExtendedTooltip name="ОтборСтатусыТитуловНомерСтрокиРасширеннаяПодсказка" id="47"/>
+										</LabelField>
+										<InputField name="ОтборСтатусыТитуловСтатус" id="48">
+											<DataPath>Объект.ОтборСтатусыТитулов.Статус</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ОтборСтатусыТитуловСтатусКонтекстноеМеню" id="49"/>
+											<ExtendedTooltip name="ОтборСтатусыТитуловСтатусРасширеннаяПодсказка" id="50"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаОтборСтатусыДокументооборота" id="51">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Статусы документооборота</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<TitleDataPath>Объект.ОтборСтатусыДокументооборота.RowsCount</TitleDataPath>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаОтборСтатусыДокументооборотаРасширеннаяПодсказка" id="52"/>
+							<ChildItems>
+								<LabelDecoration name="ОтборСтатусыДокументооборотаПояснение" id="127">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Font ref="style:NormalTextFont" bold="false" italic="true" underline="false" strikeout="false" kind="StyleItem"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Если не выбран ни один статус, то условие считается выполненным.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ОтборСтатусыДокументооборотаПояснениеКонтекстноеМеню" id="128"/>
+									<ExtendedTooltip name="ОтборСтатусыДокументооборотаПояснениеРасширеннаяПодсказка" id="129"/>
+								</LabelDecoration>
+								<Table name="ОтборСтатусыДокументооборота" id="53">
+									<Representation>List</Representation>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.ОтборСтатусыДокументооборота</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ОтборСтатусыДокументооборотаКонтекстноеМеню" id="54"/>
+									<AutoCommandBar name="ОтборСтатусыДокументооборотаКоманднаяПанель" id="55"/>
+									<ExtendedTooltip name="ОтборСтатусыДокументооборотаРасширеннаяПодсказка" id="56"/>
+									<SearchStringAddition name="ОтборСтатусыДокументооборотаСтрокаПоиска" id="57">
+										<AdditionSource>
+											<Item>ОтборСтатусыДокументооборота</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ОтборСтатусыДокументооборотаСтрокаПоискаКонтекстноеМеню" id="58"/>
+										<ExtendedTooltip name="ОтборСтатусыДокументооборотаСтрокаПоискаРасширеннаяПодсказка" id="59"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ОтборСтатусыДокументооборотаСостояниеПросмотра" id="60">
+										<AdditionSource>
+											<Item>ОтборСтатусыДокументооборота</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ОтборСтатусыДокументооборотаСостояниеПросмотраКонтекстноеМеню" id="61"/>
+										<ExtendedTooltip name="ОтборСтатусыДокументооборотаСостояниеПросмотраРасширеннаяПодсказка" id="62"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ОтборСтатусыДокументооборотаУправлениеПоиском" id="63">
+										<AdditionSource>
+											<Item>ОтборСтатусыДокументооборота</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ОтборСтатусыДокументооборотаУправлениеПоискомКонтекстноеМеню" id="64"/>
+										<ExtendedTooltip name="ОтборСтатусыДокументооборотаУправлениеПоискомРасширеннаяПодсказка" id="65"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="ОтборСтатусыДокументооборотаНомерСтроки" id="66">
+											<DataPath>Объект.ОтборСтатусыДокументооборота.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ОтборСтатусыДокументооборотаНомерСтрокиКонтекстноеМеню" id="67"/>
+											<ExtendedTooltip name="ОтборСтатусыДокументооборотаНомерСтрокиРасширеннаяПодсказка" id="68"/>
+										</LabelField>
+										<InputField name="ОтборСтатусыДокументооборотаСтатус" id="69">
+											<DataPath>Объект.ОтборСтатусыДокументооборота.Статус</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ОтборСтатусыДокументооборотаСтатусКонтекстноеМеню" id="70"/>
+											<ExtendedTooltip name="ОтборСтатусыДокументооборотаСтатусРасширеннаяПодсказка" id="71"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаОтборКонтрагенты" id="92">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Контрагенты</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<TitleDataPath>Объект.ОтборКонтрагенты.RowsCount</TitleDataPath>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаОтборКонтрагентыРасширеннаяПодсказка" id="93"/>
+							<ChildItems>
+								<LabelDecoration name="ОтборКонтрагентыПредупреждение" id="121">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:SpecialTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Отбор по контрагентам не будет работать пока поле "Путь к контрагенту" не заполнено.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ОтборКонтрагентыПредупреждениеКонтекстноеМеню" id="122"/>
+									<ExtendedTooltip name="ОтборКонтрагентыПредупреждениеРасширеннаяПодсказка" id="123"/>
+								</LabelDecoration>
+								<LabelDecoration name="ОтборКонтрагентыПояснение" id="130">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Font ref="style:NormalTextFont" bold="false" italic="true" underline="false" strikeout="false" kind="StyleItem"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Если путь к реквизиту заполнен и значение реквизита есть в списке, то условие считается выполненным.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ОтборКонтрагентыПояснениеКонтекстноеМеню" id="131"/>
+									<ExtendedTooltip name="ОтборКонтрагентыПояснениеРасширеннаяПодсказка" id="132"/>
+								</LabelDecoration>
+								<InputField name="ОтборПутьККонтрагенту" id="113">
+									<DataPath>Объект.ОтборПутьККонтрагенту</DataPath>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Путь до реквизита основного документа по которому будет отрабатывать фильтр с контрагентами</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ListChoiceMode>true</ListChoiceMode>
+									<TextEdit>false</TextEdit>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>например: Грузоотправитель</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ОтборПутьККонтрагентуКонтекстноеМеню" id="114"/>
+									<ExtendedTooltip name="ОтборПутьККонтрагентуРасширеннаяПодсказка" id="115"/>
+									<Events>
+										<Event name="OnChange">ОтборПутьККонтрагентуПриИзменении</Event>
+										<Event name="StartChoice">ОтборПутьККонтрагентуНачалоВыбора</Event>
+									</Events>
+								</InputField>
+								<Table name="ОтборКонтрагенты" id="94">
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.ОтборКонтрагенты</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ОтборКонтрагентыКонтекстноеМеню" id="95"/>
+									<AutoCommandBar name="ОтборКонтрагентыКоманднаяПанель" id="96"/>
+									<ExtendedTooltip name="ОтборКонтрагентыРасширеннаяПодсказка" id="97"/>
+									<SearchStringAddition name="ОтборКонтрагентыСтрокаПоиска" id="98">
+										<AdditionSource>
+											<Item>ОтборКонтрагенты</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ОтборКонтрагентыСтрокаПоискаКонтекстноеМеню" id="99"/>
+										<ExtendedTooltip name="ОтборКонтрагентыСтрокаПоискаРасширеннаяПодсказка" id="100"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ОтборКонтрагентыСостояниеПросмотра" id="101">
+										<AdditionSource>
+											<Item>ОтборКонтрагенты</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ОтборКонтрагентыСостояниеПросмотраКонтекстноеМеню" id="102"/>
+										<ExtendedTooltip name="ОтборКонтрагентыСостояниеПросмотраРасширеннаяПодсказка" id="103"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ОтборКонтрагентыУправлениеПоиском" id="104">
+										<AdditionSource>
+											<Item>ОтборКонтрагенты</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ОтборКонтрагентыУправлениеПоискомКонтекстноеМеню" id="105"/>
+										<ExtendedTooltip name="ОтборКонтрагентыУправлениеПоискомРасширеннаяПодсказка" id="106"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnChange">ОтборКонтрагентыПриИзменении</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ОтборКонтрагентыНомерСтроки" id="107">
+											<DataPath>Объект.ОтборКонтрагенты.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ОтборКонтрагентыНомерСтрокиКонтекстноеМеню" id="108"/>
+											<ExtendedTooltip name="ОтборКонтрагентыНомерСтрокиРасширеннаяПодсказка" id="109"/>
+										</LabelField>
+										<InputField name="ОтборКонтрагентыКонтрагент" id="110">
+											<DataPath>Объект.ОтборКонтрагенты.Контрагент</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ОтборКонтрагентыКонтрагентКонтекстноеМеню" id="111"/>
+											<ExtendedTooltip name="ОтборКонтрагентыКонтрагентРасширеннаяПодсказка" id="112"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаОтборВыражениеВычисления" id="82">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Код на языке 1С</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаОтборВыражениеВычисленияРасширеннаяПодсказка" id="83"/>
+							<ChildItems>
+								<LabelDecoration name="ОтборВыражениеВычисленияПояснение" id="84">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:FormTextColor</TextColor>
+									<Font ref="style:NormalTextFont" bold="false" italic="true" underline="false" strikeout="false" kind="StyleItem"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Доступно: ДокументОсновной - содержит документ на основании которого ищем подчиненный, глобальный контекст.
+Можно написать оператор, который вернет конкретное значение.
+Можно сделать многострочное вычисление и присвоить итоговое значение в переменную РезультатВычисления.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ОтборВыражениеВычисленияПояснениеКонтекстноеМеню" id="85"/>
+									<ExtendedTooltip name="ОтборВыражениеВычисленияПояснениеРасширеннаяПодсказка" id="86"/>
+								</LabelDecoration>
+								<InputField name="ОтборВыражениеВычисления" id="25">
+									<DataPath>Объект.ОтборВыражениеВычисления</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MultiLine>true</MultiLine>
+									<ChoiceButton>true</ChoiceButton>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>&lt;код на языке 1С&gt;</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ОтборВыражениеВычисленияКонтекстноеМеню" id="26"/>
+									<ExtendedTooltip name="ОтборВыражениеВычисленияРасширеннаяПодсказка" id="27"/>
+									<Events>
+										<Event name="StartChoice">ОтборВыражениеВычисленияНачалоВыбора</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</Page>
+					</ChildItems>
+				</Pages>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КонтурЛогистика_НастройкиСвязейДокументов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="КонвертироватьИзДокумента" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Конвертировать из документа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

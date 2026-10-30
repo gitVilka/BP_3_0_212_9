@@ -1,0 +1,297 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_СинхронизироватьОбъектЛогистикиСОбъектомУС" id="68">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_СинхронизироватьОбъектЛогистикиСОбъектомУС</CommandName>
+				<DataPath>Объект.Ref</DataPath>
+				<Picture>
+					<xr:Ref>CommonPicture.КонтурЛогистика_Повторить</xr:Ref>
+					<xr:LoadTransparent>false</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_СинхронизироватьОбъектЛогистикиСОбъектомУСРасширеннаяПодсказка" id="69"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаНаименованиеКод" id="25">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа наименование код</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа наименование код</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНаименованиеКодРасширеннаяПодсказка" id="26"/>
+			<ChildItems>
+				<InputField name="Наименование" id="4">
+					<DataPath>Объект.Description</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<InputField name="Код" id="1">
+					<DataPath>Объект.Code</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Родитель" id="7">
+			<DataPath>Объект.Parent</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="РодительКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="ТипТоплива" id="13">
+			<DataPath>Объект.ТипТоплива</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид топлива</v8:content>
+				</v8:item>
+			</Title>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ТипТопливаКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ТипТопливаРасширеннаяПодсказка" id="15"/>
+			<Events>
+				<Event name="OnChange">ТипТопливаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаВидТоплива" id="70">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа вид топлива</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаВидТопливаРасширеннаяПодсказка" id="71"/>
+			<ChildItems>
+				<InputField name="ВидТоплива" id="16">
+					<DataPath>Объект.ВидТоплива</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Марка топлива</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ListChoiceMode>true</ListChoiceMode>
+					<ChooseType>false</ChooseType>
+					<TextEdit>false</TextEdit>
+					<ContextMenu name="ВидТопливаКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ВидТопливаРасширеннаяПодсказка" id="18"/>
+					<Events>
+						<Event name="OnChange">ВидТопливаПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ВидТопливаПрочее" id="19">
+					<DataPath>Объект.ВидТопливаПрочее</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Марка топлива прочее</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ВидТопливаПрочееКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ВидТопливаПрочееРасширеннаяПодсказка" id="21"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ЕдиницаИзмеренияКлассификатор" id="72">
+			<DataPath>Объект.ЕдиницаИзмеренияПоКлассификатору</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Единица измерения</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ЕдиницаИзмеренияКлассификаторКонтекстноеМеню" id="73"/>
+			<ExtendedTooltip name="ЕдиницаИзмеренияКлассификаторРасширеннаяПодсказка" id="74"/>
+			<Events>
+				<Event name="OnChange">ЕдиницаИзмеренияКлассификаторПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="ЕдиницаИзмерения" id="22">
+			<DataPath>Объект.ЕдиницаИзмерения</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Единица измерения прочее</v8:content>
+				</v8:item>
+			</Title>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ЕдиницаИзмеренияКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="ЕдиницаИзмеренияРасширеннаяПодсказка" id="24"/>
+		</InputField>
+		<InputField name="ИмяПредопределенногоДляРасширения" id="10">
+			<DataPath>Объект.ИмяПредопределенногоДляРасширения</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ИмяПредопределенногоДляРасширенияКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ИмяПредопределенногоДляРасширенияРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<UsualGroup name="ГруппаСвязанныеОбъекты" id="27">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Связанные объекты учетной системы</v8:content>
+				</v8:item>
+			</Title>
+			<TitleTextColor>style:FormTextColor</TitleTextColor>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ExtendedTooltip name="ГруппаСвязанныеОбъектыРасширеннаяПодсказка" id="28"/>
+			<ChildItems>
+				<Table name="СвязанныеОбъекты" id="29">
+					<HeightInTableRows>3</HeightInTableRows>
+					<RowSelectionMode>Cell</RowSelectionMode>
+					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>Объект.СвязанныеОбъекты</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="СвязанныеОбъектыКонтекстноеМеню" id="30"/>
+					<AutoCommandBar name="СвязанныеОбъектыКоманднаяПанель" id="31">
+						<ChildItems>
+							<Button name="СвязанныеОбъектыСоздатьНаОсновании" id="54">
+								<Type>CommandBarButton</Type>
+								<Enabled>false</Enabled>
+								<CommandName>1:409b9a53-7f7e-4178-86c1-33176c7c7a7a</CommandName>
+								<ExtendedTooltip name="СвязанныеОбъектыСоздатьНаОснованииРасширеннаяПодсказка" id="55"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="СвязанныеОбъектыРасширеннаяПодсказка" id="32"/>
+					<SearchStringAddition name="СвязанныеОбъектыСтрокаПоиска" id="33">
+						<AdditionSource>
+							<Item>СвязанныеОбъекты</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СвязанныеОбъектыСтрокаПоискаКонтекстноеМеню" id="34"/>
+						<ExtendedTooltip name="СвязанныеОбъектыСтрокаПоискаРасширеннаяПодсказка" id="35"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="СвязанныеОбъектыСостояниеПросмотра" id="36">
+						<AdditionSource>
+							<Item>СвязанныеОбъекты</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СвязанныеОбъектыСостояниеПросмотраКонтекстноеМеню" id="37"/>
+						<ExtendedTooltip name="СвязанныеОбъектыСостояниеПросмотраРасширеннаяПодсказка" id="38"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="СвязанныеОбъектыУправлениеПоиском" id="39">
+						<AdditionSource>
+							<Item>СвязанныеОбъекты</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="СвязанныеОбъектыУправлениеПоискомКонтекстноеМеню" id="40"/>
+						<ExtendedTooltip name="СвязанныеОбъектыУправлениеПоискомРасширеннаяПодсказка" id="41"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="OnEditEnd">СвязанныеОбъектыПриОкончанииРедактирования</Event>
+						<Event name="ChoiceProcessing">СвязанныеОбъектыОбработкаВыбора</Event>
+						<Event name="AfterDeleteRow">СвязанныеОбъектыПослеУдаления</Event>
+					</Events>
+					<ChildItems>
+						<LabelField name="СвязанныеОбъектыНомерСтроки" id="56">
+							<DataPath>Объект.СвязанныеОбъекты.LineNumber</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="СвязанныеОбъектыНомерСтрокиКонтекстноеМеню" id="57"/>
+							<ExtendedTooltip name="СвязанныеОбъектыНомерСтрокиРасширеннаяПодсказка" id="58"/>
+						</LabelField>
+						<InputField name="СвязанныеОбъектыСвязанныйОбъект" id="59">
+							<DataPath>Объект.СвязанныеОбъекты.СвязанныйОбъект</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<HeaderPicture>
+								<xr:Ref>CommonPicture.КонтурЛогистика_Связь</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</HeaderPicture>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="СвязанныеОбъектыСвязанныйОбъектКонтекстноеМеню" id="60"/>
+							<ExtendedTooltip name="СвязанныеОбъектыСвязанныйОбъектРасширеннаяПодсказка" id="61"/>
+							<Events>
+								<Event name="StartChoice">СвязанныеОбъектыСвязанныйОбъектНачалоВыбора</Event>
+								<Event name="Opening">СвязанныеОбъектыСвязанныйОбъектОткрытие</Event>
+							</Events>
+						</InputField>
+						<InputField name="СвязанныеОбъектыУИД" id="62">
+							<DataPath>Объект.СвязанныеОбъекты.УИД</DataPath>
+							<UserVisible>
+								<xr:Common>false</xr:Common>
+							</UserVisible>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="СвязанныеОбъектыУИДКонтекстноеМеню" id="63"/>
+							<ExtendedTooltip name="СвязанныеОбъектыУИДРасширеннаяПодсказка" id="64"/>
+						</InputField>
+						<InputField name="СвязанныеОбъектыТипЗначенияУИД" id="65">
+							<DataPath>Объект.СвязанныеОбъекты.ТипЗначенияУИД</DataPath>
+							<UserVisible>
+								<xr:Common>false</xr:Common>
+							</UserVisible>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="СвязанныеОбъектыТипЗначенияУИДКонтекстноеМеню" id="66"/>
+							<ExtendedTooltip name="СвязанныеОбъектыТипЗначенияУИДРасширеннаяПодсказка" id="67"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КонтурЛогистика_ГорючеСмазочныеМатериалы</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

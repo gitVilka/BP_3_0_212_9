@@ -1,0 +1,328 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Проверка готовности контрагентов к ЭПД (Контур.Логистика)</v8:content>
+		</v8:item>
+	</Title>
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<Group>Vertical</Group>
+	<CommandBarLocation>None</CommandBarLocation>
+	<ShowCommandBar>false</ShowCommandBar>
+	<AutoCommandBar name="" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<LabelDecoration name="ДекорацияИнструкция" id="46">
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверьте своих контрагентов на готовность работы с перевозочными документами.
+Можно заполнить вручную из справочника Контрагентов или Автоматически по документам учетной системы.
+
+Выберите провайдера вашего контрагента, которому вы будете отправлять документы:
+- Для контрагентов, работающих через Контур и не подтвердивших ящик, отправьте приглашение,
+- Свяжитесь с контрагентами работающими через роуминг, согласуйте ящик для обмена перевозочными документами и выберите согласованный с контраегнтом ящик (доступен поиск по базе ФНС).
+
+
+Вы можете использовать сортировки и вывод этого списка в табличный документ.</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ДекорацияИнструкцияКонтекстноеМеню" id="48"/>
+			<ExtendedTooltip name="ДекорацияИнструкцияРасширеннаяПодсказка" id="47"/>
+		</LabelDecoration>
+		<Table name="СписокКонтрагентов" id="1">
+			<Representation>List</Representation>
+			<RowSelectionMode>Cell</RowSelectionMode>
+			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.СписокКонтрагентов</DataPath>
+			<CommandSet>
+				<ExcludedCommand>Add</ExcludedCommand>
+			</CommandSet>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СписокКонтрагентовКонтекстноеМеню" id="34">
+				<ChildItems>
+					<Button name="СписокКонтрагентовКонтекстноеМенюСортироватьСписокПоВозрастанию" id="61">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокКонтрагентов.StandardCommand.SortListAsc</CommandName>
+						<ExtendedTooltip name="СписокКонтрагентовКонтекстноеМенюСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="62"/>
+					</Button>
+					<Button name="СписокКонтрагентовКонтекстноеМенюСортироватьСписокПоУбыванию" id="63">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокКонтрагентов.StandardCommand.SortListDesc</CommandName>
+						<ExtendedTooltip name="СписокКонтрагентовКонтекстноеМенюСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="64"/>
+					</Button>
+					<Button name="СписокКонтрагентовКонтекстноеМенюВывестиСписок" id="65">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокКонтрагентов.StandardCommand.OutputList</CommandName>
+						<ExtendedTooltip name="СписокКонтрагентовКонтекстноеМенюВывестиСписокРасширеннаяПодсказка" id="66"/>
+					</Button>
+				</ChildItems>
+			</ContextMenu>
+			<AutoCommandBar name="СписокКонтрагентовКоманднаяПанель" id="23">
+				<ChildItems>
+					<Button name="СписокКонтрагентовПодобратьИзСправочника" id="49">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ДобавитьВручную</CommandName>
+						<ExtendedTooltip name="СписокКонтрагентовПодобратьИзСправочникаРасширеннаяПодсказка" id="50"/>
+					</Button>
+					<Button name="СписокКонтрагентовЗаполнитьПоУчетнымДокументам" id="51">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ЗаполнитьПоУчетнымДокументам</CommandName>
+						<ExtendedTooltip name="СписокКонтрагентовЗаполнитьПоУчетнымДокументамРасширеннаяПодсказка" id="52"/>
+					</Button>
+					<Button name="СписокКонтрагентовОбновить" id="67">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.Обновить</CommandName>
+						<ExtendedTooltip name="СписокКонтрагентовОбновитьРасширеннаяПодсказка" id="68"/>
+					</Button>
+					<Button name="СписокКонтрагентовУдалить" id="53">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокКонтрагентов.StandardCommand.Delete</CommandName>
+						<ExtendedTooltip name="СписокКонтрагентовУдалитьРасширеннаяПодсказка" id="54"/>
+					</Button>
+					<Button name="СписокКонтрагентовСортироватьСписокПоВозрастанию" id="55">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокКонтрагентов.StandardCommand.SortListAsc</CommandName>
+						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="СписокКонтрагентовСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="56"/>
+					</Button>
+					<Button name="СписокКонтрагентовСортироватьСписокПоУбыванию" id="57">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокКонтрагентов.StandardCommand.SortListDesc</CommandName>
+						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="СписокКонтрагентовСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="58"/>
+					</Button>
+					<Button name="СписокКонтрагентовВывестиСписок" id="59">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокКонтрагентов.StandardCommand.OutputList</CommandName>
+						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="СписокКонтрагентовВывестиСписокРасширеннаяПодсказка" id="60"/>
+					</Button>
+					<Button name="СписокКонтрагентовПереместитьВниз" id="71">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Item.СписокКонтрагентов.StandardCommand.MoveDown</CommandName>
+						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="СписокКонтрагентовПереместитьВнизРасширеннаяПодсказка" id="72"/>
+					</Button>
+					<Button name="СписокКонтрагентовПереместитьВверх" id="69">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Item.СписокКонтрагентов.StandardCommand.MoveUp</CommandName>
+						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="СписокКонтрагентовПереместитьВверхРасширеннаяПодсказка" id="70"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокКонтрагентовРасширеннаяПодсказка" id="33"/>
+			<SearchStringAddition name="СписокКонтрагентовСтрокаПоиска" id="24">
+				<AdditionSource>
+					<Item>СписокКонтрагентов</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокКонтрагентовСтрокаПоискаКонтекстноеМеню" id="26"/>
+				<ExtendedTooltip name="СписокКонтрагентовСтрокаПоискаРасширеннаяПодсказка" id="25"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокКонтрагентовСостояниеПросмотра" id="27">
+				<AdditionSource>
+					<Item>СписокКонтрагентов</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокКонтрагентовСостояниеПросмотраКонтекстноеМеню" id="29"/>
+				<ExtendedTooltip name="СписокКонтрагентовСостояниеПросмотраРасширеннаяПодсказка" id="28"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокКонтрагентовУправлениеПоиском" id="30">
+				<AdditionSource>
+					<Item>СписокКонтрагентов</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокКонтрагентовУправлениеПоискомКонтекстноеМеню" id="32"/>
+				<ExtendedTooltip name="СписокКонтрагентовУправлениеПоискомРасширеннаяПодсказка" id="31"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">СписокКонтрагентовВыбор</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="СписокКонтрагентовКонтрагент" id="2">
+					<DataPath>Объект.СписокКонтрагентов.Контрагент</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CellHyperlink>true</CellHyperlink>
+					<AutoEditMode>true</AutoEditMode>
+					<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
+					<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
+					<ContextMenu name="СписокКонтрагентовКонтрагентКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="СписокКонтрагентовКонтрагентРасширеннаяПодсказка" id="3"/>
+				</LabelField>
+				<InputField name="СписокКонтрагентовИНН" id="5">
+					<DataPath>Объект.СписокКонтрагентов.ИНН</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<TextEdit>false</TextEdit>
+					<ContextMenu name="СписокКонтрагентовИННКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="СписокКонтрагентовИННРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<InputField name="СписокКонтрагентовКПП" id="8">
+					<DataPath>Объект.СписокКонтрагентов.КПП</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<TextEdit>false</TextEdit>
+					<ContextMenu name="СписокКонтрагентовКППКонтекстноеМеню" id="10"/>
+					<ExtendedTooltip name="СписокКонтрагентовКППРасширеннаяПодсказка" id="9"/>
+				</InputField>
+				<LabelField name="СписокКонтрагентовОрганизацияДиадок" id="11">
+					<DataPath>Объект.СписокКонтрагентов.ОрганизацияДиадок</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<CellHyperlink>true</CellHyperlink>
+					<AutoEditMode>true</AutoEditMode>
+					<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
+					<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
+					<ContextMenu name="СписокКонтрагентовОрганизацияДиадокКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="СписокКонтрагентовОрганизацияДиадокРасширеннаяПодсказка" id="12"/>
+				</LabelField>
+				<LabelField name="СписокКонтрагентовТекстПровайдера" id="17">
+					<DataPath>Объект.СписокКонтрагентов.ТекстПровайдера</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CellHyperlink>true</CellHyperlink>
+					<AutoEditMode>true</AutoEditMode>
+					<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
+					<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
+					<ContextMenu name="СписокКонтрагентовТекстПровайдераКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="СписокКонтрагентовТекстПровайдераРасширеннаяПодсказка" id="18"/>
+				</LabelField>
+				<LabelField name="СписокКонтрагентовТекстСтатуса" id="20">
+					<DataPath>Объект.СписокКонтрагентов.ТекстСтатуса</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CellHyperlink>true</CellHyperlink>
+					<AutoEditMode>true</AutoEditMode>
+					<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
+					<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
+					<ContextMenu name="СписокКонтрагентовТекстСтатусаКонтекстноеМеню" id="22"/>
+					<ExtendedTooltip name="СписокКонтрагентовТекстСтатусаРасширеннаяПодсказка" id="21"/>
+				</LabelField>
+				<InputField name="СписокКонтрагентовРоль" id="14">
+					<DataPath>Объект.СписокКонтрагентов.Роль</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<TextEdit>false</TextEdit>
+					<ContextMenu name="СписокКонтрагентовРольКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="СписокКонтрагентовРольРасширеннаяПодсказка" id="15"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="41">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.КонтурЛогистика_ПроверкаПодключенияКонтрагентовКЭПД</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ИдентификаторФЗ_ОбновлениеСтатусов" id="45">
+			<Type>
+				<v8:Type>v8:UUID</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокКонтрагентовТекстПровайдера</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.СписокКонтрагентов.ТекстПровайдера</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:string">Выбрать</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:SpecialTextColor</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокКонтрагентовТекстСтатуса</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.СписокКонтрагентов.СтатусГотовностиКЭПД</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.КонтурЛогистика_СтатусыГотовностиКЭПД.Ready</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Green</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ДобавитьВручную" id="42">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать из справочника</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать из справочника</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДобавитьВручную</Action>
+		</Command>
+		<Command name="Обновить" id="43">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>Обновить</Action>
+		</Command>
+		<Command name="ЗаполнитьПоУчетнымДокументам" id="44">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по учетным документам</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по учетным документам</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьПоУчетнымДокументам</Action>
+		</Command>
+	</Commands>
+</Form>

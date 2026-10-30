@@ -1,0 +1,2663 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<Group>Vertical</Group>
+	<CommandBarLocation>None</CommandBarLocation>
+	<ShowCommandBar>false</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeLoadDataFromSettingsAtServer">ПриЗагрузкеДанныхИзНастроекНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="Страницы" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="2"/>
+			<Events>
+				<Event name="OnCurrentPageChange">СтраницыПриСменеСтраницы</Event>
+			</Events>
+			<ChildItems>
+				<Page name="СтраницаВыгрузка" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выгрузка настроек</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаВыгрузкаРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаИмяФайлаВыгрузки" id="381">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа имя файла выгрузки</v8:content>
+								</v8:item>
+							</Title>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаИмяФайлаВыгрузкиРасширеннаяПодсказка" id="382"/>
+							<ChildItems>
+								<Button name="СкрытьПоказатьПодсказкиВыгрузка" id="383">
+									<Type>Hyperlink</Type>
+									<CommandName>Form.Command.СкрытьПоказатьПодсказки</CommandName>
+									<ExtendedTooltip name="СкрытьПоказатьПодсказкиВыгрузкаРасширеннаяПодсказка" id="384"/>
+								</Button>
+								<RadioButtonField name="ВыгрузкаНаКлиентеИлиНаСервере" id="408">
+									<DataPath>РежимРаботыНаКлиентеИлиНаСервере</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выгрузить настройки</v8:content>
+										</v8:item>
+									</Title>
+									<TitleFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<TitleLocation>Left</TitleLocation>
+									<RadioButtonType>Auto</RadioButtonType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>На клиентский компьютер</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">0</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>В файл на сервере:</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">1</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="ВыгрузкаНаКлиентеИлиНаСервереКонтекстноеМеню" id="409"/>
+									<ExtendedTooltip name="ВыгрузкаНаКлиентеИлиНаСервереРасширеннаяПодсказка" id="410"/>
+									<Events>
+										<Event name="OnChange">ВыгрузкаНаКлиентеИлиНаСервереПриИзменении</Event>
+									</Events>
+								</RadioButtonField>
+								<InputField name="ИмяФайлаВыгрузки" id="20">
+									<DataPath>ИмяФайлаВыгрузки</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<Width>30</Width>
+									<ChoiceButton>true</ChoiceButton>
+									<OpenButton>true</OpenButton>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>укажите путь куда выгрузить настройки</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ИмяФайлаВыгрузкиКонтекстноеМеню" id="21"/>
+									<ExtendedTooltip name="ИмяФайлаВыгрузкиРасширеннаяПодсказка" id="22"/>
+									<Events>
+										<Event name="StartChoice">ИмяФайлаВыгрузкиНачалоВыбора</Event>
+									</Events>
+								</InputField>
+								<UsualGroup name="ГруппаИмяФайлаВыгрузкиОписание" id="387">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа имя файла выгрузки описание</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа имя файла выгрузки описание</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>AlwaysHorizontal</Group>
+									<VerticalAlign>Center</VerticalAlign>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаИмяФайлаВыгрузкиОписаниеРасширеннаяПодсказка" id="388"/>
+									<ChildItems>
+										<PictureDecoration name="ДекорацияИмяФайлаВыгрузкиКартинка" id="389">
+											<Visible>false</Visible>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Декорация имя файла выгрузки картинка</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияИмяФайлаВыгрузкиКартинкаКонтекстноеМеню" id="390"/>
+											<ExtendedTooltip name="ДекорацияИмяФайлаВыгрузкиКартинкаРасширеннаяПодсказка" id="391"/>
+										</PictureDecoration>
+										<LabelDecoration name="ДекорацияИмяФайлаВыгрузкиОписание" id="392">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<TextColor>#807A78</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Укажите путь к файлу, куда требуется выгрузить настройки в формате XML</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияИмяФайлаВыгрузкиОписаниеКонтекстноеМеню" id="393"/>
+											<ExtendedTooltip name="ДекорацияИмяФайлаВыгрузкиОписаниеРасширеннаяПодсказка" id="394"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаОбъектыВыгрузки" id="48">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа объекты выгрузки</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа объекты выгрузки</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаОбъектыВыгрузкиРасширеннаяПодсказка" id="49"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаНастройкиВыгрузки" id="25">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Из каких справочников настроек выгружать</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<United>false</United>
+									<ExtendedTooltip name="ГруппаНастройкиВыгрузкиРасширеннаяПодсказка" id="26"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаНастройкиВыгрузкиОписание" id="275">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа настройки выгрузки описание</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа настройки выгрузки описание</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<VerticalAlign>Center</VerticalAlign>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаНастройкиВыгрузкиОписаниеРасширеннаяПодсказка" id="276"/>
+											<ChildItems>
+												<PictureDecoration name="ДекорацияНастройкиВыгрузкиКартинка" id="272">
+													<Visible>false</Visible>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Декорация настройки выгрузки картинка</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияНастройкиВыгрузкиКартинкаКонтекстноеМеню" id="273"/>
+													<ExtendedTooltip name="ДекорацияНастройкиВыгрузкиКартинкаРасширеннаяПодсказка" id="274"/>
+												</PictureDecoration>
+												<LabelDecoration name="ДекорацияНастройкиВыгрузкиОисание" id="269">
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<TextColor>#807A78</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Выберите из какого справочника настроек необходимо выгрузить данные.</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияНастройкиВыгрузкиОисаниеКонтекстноеМеню" id="270"/>
+													<ExtendedTooltip name="ДекорацияНастройкиВыгрузкиОисаниеРасширеннаяПодсказка" id="271"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<Table name="НастройкиВыгрузки" id="77">
+											<Representation>List</Representation>
+											<ChangeRowSet>false</ChangeRowSet>
+											<ChangeRowOrder>false</ChangeRowOrder>
+											<AutoMaxHeight>false</AutoMaxHeight>
+											<HeightInTableRows>5</HeightInTableRows>
+											<AutoMaxRowsCount>false</AutoMaxRowsCount>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>НастройкиВыгрузки</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="НастройкиВыгрузкиКонтекстноеМеню" id="78"/>
+											<AutoCommandBar name="НастройкиВыгрузкиКоманднаяПанель" id="79">
+												<Autofill>false</Autofill>
+											</AutoCommandBar>
+											<ExtendedTooltip name="НастройкиВыгрузкиРасширеннаяПодсказка" id="80"/>
+											<SearchStringAddition name="НастройкиВыгрузкиСтрокаПоиска" id="81">
+												<AdditionSource>
+													<Item>НастройкиВыгрузки</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НастройкиВыгрузкиСтрокаПоискаКонтекстноеМеню" id="82"/>
+												<ExtendedTooltip name="НастройкиВыгрузкиСтрокаПоискаРасширеннаяПодсказка" id="83"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="НастройкиВыгрузкиСостояниеПросмотра" id="84">
+												<AdditionSource>
+													<Item>НастройкиВыгрузки</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НастройкиВыгрузкиСостояниеПросмотраКонтекстноеМеню" id="85"/>
+												<ExtendedTooltip name="НастройкиВыгрузкиСостояниеПросмотраРасширеннаяПодсказка" id="86"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="НастройкиВыгрузкиУправлениеПоиском" id="87">
+												<AdditionSource>
+													<Item>НастройкиВыгрузки</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="НастройкиВыгрузкиУправлениеПоискомКонтекстноеМеню" id="88"/>
+												<ExtendedTooltip name="НастройкиВыгрузкиУправлениеПоискомРасширеннаяПодсказка" id="89"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="OnActivateRow">НастройкиВыгрузкиПриАктивизацииСтроки</Event>
+											</Events>
+											<ChildItems>
+												<CheckBoxField name="НастройкиВыгрузкиВыгружать" id="90">
+													<DataPath>НастройкиВыгрузки.Выгружать</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="НастройкиВыгрузкиВыгружатьКонтекстноеМеню" id="91"/>
+													<ExtendedTooltip name="НастройкиВыгрузкиВыгружатьРасширеннаяПодсказка" id="92"/>
+													<Events>
+														<Event name="OnChange">НастройкиВыгрузкиВыгружатьПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<InputField name="НастройкиВыгрузкиТекстВыбраноОбъектов" id="266">
+													<DataPath>НастройкиВыгрузки.ТекстВыбраноОбъектов</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>К выгрузке</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>16</Width>
+													<ContextMenu name="НастройкиВыгрузкиТекстВыбраноОбъектовКонтекстноеМеню" id="267"/>
+													<ExtendedTooltip name="НастройкиВыгрузкиТекстВыбраноОбъектовРасширеннаяПодсказка" id="268"/>
+												</InputField>
+												<ColumnGroup name="ГруппаВыбораОбъектов" id="96">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа выбора объектов</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа выбора объектов</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>InCell</Group>
+													<ExtendedTooltip name="ГруппаВыбораОбъектовРасширеннаяПодсказка" id="97"/>
+													<ChildItems>
+														<PictureField name="НастройкиВыгрузкиЭтоДопОбъект" id="405">
+															<DataPath>НастройкиВыгрузки.ЭтоДопОбъект</DataPath>
+															<TitleLocation>None</TitleLocation>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="НастройкиВыгрузкиЭтоДопОбъектКонтекстноеМеню" id="406"/>
+															<ExtendedTooltip name="НастройкиВыгрузкиЭтоДопОбъектРасширеннаяПодсказка" id="407"/>
+														</PictureField>
+														<InputField name="НастройкиВыгрузкиПредставлениеОбъектаМетаданных" id="123">
+															<DataPath>НастройкиВыгрузки.ПредставлениеОбъектаМетаданных</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Название справочника</v8:content>
+																</v8:item>
+															</Title>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="НастройкиВыгрузкиПредставлениеОбъектаМетаданныхКонтекстноеМеню" id="124"/>
+															<ExtendedTooltip name="НастройкиВыгрузкиПредставлениеОбъектаМетаданныхРасширеннаяПодсказка" id="125"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаОбъектыДляВыгрузки" id="50">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Какие настройки справочников выгружать</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<United>false</United>
+									<ExtendedTooltip name="ГруппаОбъектыДляВыгрузкиРасширеннаяПодсказка" id="51"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаОбъектыДляВыгрузкиОписание" id="277">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа объекты для выгрузки описание</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа объекты для выгрузки описание</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаОбъектыДляВыгрузкиОписаниеРасширеннаяПодсказка" id="278"/>
+											<ChildItems>
+												<PictureDecoration name="ДекорацияОбъектыДляВыгрузкиКартинка" id="279">
+													<Visible>false</Visible>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Декорация объекты для выгрузки картинка</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияОбъектыДляВыгрузкиКартинкаКонтекстноеМеню" id="280"/>
+													<ExtendedTooltip name="ДекорацияОбъектыДляВыгрузкиКартинкаРасширеннаяПодсказка" id="281"/>
+												</PictureDecoration>
+												<LabelDecoration name="ДекорацияОбъектыДляВыгрузкиОписание" id="282">
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<TextColor>#807A78</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Выберите какую настройки справочника настроек необходимо выгрузить.
+ВАЖНО! Требуемые действия отмеченных настроек должны быть в статусе "Настроено".</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияОбъектыДляВыгрузкиОписаниеКонтекстноеМеню" id="283"/>
+													<ExtendedTooltip name="ДекорацияОбъектыДляВыгрузкиОписаниеРасширеннаяПодсказка" id="284"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<Table name="ОбъектыДляВыгрузки" id="98">
+											<Representation>List</Representation>
+											<ChangeRowSet>false</ChangeRowSet>
+											<ChangeRowOrder>false</ChangeRowOrder>
+											<AutoMaxHeight>false</AutoMaxHeight>
+											<HeightInTableRows>5</HeightInTableRows>
+											<AutoMaxRowsCount>false</AutoMaxRowsCount>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>ОбъектыДляВыгрузки</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ОбъектыДляВыгрузкиКонтекстноеМеню" id="99"/>
+											<AutoCommandBar name="ОбъектыДляВыгрузкиКоманднаяПанель" id="100">
+												<Autofill>false</Autofill>
+											</AutoCommandBar>
+											<ExtendedTooltip name="ОбъектыДляВыгрузкиРасширеннаяПодсказка" id="101"/>
+											<SearchStringAddition name="ОбъектыДляВыгрузкиСтрокаПоиска" id="102">
+												<AdditionSource>
+													<Item>ОбъектыДляВыгрузки</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ОбъектыДляВыгрузкиСтрокаПоискаКонтекстноеМеню" id="103"/>
+												<ExtendedTooltip name="ОбъектыДляВыгрузкиСтрокаПоискаРасширеннаяПодсказка" id="104"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ОбъектыДляВыгрузкиСостояниеПросмотра" id="105">
+												<AdditionSource>
+													<Item>ОбъектыДляВыгрузки</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ОбъектыДляВыгрузкиСостояниеПросмотраКонтекстноеМеню" id="106"/>
+												<ExtendedTooltip name="ОбъектыДляВыгрузкиСостояниеПросмотраРасширеннаяПодсказка" id="107"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ОбъектыДляВыгрузкиУправлениеПоиском" id="108">
+												<AdditionSource>
+													<Item>ОбъектыДляВыгрузки</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ОбъектыДляВыгрузкиУправлениеПоискомКонтекстноеМеню" id="109"/>
+												<ExtendedTooltip name="ОбъектыДляВыгрузкиУправлениеПоискомРасширеннаяПодсказка" id="110"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="Selection">ОбъектыДляВыгрузкиВыбор</Event>
+											</Events>
+											<ChildItems>
+												<CheckBoxField name="ОбъектыДляВыгрузкиВыгружать" id="111">
+													<DataPath>ОбъектыДляВыгрузки.Выгружать</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ОбъектыДляВыгрузкиВыгружатьКонтекстноеМеню" id="112"/>
+													<ExtendedTooltip name="ОбъектыДляВыгрузкиВыгружатьРасширеннаяПодсказка" id="113"/>
+													<Events>
+														<Event name="OnChange">ОбъектыДляВыгрузкиВыгружатьПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<LabelField name="ОбъектыДляВыгрузкиТребуемоеДействие" id="287">
+													<DataPath>ОбъектыДляВыгрузки.ТребуемоеДействие</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<CellHyperlink>true</CellHyperlink>
+													<AutoEditMode>true</AutoEditMode>
+													<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
+													<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
+													<Width>18</Width>
+													<Hiperlink>true</Hiperlink>
+													<ContextMenu name="ОбъектыДляВыгрузкиТребуемоеДействиеКонтекстноеМеню" id="288"/>
+													<ExtendedTooltip name="ОбъектыДляВыгрузкиТребуемоеДействиеРасширеннаяПодсказка" id="289"/>
+												</LabelField>
+												<InputField name="ОбъектыДляВыгрузкиНаименование" id="290">
+													<DataPath>ОбъектыДляВыгрузки.Наименование</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Настройка</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>25</Width>
+													<ContextMenu name="ОбъектыДляВыгрузкиНаименованиеКонтекстноеМеню" id="291"/>
+													<ExtendedTooltip name="ОбъектыДляВыгрузкиНаименованиеРасширеннаяПодсказка" id="292"/>
+												</InputField>
+												<InputField name="ОбъектыДляВыгрузкиИмяОбъектаМетаданныхВладелец" id="114">
+													<DataPath>ОбъектыДляВыгрузки.ИмяОбъектаМетаданных</DataPath>
+													<Visible>false</Visible>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ОбъектыДляВыгрузкиИмяОбъектаМетаданныхВладелецКонтекстноеМеню" id="115"/>
+													<ExtendedTooltip name="ОбъектыДляВыгрузкиИмяОбъектаМетаданныхВладелецРасширеннаяПодсказка" id="116"/>
+												</InputField>
+												<InputField name="ОбъектыДляВыгрузкиСсылка" id="117">
+													<DataPath>ОбъектыДляВыгрузки.Ссылка</DataPath>
+													<Visible>false</Visible>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Объект выгрузки</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ОбъектыДляВыгрузкиСсылкаКонтекстноеМеню" id="118"/>
+													<ExtendedTooltip name="ОбъектыДляВыгрузкиСсылкаРасширеннаяПодсказка" id="119"/>
+												</InputField>
+												<InputField name="ОбъектыДляВыгрузкиПредставлениеОбъектаМетаданныхВладелец" id="126">
+													<DataPath>ОбъектыДляВыгрузки.ПредставлениеОбъектаМетаданных</DataPath>
+													<Visible>false</Visible>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ОбъектыДляВыгрузкиПредставлениеОбъектаМетаданныхВладелецКонтекстноеМеню" id="127"/>
+													<ExtendedTooltip name="ОбъектыДляВыгрузкиПредставлениеОбъектаМетаданныхВладелецРасширеннаяПодсказка" id="128"/>
+												</InputField>
+												<InputField name="ОбъектыДляВыгрузкиОписание" id="120">
+													<DataPath>ОбъектыДляВыгрузки.ОписаниеНастроек</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ОбъектыДляВыгрузкиОписаниеКонтекстноеМеню" id="121"/>
+													<ExtendedTooltip name="ОбъектыДляВыгрузкиОписаниеРасширеннаяПодсказка" id="122"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаВыгрузитьНастройки" id="385">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа выгрузить настройки</v8:content>
+								</v8:item>
+							</Title>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаВыгрузитьНастройкиРасширеннаяПодсказка" id="386"/>
+							<ChildItems>
+								<Button name="ВыгрузитьДанные" id="264">
+									<Type>UsualButton</Type>
+									<DefaultButton>true</DefaultButton>
+									<CommandName>Form.Command.ВыгрузитьДанные</CommandName>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выгрузить настройки</v8:content>
+										</v8:item>
+									</Title>
+									<ButtonImportance>Main</ButtonImportance>
+									<ExtendedTooltip name="ВыгрузитьДанныеРасширеннаяПодсказка" id="265"/>
+								</Button>
+								<UsualGroup name="ГруппаВыгрузитьНастройкиОписание" id="331">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа выгрузить настройки описание</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа выгрузить настройки описание</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаВыгрузитьНастройкиОписаниеРасширеннаяПодсказка" id="332"/>
+									<ChildItems>
+										<PictureDecoration name="ДекорацияВыгрузитьНастройкиКартинка" id="333">
+											<Visible>false</Visible>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Декорация выгрузить настройки картинка</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияВыгрузитьНастройкиКартинкаКонтекстноеМеню" id="334"/>
+											<ExtendedTooltip name="ДекорацияВыгрузитьНастройкиКартинкаРасширеннаяПодсказка" id="335"/>
+										</PictureDecoration>
+										<LabelDecoration name="ДекорацияВыгрузитьНастройкиОписание" id="336">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<HorizontalStretch>true</HorizontalStretch>
+											<TextColor>#807A78</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Произведите выгрузку настроек из базы в файл XML. 
+Хотя бы один объект настроек должен быть отмечен,  все требуемые действия выполнены.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияВыгрузитьНастройкиОписаниеКонтекстноеМеню" id="337"/>
+											<ExtendedTooltip name="ДекорацияВыгрузитьНастройкиОписаниеРасширеннаяПодсказка" id="338"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаЗагрузка" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Загрузка настроек</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница загрузка</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаЗагрузкаРасширеннаяПодсказка" id="6"/>
+					<ChildItems>
+						<UsualGroup name="Группа1" id="403">
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="404"/>
+							<ChildItems>
+								<UsualGroup name="Группа5" id="247">
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="248"/>
+									<ChildItems>
+										<Button name="СкрытьПоказатьПодсказкиЗагрузка" id="379">
+											<Type>Hyperlink</Type>
+											<CommandName>Form.Command.СкрытьПоказатьПодсказки</CommandName>
+											<ExtendedTooltip name="СкрытьПоказатьПодсказкиЗагрузкаРасширеннаяПодсказка" id="380"/>
+										</Button>
+										<UsualGroup name="Группа13" id="339">
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="Группа13РасширеннаяПодсказка" id="340"/>
+											<ChildItems>
+												<RadioButtonField name="ЗагрузкаНаКлиентеИлиНаСервере" id="411">
+													<DataPath>РежимРаботыНаКлиентеИлиНаСервере</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Загрузить настройки</v8:content>
+														</v8:item>
+													</Title>
+													<TitleFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+													<TitleLocation>Left</TitleLocation>
+													<RadioButtonType>Auto</RadioButtonType>
+													<ChoiceList>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>С клиентского компьютера</v8:content>
+																	</v8:item>
+																</Presentation>
+																<Value xsi:type="xs:decimal">0</Value>
+															</xr:Value>
+														</xr:Item>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Из файла на сервере:</v8:content>
+																	</v8:item>
+																</Presentation>
+																<Value xsi:type="xs:decimal">1</Value>
+															</xr:Value>
+														</xr:Item>
+													</ChoiceList>
+													<ContextMenu name="ЗагрузкаНаКлиентеИлиНаСервереКонтекстноеМеню" id="412"/>
+													<ExtendedTooltip name="ЗагрузкаНаКлиентеИлиНаСервереРасширеннаяПодсказка" id="413"/>
+													<Events>
+														<Event name="OnChange">ЗагрузкаНаКлиентеИлиНаСервереПриИзменении</Event>
+													</Events>
+												</RadioButtonField>
+												<UsualGroup name="Группа2" id="414">
+													<Group>Vertical</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>WeakSeparation</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="415"/>
+													<ChildItems>
+														<InputField name="ИмяФайлаЗагрузки" id="256">
+															<DataPath>ИмяФайлаЗагрузки</DataPath>
+															<TitleLocation>None</TitleLocation>
+															<ChoiceButton>true</ChoiceButton>
+															<OpenButton>true</OpenButton>
+															<InputHint>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>укажите путь к файлу выгрузки</v8:content>
+																</v8:item>
+															</InputHint>
+															<ContextMenu name="ИмяФайлаЗагрузкиКонтекстноеМеню" id="257"/>
+															<ExtendedTooltip name="ИмяФайлаЗагрузкиРасширеннаяПодсказка" id="258"/>
+															<Events>
+																<Event name="StartChoice">ИмяФайлаЗагрузкиНачалоВыбора</Event>
+															</Events>
+														</InputField>
+														<UsualGroup name="ГруппаИмяФайлаЗагрузкиОписание" id="341">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Группа имя файла загрузки описание</v8:content>
+																</v8:item>
+															</Title>
+															<Group>AlwaysHorizontal</Group>
+															<VerticalAlign>Top</VerticalAlign>
+															<Behavior>Usual</Behavior>
+															<Representation>WeakSeparation</Representation>
+															<ShowTitle>false</ShowTitle>
+															<ExtendedTooltip name="ГруппаИмяФайлаЗагрузкиОписаниеРасширеннаяПодсказка" id="342"/>
+															<ChildItems>
+																<PictureDecoration name="ДекорацияФайлаЗагрузкиКартинка" id="343">
+																	<Visible>false</Visible>
+																	<Title formatted="false">
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Декорация файла загрузки картинка</v8:content>
+																		</v8:item>
+																	</Title>
+																	<ContextMenu name="ДекорацияФайлаЗагрузкиКартинкаКонтекстноеМеню" id="344"/>
+																	<ExtendedTooltip name="ДекорацияФайлаЗагрузкиКартинкаРасширеннаяПодсказка" id="345"/>
+																</PictureDecoration>
+																<LabelDecoration name="ДекорацияФайлаЗагрузкиОписание" id="346">
+																	<AutoMaxWidth>false</AutoMaxWidth>
+																	<TextColor>#807A78</TextColor>
+																	<Title formatted="false">
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Укажите путь к файлу, из которого требуется загрузить настройки</v8:content>
+																		</v8:item>
+																	</Title>
+																	<ContextMenu name="ДекорацияФайлаЗагрузкиОписаниеКонтекстноеМеню" id="347"/>
+																	<ExtendedTooltip name="ДекорацияФайлаЗагрузкиОписаниеРасширеннаяПодсказка" id="348"/>
+																</LabelDecoration>
+															</ChildItems>
+														</UsualGroup>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="Группа20" id="373">
+											<Visible>false</Visible>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="Группа20РасширеннаяПодсказка" id="374"/>
+											<ChildItems>
+												<CheckBoxField name="ПродолжитьЗагрузкуВСлучаеВозникновенияОшибки" id="259">
+													<DataPath>Объект.ПродолжитьЗагрузкуВСлучаеВозникновенияОшибки</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Продолжить загрузку объектов в случае возникновения ошибки</v8:content>
+														</v8:item>
+													</Title>
+													<TitleLocation>Right</TitleLocation>
+													<ContextMenu name="ПродолжитьЗагрузкуВСлучаеВозникновенияОшибкиКонтекстноеМеню" id="260"/>
+													<ExtendedTooltip name="ПродолжитьЗагрузкуВСлучаеВозникновенияОшибкиРасширеннаяПодсказка" id="261"/>
+												</CheckBoxField>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаПрочитатьДанные" id="349">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа прочитать данные</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаПрочитатьДанныеРасширеннаяПодсказка" id="350"/>
+											<ChildItems>
+												<Button name="ПрочитатьДанные" id="262">
+													<Type>UsualButton</Type>
+													<CommandName>Form.Command.ПрочитатьДанные</CommandName>
+													<ExtendedTooltip name="ПрочитатьДанныеРасширеннаяПодсказка" id="263"/>
+												</Button>
+												<UsualGroup name="ГруппаПрочитатьДанныеОписание" id="353">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа прочитать данные описание</v8:content>
+														</v8:item>
+													</Title>
+													<Group>AlwaysHorizontal</Group>
+													<VerticalAlign>Top</VerticalAlign>
+													<Behavior>Usual</Behavior>
+													<Representation>WeakSeparation</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаПрочитатьДанныеОписаниеРасширеннаяПодсказка" id="354"/>
+													<ChildItems>
+														<PictureDecoration name="ДекорацияПрочитатьДанныеКартинка" id="355">
+															<Visible>false</Visible>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Декорация прочитать данные картинка</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="ДекорацияПрочитатьДанныеКартинкаКонтекстноеМеню" id="356"/>
+															<ExtendedTooltip name="ДекорацияПрочитатьДанныеКартинкаРасширеннаяПодсказка" id="357"/>
+														</PictureDecoration>
+														<LabelDecoration name="ДекорацияПрочитатьДанныеОписание" id="358">
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<HorizontalStretch>true</HorizontalStretch>
+															<TextColor>#807A78</TextColor>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Прочитайте настройки из указанного файла</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="ДекорацияПрочитатьДанныеОписаниеКонтекстноеМеню" id="359"/>
+															<ExtendedTooltip name="ДекорацияПрочитатьДанныеОписаниеРасширеннаяПодсказка" id="360"/>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаОбъектыЗагрузки" id="129">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа объекты загрузки</v8:content>
+								</v8:item>
+							</Title>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаОбъектыЗагрузкиРасширеннаяПодсказка" id="130"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаНастройкиЗагрузки" id="131">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Из каких объектов загружать</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<United>false</United>
+									<ExtendedTooltip name="ГруппаНастройкиЗагрузкиРасширеннаяПодсказка" id="132"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаНастройкиЗагрузкиОписание" id="301">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа настройки загрузки описание</v8:content>
+												</v8:item>
+											</Title>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаНастройкиЗагрузкиОписаниеРасширеннаяПодсказка" id="302"/>
+											<ChildItems>
+												<PictureDecoration name="ДекорацияНастройкиЗагрузкиКартинка" id="303">
+													<Visible>false</Visible>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Декорация настройки загрузки картинка</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияНастройкиЗагрузкиКартинкаКонтекстноеМеню" id="304"/>
+													<ExtendedTooltip name="ДекорацияНастройкиЗагрузкиКартинкаРасширеннаяПодсказка" id="305"/>
+												</PictureDecoration>
+												<LabelDecoration name="ДекорацияНастройкиЗагрузкиОписание" id="306">
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<HorizontalStretch>true</HorizontalStretch>
+													<TextColor>#807A78</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Выберите настройки и дополнительные объекты,  настройки которых требуется загрузить. </v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияНастройкиЗагрузкиОписаниеКонтекстноеМеню" id="307"/>
+													<ExtendedTooltip name="ДекорацияНастройкиЗагрузкиОписаниеРасширеннаяПодсказка" id="308"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<Table name="НастройкиЗагрузки" id="133">
+											<Representation>List</Representation>
+											<AutoMaxHeight>false</AutoMaxHeight>
+											<HeightInTableRows>5</HeightInTableRows>
+											<AutoMaxRowsCount>false</AutoMaxRowsCount>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>НастройкиЗагрузки</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="НастройкиЗагрузкиКонтекстноеМеню" id="134"/>
+											<AutoCommandBar name="НастройкиЗагрузкиКоманднаяПанель" id="135">
+												<Autofill>false</Autofill>
+											</AutoCommandBar>
+											<ExtendedTooltip name="НастройкиЗагрузкиРасширеннаяПодсказка" id="136"/>
+											<SearchStringAddition name="НастройкиЗагрузкиСтрокаПоиска" id="137">
+												<AdditionSource>
+													<Item>НастройкиЗагрузки</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НастройкиЗагрузкиСтрокаПоискаКонтекстноеМеню" id="138"/>
+												<ExtendedTooltip name="НастройкиЗагрузкиСтрокаПоискаРасширеннаяПодсказка" id="139"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="НастройкиЗагрузкиСостояниеПросмотра" id="140">
+												<AdditionSource>
+													<Item>НастройкиЗагрузки</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НастройкиЗагрузкиСостояниеПросмотраКонтекстноеМеню" id="141"/>
+												<ExtendedTooltip name="НастройкиЗагрузкиСостояниеПросмотраРасширеннаяПодсказка" id="142"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="НастройкиЗагрузкиУправлениеПоиском" id="143">
+												<AdditionSource>
+													<Item>НастройкиЗагрузки</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="НастройкиЗагрузкиУправлениеПоискомКонтекстноеМеню" id="144"/>
+												<ExtendedTooltip name="НастройкиЗагрузкиУправлениеПоискомРасширеннаяПодсказка" id="145"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="OnActivateRow">НастройкиВыгрузкиПриАктивизацииСтроки</Event>
+											</Events>
+											<ChildItems>
+												<CheckBoxField name="НастройкиЗагрузкиЗагружать" id="169">
+													<DataPath>НастройкиЗагрузки.Загружать</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="НастройкиЗагрузкиЗагружатьКонтекстноеМеню" id="170"/>
+													<ExtendedTooltip name="НастройкиЗагрузкиЗагружатьРасширеннаяПодсказка" id="171"/>
+													<Events>
+														<Event name="OnChange">НастройкиЗагрузкиЗагружатьПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<InputField name="НастройкиЗагрузкиТекстВыбраноОбъектов" id="293">
+													<DataPath>НастройкиЗагрузки.ТекстВыбраноОбъектов</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>К загрузке</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>15</Width>
+													<ContextMenu name="НастройкиЗагрузкиТекстВыбраноОбъектовКонтекстноеМеню" id="294"/>
+													<ExtendedTooltip name="НастройкиЗагрузкиТекстВыбраноОбъектовРасширеннаяПодсказка" id="295"/>
+												</InputField>
+												<ColumnGroup name="ГруппаВыбораОбъектовЗагрузки" id="146">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа выбора объектов</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа выбора объектов</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>InCell</Group>
+													<ExtendedTooltip name="ГруппаВыбораОбъектовЗагрузкиРасширеннаяПодсказка" id="147"/>
+													<ChildItems>
+														<PictureField name="НастройкиЗагрузкиЭтоДопОбъект" id="398">
+															<DataPath>НастройкиЗагрузки.ЭтоДопОбъект</DataPath>
+															<TitleLocation>None</TitleLocation>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="НастройкиЗагрузкиЭтоДопОбъектКонтекстноеМеню" id="399"/>
+															<ExtendedTooltip name="НастройкиЗагрузкиЭтоДопОбъектРасширеннаяПодсказка" id="400"/>
+														</PictureField>
+														<InputField name="НастройкиЗагрузкиИмяОбъектаМетаданных" id="172">
+															<DataPath>НастройкиЗагрузки.ИмяОбъектаМетаданных</DataPath>
+															<Visible>false</Visible>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="НастройкиЗагрузкиИмяОбъектаМетаданныхКонтекстноеМеню" id="173"/>
+															<ExtendedTooltip name="НастройкиЗагрузкиИмяОбъектаМетаданныхРасширеннаяПодсказка" id="174"/>
+														</InputField>
+														<InputField name="НастройкиЗагрузкиПредставлениеОбъектаМетаданных" id="175">
+															<DataPath>НастройкиЗагрузки.ПредставлениеОбъектаМетаданных</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Что загружать</v8:content>
+																</v8:item>
+															</Title>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="НастройкиЗагрузкиПредставлениеОбъектаМетаданныхКонтекстноеМеню" id="176"/>
+															<ExtendedTooltip name="НастройкиЗагрузкиПредставлениеОбъектаМетаданныхРасширеннаяПодсказка" id="177"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаОбъектыДляЗагрузки" id="154">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Какие настройки и доп. объекты загружать</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<United>false</United>
+									<ExtendedTooltip name="ГруппаОбъектыДляЗагрузкиРасширеннаяПодсказка" id="155"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаОбъектыДляЗагрузкиОписание" id="309">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа объекты для загрузки описание</v8:content>
+												</v8:item>
+											</Title>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаОбъектыДляЗагрузкиОписаниеРасширеннаяПодсказка" id="310"/>
+											<ChildItems>
+												<PictureDecoration name="ДекорацияОбъектыДляЗагрузкиКартинка" id="311">
+													<Visible>false</Visible>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Декорация объекты для загрузки картинка</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияОбъектыДляЗагрузкиКартинкаКонтекстноеМеню" id="312"/>
+													<ExtendedTooltip name="ДекорацияОбъектыДляЗагрузкиКартинкаРасширеннаяПодсказка" id="313"/>
+												</PictureDecoration>
+												<LabelDecoration name="ДекорацияОбъектыДляЗагрузкиОписание" id="314">
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<HorizontalStretch>true</HorizontalStretch>
+													<TextColor>#807A78</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Выберите настройки и дополнительные объекты, которые необходимо загрузить..
+ВАЖНО! Требуемые действия отмеченных настроек должны быть в статусе "Настроено".</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияОбъектыДляЗагрузкиОписаниеКонтекстноеМеню" id="315"/>
+													<ExtendedTooltip name="ДекорацияОбъектыДляЗагрузкиОписаниеРасширеннаяПодсказка" id="316"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<Table name="ОбъектыДляЗагрузки" id="156">
+											<Representation>List</Representation>
+											<ChangeRowSet>false</ChangeRowSet>
+											<ChangeRowOrder>false</ChangeRowOrder>
+											<AutoMaxHeight>false</AutoMaxHeight>
+											<HeightInTableRows>5</HeightInTableRows>
+											<AutoMaxRowsCount>false</AutoMaxRowsCount>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>ОбъектыДляЗагрузки</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Наименование файла</v8:content>
+												</v8:item>
+											</Title>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ОбъектыДляЗагрузкиКонтекстноеМеню" id="157"/>
+											<AutoCommandBar name="ОбъектыДляЗагрузкиКоманднаяПанель" id="158">
+												<Autofill>false</Autofill>
+											</AutoCommandBar>
+											<ExtendedTooltip name="ОбъектыДляЗагрузкиРасширеннаяПодсказка" id="159"/>
+											<SearchStringAddition name="ОбъектыДляЗагрузкиСтрокаПоиска" id="160">
+												<AdditionSource>
+													<Item>ОбъектыДляЗагрузки</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ОбъектыДляЗагрузкиСтрокаПоискаКонтекстноеМеню" id="161"/>
+												<ExtendedTooltip name="ОбъектыДляЗагрузкиСтрокаПоискаРасширеннаяПодсказка" id="162"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ОбъектыДляЗагрузкиСостояниеПросмотра" id="163">
+												<AdditionSource>
+													<Item>ОбъектыДляЗагрузки</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ОбъектыДляЗагрузкиСостояниеПросмотраКонтекстноеМеню" id="164"/>
+												<ExtendedTooltip name="ОбъектыДляЗагрузкиСостояниеПросмотраРасширеннаяПодсказка" id="165"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ОбъектыДляЗагрузкиУправлениеПоиском" id="166">
+												<AdditionSource>
+													<Item>ОбъектыДляЗагрузки</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ОбъектыДляЗагрузкиУправлениеПоискомКонтекстноеМеню" id="167"/>
+												<ExtendedTooltip name="ОбъектыДляЗагрузкиУправлениеПоискомРасширеннаяПодсказка" id="168"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="Selection">ОбъектыДляЗагрузкиВыбор</Event>
+											</Events>
+											<ChildItems>
+												<CheckBoxField name="ОбъектыДляЗагрузкиЗагружать" id="201">
+													<DataPath>ОбъектыДляЗагрузки.Загружать</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ОбъектыДляЗагрузкиЗагружатьКонтекстноеМеню" id="202"/>
+													<ExtendedTooltip name="ОбъектыДляЗагрузкиЗагружатьРасширеннаяПодсказка" id="203"/>
+													<Events>
+														<Event name="OnChange">ОбъектыДляЗагрузкиЗагружатьПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<LabelField name="ОбъектыДляЗагрузкиТребуемоеДействие" id="296">
+													<DataPath>ОбъектыДляЗагрузки.ТребуемоеДействие</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<CellHyperlink>true</CellHyperlink>
+													<AutoEditMode>true</AutoEditMode>
+													<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
+													<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
+													<Width>18</Width>
+													<Hiperlink>true</Hiperlink>
+													<ContextMenu name="ОбъектыДляЗагрузкиТребуемоеДействиеКонтекстноеМеню" id="297"/>
+													<ExtendedTooltip name="ОбъектыДляЗагрузкиТребуемоеДействиеРасширеннаяПодсказка" id="298"/>
+												</LabelField>
+												<ColumnGroup name="ОбъектыДляЗагрузкиГруппа1" id="401">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Значение объекта</v8:content>
+														</v8:item>
+													</Title>
+													<Group>Horizontal</Group>
+													<ShowInHeader>true</ShowInHeader>
+													<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+													<ExtendedTooltip name="ОбъектыДляЗагрузкиГруппа1РасширеннаяПодсказка" id="402"/>
+													<ChildItems>
+														<InputField name="ОбъектыДляЗагрузкиНаименование" id="204">
+															<DataPath>ОбъектыДляЗагрузки.Наименование</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>прочитано из файла</v8:content>
+																</v8:item>
+															</Title>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<Width>16</Width>
+															<ContextMenu name="ОбъектыДляЗагрузкиНаименованиеКонтекстноеМеню" id="205"/>
+															<ExtendedTooltip name="ОбъектыДляЗагрузкиНаименованиеРасширеннаяПодсказка" id="206"/>
+														</InputField>
+														<InputField name="ОбъектыДляЗагрузкиЗначениеОбъекта" id="207">
+															<DataPath>ОбъектыДляЗагрузки.ЗначениеОбъекта</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>найдено в базе</v8:content>
+																</v8:item>
+															</Title>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<Width>15</Width>
+															<ContextMenu name="ОбъектыДляЗагрузкиЗначениеОбъектаКонтекстноеМеню" id="208"/>
+															<ExtendedTooltip name="ОбъектыДляЗагрузкиЗначениеОбъектаРасширеннаяПодсказка" id="209"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаЗагрузитьДанные" id="361">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа загрузить данные</v8:content>
+								</v8:item>
+							</Title>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаЗагрузитьДанныеРасширеннаяПодсказка" id="362"/>
+							<ChildItems>
+								<Button name="ЗагрузитьДанные" id="249">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ЗагрузитьДанные</CommandName>
+									<ExtendedTooltip name="ЗагрузитьДанныеРасширеннаяПодсказка" id="250"/>
+								</Button>
+								<UsualGroup name="ГруппаЗагрузитьДанныеОписание" id="365">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа загрузить данные описание</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<VerticalAlign>Top</VerticalAlign>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЗагрузитьДанныеОписаниеРасширеннаяПодсказка" id="366"/>
+									<ChildItems>
+										<PictureDecoration name="ДекорацияЗагрузитьДанныеКартинка" id="367">
+											<Visible>false</Visible>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Декорация загрузить данные картинка</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияЗагрузитьДанныеКартинкаКонтекстноеМеню" id="368"/>
+											<ExtendedTooltip name="ДекорацияЗагрузитьДанныеКартинкаРасширеннаяПодсказка" id="369"/>
+										</PictureDecoration>
+										<LabelDecoration name="ДекорацияЗагрузитьДанныеОписание" id="370">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<HorizontalStretch>true</HorizontalStretch>
+											<TextColor>#807A78</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Загрузите настройки и дополнительные объекты из прочитанного файла. 
+Хотя бы один объект настроек должен быть отмечен,  все требуемые действия выполнены.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияЗагрузитьДанныеОписаниеКонтекстноеМеню" id="371"/>
+											<ExtendedTooltip name="ДекорацияЗагрузитьДанныеОписаниеРасширеннаяПодсказка" id="372"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.КонтурЛогистика_ВыгрузкаЗагрузкаНастроек</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Columns>
+				<AdditionalColumns table="Объект.ДеревоМетаданных">
+					<Column name="ПолноеИмяМетаданных" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Данные для выгрузки</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>0</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+					<Column name="Выгружать" id="2">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Выгружать</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:decimal</v8:Type>
+							<v8:NumberQualifiers>
+								<v8:Digits>1</v8:Digits>
+								<v8:FractionDigits>0</v8:FractionDigits>
+								<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+							</v8:NumberQualifiers>
+						</Type>
+					</Column>
+					<Column name="ВыгружатьПриНеобходимости" id="3">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Выгружать при необходимости</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:decimal</v8:Type>
+							<v8:NumberQualifiers>
+								<v8:Digits>1</v8:Digits>
+								<v8:FractionDigits>0</v8:FractionDigits>
+								<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+							</v8:NumberQualifiers>
+						</Type>
+					</Column>
+					<Column name="ИндексКартинки" id="4">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Индекс картинки</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:decimal</v8:Type>
+							<v8:NumberQualifiers>
+								<v8:Digits>2</v8:Digits>
+								<v8:FractionDigits>0</v8:FractionDigits>
+								<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+							</v8:NumberQualifiers>
+						</Type>
+					</Column>
+					<Column name="Развернут" id="5">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Развернут</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="ВариантИспользованияКонсолиЗапросов" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вариант использования консоли запросов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+			<Save>
+				<Field>ВариантИспользованияКонсолиЗапросов</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ИмяФайлаВыгрузки" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Имя файла выгрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<Save>
+				<Field>ИмяФайлаВыгрузки</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ИмяФайлаЗагрузки" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Имя файла загрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="РежимВыгрузки" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим выгрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="НастройкиВыгрузки" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки выгрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Выгружать" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выгружать</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИмяОбъектаМетаданных" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя объекта метаданных</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПредставлениеОбъектаМетаданных" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Представление объекта метаданных</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ТекстВыбраноОбъектов" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст выбрано объектов</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВыбраноОбъектов" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выбрано объектов</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>3</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ТребуютДействия" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Требуют действия</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>3</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЭтоДопОбъект" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Это доп объект</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ОбъектыДляВыгрузки" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объекты для выгрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Выгружать" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выгружать</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИмяОбъектаМетаданных" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя объекта метаданных</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Ссылка" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ссылка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Настройки</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_НастройкиКонвертацииСправочников</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_НастройкиКонвертацииДокументов</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ОписаниеНастроек" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Описание</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>1000</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПредставлениеОбъектаМетаданных" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя объекта метаданных владелец</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НесколькоОбъктовВыгрузки" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Несколько объектов выгрузки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТребуемоеДействие" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Требуемое действие</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Наименование" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="НастройкиЗагрузки" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки загрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Загружать" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Загружать</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИмяОбъектаМетаданных" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя объекта метаданных</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПредставлениеОбъектаМетаданных" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Представление объекта метаданных</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ТекстВыбраноОбъектов" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст выбрано объектов</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВыбраноОбъектов" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выбрано объектов</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>3</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ТребуютДействия" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Требуют действия</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>3</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЭтоДопОбъект" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Это доп объект</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ОбъектыДляЗагрузки" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объекты для загрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Загружать" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Загружать</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИмяОбъектаМетаданных" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя объекта метаданных</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЗначениеОбъекта" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значение объекта</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_КлассификаторУпаковок</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ОписанияОпасныхГрузов</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Сотрудники</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ОрганизацииДиадок</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Настройки</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Лицензии</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СценарииАвтоматическойРаботы</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ТранспортныеСредства</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СтраныМира</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_НастройкиКонвертацииСправочников</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_МЧД</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Договоры</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ФайлыОбмена</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_НастройкиКонвертацииДокументов</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ПунктыМаршрута</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СостоянияДвиженияДокументооборота</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ПодразделенияДиадок</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СертификатыЭлектроннойПодписи</v8:Type>
+						<v8:TypeSet>cfg:ChartOfCharacteristicTypesRef</v8:TypeSet>
+						<v8:TypeSet>cfg:CatalogRef</v8:TypeSet>
+					</Type>
+				</Column>
+				<Column name="ПредставлениеОбъектаМетаданных" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя объекта метаданных владелец</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЭтоНовый" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Это новый</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Наименование" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Код" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЭтоДопОбъект" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Это доп объект</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НайденоНесколькоЗначений" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Найдено несколько значений</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТребуемоеДействие" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Требуемое действие</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЭтоГруппа" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Это группа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="НайденныеЗначения" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Найденные значения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ИмяОбъектаМетаданных" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя объекта метаданных</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Значение" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_КлассификаторУпаковок</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ОписанияОпасныхГрузов</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Сотрудники</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ОрганизацииДиадок</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Настройки</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Лицензии</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СценарииАвтоматическойРаботы</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ТранспортныеСредства</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СтраныМира</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_НастройкиКонвертацииСправочников</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_МЧД</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Договоры</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ФайлыОбмена</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_НастройкиКонвертацииДокументов</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ПунктыМаршрута</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СостоянияДвиженияДокументооборота</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ПодразделенияДиадок</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СертификатыЭлектроннойПодписи</v8:Type>
+						<v8:TypeSet>cfg:ChartOfCharacteristicTypesRef</v8:TypeSet>
+						<v8:TypeSet>cfg:CatalogRef</v8:TypeSet>
+					</Type>
+				</Column>
+				<Column name="Наименование" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="РежимЧтения" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим чтения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="НайденныеЗначенияВыгрузки" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Найденные значения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ИмяОбъектаМетаданных" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя объекта метаданных</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Ссылка" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ссылка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_КлассификаторУпаковок</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ОписанияОпасныхГрузов</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Сотрудники</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ОрганизацииДиадок</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Настройки</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Лицензии</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СценарииАвтоматическойРаботы</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ТранспортныеСредства</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СтраныМира</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_НастройкиКонвертацииСправочников</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_МЧД</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_Договоры</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ФайлыОбмена</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_НастройкиКонвертацииДокументов</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ПунктыМаршрута</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СостоянияДвиженияДокументооборота</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_ПодразделенияДиадок</v8:Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_СертификатыЭлектроннойПодписи</v8:Type>
+						<v8:TypeSet>cfg:ChartOfCharacteristicTypesRef</v8:TypeSet>
+						<v8:TypeSet>cfg:CatalogRef</v8:TypeSet>
+					</Type>
+				</Column>
+				<Column name="Наименование" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ПодсказкиСкрыты" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подсказки скрыты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ДеревоИерархииНастроек" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дерево иерархии настроек</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTree</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Загружать" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Загружать</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Наименование" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="УИД" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>УИД</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8:UUID</v8:Type>
+					</Type>
+				</Column>
+				<Column name="УИДРодителя" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>УИДРодителя</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8:UUID</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИмяОбъектаМетаданных" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя объекта метаданных</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="РежимРаботыНаКлиентеИлиНаСервере" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим работы на клиенте или на сервере</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>0</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="РежимРаботыНаКлиенте" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим работы на клиенте</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиВыгрузкиТекстВыбраноОбъектов</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">НастройкиВыгрузки.ВыбраноОбъектов</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">НастройкиВыгрузки.ТекстВыбраноОбъектов</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбъектыДляВыгрузкиТребуемоеДействие</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ОбъектыДляВыгрузки.Выгружать</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ОбъектыДляВыгрузки.ТребуемоеДействие</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Настроено</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Green</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбъектыДляВыгрузкиТребуемоеДействие</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ОбъектыДляВыгрузки.Выгружать</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ОбъектыДляВыгрузки.ТребуемоеДействие</dcsset:left>
+							<dcsset:comparisonType>Contains</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Выбрать объект</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Red</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбъектыДляВыгрузкиТребуемоеДействие</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ОбъектыДляВыгрузки.Выгружать</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:DarkGray</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиВыгрузкиТекстВыбраноОбъектов</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">НастройкиВыгрузки.ВыбраноОбъектов</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">НастройкиВыгрузки.ТекстВыбраноОбъектов</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">НастройкиВыгрузки.ТребуютДействия</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиЗагрузкиТекстВыбраноОбъектов</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">НастройкиЗагрузки.ВыбраноОбъектов</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">НастройкиЗагрузки.ТекстВыбраноОбъектов</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбъектыДляЗагрузкиТребуемоеДействие</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДопОбъектыДляЗагрузкиТребуемоеДействие</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ОбъектыДляЗагрузки.Загружать</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ОбъектыДляЗагрузки.ТребуемоеДействие</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Настроено</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Green</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбъектыДляЗагрузкиТребуемоеДействие</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДопОбъектыДляЗагрузкиТребуемоеДействие</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ОбъектыДляЗагрузки.Загружать</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ОбъектыДляЗагрузки.ТребуемоеДействие</dcsset:left>
+							<dcsset:comparisonType>Contains</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Выбрать объект</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Red</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбъектыДляЗагрузкиТребуемоеДействие</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДопОбъектыДляЗагрузкиТребуемоеДействие</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ОбъектыДляЗагрузки.Загружать</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:DarkGray</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиЗагрузкиТекстВыбраноОбъектов</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">НастройкиЗагрузки.ВыбраноОбъектов</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">НастройкиЗагрузки.ТекстВыбраноОбъектов</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">НастройкиЗагрузки.ТребуютДействия</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ВыгрузитьДанные" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить данные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгружает выбранные настройки из базы данных в файл XML</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SaveReportSettings</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыгрузитьДанные</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="УстановитьОтметкиНастроек" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить отметки настроек</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить отметки настроек</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="УстановитьОтметкиОбъектовВыгрузки" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="СнятьОтметкиНастроек" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметки настроек</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить отметки настроек</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="ЗагрузитьДанные" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить настройки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загружает настройки из прочитанного файла в базу данных</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.LoadReportSettings</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ЗагрузитьДанные</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ПрочитатьДанные" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прочитать настройки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Читает файл выгрузки в формате XML и отображает прочитанные данные в соответствующих таблицах</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.ReadChanges</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ПрочитатьДанные</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="СкрытьПоказатьПодсказки" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скрыть показать подсказки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скрывает / показывает подсказки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.КонтурЛогистика_Скрыть</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
+			<Action>СкрытьПоказатьПодсказки</Action>
+			<Representation>Picture</Representation>
+		</Command>
+	</Commands>
+</Form>

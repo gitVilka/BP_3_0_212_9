@@ -1,0 +1,627 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ПоказатьФайлыОбмена" id="112">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.КонтурЛогистика_ПоказатьФайлыОбмена</CommandName>
+				<DataPath>Объект.Ref</DataPath>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ПоказатьФайлыОбменаРасширеннаяПодсказка" id="113"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ПоказатьПечатнуюФормуТранспортнойНакладной" id="114">
+				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
+				<CommandName>CommonCommand.КонтурЛогистика_ПоказатьПечатнуюФормуТранспортнойНакладной</CommandName>
+				<DataPath>Объект.Ref</DataPath>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ПоказатьПечатнуюФормуТранспортнойНакладнойРасширеннаяПодсказка" id="115"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_ПоказатьЭТРН" id="118">
+				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
+				<CommandName>CommonCommand.КонтурЛогистика_ПоказатьЭТРН</CommandName>
+				<DataPath>Объект.Ref</DataPath>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_ПоказатьЭТРНРасширеннаяПодсказка" id="119"/>
+			</Button>
+			<Button name="ФормаОбщаяКомандаКонтурЛогистика_РаспечататьТранспортнуюНакладную" id="116">
+				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
+				<CommandName>CommonCommand.КонтурЛогистика_РаспечататьТранспортнуюНакладную</CommandName>
+				<DataPath>Объект.Ref</DataPath>
+				<ExtendedTooltip name="ФормаОбщаяКомандаКонтурЛогистика_РаспечататьТранспортнуюНакладнуюРасширеннаяПодсказка" id="117"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="43">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="44"/>
+			<ChildItems>
+				<LabelField name="СтатусДокументооборота" id="45">
+					<DataPath>СтатусДокументооборота</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<Width>22</Width>
+					<ContextMenu name="СтатусДокументооборотаКонтекстноеМеню" id="46"/>
+					<ExtendedTooltip name="СтатусДокументооборотаРасширеннаяПодсказка" id="47"/>
+				</LabelField>
+				<InputField name="НомерЗН" id="10">
+					<DataPath>Объект.НомерЗН</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>№ Заказ-наряда</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Top</TitleLocation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<Width>11</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="НомерЗНКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="НомерЗНРасширеннаяПодсказка" id="12"/>
+				</InputField>
+				<InputField name="ДатаЗН" id="13">
+					<DataPath>Объект.ДатаЗН</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>от</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Top</TitleLocation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<Width>10</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ДатаЗНКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="ДатаЗНРасширеннаяПодсказка" id="15"/>
+				</InputField>
+				<InputField name="УИД" id="7">
+					<DataPath>Объект.УИД</DataPath>
+					<TitleLocation>Top</TitleLocation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<Width>15</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>будет присвоен автоматически</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="УИДКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="УИДРасширеннаяПодсказка" id="9"/>
+				</InputField>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>№ по порядку</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Top</TitleLocation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+				</InputField>
+				<InputField name="Дата" id="4">
+					<DataPath>Объект.Date</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>создан</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Top</TitleLocation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<Width>10</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="ГруппаСтраницы" id="48">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>None</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="49"/>
+			<ChildItems>
+				<Page name="Группа2" id="50">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основное</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>CommonPicture.КонтурЛогистика_УвеличительЗакладок</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<Group>Vertical</Group>
+					<ShowTitle>false</ShowTitle>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="51"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаСтороны" id="52">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Стороны перевозки</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа стороны</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<VerticalSpacing>Half</VerticalSpacing>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<BackColor>#FFFFEB</BackColor>
+							<ThroughAlign>DontUse</ThroughAlign>
+							<ExtendedTooltip name="ГруппаСтороныРасширеннаяПодсказка" id="53"/>
+							<ChildItems>
+								<UsualGroup name="Группа3" id="54">
+									<Group>HorizontalIfPossible</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="55"/>
+									<ChildItems>
+										<InputField name="Фрахтователь" id="16">
+											<DataPath>Объект.Фрахтователь</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ФрахтовательКонтекстноеМеню" id="17"/>
+											<ExtendedTooltip name="ФрахтовательРасширеннаяПодсказка" id="18"/>
+										</InputField>
+										<InputField name="ФрахтовательПодразделение" id="22">
+											<DataPath>Объект.ФрахтовательПодразделение</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>подразделение</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ФрахтовательПодразделениеКонтекстноеМеню" id="23"/>
+											<ExtendedTooltip name="ФрахтовательПодразделениеРасширеннаяПодсказка" id="24"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа4" id="62">
+									<Group>HorizontalIfPossible</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="63"/>
+									<ChildItems>
+										<InputField name="Фрахтовщик" id="19">
+											<DataPath>Объект.Фрахтовщик</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ФрахтовщикКонтекстноеМеню" id="20"/>
+											<ExtendedTooltip name="ФрахтовщикРасширеннаяПодсказка" id="21"/>
+										</InputField>
+										<InputField name="ФрахтовщикПодразделение" id="25">
+											<DataPath>Объект.ФрахтовщикПодразделение</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>подразделение</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ФрахтовщикПодразделениеКонтекстноеМеню" id="26"/>
+											<ExtendedTooltip name="ФрахтовщикПодразделениеРасширеннаяПодсказка" id="27"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа11" id="64">
+							<Group>AlwaysHorizontal</Group>
+							<VerticalSpacing>Half</VerticalSpacing>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа11РасширеннаяПодсказка" id="65"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаСрок" id="66">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Срок фрахтования</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа срок</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<BackColor>#F1FFF6</BackColor>
+									<ThroughAlign>DontUse</ThroughAlign>
+									<ExtendedTooltip name="ГруппаСрокРасширеннаяПодсказка" id="67"/>
+									<ChildItems>
+										<InputField name="СрокВыполненияПеревозки" id="40">
+											<DataPath>Объект.СрокВыполненияПеревозки</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Часов</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="СрокВыполненияПеревозкиКонтекстноеМеню" id="41"/>
+											<ExtendedTooltip name="СрокВыполненияПеревозкиРасширеннаяПодсказка" id="42"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ЗаказТранспорта" id="74">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Подача ТС</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Заказ транспорта</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<BackColor>#FFFFEB</BackColor>
+									<ThroughAlign>DontUse</ThroughAlign>
+									<ExtendedTooltip name="ЗаказТранспортаРасширеннаяПодсказка" id="75"/>
+									<ChildItems>
+										<InputField name="МестоПодачи" id="31">
+											<DataPath>Объект.МестоПодачи</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="МестоПодачиКонтекстноеМеню" id="32"/>
+											<ExtendedTooltip name="МестоПодачиРасширеннаяПодсказка" id="33"/>
+										</InputField>
+										<InputField name="МаршрутДатВрПодТС" id="28">
+											<DataPath>Объект.МаршрутДатВрПодТС</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="МаршрутДатВрПодТСКонтекстноеМеню" id="29"/>
+											<ExtendedTooltip name="МаршрутДатВрПодТСРасширеннаяПодсказка" id="30"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа7" id="82">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Маршрут</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<BackColor>#F1FFF6</BackColor>
+									<ThroughAlign>DontUse</ThroughAlign>
+									<ExtendedTooltip name="Группа7РасширеннаяПодсказка" id="83"/>
+									<ChildItems>
+										<InputField name="Маршрут" id="34">
+											<DataPath>Объект.Маршрут</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Текстом</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="МаршрутКонтекстноеМеню" id="35"/>
+											<ExtendedTooltip name="МаршрутРасширеннаяПодсказка" id="36"/>
+										</InputField>
+										<InputField name="МаршрутМашиночитаемый" id="37">
+											<DataPath>Объект.МаршрутМашиночитаемый</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>или машиночитаемый</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="МаршрутМашиночитаемыйКонтекстноеМеню" id="38"/>
+											<ExtendedTooltip name="МаршрутМашиночитаемыйРасширеннаяПодсказка" id="39"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаСвязанныеДокументы" id="88">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Связанные документы</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа связанные документы</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="ГруппаСвязанныеДокументыРасширеннаяПодсказка" id="89"/>
+							<ChildItems>
+								<Table name="СвязанныеДокументыТитулы" id="90">
+									<Width>64</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<HeightInTableRows>3</HeightInTableRows>
+									<AutoMaxRowsCount>false</AutoMaxRowsCount>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<EnableStartDrag>true</EnableStartDrag>
+									<DataPath>СвязанныеДокументыТитулы</DataPath>
+									<RowPictureDataPath>СвязанныеДокументыТитулы.DefaultPicture</RowPictureDataPath>
+									<AutoRefresh>false</AutoRefresh>
+									<AutoRefreshPeriod>60</AutoRefreshPeriod>
+									<Period>
+										<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+										<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+										<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+									</Period>
+									<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+									<RestoreCurrentRow>false</RestoreCurrentRow>
+									<TopLevelParent xsi:nil="true"/>
+									<ShowRoot>true</ShowRoot>
+									<AllowRootChoice>false</AllowRootChoice>
+									<UpdateOnDataChange>Auto</UpdateOnDataChange>
+									<AllowGettingCurrentRowURL>false</AllowGettingCurrentRowURL>
+									<ContextMenu name="СвязанныеДокументыТитулыКонтекстноеМеню" id="91"/>
+									<AutoCommandBar name="СвязанныеДокументыТитулыКоманднаяПанель" id="92">
+										<Autofill>false</Autofill>
+									</AutoCommandBar>
+									<ExtendedTooltip name="СвязанныеДокументыТитулыРасширеннаяПодсказка" id="93"/>
+									<SearchStringAddition name="СвязанныеДокументыТитулыСтрокаПоиска" id="94">
+										<AdditionSource>
+											<Item>СвязанныеДокументыТитулы</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СвязанныеДокументыТитулыСтрокаПоискаКонтекстноеМеню" id="95"/>
+										<ExtendedTooltip name="СвязанныеДокументыТитулыСтрокаПоискаРасширеннаяПодсказка" id="96"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="СвязанныеДокументыТитулыСостояниеПросмотра" id="97">
+										<AdditionSource>
+											<Item>СвязанныеДокументыТитулы</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СвязанныеДокументыТитулыСостояниеПросмотраКонтекстноеМеню" id="98"/>
+										<ExtendedTooltip name="СвязанныеДокументыТитулыСостояниеПросмотраРасширеннаяПодсказка" id="99"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="СвязанныеДокументыТитулыУправлениеПоиском" id="100">
+										<AdditionSource>
+											<Item>СвязанныеДокументыТитулы</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="СвязанныеДокументыТитулыУправлениеПоискомКонтекстноеМеню" id="101"/>
+										<ExtendedTooltip name="СвязанныеДокументыТитулыУправлениеПоискомРасширеннаяПодсказка" id="102"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="Selection">СвязанныеДокументыТитулыВыбор</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="СвязанныеДокументыТитулыСсылка" id="106">
+											<DataPath>СвязанныеДокументыТитулы.Ссылка</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Титул</v8:content>
+												</v8:item>
+											</Title>
+											<CellHyperlink>true</CellHyperlink>
+											<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
+											<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
+											<Width>20</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<Hiperlink>true</Hiperlink>
+											<ContextMenu name="СвязанныеДокументыТитулыСсылкаКонтекстноеМеню" id="107"/>
+											<ExtendedTooltip name="СвязанныеДокументыТитулыСсылкаРасширеннаяПодсказка" id="108"/>
+										</LabelField>
+										<LabelField name="СвязанныеДокументыТитулыДокументОснование" id="103">
+											<DataPath>СвязанныеДокументыТитулы.ДокументОснование</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Документ учетной системы</v8:content>
+												</v8:item>
+											</Title>
+											<CellHyperlink>true</CellHyperlink>
+											<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
+											<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
+											<Width>20</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<Hiperlink>true</Hiperlink>
+											<ContextMenu name="СвязанныеДокументыТитулыДокументОснованиеКонтекстноеМеню" id="104"/>
+											<ExtendedTooltip name="СвязанныеДокументыТитулыДокументОснованиеРасширеннаяПодсказка" id="105"/>
+										</LabelField>
+										<LabelField name="СвязанныеДокументыТитулыФайлОбмена" id="109">
+											<DataPath>СвязанныеДокументыТитулы.ФайлОбмена</DataPath>
+											<CellHyperlink>true</CellHyperlink>
+											<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
+											<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
+											<Hiperlink>true</Hiperlink>
+											<ContextMenu name="СвязанныеДокументыТитулыФайлОбменаКонтекстноеМеню" id="110"/>
+											<ExtendedTooltip name="СвязанныеДокументыТитулыФайлОбменаРасширеннаяПодсказка" id="111"/>
+										</LabelField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.КонтурЛогистика_ЭлектронныйЗаказНаряд</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="СтатусДокументооборота" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус документооборота</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СвязанныеДокументыТитулы" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Связанные документы титулы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	КонтурЛогистика_ЗН_Титул1.Ссылка КАК Ссылка,
+	КонтурЛогистика_ЗН_Титул1.ДокументОснование КАК ДокументОснование,
+	КонтурЛогистика_ФайлыОбмена.Ссылка КАК ФайлОбмена
+ИЗ
+	Документ.КонтурЛогистика_ЗН_Титул1 КАК КонтурЛогистика_ЗН_Титул1
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.КонтурЛогистика_ФайлыОбмена КАК КонтурЛогистика_ФайлыОбмена
+		ПО КонтурЛогистика_ЗН_Титул1.Ссылка = КонтурЛогистика_ФайлыОбмена.СвязанныйДокумент
+ГДЕ
+	НЕ КонтурЛогистика_ЗН_Титул1.ПометкаУдаления
+	И КонтурЛогистика_ЗН_Титул1.ДокументЗН = &amp;ГлавныйДокумент
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	КонтурЛогистика_ЗН_Титул2.Ссылка,
+	КонтурЛогистика_ЗН_Титул2.ДокументОснование,
+	КонтурЛогистика_ФайлыОбмена.Ссылка
+ИЗ
+	Документ.КонтурЛогистика_ЗН_Титул2 КАК КонтурЛогистика_ЗН_Титул2
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.КонтурЛогистика_ФайлыОбмена КАК КонтурЛогистика_ФайлыОбмена
+		ПО КонтурЛогистика_ЗН_Титул2.Ссылка = КонтурЛогистика_ФайлыОбмена.СвязанныйДокумент
+ГДЕ
+	НЕ КонтурЛогистика_ЗН_Титул2.ПометкаУдаления
+	И КонтурЛогистика_ЗН_Титул2.ДокументЗН = &amp;ГлавныйДокумент
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	КонтурЛогистика_ЗН_Титул3.Ссылка,
+	КонтурЛогистика_ЗН_Титул3.ДокументОснование,
+	КонтурЛогистика_ФайлыОбмена.Ссылка
+ИЗ
+	Документ.КонтурЛогистика_ЗН_Титул3 КАК КонтурЛогистика_ЗН_Титул3
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.КонтурЛогистика_ФайлыОбмена КАК КонтурЛогистика_ФайлыОбмена
+		ПО КонтурЛогистика_ЗН_Титул3.Ссылка = КонтурЛогистика_ФайлыОбмена.СвязанныйДокумент
+ГДЕ
+	НЕ КонтурЛогистика_ЗН_Титул3.ПометкаУдаления
+	И КонтурЛогистика_ЗН_Титул3.ДокументЗН = &amp;ГлавныйДокумент
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	КонтурЛогистика_ЗН_Титул4.Ссылка,
+	КонтурЛогистика_ЗН_Титул4.ДокументОснование,
+	КонтурЛогистика_ФайлыОбмена.Ссылка
+ИЗ
+	Документ.КонтурЛогистика_ЗН_Титул4 КАК КонтурЛогистика_ЗН_Титул4
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.КонтурЛогистика_ФайлыОбмена КАК КонтурЛогистика_ФайлыОбмена
+		ПО КонтурЛогистика_ЗН_Титул4.Ссылка = КонтурЛогистика_ФайлыОбмена.СвязанныйДокумент
+ГДЕ
+	НЕ КонтурЛогистика_ЗН_Титул4.ПометкаУдаления
+	И КонтурЛогистика_ЗН_Титул4.ДокументЗН = &amp;ГлавныйДокумент</QueryText>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>CommonCommand.КонтурЛогистика_ПоказатьФайлыОбмена</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelImportant</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

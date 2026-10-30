@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Наименование" id="1">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Стоянка" id="4">
+			<DataPath>Объект.Стоянка</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ChoiceButton>false</ChoiceButton>
+			<SpinButton>true</SpinButton>
+			<ContextMenu name="СтоянкаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="СтоянкаРасширеннаяПодсказка" id="6"/>
+			<Events>
+				<Event name="OnChange">СтоянкаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<Pages name="Страницы" id="29">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="30"/>
+			<ChildItems>
+				<Page name="ГруппаРазрешенныеТипыТС" id="31">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Разрешенные типы ТС</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Разрешенные типы ТС</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<TitleDataPath>Объект.РазрешенныеТипыТС.RowsCount</TitleDataPath>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаРазрешенныеТипыТСРасширеннаяПодсказка" id="32"/>
+					<ChildItems>
+						<Table name="РазрешенныеТипыТС" id="7">
+							<Representation>List</Representation>
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.РазрешенныеТипыТС</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="РазрешенныеТипыТСКонтекстноеМеню" id="8"/>
+							<AutoCommandBar name="РазрешенныеТипыТСКоманднаяПанель" id="9"/>
+							<ExtendedTooltip name="РазрешенныеТипыТСРасширеннаяПодсказка" id="10"/>
+							<SearchStringAddition name="РазрешенныеТипыТССтрокаПоиска" id="11">
+								<AdditionSource>
+									<Item>РазрешенныеТипыТС</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РазрешенныеТипыТССтрокаПоискаКонтекстноеМеню" id="12"/>
+								<ExtendedTooltip name="РазрешенныеТипыТССтрокаПоискаРасширеннаяПодсказка" id="13"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="РазрешенныеТипыТССостояниеПросмотра" id="14">
+								<AdditionSource>
+									<Item>РазрешенныеТипыТС</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РазрешенныеТипыТССостояниеПросмотраКонтекстноеМеню" id="15"/>
+								<ExtendedTooltip name="РазрешенныеТипыТССостояниеПросмотраРасширеннаяПодсказка" id="16"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="РазрешенныеТипыТСУправлениеПоиском" id="17">
+								<AdditionSource>
+									<Item>РазрешенныеТипыТС</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="РазрешенныеТипыТСУправлениеПоискомКонтекстноеМеню" id="18"/>
+								<ExtendedTooltip name="РазрешенныеТипыТСУправлениеПоискомРасширеннаяПодсказка" id="19"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="РазрешенныеТипыТСНомерСтроки" id="20">
+									<DataPath>Объект.РазрешенныеТипыТС.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="РазрешенныеТипыТСНомерСтрокиКонтекстноеМеню" id="21"/>
+									<ExtendedTooltip name="РазрешенныеТипыТСНомерСтрокиРасширеннаяПодсказка" id="22"/>
+								</LabelField>
+								<InputField name="РазрешенныеТипыТСТипТС" id="23">
+									<DataPath>Объект.РазрешенныеТипыТС.ТипТС</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="РазрешенныеТипыТСТипТСКонтекстноеМеню" id="24"/>
+									<ExtendedTooltip name="РазрешенныеТипыТСТипТСРасширеннаяПодсказка" id="25"/>
+								</InputField>
+								<InputField name="РазрешенныеТипыТССтоянка" id="26">
+									<DataPath>Объект.РазрешенныеТипыТС.Стоянка</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ChoiceButton>false</ChoiceButton>
+									<SpinButton>true</SpinButton>
+									<ContextMenu name="РазрешенныеТипыТССтоянкаКонтекстноеМеню" id="27"/>
+									<ExtendedTooltip name="РазрешенныеТипыТССтоянкаРасширеннаяПодсказка" id="28"/>
+									<Events>
+										<Event name="OnChange">РазрешенныеТипыТССтоянкаПриИзменении</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.уатТипыПунктов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ДопПараметрыОткрытие" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные параметры, используемые для инициализации подсистемы УАТ при открытии формы в объединенных решениях</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+	</Attributes>
+</Form>

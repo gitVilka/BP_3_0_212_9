@@ -1,0 +1,1744 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаНаименованиеКод" id="123">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа наименование код</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНаименованиеКодРасширеннаяПодсказка" id="124"/>
+			<ChildItems>
+				<InputField name="Наименование" id="4">
+					<DataPath>Объект.Description</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<UsualGroup name="ГруппаРесурс" id="125">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа ресурс</v8:content>
+						</v8:item>
+					</Title>
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаРесурсРасширеннаяПодсказка" id="126"/>
+					<ChildItems>
+						<InputField name="ТипРесурса" id="10">
+							<DataPath>ТипРесурса</DataPath>
+							<UserVisible>
+								<xr:Common>false</xr:Common>
+							</UserVisible>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Справочник</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:string">Справочник</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Документ</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:string">Документ</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="ТипРесурсаКонтекстноеМеню" id="11"/>
+							<ExtendedTooltip name="ТипРесурсаРасширеннаяПодсказка" id="12"/>
+							<Events>
+								<Event name="OnChange">ТипРесурсаПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ИмяРесурса" id="13">
+							<DataPath>Объект.ИмяРесурса</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Документ учетной системы</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ListChoiceMode>true</ListChoiceMode>
+							<TextEdit>false</TextEdit>
+							<ContextMenu name="ИмяРесурсаКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ИмяРесурсаРасширеннаяПодсказка" id="15"/>
+							<Events>
+								<Event name="OnChange">ИмяРесурсаПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="Код" id="1">
+					<DataPath>Объект.Code</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<RadioButtonField name="НаправлениеКонвертации" id="227">
+			<DataPath>Объект.НаправлениеКонвертации</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<RadioButtonType>Tumbler</RadioButtonType>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Учетная система → Регистр сведений</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_НаправлениеКонвертации.EnumValue.Исходящее</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Регистр сведений → Учетная система</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_НаправлениеКонвертации.EnumValue.Входящее</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Регистр сведений ↔ Учетная система</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xr:DesignTimeRef">Enum.КонтурЛогистика_НаправлениеКонвертации.EnumValue.ИсходящееВходящее</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="НаправлениеКонвертацииКонтекстноеМеню" id="228"/>
+			<ExtendedTooltip name="НаправлениеКонвертацииРасширеннаяПодсказка" id="229"/>
+			<Events>
+				<Event name="OnChange">НаправлениеКонвертацииПриИзменении</Event>
+			</Events>
+		</RadioButtonField>
+		<UsualGroup name="ГруппаОсновная" id="219">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа основная</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОсновнаяРасширеннаяПодсказка" id="220"/>
+		</UsualGroup>
+		<Pages name="ГруппаНастройкиПоНаправлениям" id="230">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа настройки по направлениям</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаНастройкиПоНаправлениямРасширеннаяПодсказка" id="231"/>
+			<ChildItems>
+				<Page name="СтраницаНаправлениеИсходящее" id="234">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Учетная система → Регистр сведений</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаНаправлениеИсходящееРасширеннаяПодсказка" id="235"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаТригеррыНаправлениеИсходящее" id="129">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Тригерр срабатывания</v8:content>
+								</v8:item>
+							</Title>
+							<TitleTextColor>style:FormTextColor</TitleTextColor>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаТригеррыНаправлениеИсходящееРасширеннаяПодсказка" id="130"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаТригеррыНаправлениеИсходящееПодсказка" id="485">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа тригерры направление исходящее подсказка</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<VerticalAlign>Center</VerticalAlign>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаТригеррыНаправлениеИсходящееПодсказкаРасширеннаяПодсказка" id="486"/>
+									<ChildItems>
+										<PictureDecoration name="ДекорацияТригеррыНаправлениеИсходящееПодсказка" id="487">
+											<Width>2</Width>
+											<Height>1</Height>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Декорация тригерры направление исходящее подсказка</v8:content>
+												</v8:item>
+											</Title>
+											<Picture>
+												<xr:Ref>CommonPicture.КонтурЛогистика_Информация</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ContextMenu name="ДекорацияТригеррыНаправлениеИсходящееПодсказкаКонтекстноеМеню" id="488"/>
+											<ExtendedTooltip name="ДекорацияТригеррыНаправлениеИсходящееПодсказкаРасширеннаяПодсказка" id="489"/>
+										</PictureDecoration>
+										<LabelDecoration name="ТриггерПодсказка" id="144">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<TextColor>#999999</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Событие при которых сработает конвертация: статусы документооборота или программный вызов конвертации по имени (КонтурЛогистика_КонвертацияСервер.КонвертироватьПриТриггереУникальноеИмяПрограммногоВызова(ИмяПрограммногоВызова, УчетныйДокумент, ДокументЛогистики);)</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ТриггерПодсказкаКонтекстноеМеню" id="145"/>
+											<ExtendedTooltip name="ТриггерПодсказкаРасширеннаяПодсказка" id="146"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<InputField name="ТриггерСтатусДО" id="224">
+									<DataPath>ТриггерСтатусДО</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Статусы ДО</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Статусы ДО по которым будет срабатывать настройка конвертации</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="ТриггерСтатусДОКонтекстноеМеню" id="225"/>
+									<ExtendedTooltip name="ТриггерСтатусДОРасширеннаяПодсказка" id="226"/>
+								</InputField>
+								<InputField name="ТриггерПодпискаНаСобытие" id="28">
+									<DataPath>Объект.ТриггерУникальноеИмяПрограммногоВызова</DataPath>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="ТриггерПодпискаНаСобытиеКонтекстноеМеню" id="29"/>
+									<ExtendedTooltip name="ТриггерПодпискаНаСобытиеРасширеннаяПодсказка" id="30"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаНаправлениеВхИСоответствия" id="462">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа направление вх и соответствия</v8:content>
+								</v8:item>
+							</Title>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаНаправлениеВхИСоответствияРасширеннаяПодсказка" id="463"/>
+							<ChildItems>
+								<Pages name="ГруппаРеквизитыНаправлениеВходящее" id="147">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа реквизиты направление входящее</v8:content>
+										</v8:item>
+									</Title>
+									<PagesRepresentation>TabsOnTop</PagesRepresentation>
+									<ExtendedTooltip name="ГруппаРеквизитыНаправлениеВходящееРасширеннаяПодсказка" id="148"/>
+									<ChildItems>
+										<Page name="СтраницаПравилаКонвертацииИСоответствий" id="149">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Реквизиты</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Vertical</Group>
+											<ScrollOnCompress>false</ScrollOnCompress>
+											<ExtendedTooltip name="СтраницаПравилаКонвертацииИСоответствийРасширеннаяПодсказка" id="150"/>
+											<ChildItems>
+												<Table name="ПравилаКонвертации" id="35">
+													<Representation>List</Representation>
+													<RowSelectionMode>Cell</RowSelectionMode>
+													<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+													<AutoInsertNewRow>true</AutoInsertNewRow>
+													<EnableStartDrag>true</EnableStartDrag>
+													<EnableDrag>true</EnableDrag>
+													<DataPath>Объект.ПравилаКонвертации</DataPath>
+													<RowFilter xsi:nil="true"/>
+													<ContextMenu name="ПравилаКонвертацииКонтекстноеМеню" id="36"/>
+													<AutoCommandBar name="ПравилаКонвертацииКоманднаяПанель" id="37"/>
+													<ExtendedTooltip name="ПравилаКонвертацииРасширеннаяПодсказка" id="38"/>
+													<SearchStringAddition name="ПравилаКонвертацииСтрокаПоиска" id="39">
+														<AdditionSource>
+															<Item>ПравилаКонвертации</Item>
+															<Type>SearchStringRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ПравилаКонвертацииСтрокаПоискаКонтекстноеМеню" id="40"/>
+														<ExtendedTooltip name="ПравилаКонвертацииСтрокаПоискаРасширеннаяПодсказка" id="41"/>
+													</SearchStringAddition>
+													<ViewStatusAddition name="ПравилаКонвертацииСостояниеПросмотра" id="42">
+														<AdditionSource>
+															<Item>ПравилаКонвертации</Item>
+															<Type>ViewStatusRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ПравилаКонвертацииСостояниеПросмотраКонтекстноеМеню" id="43"/>
+														<ExtendedTooltip name="ПравилаКонвертацииСостояниеПросмотраРасширеннаяПодсказка" id="44"/>
+													</ViewStatusAddition>
+													<SearchControlAddition name="ПравилаКонвертацииУправлениеПоиском" id="45">
+														<AdditionSource>
+															<Item>ПравилаКонвертации</Item>
+															<Type>SearchControl</Type>
+														</AdditionSource>
+														<ContextMenu name="ПравилаКонвертацииУправлениеПоискомКонтекстноеМеню" id="46"/>
+														<ExtendedTooltip name="ПравилаКонвертацииУправлениеПоискомРасширеннаяПодсказка" id="47"/>
+													</SearchControlAddition>
+													<Events>
+														<Event name="OnActivateRow">ПравилаКонвертацииПриАктивизацииСтроки</Event>
+													</Events>
+													<ChildItems>
+														<PictureField name="ПравилаКонвертацииКартинка" id="139">
+															<DataPath>Объект.ПравилаКонвертации.Картинка</DataPath>
+															<TitleLocation>None</TitleLocation>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ValuesPicture>
+																<xr:Ref>CommonPicture.КонтурЛогистика_КоллекцияСостояниеРеквизитов</xr:Ref>
+																<xr:LoadTransparent>false</xr:LoadTransparent>
+															</ValuesPicture>
+															<ContextMenu name="ПравилаКонвертацииКартинкаКонтекстноеМеню" id="140"/>
+															<ExtendedTooltip name="ПравилаКонвертацииКартинкаРасширеннаяПодсказка" id="141"/>
+														</PictureField>
+														<InputField name="ПравилаКонвертацииРеквизитРегистраСведений" id="54">
+															<DataPath>Объект.ПравилаКонвертации.РеквизитРегистраСведений</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Имя в конфигураторе</v8:content>
+																</v8:item>
+															</Title>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<Width>1</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<ContextMenu name="ПравилаКонвертацииРеквизитРегистраСведенийКонтекстноеМеню" id="55"/>
+															<ExtendedTooltip name="ПравилаКонвертацииРеквизитРегистраСведенийРасширеннаяПодсказка" id="56"/>
+														</InputField>
+														<InputField name="ПравилаКонвертацииРеквизитРегистраСведенийПредставление" id="57">
+															<DataPath>Объект.ПравилаКонвертации.РеквизитРегистраСведенийПредставление</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Реквизит (логистика)</v8:content>
+																</v8:item>
+															</Title>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<Width>1</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<TextEdit>false</TextEdit>
+															<ContextMenu name="ПравилаКонвертацииРеквизитРегистраСведенийПредставлениеКонтекстноеМеню" id="58"/>
+															<ExtendedTooltip name="ПравилаКонвертацииРеквизитРегистраСведенийПредставлениеРасширеннаяПодсказка" id="59"/>
+														</InputField>
+														<InputField name="ПравилаКонвертацииРеквизитРегистраСведенийКомментарий" id="63">
+															<DataPath>Объект.ПравилаКонвертации.РеквизитРегистраСведенийКомментарий</DataPath>
+															<UserVisible>
+																<xr:Common>false</xr:Common>
+															</UserVisible>
+															<ReadOnly>true</ReadOnly>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Комментарий</v8:content>
+																</v8:item>
+															</Title>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<Width>1</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<ContextMenu name="ПравилаКонвертацииРеквизитРегистраСведенийКомментарийКонтекстноеМеню" id="64"/>
+															<ExtendedTooltip name="ПравилаКонвертацииРеквизитРегистраСведенийКомментарийРасширеннаяПодсказка" id="65"/>
+														</InputField>
+														<InputField name="ПравилаКонвертацииРеквизитРегистраСведенийТипЗначения" id="60">
+															<DataPath>Объект.ПравилаКонвертации.РеквизитРегистраСведенийТипЗначения</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Тип значения</v8:content>
+																</v8:item>
+															</Title>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<Width>1</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<ContextMenu name="ПравилаКонвертацииРеквизитРегистраСведенийТипЗначенияКонтекстноеМеню" id="61"/>
+															<ExtendedTooltip name="ПравилаКонвертацииРеквизитРегистраСведенийТипЗначенияРасширеннаяПодсказка" id="62"/>
+														</InputField>
+														<InputField name="ПравилаКонвертацииСпособМаппинга" id="66">
+															<DataPath>Объект.ПравилаКонвертации.СпособМаппинга</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<Width>1</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<ListChoiceMode>true</ListChoiceMode>
+															<ContextMenu name="ПравилаКонвертацииСпособМаппингаКонтекстноеМеню" id="67"/>
+															<ExtendedTooltip name="ПравилаКонвертацииСпособМаппингаРасширеннаяПодсказка" id="68"/>
+														</InputField>
+														<ColumnGroup name="ПравилаКонвертацииГруппаВыражения" id="142">
+															<Group>InCell</Group>
+															<ExtendedTooltip name="ПравилаКонвертацииГруппаВыраженияРасширеннаяПодсказка" id="143"/>
+															<ChildItems>
+																<InputField name="ПравилаКонвертацииВыражениеВычисления" id="69">
+																	<DataPath>Объект.ПравилаКонвертации.ВыражениеВычисления</DataPath>
+																	<EditMode>EnterOnInput</EditMode>
+																	<AutoEditMode>true</AutoEditMode>
+																	<Width>1</Width>
+																	<AutoMaxWidth>false</AutoMaxWidth>
+																	<ContextMenu name="ПравилаКонвертацииВыражениеВычисленияКонтекстноеМеню" id="70"/>
+																	<ExtendedTooltip name="ПравилаКонвертацииВыражениеВычисленияРасширеннаяПодсказка" id="71"/>
+																	<Events>
+																		<Event name="StartChoice">ПравилаКонвертацииВыражениеВычисленияНачалоВыбора</Event>
+																	</Events>
+																</InputField>
+																<InputField name="ПравилаКонвертацииКлючДопСвойстваРеквизита" id="75">
+																	<DataPath>Объект.ПравилаКонвертации.КлючДопСвойстваРеквизита</DataPath>
+																	<TitleLocation>None</TitleLocation>
+																	<EditMode>EnterOnInput</EditMode>
+																	<AutoEditMode>true</AutoEditMode>
+																	<Width>1</Width>
+																	<AutoMaxWidth>false</AutoMaxWidth>
+																	<ContextMenu name="ПравилаКонвертацииКлючДопСвойстваРеквизитаКонтекстноеМеню" id="76"/>
+																	<ExtendedTooltip name="ПравилаКонвертацииКлючДопСвойстваРеквизитаРасширеннаяПодсказка" id="77"/>
+																</InputField>
+																<InputField name="ПравилаКонвертацииВыражениеВычисленияСтрокаНеогр" id="84">
+																	<DataPath>Объект.ПравилаКонвертации.ВыражениеВычисленияСтрокаНеогр</DataPath>
+																	<TitleLocation>None</TitleLocation>
+																	<EditMode>EnterOnInput</EditMode>
+																	<AutoEditMode>true</AutoEditMode>
+																	<Width>1</Width>
+																	<AutoMaxWidth>false</AutoMaxWidth>
+																	<ContextMenu name="ПравилаКонвертацииВыражениеВычисленияСтрокаНеогрКонтекстноеМеню" id="85"/>
+																	<ExtendedTooltip name="ПравилаКонвертацииВыражениеВычисленияСтрокаНеогрРасширеннаяПодсказка" id="86"/>
+																</InputField>
+															</ChildItems>
+														</ColumnGroup>
+														<InputField name="ПравилаКонвертацииСпособКонвертацииЗначения" id="78">
+															<DataPath>Объект.ПравилаКонвертации.СпособКонвертацииЗначения</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<Width>1</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<ContextMenu name="ПравилаКонвертацииСпособКонвертацииЗначенияКонтекстноеМеню" id="79"/>
+															<ExtendedTooltip name="ПравилаКонвертацииСпособКонвертацииЗначенияРасширеннаяПодсказка" id="80"/>
+															<Events>
+																<Event name="OnChange">ПравилаКонвертацииСпособКонвертацииЗначенияПриИзменении</Event>
+															</Events>
+														</InputField>
+														<InputField name="ПравилаКонвертацииКонвертироватьПоНастройке" id="87">
+															<DataPath>Объект.ПравилаКонвертации.КонвертироватьПоНастройке</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<Width>1</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<ContextMenu name="ПравилаКонвертацииКонвертироватьПоНастройкеКонтекстноеМеню" id="88"/>
+															<ExtendedTooltip name="ПравилаКонвертацииКонвертироватьПоНастройкеРасширеннаяПодсказка" id="89"/>
+														</InputField>
+													</ChildItems>
+												</Table>
+												<PictureDecoration name="ЛегендаПравилаКонвертации" id="221">
+													<Width>7</Width>
+													<Height>1</Height>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Легенда</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>1 - Ошибка настройки; 2 - Обязательное поле; 3 - Обязательное при наступлении условий; 4 - Необязательное</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ToolTipRepresentation>Button</ToolTipRepresentation>
+													<Picture>
+														<xr:Ref>CommonPicture.КонтурЛогистика_КоллекцияСостояниеРеквизитов</xr:Ref>
+														<xr:LoadTransparent>false</xr:LoadTransparent>
+													</Picture>
+													<Border width="1">
+														<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
+													</Border>
+													<ContextMenu name="ЛегендаПравилаКонвертацииКонтекстноеМеню" id="222"/>
+													<ExtendedTooltip name="ЛегендаПравилаКонвертацииРасширеннаяПодсказка" id="223"/>
+												</PictureDecoration>
+											</ChildItems>
+										</Page>
+										<Page name="СтраницаПеременныеНаправлениеВходящее" id="151">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Переменные</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Vertical</Group>
+											<ScrollOnCompress>false</ScrollOnCompress>
+											<ExtendedTooltip name="СтраницаПеременныеНаправлениеВходящееРасширеннаяПодсказка" id="152"/>
+											<ChildItems>
+												<LabelDecoration name="ДекорацияПеременные" id="153">
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<TextColor>#807A78</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Переменные дают возможность сделать начальные/промежуточные вычисления по документу.
+В дальнейшем при вычислении реквизитов документа при помощи Способа маппинга "Вычислить на языке 1С", можно опираться на переменные, обращаясь к ним по Имени (например Переменные.МояПеременная). При помощи переменных можно упростить выражения вычисления.</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияПеременныеКонтекстноеМеню" id="154"/>
+													<ExtendedTooltip name="ДекорацияПеременныеРасширеннаяПодсказка" id="155"/>
+												</LabelDecoration>
+												<Table name="Переменные" id="156">
+													<AutoMaxHeight>false</AutoMaxHeight>
+													<HeightInTableRows>2</HeightInTableRows>
+													<AutoMaxRowsCount>false</AutoMaxRowsCount>
+													<RowSelectionMode>Cell</RowSelectionMode>
+													<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+													<AutoInsertNewRow>true</AutoInsertNewRow>
+													<EnableStartDrag>true</EnableStartDrag>
+													<EnableDrag>true</EnableDrag>
+													<DataPath>Объект.Переменные</DataPath>
+													<RowFilter xsi:nil="true"/>
+													<ContextMenu name="ПеременныеКонтекстноеМеню" id="157"/>
+													<AutoCommandBar name="ПеременныеКоманднаяПанель" id="158"/>
+													<ExtendedTooltip name="ПеременныеРасширеннаяПодсказка" id="159"/>
+													<SearchStringAddition name="ПеременныеСтрокаПоиска" id="160">
+														<AdditionSource>
+															<Item>Переменные</Item>
+															<Type>SearchStringRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ПеременныеСтрокаПоискаКонтекстноеМеню" id="161"/>
+														<ExtendedTooltip name="ПеременныеСтрокаПоискаРасширеннаяПодсказка" id="162"/>
+													</SearchStringAddition>
+													<ViewStatusAddition name="ПеременныеСостояниеПросмотра" id="163">
+														<AdditionSource>
+															<Item>Переменные</Item>
+															<Type>ViewStatusRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ПеременныеСостояниеПросмотраКонтекстноеМеню" id="164"/>
+														<ExtendedTooltip name="ПеременныеСостояниеПросмотраРасширеннаяПодсказка" id="165"/>
+													</ViewStatusAddition>
+													<SearchControlAddition name="ПеременныеУправлениеПоиском" id="166">
+														<AdditionSource>
+															<Item>Переменные</Item>
+															<Type>SearchControl</Type>
+														</AdditionSource>
+														<ContextMenu name="ПеременныеУправлениеПоискомКонтекстноеМеню" id="167"/>
+														<ExtendedTooltip name="ПеременныеУправлениеПоискомРасширеннаяПодсказка" id="168"/>
+													</SearchControlAddition>
+													<Events>
+														<Event name="Selection">ПеременныеВыбор</Event>
+														<Event name="OnActivateRow">ПеременныеПриАктивизацииСтроки</Event>
+													</Events>
+													<ChildItems>
+														<LabelField name="ПеременныеНомерСтроки" id="183">
+															<DataPath>Объект.Переменные.LineNumber</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>1</MaxWidth>
+															<ContextMenu name="ПеременныеНомерСтрокиКонтекстноеМеню" id="184"/>
+															<ExtendedTooltip name="ПеременныеНомерСтрокиРасширеннаяПодсказка" id="185"/>
+														</LabelField>
+														<InputField name="ПеременныеИмя" id="186">
+															<DataPath>Объект.Переменные.Имя</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>10</MaxWidth>
+															<ContextMenu name="ПеременныеИмяКонтекстноеМеню" id="187"/>
+															<ExtendedTooltip name="ПеременныеИмяРасширеннаяПодсказка" id="188"/>
+														</InputField>
+														<InputField name="ПеременныеИмяТабЧасти" id="189">
+															<DataPath>Объект.Переменные.ИмяТабЧасти</DataPath>
+															<UserVisible>
+																<xr:Common>false</xr:Common>
+															</UserVisible>
+															<ReadOnly>true</ReadOnly>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Для Таб.части</v8:content>
+																</v8:item>
+															</Title>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>1</MaxWidth>
+															<ContextMenu name="ПеременныеИмяТабЧастиКонтекстноеМеню" id="190"/>
+															<ExtendedTooltip name="ПеременныеИмяТабЧастиРасширеннаяПодсказка" id="191"/>
+														</InputField>
+														<InputField name="ПеременныеСпособМаппинга" id="192">
+															<DataPath>Объект.Переменные.СпособМаппинга</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>1</MaxWidth>
+															<ContextMenu name="ПеременныеСпособМаппингаКонтекстноеМеню" id="193"/>
+															<ExtendedTooltip name="ПеременныеСпособМаппингаРасширеннаяПодсказка" id="194"/>
+														</InputField>
+														<ColumnGroup name="ПеременныеГруппаПеременныеВыражениеВычисления" id="181">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Переменные группа переменные выражение вычисления</v8:content>
+																</v8:item>
+															</Title>
+															<Group>InCell</Group>
+															<ExtendedTooltip name="ПеременныеГруппаПеременныеВыражениеВычисленияРасширеннаяПодсказка" id="182"/>
+															<ChildItems>
+																<InputField name="ПеременныеВыражениеВычисления" id="195">
+																	<DataPath>Объект.Переменные.ВыражениеВычисления</DataPath>
+																	<EditMode>EnterOnInput</EditMode>
+																	<AutoEditMode>true</AutoEditMode>
+																	<AutoMaxWidth>false</AutoMaxWidth>
+																	<MaxWidth>1</MaxWidth>
+																	<ContextMenu name="ПеременныеВыражениеВычисленияКонтекстноеМеню" id="196"/>
+																	<ExtendedTooltip name="ПеременныеВыражениеВычисленияРасширеннаяПодсказка" id="197"/>
+																	<Events>
+																		<Event name="StartChoice">ПеременныеВыражениеВычисленияНачалоВыбора</Event>
+																	</Events>
+																</InputField>
+																<InputField name="ПеременныеВыражениеВычисления2" id="198">
+																	<DataPath>Объект.Переменные.ВыражениеВычисления2</DataPath>
+																	<TitleLocation>None</TitleLocation>
+																	<EditMode>EnterOnInput</EditMode>
+																	<AutoEditMode>true</AutoEditMode>
+																	<AutoMaxWidth>false</AutoMaxWidth>
+																	<MaxWidth>1</MaxWidth>
+																	<ContextMenu name="ПеременныеВыражениеВычисления2КонтекстноеМеню" id="199"/>
+																	<ExtendedTooltip name="ПеременныеВыражениеВычисления2РасширеннаяПодсказка" id="200"/>
+																</InputField>
+																<InputField name="ПеременныеКлючДопСвойстваРеквизита" id="201">
+																	<DataPath>Объект.Переменные.КлючДопСвойстваРеквизита</DataPath>
+																	<TitleLocation>None</TitleLocation>
+																	<EditMode>EnterOnInput</EditMode>
+																	<AutoEditMode>true</AutoEditMode>
+																	<AutoMaxWidth>false</AutoMaxWidth>
+																	<MaxWidth>1</MaxWidth>
+																	<ContextMenu name="ПеременныеКлючДопСвойстваРеквизитаКонтекстноеМеню" id="202"/>
+																	<ExtendedTooltip name="ПеременныеКлючДопСвойстваРеквизитаРасширеннаяПодсказка" id="203"/>
+																</InputField>
+																<InputField name="ПеременныеВыражениеВычисленияСтрокаНеогр" id="207">
+																	<DataPath>Объект.Переменные.ВыражениеВычисленияСтрокаНеогр</DataPath>
+																	<TitleLocation>None</TitleLocation>
+																	<EditMode>EnterOnInput</EditMode>
+																	<AutoEditMode>true</AutoEditMode>
+																	<AutoMaxWidth>false</AutoMaxWidth>
+																	<MaxWidth>1</MaxWidth>
+																	<ContextMenu name="ПеременныеВыражениеВычисленияСтрокаНеогрКонтекстноеМеню" id="208"/>
+																	<ExtendedTooltip name="ПеременныеВыражениеВычисленияСтрокаНеогрРасширеннаяПодсказка" id="209"/>
+																</InputField>
+															</ChildItems>
+														</ColumnGroup>
+														<InputField name="ПеременныеИмяТипЗначения" id="210">
+															<DataPath>Объект.Переменные.ИмяТипЗначения</DataPath>
+															<UserVisible>
+																<xr:Common>false</xr:Common>
+															</UserVisible>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>1</MaxWidth>
+															<ContextMenu name="ПеременныеИмяТипЗначенияКонтекстноеМеню" id="211"/>
+															<ExtendedTooltip name="ПеременныеИмяТипЗначенияРасширеннаяПодсказка" id="212"/>
+														</InputField>
+														<InputField name="ПеременныеСвойствоОбъекта" id="216">
+															<DataPath>Объект.Переменные.СвойствоОбъекта</DataPath>
+															<UserVisible>
+																<xr:Common>false</xr:Common>
+															</UserVisible>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="ПеременныеСвойствоОбъектаКонтекстноеМеню" id="217"/>
+															<ExtendedTooltip name="ПеременныеСвойствоОбъектаРасширеннаяПодсказка" id="218"/>
+														</InputField>
+														<InputField name="ПеременныеСпособКонвертацииЗначения" id="204">
+															<DataPath>Объект.Переменные.СпособКонвертацииЗначения</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>1</MaxWidth>
+															<ContextMenu name="ПеременныеСпособКонвертацииЗначенияКонтекстноеМеню" id="205"/>
+															<ExtendedTooltip name="ПеременныеСпособКонвертацииЗначенияРасширеннаяПодсказка" id="206"/>
+														</InputField>
+														<InputField name="ПеременныеКонвертироватьПоНастройке" id="213">
+															<DataPath>Объект.Переменные.КонвертироватьПоНастройке</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<MaxWidth>1</MaxWidth>
+															<ContextMenu name="ПеременныеКонвертироватьПоНастройкеКонтекстноеМеню" id="214"/>
+															<ExtendedTooltip name="ПеременныеКонвертироватьПоНастройкеРасширеннаяПодсказка" id="215"/>
+														</InputField>
+													</ChildItems>
+												</Table>
+											</ChildItems>
+										</Page>
+									</ChildItems>
+								</Pages>
+								<UsualGroup name="ГруппаТаблицаСоответствий" id="135">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Таблица соответствий</v8:content>
+										</v8:item>
+									</Title>
+									<TitleTextColor>style:FormTextColor</TitleTextColor>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ExtendedTooltip name="ГруппаТаблицаСоответствийРасширеннаяПодсказка" id="136"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияПодсказкаТаблицаСоответствия" id="490">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>40</MaxWidth>
+											<Height>5</Height>
+											<TextColor>#807A78</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Для способа конвертации значения "Конвертировать по Таблице соответствия" укажите соответствия для извлеченного значения из справочника или документа учетной системы и значения Контур.Логистика, которое будет подставлено в реквизит, для которого настраивается правило конвертации.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияПодсказкаТаблицаСоответствияКонтекстноеМеню" id="491"/>
+											<ExtendedTooltip name="ДекорацияПодсказкаТаблицаСоответствияРасширеннаяПодсказка" id="492"/>
+										</LabelDecoration>
+										<Table name="ТаблицаСоответствий" id="95">
+											<Representation>List</Representation>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>Объект.ТаблицаСоответствий</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ТаблицаСоответствийКонтекстноеМеню" id="96"/>
+											<AutoCommandBar name="ТаблицаСоответствийКоманднаяПанель" id="97"/>
+											<ExtendedTooltip name="ТаблицаСоответствийРасширеннаяПодсказка" id="98"/>
+											<SearchStringAddition name="ТаблицаСоответствийСтрокаПоиска" id="99">
+												<AdditionSource>
+													<Item>ТаблицаСоответствий</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаСоответствийСтрокаПоискаКонтекстноеМеню" id="100"/>
+												<ExtendedTooltip name="ТаблицаСоответствийСтрокаПоискаРасширеннаяПодсказка" id="101"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ТаблицаСоответствийСостояниеПросмотра" id="102">
+												<AdditionSource>
+													<Item>ТаблицаСоответствий</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаСоответствийСостояниеПросмотраКонтекстноеМеню" id="103"/>
+												<ExtendedTooltip name="ТаблицаСоответствийСостояниеПросмотраРасширеннаяПодсказка" id="104"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ТаблицаСоответствийУправлениеПоиском" id="105">
+												<AdditionSource>
+													<Item>ТаблицаСоответствий</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаСоответствийУправлениеПоискомКонтекстноеМеню" id="106"/>
+												<ExtendedTooltip name="ТаблицаСоответствийУправлениеПоискомРасширеннаяПодсказка" id="107"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="BeforeEditEnd">ТаблицаСоответствийПередОкончаниемРедактирования</Event>
+												<Event name="OnStartEdit">ТаблицаСоответствийПриНачалеРедактирования</Event>
+											</Events>
+											<ChildItems>
+												<LabelField name="ТаблицаСоответствийНомерСтроки" id="108">
+													<DataPath>Объект.ТаблицаСоответствий.LineNumber</DataPath>
+													<UserVisible>
+														<xr:Common>false</xr:Common>
+													</UserVisible>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ТаблицаСоответствийНомерСтрокиКонтекстноеМеню" id="109"/>
+													<ExtendedTooltip name="ТаблицаСоответствийНомерСтрокиРасширеннаяПодсказка" id="110"/>
+												</LabelField>
+												<InputField name="ТаблицаСоответствийРеквизитРегистраСведений" id="111">
+													<DataPath>Объект.ТаблицаСоответствий.РеквизитРегистраСведений</DataPath>
+													<UserVisible>
+														<xr:Common>false</xr:Common>
+													</UserVisible>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>1</Width>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<ContextMenu name="ТаблицаСоответствийРеквизитРегистраСведенийКонтекстноеМеню" id="112"/>
+													<ExtendedTooltip name="ТаблицаСоответствийРеквизитРегистраСведенийРасширеннаяПодсказка" id="113"/>
+												</InputField>
+												<InputField name="ТаблицаСоответствийИзвлеченноеЗначение" id="114">
+													<DataPath>Объект.ТаблицаСоответствий.ИзвлеченноеЗначение</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>1</Width>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<HorizontalStretch>false</HorizontalStretch>
+													<ContextMenu name="ТаблицаСоответствийИзвлеченноеЗначениеКонтекстноеМеню" id="115"/>
+													<ExtendedTooltip name="ТаблицаСоответствийИзвлеченноеЗначениеРасширеннаяПодсказка" id="116"/>
+												</InputField>
+												<InputField name="ТаблицаСоответствийСпособМаппинга" id="117">
+													<DataPath>Объект.ТаблицаСоответствий.СпособМаппинга</DataPath>
+													<UserVisible>
+														<xr:Common>false</xr:Common>
+													</UserVisible>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>1</Width>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<ContextMenu name="ТаблицаСоответствийСпособМаппингаКонтекстноеМеню" id="118"/>
+													<ExtendedTooltip name="ТаблицаСоответствийСпособМаппингаРасширеннаяПодсказка" id="119"/>
+												</InputField>
+												<InputField name="ТаблицаСоответствийВыражениеВычисления" id="120">
+													<DataPath>Объект.ТаблицаСоответствий.ВыражениеВычисления</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>1</Width>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<ContextMenu name="ТаблицаСоответствийВыражениеВычисленияКонтекстноеМеню" id="121"/>
+													<ExtendedTooltip name="ТаблицаСоответствийВыражениеВычисленияРасширеннаяПодсказка" id="122"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаНаправлениеВходящие" id="232">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Регистр сведений → Учетная система</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаНаправлениеВходящиеРасширеннаяПодсказка" id="233"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаНастройкиНаправлениеВходящие" id="238">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа настройки направление входящие</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаНастройкиНаправлениеВходящиеРасширеннаяПодсказка" id="239"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаОтборыНаправлениеВходящие" id="127">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Отбор РС</v8:content>
+										</v8:item>
+									</Title>
+									<TitleTextColor>style:FormTextColor</TitleTextColor>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаОтборыНаправлениеВходящиеРасширеннаяПодсказка" id="128"/>
+									<ChildItems>
+										<InputField name="ОтборТипДанных" id="16">
+											<DataPath>Объект.ОтборТипДанных</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ListChoiceMode>true</ListChoiceMode>
+											<ContextMenu name="ОтборТипДанныхКонтекстноеМеню" id="17"/>
+											<ExtendedTooltip name="ОтборТипДанныхРасширеннаяПодсказка" id="18"/>
+											<Events>
+												<Event name="OnChange">ОтборТипДанныхПриИзменении</Event>
+											</Events>
+										</InputField>
+										<UsualGroup name="ГруппаОтборыПоРазрезам" id="483">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа отборы по разрезам</v8:content>
+												</v8:item>
+											</Title>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаОтборыПоРазрезамРасширеннаяПодсказка" id="484"/>
+											<ChildItems>
+												<InputField name="ОтборРазрез1" id="480">
+													<DataPath>Объект.ОтборРазрез1</DataPath>
+													<ContextMenu name="ОтборРазрез1КонтекстноеМеню" id="481"/>
+													<ExtendedTooltip name="ОтборРазрез1РасширеннаяПодсказка" id="482"/>
+												</InputField>
+												<InputField name="ОтборРазрез2" id="474">
+													<DataPath>Объект.ОтборРазрез2</DataPath>
+													<ContextMenu name="ОтборРазрез2КонтекстноеМеню" id="475"/>
+													<ExtendedTooltip name="ОтборРазрез2РасширеннаяПодсказка" id="476"/>
+												</InputField>
+												<InputField name="ОтборРазрез3" id="477">
+													<DataPath>Объект.ОтборРазрез3</DataPath>
+													<ContextMenu name="ОтборРазрез3КонтекстноеМеню" id="478"/>
+													<ExtendedTooltip name="ОтборРазрез3РасширеннаяПодсказка" id="479"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<Pages name="ГруппаНаправлениеВходящие" id="236">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа направление входящие</v8:content>
+								</v8:item>
+							</Title>
+							<PagesRepresentation>TabsOnTop</PagesRepresentation>
+							<ExtendedTooltip name="ГруппаНаправлениеВходящиеРасширеннаяПодсказка" id="237"/>
+							<ChildItems>
+								<Page name="СтраницаУчетныйДокумент" id="466">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Учетный документ</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Поиск учетного документа</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="СтраницаУчетныйДокументРасширеннаяПодсказка" id="467"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаСоздатьПровестиНаправлениеВходящие" id="464">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа создать провести направление входящие</v8:content>
+												</v8:item>
+											</Title>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаСоздатьПровестиНаправлениеВходящиеРасширеннаяПодсказка" id="465"/>
+											<ChildItems>
+												<CheckBoxField name="СоздаватьДокУчСис" id="240">
+													<DataPath>Объект.СоздаватьДокУчСис</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Создавать</v8:content>
+														</v8:item>
+													</Title>
+													<TitleLocation>Right</TitleLocation>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Если флаг установлен, то будет создан новый документ или перезаполнен документ учетной системы. Если не установлен, то документ учетной системы будет только перезаполнен.</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ToolTipRepresentation>Button</ToolTipRepresentation>
+													<ContextMenu name="СоздаватьДокУчСисКонтекстноеМеню" id="241"/>
+													<ExtendedTooltip name="СоздаватьДокУчСисРасширеннаяПодсказка" id="242"/>
+													<Events>
+														<Event name="OnChange">СоздаватьДокУчСисПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<CheckBoxField name="ПроводитьДокУчСис" id="243">
+													<DataPath>Объект.ПроводитьДокУчСис</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Проводить</v8:content>
+														</v8:item>
+													</Title>
+													<TitleLocation>Right</TitleLocation>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Если флаг установлен, то документ будет проведен. Если проведение документа запрещено, то свойство будет не доступно.</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ToolTipRepresentation>Button</ToolTipRepresentation>
+													<ContextMenu name="ПроводитьДокУчСисКонтекстноеМеню" id="244"/>
+													<ExtendedTooltip name="ПроводитьДокУчСисРасширеннаяПодсказка" id="245"/>
+												</CheckBoxField>
+											</ChildItems>
+										</UsualGroup>
+										<InputField name="ПоискУчетногоДокумента" id="468">
+											<DataPath>Объект.ПоискУчетногоДокумента</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Напишите код, который вычисляет ссылку на учетный документ</v8:content>
+												</v8:item>
+											</Title>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MultiLine>true</MultiLine>
+											<ChoiceButton>true</ChoiceButton>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>напишите код на языке 1С</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="ПоискУчетногоДокументаКонтекстноеМеню" id="469"/>
+											<ExtendedTooltip name="ПоискУчетногоДокументаРасширеннаяПодсказка" id="470"/>
+											<Events>
+												<Event name="StartChoice">ПоискУчетногоДокументаНачалоВыбора</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</Page>
+								<Page name="СтраницаРеквизитыДокументаНаправлениеВходящие" id="246">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Реквизиты</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="СтраницаРеквизитыДокументаНаправлениеВходящиеРасширеннаяПодсказка" id="247"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияРеквизитыДокументаНаправлениеВходящие" id="297">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<Font ref="style:NormalTextFont" bold="false" italic="true" underline="false" strikeout="false" kind="StyleItem"/>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>"Метод заполнить" - вызывается процедура "ОбработкаЗаполнения" из модуля объекта создаваемого документа с набором подчиненных реквизитов. Данный метод рекомендуется использовать при создании нового документа, если в модуле объекта есть процедура "ОбработкаЗаполнения". Если в модуле объекта нет процедуры "ОбработкаЗаполнения", то реквизиты заполнены не будут;
+"Указать реквизит" - в реквизит документа запишется вычисленное значение;
+"Выполнить обрабочик" - выполнить произовольный код на языке 1С.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияРеквизитыДокументаНаправлениеВходящиеКонтекстноеМеню" id="298"/>
+											<ExtendedTooltip name="ДекорацияРеквизитыДокументаНаправлениеВходящиеРасширеннаяПодсказка" id="299"/>
+										</LabelDecoration>
+										<Table name="ДеревоРеквизитовДокУчСист" id="252">
+											<Representation>Tree</Representation>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>ДеревоРеквизитовДокУчСист</DataPath>
+											<ContextMenu name="ДеревоРеквизитовДокУчСистКонтекстноеМеню" id="253"/>
+											<AutoCommandBar name="ДеревоРеквизитовДокУчСистКоманднаяПанель" id="254"/>
+											<ExtendedTooltip name="ДеревоРеквизитовДокУчСистРасширеннаяПодсказка" id="255"/>
+											<SearchStringAddition name="ДеревоРеквизитовДокУчСистСтрокаПоиска" id="256">
+												<AdditionSource>
+													<Item>ДеревоРеквизитовДокУчСист</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДеревоРеквизитовДокУчСистСтрокаПоискаКонтекстноеМеню" id="257"/>
+												<ExtendedTooltip name="ДеревоРеквизитовДокУчСистСтрокаПоискаРасширеннаяПодсказка" id="258"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ДеревоРеквизитовДокУчСистСостояниеПросмотра" id="259">
+												<AdditionSource>
+													<Item>ДеревоРеквизитовДокУчСист</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДеревоРеквизитовДокУчСистСостояниеПросмотраКонтекстноеМеню" id="260"/>
+												<ExtendedTooltip name="ДеревоРеквизитовДокУчСистСостояниеПросмотраРасширеннаяПодсказка" id="261"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ДеревоРеквизитовДокУчСистУправлениеПоиском" id="262">
+												<AdditionSource>
+													<Item>ДеревоРеквизитовДокУчСист</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ДеревоРеквизитовДокУчСистУправлениеПоискомКонтекстноеМеню" id="263"/>
+												<ExtendedTooltip name="ДеревоРеквизитовДокУчСистУправлениеПоискомРасширеннаяПодсказка" id="264"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<InputField name="ДеревоРеквизитовДокУчСистТипАлгоритма" id="265">
+													<DataPath>ДеревоРеквизитовДокУчСист.ТипАлгоритма</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>15</Width>
+													<ContextMenu name="ДеревоРеквизитовДокУчСистТипАлгоритмаКонтекстноеМеню" id="266"/>
+													<ExtendedTooltip name="ДеревоРеквизитовДокУчСистТипАлгоритмаРасширеннаяПодсказка" id="267"/>
+												</InputField>
+												<InputField name="ДеревоРеквизитовДокУчСистРеквизит" id="268">
+													<DataPath>ДеревоРеквизитовДокУчСист.Реквизит</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>15</Width>
+													<ContextMenu name="ДеревоРеквизитовДокУчСистРеквизитКонтекстноеМеню" id="269"/>
+													<ExtendedTooltip name="ДеревоРеквизитовДокУчСистРеквизитРасширеннаяПодсказка" id="270"/>
+												</InputField>
+												<InputField name="ДеревоРеквизитовДокУчСистРеквизитТипЗначения" id="271">
+													<DataPath>ДеревоРеквизитовДокУчСист.РеквизитТипЗначения</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>20</Width>
+													<TextEdit>false</TextEdit>
+													<ContextMenu name="ДеревоРеквизитовДокУчСистРеквизитТипЗначенияКонтекстноеМеню" id="272"/>
+													<ExtendedTooltip name="ДеревоРеквизитовДокУчСистРеквизитТипЗначенияРасширеннаяПодсказка" id="273"/>
+												</InputField>
+												<InputField name="ДеревоРеквизитовДокУчСистСпособРасчета" id="274">
+													<DataPath>ДеревоРеквизитовДокУчСист.СпособРасчета</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>20</Width>
+													<ContextMenu name="ДеревоРеквизитовДокУчСистСпособРасчетаКонтекстноеМеню" id="275"/>
+													<ExtendedTooltip name="ДеревоРеквизитовДокУчСистСпособРасчетаРасширеннаяПодсказка" id="276"/>
+												</InputField>
+												<ColumnGroup name="ДеревоРеквизитовДокУчСистГруппаВыражениеВычисления" id="295">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Дерево реквизитов док уч сист группа выражение вычисления</v8:content>
+														</v8:item>
+													</Title>
+													<Group>InCell</Group>
+													<ExtendedTooltip name="ДеревоРеквизитовДокУчСистГруппаВыражениеВычисленияРасширеннаяПодсказка" id="296"/>
+													<ChildItems>
+														<InputField name="ДеревоРеквизитовДокУчСистВыражениеВычисления" id="277">
+															<DataPath>ДеревоРеквизитовДокУчСист.ВыражениеВычисления</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="ДеревоРеквизитовДокУчСистВыражениеВычисленияКонтекстноеМеню" id="278"/>
+															<ExtendedTooltip name="ДеревоРеквизитовДокУчСистВыражениеВычисленияРасширеннаяПодсказка" id="279"/>
+															<Events>
+																<Event name="StartChoice">ДеревоРеквизитовДокУчСистВыражениеВычисленияНачалоВыбора</Event>
+															</Events>
+														</InputField>
+														<InputField name="ДеревоРеквизитовДокУчСистВыражениеВычисленияСтрокаНеогр" id="283">
+															<DataPath>ДеревоРеквизитовДокУчСист.ВыражениеВычисленияСтрокаНеогр</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<ShowInHeader>false</ShowInHeader>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="ДеревоРеквизитовДокУчСистВыражениеВычисленияСтрокаНеогрКонтекстноеМеню" id="284"/>
+															<ExtendedTooltip name="ДеревоРеквизитовДокУчСистВыражениеВычисленияСтрокаНеогрРасширеннаяПодсказка" id="285"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+												<InputField name="ДеревоРеквизитовДокУчСистКонвертироватьПоНастройке" id="289">
+													<DataPath>ДеревоРеквизитовДокУчСист.КонвертироватьПоНастройке</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДеревоРеквизитовДокУчСистКонвертироватьПоНастройкеКонтекстноеМеню" id="290"/>
+													<ExtendedTooltip name="ДеревоРеквизитовДокУчСистКонвертироватьПоНастройкеРасширеннаяПодсказка" id="291"/>
+												</InputField>
+												<CheckBoxField name="ДеревоРеквизитовДокУчСистОбновитьИзДокУчСист" id="292">
+													<DataPath>ДеревоРеквизитовДокУчСист.ОбновитьИзДокУчСист</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Обновлять</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Если флаг установлен, то в процессе конвертации значение этого реквизита будет обновлено, даже если оно заполнено. Если не установлен, то заполненное значение реквизита обновлено не не будет.</v8:content>
+														</v8:item>
+													</ToolTip>
+													<EditMode>EnterOnInput</EditMode>
+													<HeaderPicture>
+														<xr:Ref>CommonPicture.КонтурЛогистика_Повторить</xr:Ref>
+														<xr:LoadTransparent>false</xr:LoadTransparent>
+													</HeaderPicture>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДеревоРеквизитовДокУчСистОбновитьИзДокУчСистКонтекстноеМеню" id="293"/>
+													<ExtendedTooltip name="ДеревоРеквизитовДокУчСистОбновитьИзДокУчСистРасширеннаяПодсказка" id="294"/>
+												</CheckBoxField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</Page>
+								<Page name="СтраницаТабЧастьНаправлениеВходящие" id="248">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Табличная часть</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="СтраницаТабЧастьНаправлениеВходящиеРасширеннаяПодсказка" id="249"/>
+									<ChildItems>
+										<InputField name="ИмяТабличнойЧастиЗаполнения" id="417">
+											<DataPath>Объект.ИмяТабличнойЧастиЗаполнения</DataPath>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<ListChoiceMode>true</ListChoiceMode>
+											<ChooseType>false</ChooseType>
+											<TextEdit>false</TextEdit>
+											<ContextMenu name="ИмяТабличнойЧастиЗаполненияКонтекстноеМеню" id="418"/>
+											<ExtendedTooltip name="ИмяТабличнойЧастиЗаполненияРасширеннаяПодсказка" id="419"/>
+											<Events>
+												<Event name="OnChange">ИмяТабличнойЧастиЗаполненияПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="ПоискСтрокиТабличнойЧасти" id="471">
+											<DataPath>Объект.ПоискСтрокиТабличнойЧасти</DataPath>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MultiLine>true</MultiLine>
+											<ChoiceButton>true</ChoiceButton>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>напишите код поиска строки. Если поле оставить пустым, то добавится новая строка</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="ПоискСтрокиТабличнойЧастиКонтекстноеМеню" id="472"/>
+											<ExtendedTooltip name="ПоискСтрокиТабличнойЧастиРасширеннаяПодсказка" id="473"/>
+											<Events>
+												<Event name="OnChange">ПоискСтрокиТабличнойЧастиПриИзменении</Event>
+												<Event name="StartChoice">ПоискСтрокиТабличнойЧастиНачалоВыбора</Event>
+											</Events>
+										</InputField>
+										<Table name="ЗаполнениеДокУчСистТЧ" id="420">
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>Объект.ЗаполнениеДокУчСистТЧ</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ЗаполнениеДокУчСистТЧКонтекстноеМеню" id="421"/>
+											<AutoCommandBar name="ЗаполнениеДокУчСистТЧКоманднаяПанель" id="422"/>
+											<ExtendedTooltip name="ЗаполнениеДокУчСистТЧРасширеннаяПодсказка" id="423"/>
+											<SearchStringAddition name="ЗаполнениеДокУчСистТЧСтрокаПоиска" id="424">
+												<AdditionSource>
+													<Item>ЗаполнениеДокУчСистТЧ</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ЗаполнениеДокУчСистТЧСтрокаПоискаКонтекстноеМеню" id="425"/>
+												<ExtendedTooltip name="ЗаполнениеДокУчСистТЧСтрокаПоискаРасширеннаяПодсказка" id="426"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ЗаполнениеДокУчСистТЧСостояниеПросмотра" id="427">
+												<AdditionSource>
+													<Item>ЗаполнениеДокУчСистТЧ</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ЗаполнениеДокУчСистТЧСостояниеПросмотраКонтекстноеМеню" id="428"/>
+												<ExtendedTooltip name="ЗаполнениеДокУчСистТЧСостояниеПросмотраРасширеннаяПодсказка" id="429"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ЗаполнениеДокУчСистТЧУправлениеПоиском" id="430">
+												<AdditionSource>
+													<Item>ЗаполнениеДокУчСистТЧ</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ЗаполнениеДокУчСистТЧУправлениеПоискомКонтекстноеМеню" id="431"/>
+												<ExtendedTooltip name="ЗаполнениеДокУчСистТЧУправлениеПоискомРасширеннаяПодсказка" id="432"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<LabelField name="ЗаполнениеДокУчСистТЧНомерСтроки" id="433">
+													<DataPath>Объект.ЗаполнениеДокУчСистТЧ.LineNumber</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ЗаполнениеДокУчСистТЧНомерСтрокиКонтекстноеМеню" id="434"/>
+													<ExtendedTooltip name="ЗаполнениеДокУчСистТЧНомерСтрокиРасширеннаяПодсказка" id="435"/>
+												</LabelField>
+												<InputField name="ЗаполнениеДокУчСистТЧРеквизит" id="436">
+													<DataPath>Объект.ЗаполнениеДокУчСистТЧ.Реквизит</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>20</Width>
+													<ContextMenu name="ЗаполнениеДокУчСистТЧРеквизитКонтекстноеМеню" id="437"/>
+													<ExtendedTooltip name="ЗаполнениеДокУчСистТЧРеквизитРасширеннаяПодсказка" id="438"/>
+												</InputField>
+												<InputField name="ЗаполнениеДокУчСистТЧРеквизитТипЗначения" id="439">
+													<DataPath>Объект.ЗаполнениеДокУчСистТЧ.РеквизитТипЗначения</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>20</Width>
+													<TextEdit>false</TextEdit>
+													<ContextMenu name="ЗаполнениеДокУчСистТЧРеквизитТипЗначенияКонтекстноеМеню" id="440"/>
+													<ExtendedTooltip name="ЗаполнениеДокУчСистТЧРеквизитТипЗначенияРасширеннаяПодсказка" id="441"/>
+												</InputField>
+												<InputField name="ЗаполнениеДокУчСистТЧСпособРасчета" id="442">
+													<DataPath>Объект.ЗаполнениеДокУчСистТЧ.СпособРасчета</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<TextEdit>false</TextEdit>
+													<ContextMenu name="ЗаполнениеДокУчСистТЧСпособРасчетаКонтекстноеМеню" id="443"/>
+													<ExtendedTooltip name="ЗаполнениеДокУчСистТЧСпособРасчетаРасширеннаяПодсказка" id="444"/>
+												</InputField>
+												<ColumnGroup name="ЗаполнениеДокУчСистТЧГруппаВыражениеВычисления" id="460">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Заполнение док уч сист ТЧГруппа выражение вычисления</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Заполнение док уч сист ТЧГруппа выражение вычисления</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>InCell</Group>
+													<ExtendedTooltip name="ЗаполнениеДокУчСистТЧГруппаВыражениеВычисленияРасширеннаяПодсказка" id="461"/>
+													<ChildItems>
+														<InputField name="ЗаполнениеДокУчСистТЧВыражениеВычисления" id="445">
+															<DataPath>Объект.ЗаполнениеДокУчСистТЧ.ВыражениеВычисления</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="ЗаполнениеДокУчСистТЧВыражениеВычисленияКонтекстноеМеню" id="446"/>
+															<ExtendedTooltip name="ЗаполнениеДокУчСистТЧВыражениеВычисленияРасширеннаяПодсказка" id="447"/>
+															<Events>
+																<Event name="StartChoice">ЗаполнениеДокУчСистТЧВыражениеВычисленияНачалоВыбора</Event>
+															</Events>
+														</InputField>
+														<InputField name="ЗаполнениеДокУчСистТЧВыражениеВычисленияСтрокаНеогр" id="451">
+															<DataPath>Объект.ЗаполнениеДокУчСистТЧ.ВыражениеВычисленияСтрокаНеогр</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<ShowInHeader>false</ShowInHeader>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="ЗаполнениеДокУчСистТЧВыражениеВычисленияСтрокаНеогрКонтекстноеМеню" id="452"/>
+															<ExtendedTooltip name="ЗаполнениеДокУчСистТЧВыражениеВычисленияСтрокаНеогрРасширеннаяПодсказка" id="453"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+												<InputField name="ЗаполнениеДокУчСистТЧКонвертироватьПоНастройке" id="457">
+													<DataPath>Объект.ЗаполнениеДокУчСистТЧ.КонвертироватьПоНастройке</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ЗаполнениеДокУчСистТЧКонвертироватьПоНастройкеКонтекстноеМеню" id="458"/>
+													<ExtendedTooltip name="ЗаполнениеДокУчСистТЧКонвертироватьПоНастройкеРасширеннаяПодсказка" id="459"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</Page>
+								<Page name="СтраницаПеременныеНаправлениеВходящие" id="250">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Переменные</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="СтраницаПеременныеНаправлениеВходящиеРасширеннаяПодсказка" id="251"/>
+									<ChildItems>
+										<Table name="ПеременныеДокУчСист" id="300">
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>Объект.ПеременныеДокУчСист</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ПеременныеДокУчСистКонтекстноеМеню" id="301"/>
+											<AutoCommandBar name="ПеременныеДокУчСистКоманднаяПанель" id="302"/>
+											<ExtendedTooltip name="ПеременныеДокУчСистРасширеннаяПодсказка" id="303"/>
+											<SearchStringAddition name="ПеременныеДокУчСистСтрокаПоиска" id="304">
+												<AdditionSource>
+													<Item>ПеременныеДокУчСист</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ПеременныеДокУчСистСтрокаПоискаКонтекстноеМеню" id="305"/>
+												<ExtendedTooltip name="ПеременныеДокУчСистСтрокаПоискаРасширеннаяПодсказка" id="306"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ПеременныеДокУчСистСостояниеПросмотра" id="307">
+												<AdditionSource>
+													<Item>ПеременныеДокУчСист</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ПеременныеДокУчСистСостояниеПросмотраКонтекстноеМеню" id="308"/>
+												<ExtendedTooltip name="ПеременныеДокУчСистСостояниеПросмотраРасширеннаяПодсказка" id="309"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ПеременныеДокУчСистУправлениеПоиском" id="310">
+												<AdditionSource>
+													<Item>ПеременныеДокУчСист</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ПеременныеДокУчСистУправлениеПоискомКонтекстноеМеню" id="311"/>
+												<ExtendedTooltip name="ПеременныеДокУчСистУправлениеПоискомРасширеннаяПодсказка" id="312"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<LabelField name="ПеременныеДокУчСистНомерСтроки" id="330">
+													<DataPath>Объект.ПеременныеДокУчСист.LineNumber</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ПеременныеДокУчСистНомерСтрокиКонтекстноеМеню" id="331"/>
+													<ExtendedTooltip name="ПеременныеДокУчСистНомерСтрокиРасширеннаяПодсказка" id="332"/>
+												</LabelField>
+												<InputField name="ПеременныеДокУчСистИмя" id="333">
+													<DataPath>Объект.ПеременныеДокУчСист.Имя</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>15</Width>
+													<ContextMenu name="ПеременныеДокУчСистИмяКонтекстноеМеню" id="334"/>
+													<ExtendedTooltip name="ПеременныеДокУчСистИмяРасширеннаяПодсказка" id="335"/>
+												</InputField>
+												<InputField name="ПеременныеДокУчСистИмяТабЧасти" id="336">
+													<DataPath>Объект.ПеременныеДокУчСист.ИмяТабЧасти</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>15</Width>
+													<ContextMenu name="ПеременныеДокУчСистИмяТабЧастиКонтекстноеМеню" id="337"/>
+													<ExtendedTooltip name="ПеременныеДокУчСистИмяТабЧастиРасширеннаяПодсказка" id="338"/>
+												</InputField>
+												<InputField name="ПеременныеДокУчСистСпособРасчета" id="339">
+													<DataPath>Объект.ПеременныеДокУчСист.СпособРасчета</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>15</Width>
+													<ContextMenu name="ПеременныеДокУчСистСпособРасчетаКонтекстноеМеню" id="340"/>
+													<ExtendedTooltip name="ПеременныеДокУчСистСпособРасчетаРасширеннаяПодсказка" id="341"/>
+												</InputField>
+												<InputField name="ПеременныеДокУчСистИмяТипЗначения" id="342">
+													<DataPath>Объект.ПеременныеДокУчСист.ИмяТипЗначения</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>15</Width>
+													<TextEdit>false</TextEdit>
+													<ContextMenu name="ПеременныеДокУчСистИмяТипЗначенияКонтекстноеМеню" id="343"/>
+													<ExtendedTooltip name="ПеременныеДокУчСистИмяТипЗначенияРасширеннаяПодсказка" id="344"/>
+												</InputField>
+												<ColumnGroup name="ПеременныеДокУчСистГруппаВыражениеВычисления" id="369">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Переменные док уч сист группа выражение вычисления</v8:content>
+														</v8:item>
+													</Title>
+													<Group>InCell</Group>
+													<ExtendedTooltip name="ПеременныеДокУчСистГруппаВыражениеВычисленияРасширеннаяПодсказка" id="370"/>
+													<ChildItems>
+														<InputField name="ПеременныеДокУчСистВыражениеВычисления" id="345">
+															<DataPath>Объект.ПеременныеДокУчСист.ВыражениеВычисления</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="ПеременныеДокУчСистВыражениеВычисленияКонтекстноеМеню" id="346"/>
+															<ExtendedTooltip name="ПеременныеДокУчСистВыражениеВычисленияРасширеннаяПодсказка" id="347"/>
+															<Events>
+																<Event name="StartChoice">ПеременныеДокУчСистВыражениеВычисленияНачалоВыбора</Event>
+															</Events>
+														</InputField>
+														<InputField name="ПеременныеДокУчСистВыражениеВычисленияСтрокаНеогр" id="360">
+															<DataPath>Объект.ПеременныеДокУчСист.ВыражениеВычисленияСтрокаНеогр</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<ShowInHeader>false</ShowInHeader>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="ПеременныеДокУчСистВыражениеВычисленияСтрокаНеогрКонтекстноеМеню" id="361"/>
+															<ExtendedTooltip name="ПеременныеДокУчСистВыражениеВычисленияСтрокаНеогрРасширеннаяПодсказка" id="362"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+												<InputField name="ПеременныеДокУчСистКонвертироватьПоНастройке" id="363">
+													<DataPath>Объект.ПеременныеДокУчСист.КонвертироватьПоНастройке</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ПеременныеДокУчСистКонвертироватьПоНастройкеКонтекстноеМеню" id="364"/>
+													<ExtendedTooltip name="ПеременныеДокУчСистКонвертироватьПоНастройкеРасширеннаяПодсказка" id="365"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</Page>
+							</ChildItems>
+						</Pages>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КонтурЛогистика_НастройкиКонвертацииРегистровСведений</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ЕстьЗначенияСвойствОбъектов" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Есть значения свойств объектов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТипРесурса" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип ресурса</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТриггерСтатусДО" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Триггер статус ДО</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Settings xsi:type="v8:TypeDescription">
+				<v8:Type>cfg:CatalogRef.КонтурЛогистика_СостоянияДвиженияДокументооборота</v8:Type>
+			</Settings>
+		</Attribute>
+		<Attribute name="ДеревоРеквизитовДокУчСист" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дерево реквизитов док уч сист</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTree</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Columns>
+				<Column name="ТипАлгоритма" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип алгоритма</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_АлгоритмыЗаполнения</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Реквизит" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Реквизит</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>150</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="РеквизитТипЗначения" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Реквизит тип значения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>150</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СпособРасчета" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Способ расчета</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.КонтурЛогистика_СпособыРасчетаЗначениейДокУчСист</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВыражениеВычисления" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выражение вычисления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>3</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+						<v8:StringQualifiers>
+							<v8:Length>255</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВыражениеВычисленияТипЗначения" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выражение вычисления тип значения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>150</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВыражениеВычисленияСтрокаНеогр" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выражение вычисления строка неогр</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВыражениеВычисленияУИД" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выражение вычисления УИД</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>36</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="КонвертироватьПоНастройке" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Конвертировать по настройке</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КонтурЛогистика_НастройкиКонвертацииСправочников</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ОбновитьИзДокУчСист" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обновить из док уч сист</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+</Form>

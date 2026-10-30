@@ -1,0 +1,503 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Обновление подсистемы Контур.Логистика</v8:content>
+		</v8:item>
+	</Title>
+	<Width>30</Width>
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<Group>Vertical</Group>
+	<CommandBarLocation>None</CommandBarLocation>
+	<ShowCommandBar>false</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаСостояние" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа состояние</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа состояние</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаСостояниеРасширеннаяПодсказка" id="11"/>
+			<ChildItems>
+				<UsualGroup name="Группа1" id="34">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="35"/>
+					<ChildItems>
+						<LabelField name="АктивнаяВерсияДанных" id="1">
+							<DataPath>АктивнаяВерсияДанных</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Текущая версия данных</v8:content>
+								</v8:item>
+							</Title>
+							<Width>20</Width>
+							<Font ref="style:TextFont" faceName="Segoe UI" kind="StyleItem"/>
+							<ContextMenu name="АктивнаяВерсияДанныхКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="АктивнаяВерсияДанныхРасширеннаяПодсказка" id="3"/>
+						</LabelField>
+						<LabelField name="ТекущаяВерсияДанных" id="4">
+							<DataPath>ТекущаяВерсияДанных</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Необходимая версия данных</v8:content>
+								</v8:item>
+							</Title>
+							<Width>20</Width>
+							<Font ref="style:TextFont" faceName="Segoe UI" kind="StyleItem"/>
+							<ContextMenu name="ТекущаяВерсияДанныхКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="ТекущаяВерсияДанныхРасширеннаяПодсказка" id="6"/>
+						</LabelField>
+					</ChildItems>
+				</UsualGroup>
+				<LabelDecoration name="НадписьВывод" id="36">
+					<Width>20</Width>
+					<Font ref="style:TextFont" faceName="Segoe UI" bold="true" kind="StyleItem"/>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Требуется обновление подсистемы</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НадписьВыводКонтекстноеМеню" id="37"/>
+					<ExtendedTooltip name="НадписьВыводРасширеннаяПодсказка" id="38"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаПродолжитьОбновление" id="22">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа продолжить обновление</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа продолжить обновление</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Height>2</Height>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПродолжитьОбновлениеРасширеннаяПодсказка" id="23"/>
+			<ChildItems>
+				<Button name="ПродолжитьОбновление" id="12">
+					<Type>UsualButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<Width>23</Width>
+					<Height>2</Height>
+					<MaxHeight>2</MaxHeight>
+					<CommandName>Form.Command.ПродолжитьОбновление</CommandName>
+					<TextColor>style:FormTextColor</TextColor>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Запустить обновление в фоне</v8:content>
+						</v8:item>
+					</Title>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ПродолжитьОбновлениеРасширеннаяПодсказка" id="13"/>
+				</Button>
+				<Button name="ОбновитьСинхронно" id="41">
+					<Type>Hyperlink</Type>
+					<Visible>false</Visible>
+					<CommandName>Form.Command.ОбновитьСинхронно</CommandName>
+					<ExtendedTooltip name="ОбновитьСинхронноРасширеннаяПодсказка" id="42"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаОбновлениеСинхронно" id="39">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа обновление синхронно</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа обновление синхронно</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаОбновлениеСинхронноРасширеннаяПодсказка" id="40"/>
+		</UsualGroup>
+		<UsualGroup name="ГруппаПрогрессОбновления" id="14">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа прогресс обновления</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа прогресс обновления</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПрогрессОбновленияРасширеннаяПодсказка" id="15"/>
+			<ChildItems>
+				<LabelDecoration name="ВыполняетсяОбновление" id="19">
+					<Font ref="style:TextFont" faceName="Segoe UI" kind="StyleItem"/>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выполняется обновление...</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВыполняетсяОбновлениеКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ВыполняетсяОбновлениеРасширеннаяПодсказка" id="21"/>
+				</LabelDecoration>
+				<PictureDecoration name="Декорация1" id="16">
+					<ContextMenu name="Декорация1КонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="18"/>
+				</PictureDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаАварийноеЗавершение" id="43">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не удалось выполнить обновление</v8:content>
+				</v8:item>
+			</Title>
+			<TitleTextColor>style:FormTextColor</TitleTextColor>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа аварийное завершение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаАварийноеЗавершениеРасширеннаяПодсказка" id="44"/>
+			<ChildItems>
+				<UsualGroup name="Группа2" id="61">
+					<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+					<Group>Vertical</Group>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="62"/>
+					<ChildItems>
+						<PictureDecoration name="Декорация3" id="45">
+							<Picture>
+								<xr:Ref>CommonPicture.КонтурЛогистика_Ошибка48</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</Picture>
+							<ContextMenu name="Декорация3КонтекстноеМеню" id="46"/>
+							<ExtendedTooltip name="Декорация3РасширеннаяПодсказка" id="47"/>
+						</PictureDecoration>
+						<Button name="КнопкаТП" id="59">
+							<Type>Hyperlink</Type>
+							<CommandName>Form.Command.ОбратитьсяВТехподдержку</CommandName>
+							<TextColor>style:FormTextColor</TextColor>
+							<ExtendedTooltip name="КнопкаТПРасширеннаяПодсказка" id="60"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<LabelDecoration name="НадписьАварийно" id="48">
+					<Height>4</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>В ходе обновления версии подсистемы Контур.Логистика возникли ошибки.
+Подробности смотри в протоколе обновления или журнале регистрации</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НадписьАварийноКонтекстноеМеню" id="49"/>
+					<ExtendedTooltip name="НадписьАварийноРасширеннаяПодсказка" id="50"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаЗавершеноУспешно" id="51">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновление завершено успешно</v8:content>
+				</v8:item>
+			</Title>
+			<TitleTextColor>style:FormTextColor</TitleTextColor>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа завершено успешно</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаЗавершеноУспешноРасширеннаяПодсказка" id="52"/>
+			<ChildItems>
+				<PictureDecoration name="ДекорацияУспех" id="53">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Декорация успех</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияУспехКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="ДекорацияУспехРасширеннаяПодсказка" id="55"/>
+				</PictureDecoration>
+				<LabelDecoration name="НадписьУспех" id="56">
+					<Height>4</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обработка данных для перехода на новую версию подсистемы Контур.Логистика завершена успешно</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НадписьУспехКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="НадписьУспехРасширеннаяПодсказка" id="58"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаПротокол" id="26">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа протокол</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа протокол</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПротоколРасширеннаяПодсказка" id="27"/>
+			<ChildItems>
+				<LabelDecoration name="Декорация2" id="31">
+					<Font ref="style:TextFont" faceName="Segoe UI" kind="StyleItem"/>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Протокол обновления</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="Декорация2КонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="33"/>
+				</LabelDecoration>
+				<InputField name="ПротоколОбновления" id="28">
+					<DataPath>ПротоколОбновления</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Height>4</Height>
+					<AutoMaxHeight>false</AutoMaxHeight>
+					<MultiLine>true</MultiLine>
+					<Font ref="style:TextFont" faceName="Segoe UI" kind="StyleItem"/>
+					<ContextMenu name="ПротоколОбновленияКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ПротоколОбновленияРасширеннаяПодсказка" id="30"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="АктивнаяВерсияДанных" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Активная версия данных</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>10</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекущаяВерсияДанных" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущая версия данных</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>10</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПротоколОбновления" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Протокол обновления</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТребуетсяОбновление" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Требуется обновление</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИдентификаторФоновогоЗадания" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идентификатор фонового задания</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:UUID</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ФоновоеЗаданиеНедоступно" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фоновое задание недоступно</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Завершено" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Завершено</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗавершеноАварийно" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Завершено аварийно</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ГруппаПродолжитьОбновление</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ТребуетсяОбновление</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Видимость</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ПродолжитьОбновление" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Продолжить обновление</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Продолжить обновление</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПродолжитьОбновление</Action>
+		</Command>
+		<Command name="ОбновитьСинхронно" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить синхронно с ожиданием завершения</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить синхронно</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьСинхронно</Action>
+		</Command>
+		<Command name="ОбратитьсяВТехподдержку" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Техподдержка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обратиться в техподдержку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбратитьсяВТехподдержку</Action>
+		</Command>
+	</Commands>
+</Form>
