@@ -26,11 +26,29 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма штрафа</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fine amount</v8:content>
+				</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>НомерПостановления</dataPath>
 			<field>НомерПостановления</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПринадлежностьШтрафа</dataPath>
+			<field>ПринадлежностьШтрафа</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Принадлежность штрафа</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Ownership of the fine</v8:content>
+				</v8:item>
+			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>Водитель</dataPath>
@@ -57,7 +75,11 @@
 	уатШтраф.Организация КАК Организация,
 	уатШтраф.Водитель КАК Водитель,
 	уатШтраф.ТС КАК ТС,
-	уатШтраф.СуммаШтрафа КАК СуммаШтрафа,
+	ВЫБОР
+		КОГДА уатШтраф.ОплатаСоСкидкой
+			ТОГДА уатШтраф.СуммаШтрафа * (1 - уатШтраф.РазмерСкидки / 100)
+		ИНАЧЕ уатШтраф.СуммаШтрафа
+	КОНЕЦ КАК СуммаШтрафа,
 	уатШтраф.НомерПостановления КАК НомерПостановления
 ИЗ
 	Документ.уатШтраф КАК уатШтраф
@@ -72,6 +94,7 @@
 {ГДЕ
 	уатШтраф.Организация.*,
 	уатШтраф.Водитель.*,
+	уатШтраф.ПринадлежностьШтрафа.*,
 	уатШтраф.ШтрафПроверен}</query>
 	</dataSet>
 	<parameter>
@@ -80,6 +103,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Дата кон</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Date end</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -98,6 +125,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Дата нач</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Start date</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -144,6 +175,15 @@
 					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">Водитель</dcsset:left>
 					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ПринадлежностьШтрафа</dcsset:left>
+					<dcsset:comparisonType>InList</dcsset:comparisonType>
+					<dcsset:right xsi:type="v8:ValueListType">
+						<v8:valueType/>
+						<v8:lastId xsi:type="xs:decimal">-1</v8:lastId>
+					</dcsset:right>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
 					<dcsset:left xsi:type="dcscor:Field">ШтрафПроверен</dcsset:left>

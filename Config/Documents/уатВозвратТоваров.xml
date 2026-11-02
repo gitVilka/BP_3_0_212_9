@@ -35,7 +35,7 @@
 					<v8:content>Return of goods</v8:content>
 				</v8:item>
 			</Synonym>
-			<Comment>Возврат товаров (уат)</Comment>
+			<Comment/>
 			<UseStandardCommands>true</UseStandardCommands>
 			<Numerator/>
 			<NumberType>String</NumberType>
@@ -199,7 +199,9 @@
 					</xr:CharacteristicValues>
 				</xr:Characteristic>
 			</Characteristics>
-			<BasedOn/>
+			<BasedOn>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.уатПоступлениеТоваровУслуг</xr:Item>
+			</BasedOn>
 			<InputByString>
 				<xr:Field>Document.уатВозвратТоваров.StandardAttribute.Number</xr:Field>
 			</InputByString>
@@ -220,6 +222,9 @@
 			<SequenceFilling>AutoFillOff</SequenceFilling>
 			<RegisterRecords>
 				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.уатПартииТоваровНаСкладах</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.уатВзаиморасчетыСКонтрагентами</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.уатТоварыВЯчейках</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.уатДатыДвиженияТоваровНаСкладах</xr:Item>
 			</RegisterRecords>
 			<PostInPrivilegedMode>true</PostInPrivilegedMode>
 			<UnpostInPrivilegedMode>true</UnpostInPrivilegedMode>
@@ -239,12 +244,12 @@
 			</ObjectPresentation>
 			<ExtendedObjectPresentation>
 				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Возврат товаров поставщику</v8:content>
+					<v8:lang>en</v8:lang>
+					<v8:content>Return of goods</v8:content>
 				</v8:item>
 				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Return of goods to the supplier</v8:content>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Возврат товаров поставщику</v8:content>
 				</v8:item>
 			</ExtendedObjectPresentation>
 			<ListPresentation>
@@ -1094,6 +1099,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Отпустил</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Dispatched by</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment/>
 					<Type>
@@ -1132,6 +1141,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Получил</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Received by</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

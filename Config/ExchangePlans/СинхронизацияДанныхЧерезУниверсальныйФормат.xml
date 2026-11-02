@@ -59,6 +59,33 @@
 			<AuxiliaryListForm/>
 			<AuxiliaryChoiceForm/>
 			<StandardAttributes>
+				<xr:StandardAttribute name="ExchangeDate">
+					<xr:LinkByType/>
+					<xr:FillChecking>DontCheck</xr:FillChecking>
+					<xr:MultiLine>false</xr:MultiLine>
+					<xr:FillFromFillingValue>false</xr:FillFromFillingValue>
+					<xr:CreateOnInput>Auto</xr:CreateOnInput>
+					<xr:TypeReductionMode>TransformValues</xr:TypeReductionMode>
+					<xr:MaxValue xsi:nil="true"/>
+					<xr:ToolTip/>
+					<xr:ExtendedEdit>false</xr:ExtendedEdit>
+					<xr:Format/>
+					<xr:ChoiceForm/>
+					<xr:QuickChoice>Auto</xr:QuickChoice>
+					<xr:ChoiceHistoryOnInput>Auto</xr:ChoiceHistoryOnInput>
+					<xr:EditFormat/>
+					<xr:PasswordMode>false</xr:PasswordMode>
+					<xr:DataHistory>Use</xr:DataHistory>
+					<xr:MarkNegatives>false</xr:MarkNegatives>
+					<xr:MinValue xsi:nil="true"/>
+					<xr:Synonym/>
+					<xr:Comment/>
+					<xr:FullTextSearch>Use</xr:FullTextSearch>
+					<xr:ChoiceParameterLinks/>
+					<xr:FillValue xsi:nil="true"/>
+					<xr:Mask/>
+					<xr:ChoiceParameters/>
+				</xr:StandardAttribute>
 				<xr:StandardAttribute name="ThisNode">
 					<xr:LinkByType/>
 					<xr:FillChecking>DontCheck</xr:FillChecking>
@@ -850,6 +877,58 @@
 					<DataHistory>Use</DataHistory>
 				</Properties>
 			</Attribute>
+			<Attribute uuid="e745aac9-7271-4907-b5fa-70685ee9187b">
+				<Properties>
+					<Name>ЗаказыНаТС_ГеокодироватьПункты</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Геокодировать пункты</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Geocode points</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+					<PasswordMode>false</PasswordMode>
+					<Format/>
+					<EditFormat/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>При установленном флаге автоматически геокодируются новые элементы справочника "Пункты назначения", которые используются в Заказах на ТС и в адресах складов</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>When the flag is set, new elements of the "Destinations" directory that are used in Vehicle Orders and warehouse addresses are automatically geocoded</v8:content>
+						</v8:item>
+					</ToolTip>
+					<MarkNegatives>false</MarkNegatives>
+					<Mask/>
+					<MultiLine>false</MultiLine>
+					<ExtendedEdit>false</ExtendedEdit>
+					<MinValue xsi:nil="true"/>
+					<MaxValue xsi:nil="true"/>
+					<FillFromFillingValue>false</FillFromFillingValue>
+					<FillValue xsi:nil="true"/>
+					<FillChecking>DontCheck</FillChecking>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<ChoiceParameterLinks/>
+					<ChoiceParameters/>
+					<QuickChoice>Auto</QuickChoice>
+					<CreateOnInput>Auto</CreateOnInput>
+					<ChoiceForm/>
+					<LinkByType/>
+					<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+					<Indexing>DontIndex</Indexing>
+					<FullTextSearch>Use</FullTextSearch>
+					<DataHistory>Use</DataHistory>
+				</Properties>
+			</Attribute>
 			<Attribute uuid="f839af58-0983-4a08-8437-87f11eff13ff">
 				<Properties>
 					<Name>ЗаказыНаТС_ИспользоватьАвтоматическуюНумерацию</Name>
@@ -857,6 +936,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Использовать автоматическую нумерацию</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Use automatic numbering</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -871,6 +954,11 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>При установленном флаге устанавливается новый номер, с префиксом текущей информационной базы
 При снятом флаге номер новых Заказов на ТС заполняется по номеру документа из базы-источника, с префиксом базы-источника</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>When the flag is set, a new number is assigned, prefixed with the current information base.
+When the flag is cleared, the number of new Vehicle Orders is populated using the document number from the source database, prefixed with the source database.</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -902,6 +990,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Заполнять реквизиты "Номер и дата входящего документа" из реквизитов "Номер и дата заказа по данным клиента"</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Fill in the "Number and date of incoming document" details from the "Order number and date according to customer data" details</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -942,6 +1034,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Поступления отражение в учете</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Receipts reflected in accounting</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment/>
 					<Type>
@@ -954,6 +1050,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>При загрузке документа "Поступление товаров и услуг" не устанавливать флаг "Не отражать в учете" (по умолчанию флаг устанавливается)</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>When loading the "Receipt of Goods and Services" document, do not set the "Do not reflect in accounting" flag (the flag is set by default)</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -978,13 +1078,17 @@
 					<DataHistory>Use</DataHistory>
 				</Properties>
 			</Attribute>
-			<Attribute uuid="4bea8252-8933-48e0-9134-fc38cf87aeb6">
+			<Attribute uuid="7d8fff36-810c-44cd-b7d3-14eec3a708e4">
 				<Properties>
 					<Name>ПроводитьЗаказыНаТС</Name>
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Проводить Заказы на ТС</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Carry out orders for vehicles</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -1017,13 +1121,17 @@
 					<DataHistory>Use</DataHistory>
 				</Properties>
 			</Attribute>
-			<Attribute uuid="54d9a071-64c3-4244-9cce-d6130adf0d74">
+			<Attribute uuid="3b375934-3ba6-4a09-a074-3703a9f53393">
 				<Properties>
 					<Name>ПроводитьПоступленияМатериаловИУслуг</Name>
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Проводить складские документы</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Conduct warehouse documents</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -1037,6 +1145,62 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Проводить Оприходования материалов, Перемещения материалов и Поступления материалов и услуг</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Conduct Receipt of Materials, Movement of Materials and Receipt of Materials and Services</v8:content>
+						</v8:item>
+					</ToolTip>
+					<MarkNegatives>false</MarkNegatives>
+					<Mask/>
+					<MultiLine>false</MultiLine>
+					<ExtendedEdit>false</ExtendedEdit>
+					<MinValue xsi:nil="true"/>
+					<MaxValue xsi:nil="true"/>
+					<FillFromFillingValue>false</FillFromFillingValue>
+					<FillValue xsi:nil="true"/>
+					<FillChecking>DontCheck</FillChecking>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<ChoiceParameterLinks/>
+					<ChoiceParameters/>
+					<QuickChoice>Auto</QuickChoice>
+					<CreateOnInput>Auto</CreateOnInput>
+					<ChoiceForm/>
+					<LinkByType/>
+					<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+					<Indexing>DontIndex</Indexing>
+					<FullTextSearch>Use</FullTextSearch>
+					<DataHistory>Use</DataHistory>
+				</Properties>
+			</Attribute>
+			<Attribute uuid="162b6688-3e16-4c13-aa9f-7d8eba3db26a">
+				<Properties>
+					<Name>ПроводитьФинансовыеДокументы</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проводить финансовые документы</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Conduct financial documents</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+					<PasswordMode>false</PasswordMode>
+					<Format/>
+					<EditFormat/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проводить Авансовые отчеты, Приходные кассовые ордера и Расходные кассовые ордера, Платежные поручения входящие и Платежные поручения исходящие</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Conduct Advance Reports, Receipt Cash Orders and Expenditure Cash Orders, Incoming Payment Orders and Outgoing Payment Orders</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -1180,6 +1344,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Запрещенные к отправке</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Prohibited for shipment</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment/>
 					<ToolTip/>
@@ -1280,6 +1448,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Запрещенные к получению</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Prohibited from receipt</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

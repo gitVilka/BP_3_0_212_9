@@ -78,11 +78,19 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>ЭДО</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>EDI</v8:content>
+					</v8:item>
 				</Title>
 				<ToolTip>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Команды ЭДО</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>EDI commands</v8:content>
 					</v8:item>
 				</ToolTip>
 				<ExtendedTooltip name="КомандыЭДОРасширеннаяПодсказка" id="1195"/>
@@ -140,18 +148,26 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Софт фон</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Soft background</v8:content>
+					</v8:item>
 				</ToolTip>
+				<Picture>
+					<xr:Ref>CommonPicture.сфпСофтФон48</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
 				<ExtendedTooltip name="СофтФонРасширеннаяПодсказка" id="1189"/>
 				<ChildItems>
 					<Button name="сфпИсторияТелефонныхЗвонков" id="1190">
 						<Type>CommandBarButton</Type>
-						<CommandName>0</CommandName>
+						<CommandName>CommonCommand.сфпИсторияТелефонныхЗвонков</CommandName>
 						<DataPath>Объект.Ref</DataPath>
 						<ExtendedTooltip name="сфпИсторияТелефонныхЗвонковРасширеннаяПодсказка" id="1191"/>
 					</Button>
 					<Button name="сфпПозвонить" id="1192">
 						<Type>CommandBarButton</Type>
-						<CommandName>0</CommandName>
+						<CommandName>CommonCommand.сфпПозвонить</CommandName>
 						<DataPath>Объект.Ref</DataPath>
 						<ExtendedTooltip name="сфпПозвонитьРасширеннаяПодсказка" id="1193"/>
 					</Button>
@@ -627,7 +643,7 @@
 													<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
 													<ExtendedTooltip name="НаименованиеExtendedTooltip" id="727"/>
 												</InputField>
-												<LabelDecoration name="ЗаголовокПрефиксСФ" id="1226">
+												<LabelDecoration name="ЗаголовокПрефиксСФ" id="1229">
 													<Width>8</Width>
 													<Title formatted="false">
 														<v8:item>
@@ -640,17 +656,17 @@
 														</v8:item>
 													</Title>
 													<VerticalAlign>Top</VerticalAlign>
-													<ContextMenu name="ЗаголовокПрефиксСФКонтекстноеМеню" id="1227"/>
-													<ExtendedTooltip name="ЗаголовокПрефиксСФРасширеннаяПодсказка" id="1228"/>
+													<ContextMenu name="ЗаголовокПрефиксСФКонтекстноеМеню" id="1230"/>
+													<ExtendedTooltip name="ЗаголовокПрефиксСФРасширеннаяПодсказка" id="1231"/>
 												</LabelDecoration>
-												<InputField name="ПрефиксСчетовФактур" id="1229">
+												<InputField name="ПрефиксСчетовФактур" id="1226">
 													<DataPath>Объект.ПрефиксСчетовФактур</DataPath>
 													<TitleLocation>None</TitleLocation>
 													<ToolTipRepresentation>Button</ToolTipRepresentation>
 													<Width>3</Width>
 													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-													<ContextMenu name="ПрефиксСчетовФактурКонтекстноеМеню" id="1230"/>
-													<ExtendedTooltip name="ПрефиксСчетовФактурРасширеннаяПодсказка" id="1231"/>
+													<ContextMenu name="ПрефиксСчетовФактурКонтекстноеМеню" id="1227"/>
+													<ExtendedTooltip name="ПрефиксСчетовФактурРасширеннаяПодсказка" id="1228"/>
 												</InputField>
 											</ChildItems>
 										</UsualGroup>
@@ -854,7 +870,8 @@
 								</v8:item>
 							</ToolTip>
 							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
+							<Behavior>Collapsible</Behavior>
+							<ControlRepresentation>Button</ControlRepresentation>
 							<Representation>WeakSeparation</Representation>
 							<ExtendedTooltip name="ГруппаНалоговыйОрганРасширеннаяПодсказка" id="808"/>
 							<ChildItems>
@@ -900,6 +917,10 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Наименование налогового органа</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Name of the tax authority</v8:content>
+										</v8:item>
 									</ToolTip>
 									<ContextMenu name="НаименованиеИМНСКонтекстноеМеню" id="810"/>
 									<ExtendedTooltip name="НаименованиеИМНСРасширеннаяПодсказка" id="811"/>
@@ -932,7 +953,8 @@
 								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
+							<Behavior>Collapsible</Behavior>
+							<ControlRepresentation>Button</ControlRepresentation>
 							<Representation>WeakSeparation</Representation>
 							<ExtendedTooltip name="ГруппаБанковскийСчетExtendedTooltip" id="743"/>
 							<ChildItems>
@@ -942,11 +964,19 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа основной банковский счет</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Group main bank account</v8:content>
+										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа основной банковский счет</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Group main bank account</v8:content>
 										</v8:item>
 									</ToolTip>
 									<Group>AlwaysHorizontal</Group>
@@ -979,23 +1009,46 @@
 								</LabelField>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="ГруппаПрефикс" id="226">
-							<EnableContentChange>true</EnableContentChange>
+						<UsualGroup name="ГруппаМногострановойУчет" id="1238">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Префикс</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Prefix</v8:content>
+									<v8:content>Многострановой учет</v8:content>
 								</v8:item>
 							</Title>
-							<Group>Horizontal</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаПрефиксExtendedTooltip" id="799"/>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа многострановой учет</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Collapsible</Behavior>
+							<ControlRepresentation>Button</ControlRepresentation>
+							<Representation>WeakSeparation</Representation>
+							<ExtendedTooltip name="ГруппаМногострановойУчетРасширеннаяПодсказка" id="1239"/>
+							<ChildItems>
+								<InputField name="ВалютаРегламентированногоУчета" id="1232">
+									<DataPath>Объект.ВалютаРегламентированногоУчета</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Валюта регл. учета</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<HorizontalStretch>false</HorizontalStretch>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ВалютаРегламентированногоУчетаКонтекстноеМеню" id="1233"/>
+									<ExtendedTooltip name="ВалютаРегламентированногоУчетаРасширеннаяПодсказка" id="1234"/>
+								</InputField>
+								<InputField name="ОсновнойБанк" id="1235">
+									<DataPath>Объект.ОсновнойБанк</DataPath>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ОсновнойБанкКонтекстноеМеню" id="1236"/>
+									<ExtendedTooltip name="ОсновнойБанкРасширеннаяПодсказка" id="1237"/>
+								</InputField>
+							</ChildItems>
 						</UsualGroup>
 					</ChildItems>
 				</Page>
@@ -1672,6 +1725,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Учетная политика</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Accounting policy</v8:content>
+						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -1741,6 +1798,11 @@
 									<DataPath>УчетнаяПолитика.УчетПартийПоОрганизациям</DataPath>
 									<ContextMenu name="УчетнаяПолитикаУчетПартийПоОрганизациямКонтекстноеМеню" id="1221"/>
 									<ExtendedTooltip name="УчетнаяПолитикаУчетПартийПоОрганизациямРасширеннаяПодсказка" id="1222"/>
+								</CheckBoxField>
+								<CheckBoxField name="УчетнаяПолитикаСтрогийУчетНеисправностей" id="1240">
+									<DataPath>УчетнаяПолитика.СтрогийУчетНеисправностей</DataPath>
+									<ContextMenu name="УчетнаяПолитикаСтрогийУчетНеисправностейКонтекстноеМеню" id="1241"/>
+									<ExtendedTooltip name="УчетнаяПолитикаСтрогийУчетНеисправностейРасширеннаяПодсказка" id="1242"/>
 								</CheckBoxField>
 							</ChildItems>
 						</Table>
@@ -1847,6 +1909,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Логотип</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Logo</v8:content>
+												</v8:item>
 											</Title>
 											<Group>Vertical</Group>
 											<Behavior>Usual</Behavior>
@@ -1866,6 +1932,10 @@
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Загрузить логотип</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Upload logo</v8:content>
 														</v8:item>
 													</NonselectedPictureText>
 													<TextColor>style:ТекстЗапрещеннойЯчейкиЦвет</TextColor>
@@ -1909,6 +1979,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Печать факсимиле</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Facsimile printing</v8:content>
+												</v8:item>
 											</Title>
 											<Group>Vertical</Group>
 											<Behavior>Usual</Behavior>
@@ -1928,6 +2002,10 @@
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Загрузить печать</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Download the seal</v8:content>
 														</v8:item>
 													</NonselectedPictureText>
 													<TextColor>style:ТекстЗапрещеннойЯчейкиЦвет</TextColor>
@@ -1969,6 +2047,10 @@
 											<ToolTip>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
+													<v8:content>Группа подписи</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
 													<v8:content>Группа подписи</v8:content>
 												</v8:item>
 											</ToolTip>
@@ -2018,6 +2100,10 @@
 																				<v8:item>
 																					<v8:lang>ru</v8:lang>
 																					<v8:content>Для изменения подписи ответственного лица необходимо добавить подпись в справочнике "Физические лица" </v8:content>
+																				</v8:item>
+																				<v8:item>
+																					<v8:lang>en</v8:lang>
+																					<v8:content>To change the signature of the responsible person, you must add the signature in the "Individuals" directory.</v8:content>
 																				</v8:item>
 																			</ToolTip>
 																			<ToolTipRepresentation>Button</ToolTipRepresentation>
@@ -2084,6 +2170,10 @@
 																							<v8:lang>ru</v8:lang>
 																							<v8:content>Подпись главного бухгалтера:</v8:content>
 																						</v8:item>
+																						<v8:item>
+																							<v8:lang>en</v8:lang>
+																							<v8:content>Signature of the chief accountant:</v8:content>
+																						</v8:item>
 																					</Title>
 																					<ContextMenu name="Декорация1КонтекстноеМеню" id="1181"/>
 																					<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="1182"/>
@@ -2098,6 +2188,10 @@
 																						<v8:item>
 																							<v8:lang>ru</v8:lang>
 																							<v8:content>Для изменения подписи ответственного лица необходимо добавить подпись в справочнике "Физические лица" </v8:content>
+																						</v8:item>
+																						<v8:item>
+																							<v8:lang>en</v8:lang>
+																							<v8:content>To change the signature of the responsible person, you must add the signature in the "Individuals" directory.</v8:content>
 																						</v8:item>
 																					</ToolTip>
 																					<ToolTipRepresentation>Button</ToolTipRepresentation>
@@ -3250,6 +3344,10 @@ document management with FSS</v8:content>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Значение</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Meaning</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:string</v8:Type>
@@ -3306,6 +3404,11 @@ document management with FSS</v8:content>
 					<v8:content>
 Логотип</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>
+Logo</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -3323,6 +3426,11 @@ document management with FSS</v8:content>
 					<v8:content>
 Печать</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>
+Seal</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -3338,6 +3446,10 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Работа с логотипом</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Logo operations</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -3349,6 +3461,10 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Работа с факсимиле</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Facsimile operations</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -3359,6 +3475,10 @@ document management with FSS</v8:content>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Подпись руководителя</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>CEO's signature</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3375,6 +3495,10 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Подпись главного бухгалтера</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Signature of the chief accountant</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -3390,6 +3514,10 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>История юр адреса</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>History of the legal address</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -3404,6 +3532,10 @@ document management with FSS</v8:content>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Учетная политика</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Accounting policy</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3640,6 +3772,10 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Инструкция "Как создать факсимиле печати"</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Instructions "How to create a facsimile of a seal"</v8:content>
+				</v8:item>
 			</Title>
 			<Action>НапечататьПомощникСозданияФаксимилеПечати</Action>
 		</Command>
@@ -3659,6 +3795,10 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Изменить изображение логотипа</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Change logo image</v8:content>
+				</v8:item>
 			</ToolTip>
 			<Picture>
 				<xr:Ref>StdPicture.Change</xr:Ref>
@@ -3674,11 +3814,19 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Выбрать изображение логотипа</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select a logo image</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Добавить изображение логотипа</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Add logo image</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3695,11 +3843,19 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Очистить изображение логотипа</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Clear logo image</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Очистить изображение логотипа</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Clear logo image</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3716,11 +3872,19 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Выбрать из присоединенных</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select from attached</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Выбрать логотип из присоединенных файлов</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select logo from attached files</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3747,6 +3911,10 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Изменить изображение факсимиле</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Change facsimile image</v8:content>
+				</v8:item>
 			</ToolTip>
 			<Picture>
 				<xr:Ref>StdPicture.Change</xr:Ref>
@@ -3762,11 +3930,19 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Выбрать изображение факсимиле</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select a facsimile image</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Добавить изображение факсимиле</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Add facsimile image</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3783,11 +3959,19 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Очистить изображение факсимиле</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Clear facsimile image</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Очистить изображение факсимиле</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Clear facsimile image</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3804,11 +3988,19 @@ document management with FSS</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Выбрать из присоединенных</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select from attached</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Выбрать факсимиле из присоединенных файлов</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Select facsimile from attached files</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3824,6 +4016,10 @@ document management with FSS</v8:content>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Предварительный просмотр печатной формы "Счет на оплату"</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Preview of the printed form "Invoice for payment"</v8:content>
 				</v8:item>
 			</Title>
 			<Action>ПредварительныйПросмотрПечатнойФормыСчетНаОплату</Action>

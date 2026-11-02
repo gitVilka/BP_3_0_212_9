@@ -113,6 +113,10 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Группа основная</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Main group</v8:content>
+														</v8:item>
 													</ToolTip>
 													<Group>AlwaysHorizontal</Group>
 													<HorizontalSpacing>Half</HorizontalSpacing>
@@ -126,6 +130,10 @@
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница:</v8:content>
+																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>Page:</v8:content>
 																</v8:item>
 															</Title>
 															<TitleTextColor>style:ButtonTextColor</TitleTextColor>
@@ -204,6 +212,10 @@
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Дней</v8:content>
 																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>Days</v8:content>
+																</v8:item>
 															</Title>
 															<TitleLocation>Top</TitleLocation>
 															<Width>2</Width>
@@ -251,6 +263,26 @@
 													<Representation>Compact</Representation>
 													<ExtendedTooltip name="ГруппаКнопокОсновнаяКомПанельЗаказовРасширеннаяПодсказка" id="588"/>
 													<ChildItems>
+														<Button name="ОткрытьКарту" id="589">
+															<Type>CommandBarButton</Type>
+															<Representation>Picture</Representation>
+															<CommandName>Form.Command.ОткрытьКарту</CommandName>
+															<Picture>
+																<xr:Ref>CommonPicture.уатКартаСинийБалун</xr:Ref>
+																<xr:LoadTransparent>false</xr:LoadTransparent>
+															</Picture>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Карта</v8:content>
+																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>Map</v8:content>
+																</v8:item>
+															</Title>
+															<ExtendedTooltip name="ОткрытьКартуРасширеннаяПодсказка" id="590"/>
+														</Button>
 														<Popup name="КомандыГруппировкаЗаказов" id="593">
 															<Title>
 																<v8:item>
@@ -331,6 +363,16 @@
 																	<CommandName>Form.Command.ГруппироватьЗаказыПоГрузополучателю</CommandName>
 																	<ExtendedTooltip name="ГруппироватьЗаказыПоГрузополучателюРасширеннаяПодсказка" id="610"/>
 																</Button>
+																<Button name="ГруппироватьЗаказыПоНаправлениямПеревозки" id="611">
+																	<Type>CommandBarButton</Type>
+																	<CommandName>Form.Command.ГруппироватьЗаказыПоНаправлениямПеревозки</CommandName>
+																	<ExtendedTooltip name="ГруппироватьЗаказыПоНаправлениямПеревозкиРасширеннаяПодсказка" id="612"/>
+																</Button>
+																<Button name="ГруппироватьЗаказыПоМаршруту" id="613">
+																	<Type>CommandBarButton</Type>
+																	<CommandName>Form.Command.ГруппироватьЗаказыПоМаршруту</CommandName>
+																	<ExtendedTooltip name="ГруппироватьЗаказыПоМаршрутуРасширеннаяПодсказка" id="614"/>
+																</Button>
 															</ChildItems>
 														</Popup>
 														<Button name="ФормаОткрытьОтбор" id="615">
@@ -375,6 +417,10 @@
 												<Button name="ПодобратьТСпоЗаказу" id="631">
 													<Type>CommandBarButton</Type>
 													<CommandName>Form.Command.ПодобратьТСпоЗаказу</CommandName>
+													<Picture>
+														<xr:Ref>CommonPicture.уатНазначитьТССиняя</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</Picture>
 													<Title>
 														<v8:item>
 															<v8:lang>en</v8:lang>
@@ -521,14 +567,35 @@
 										<Event name="Selection">ЗаказыСписокВыбор</Event>
 										<Event name="OnActivateRow">ЗаказыСписокПриАктивизацииСтроки</Event>
 										<Event name="DragStart">ЗаказыСписокНачалоПеретаскивания</Event>
+										<Event name="OnGetDataAtServer">ЗаказыСписокПриПолученииДанныхНаСервере</Event>
 									</Events>
 									<ChildItems>
+										<PictureField name="ЗаказыСписокЦветДокумента" id="82">
+											<DataPath>ЗаказыСписок.ЦветДокумента</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<HeaderPicture>
+												<xr:Ref>CommonPicture.ЦветФона</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</HeaderPicture>
+											<ShowInFooter>false</ShowInFooter>
+											<Width>1</Width>
+											<ValuesPicture>
+												<xr:Ref>CommonPicture.уатЦветаДокументов</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</ValuesPicture>
+											<ContextMenu name="ЗаказыСписокЦветДокументаКонтекстноеМеню" id="83"/>
+											<ExtendedTooltip name="ЗаказыСписокЦветДокументаРасширеннаяПодсказка" id="84"/>
+										</PictureField>
 										<LabelField name="ЗаказыСписокНомер" id="85">
 											<DataPath>ЗаказыСписок.Номер</DataPath>
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Номер заказа</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Order number</v8:content>
 												</v8:item>
 											</Title>
 											<FooterDataPath>СводнаяИнформацияКоличествоЗаказов</FooterDataPath>
@@ -546,6 +613,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Номер входящего документа</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Incoming document number</v8:content>
+												</v8:item>
 											</ToolTip>
 											<ContextMenu name="ЗаказыСписокНомерПоУчетуЗаказчикаКонтекстноеМеню" id="89"/>
 											<ExtendedTooltip name="ЗаказыСписокНомерПоУчетуЗаказчикаРасширеннаяПодсказка" id="90"/>
@@ -557,25 +628,46 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Контрагент</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Counterparty</v8:content>
+												</v8:item>
 											</Title>
 											<ToolTip>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Заказчик груза</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>The customer of cargo</v8:content>
+												</v8:item>
 											</ToolTip>
 											<ContextMenu name="ЗаказыСписокКонтрагентКонтекстноеМеню" id="92"/>
 											<ExtendedTooltip name="ЗаказыСписокКонтрагентРасширеннаяПодсказка" id="93"/>
 										</LabelField>
-										<LabelField name="ЗаказыСписокКонтактноеЛицоЗаказчика" id="1557">
+										<LabelField name="ЗаказыСписокКонтактноеЛицоЗаказчика" id="1656">
 											<DataPath>ЗаказыСписок.КонтактноеЛицоЗаказчика</DataPath>
-											<ContextMenu name="ЗаказыСписокКонтактноеЛицоЗаказчикаКонтекстноеМеню" id="1558"/>
-											<ExtendedTooltip name="ЗаказыСписокКонтактноеЛицоЗаказчикаРасширеннаяПодсказка" id="1559"/>
+											<ContextMenu name="ЗаказыСписокКонтактноеЛицоЗаказчикаКонтекстноеМеню" id="1657"/>
+											<ExtendedTooltip name="ЗаказыСписокКонтактноеЛицоЗаказчикаРасширеннаяПодсказка" id="1658"/>
 										</LabelField>
 										<ColumnGroup name="ЗаказыСписокГруппаАдресНазначения" id="46">
 											<Group>InCell</Group>
 											<ExtendedTooltip name="ЗаказыСписокГруппаАдресНазначенияРасширеннаяПодсказка" id="47"/>
 											<ChildItems>
+												<PictureField name="ЗаказыСписокАдресНазначенияУказанНаКарте" id="94">
+													<DataPath>ЗаказыСписок.АдресНазначенияУказанНаКарте</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<ShowInFooter>false</ShowInFooter>
+													<Width>1</Width>
+													<HorizontalStretch>false</HorizontalStretch>
+													<ValuesPicture>
+														<xr:Ref>CommonPicture.уатФлагиАдресов_уэ</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</ValuesPicture>
+													<ContextMenu name="ЗаказыСписокАдресНазначенияУказанНаКартеКонтекстноеМеню" id="95"/>
+													<ExtendedTooltip name="ЗаказыСписокАдресНазначенияУказанНаКартеРасширеннаяПодсказка" id="96"/>
+												</PictureField>
 												<LabelField name="ЗаказыСписокАдресНазначения" id="97">
 													<DataPath>ЗаказыСписок.АдресНазначения</DataPath>
 													<Title>
@@ -583,11 +675,19 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Пункт прибытия</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Destination</v8:content>
+														</v8:item>
 													</Title>
 													<ToolTip>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Пункт назначения или адрес строкой</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Destination or address line</v8:content>
 														</v8:item>
 													</ToolTip>
 													<ContextMenu name="ЗаказыСписокАдресНазначенияКонтекстноеМеню" id="98"/>
@@ -602,6 +702,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Вес, кг</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Weight, kg</v8:content>
+												</v8:item>
 											</Title>
 											<FooterDataPath>СводнаяИнформацияВесЗаказов</FooterDataPath>
 											<FooterHorizontalAlign>Right</FooterHorizontalAlign>
@@ -609,6 +713,10 @@
 											<Format>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
+													<v8:content>ЧЦ=15; ЧДЦ=3</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
 													<v8:content>ЧЦ=15; ЧДЦ=3</v8:content>
 												</v8:item>
 											</Format>
@@ -622,6 +730,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Объем, м3</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Volume, m3</v8:content>
+												</v8:item>
 											</Title>
 											<FooterDataPath>СводнаяИнформацияОбъемЗаказов</FooterDataPath>
 											<FooterHorizontalAlign>Right</FooterHorizontalAlign>
@@ -629,6 +741,10 @@
 											<Format>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
+													<v8:content>ЧЦ=15; ЧДЦ=3</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
 													<v8:content>ЧЦ=15; ЧДЦ=3</v8:content>
 												</v8:item>
 											</Format>
@@ -640,7 +756,11 @@
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Колич. упаковок</v8:content>
+													<v8:content>Упак., шт.</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Package, pcs.</v8:content>
 												</v8:item>
 											</Title>
 											<FooterDataPath>СводнаяИнформацияКоличествоМест</FooterDataPath>
@@ -651,43 +771,92 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>ЧЦ=15; ЧДЦ=3</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>ЧЦ=15; ЧДЦ=3</v8:content>
+												</v8:item>
 											</Format>
 											<ContextMenu name="ЗаказыСписокКоличествоМестКонтекстноеМеню" id="116"/>
 											<ExtendedTooltip name="ЗаказыСписокКоличествоМестРасширеннаяПодсказка" id="117"/>
 										</LabelField>
-										<ColumnGroup name="ЗаказыСписокГруппаСостояние" id="1552">
+										<LabelField name="ЗаказыСписокСтатус" id="118">
+											<DataPath>ЗаказыСписок.Статус</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Status</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Статус</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Статус заказа</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Order status</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ContextMenu name="ЗаказыСписокСтатусКонтекстноеМеню" id="119"/>
+											<ExtendedTooltip name="ЗаказыСписокСтатусРасширеннаяПодсказка" id="120"/>
+										</LabelField>
+										<ColumnGroup name="ЗаказыСписокГруппаСостояние" id="1648">
 											<Group>InCell</Group>
-											<ExtendedTooltip name="ЗаказыСписокГруппаСостояниеРасширеннаяПодсказка" id="1553"/>
+											<ExtendedTooltip name="ЗаказыСписокГруппаСостояниеРасширеннаяПодсказка" id="1649"/>
 											<ChildItems>
-												<PictureField name="ЗаказыСписокСостояниеВыполненияКартинка" id="1554">
+												<PictureField name="ЗаказыСписокСостояниеВыполненияКартинка" id="1653">
 													<DataPath>ЗаказыСписок.СостояниеВыполненияКартинка</DataPath>
 													<TitleLocation>None</TitleLocation>
-													<Width>1</Width>
-													<Height>1</Height>
 													<ValuesPicture>
 														<xr:Ref>CommonPicture.уатСостоянияВыполненияЗаказов</xr:Ref>
 														<xr:LoadTransparent>true</xr:LoadTransparent>
 													</ValuesPicture>
-													<ContextMenu name="ЗаказыСписокСостояниеВыполненияКартинкаКонтекстноеМеню" id="1555"/>
-													<ExtendedTooltip name="ЗаказыСписокСостояниеВыполненияКартинкаРасширеннаяПодсказка" id="1556"/>
+													<ContextMenu name="ЗаказыСписокСостояниеВыполненияКартинкаКонтекстноеМеню" id="1654"/>
+													<ExtendedTooltip name="ЗаказыСписокСостояниеВыполненияКартинкаРасширеннаяПодсказка" id="1655"/>
 												</PictureField>
-												<LabelField name="ЗаказыСписокСостояние" id="118">
+												<LabelField name="ЗаказыСписокСостояние" id="1650">
 													<DataPath>ЗаказыСписок.Состояние</DataPath>
-													<ToolTip>
+													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
-															<v8:content>Статус заказа</v8:content>
+															<v8:content>Состояние заказа</v8:content>
 														</v8:item>
-													</ToolTip>
-													<ContextMenu name="ЗаказыСписокСостояниеКонтекстноеМеню" id="119"/>
-													<ExtendedTooltip name="ЗаказыСписокСостояниеРасширеннаяПодсказка" id="120"/>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Order status</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ЗаказыСписокСостояниеКонтекстноеМеню" id="1651"/>
+													<ExtendedTooltip name="ЗаказыСписокСостояниеРасширеннаяПодсказка" id="1652"/>
 												</LabelField>
 											</ChildItems>
 										</ColumnGroup>
+										<LabelField name="ЗаказыСписокМаршрут" id="121">
+											<DataPath>ЗаказыСписок.Маршрут</DataPath>
+											<ContextMenu name="ЗаказыСписокМаршрутКонтекстноеМеню" id="122"/>
+											<ExtendedTooltip name="ЗаказыСписокМаршрутРасширеннаяПодсказка" id="123"/>
+										</LabelField>
 										<ColumnGroup name="ЗаказыСписокГруппаАдресОтправления" id="80">
 											<Group>InCell</Group>
 											<ExtendedTooltip name="ЗаказыСписокГруппаАдресОтправленияРасширеннаяПодсказка" id="81"/>
 											<ChildItems>
+												<PictureField name="ЗаказыСписокАдресОтправленияУказанНаКарте" id="124">
+													<DataPath>ЗаказыСписок.АдресОтправленияУказанНаКарте</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<ShowInFooter>false</ShowInFooter>
+													<Width>1</Width>
+													<HorizontalStretch>false</HorizontalStretch>
+													<ValuesPicture>
+														<xr:Ref>CommonPicture.уатФлагиАдресов_уэ</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</ValuesPicture>
+													<ContextMenu name="ЗаказыСписокАдресОтправленияУказанНаКартеКонтекстноеМеню" id="125"/>
+													<ExtendedTooltip name="ЗаказыСписокАдресОтправленияУказанНаКартеРасширеннаяПодсказка" id="126"/>
+												</PictureField>
 												<LabelField name="ЗаказыСписокАдресОтправления" id="127">
 													<DataPath>ЗаказыСписок.АдресОтправления</DataPath>
 													<Title>
@@ -695,11 +864,19 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Пункт отправления</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Point of departure</v8:content>
+														</v8:item>
 													</Title>
 													<ToolTip>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Пункт отправления или адрес строкой</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Point of departure or the address line</v8:content>
 														</v8:item>
 													</ToolTip>
 													<ContextMenu name="ЗаказыСписокАдресОтправленияКонтекстноеМеню" id="128"/>
@@ -707,12 +884,35 @@
 												</LabelField>
 											</ChildItems>
 										</ColumnGroup>
+										<LabelField name="ЗаказыСписокНаправлениеПеревозки" id="130">
+											<DataPath>ЗаказыСписок.НаправлениеПеревозки</DataPath>
+											<UserVisible>
+												<xr:Common>false</xr:Common>
+											</UserVisible>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Направление перевозки</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Transportation direction</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ShowInFooter>false</ShowInFooter>
+											<ContextMenu name="ЗаказыСписокНаправлениеПеревозкиКонтекстноеМеню" id="131"/>
+											<ExtendedTooltip name="ЗаказыСписокНаправлениеПеревозкиРасширеннаяПодсказка" id="132"/>
+										</LabelField>
 										<LabelField name="ЗаказыСписокГрузоотправитель" id="133">
 											<DataPath>ЗаказыСписок.Грузоотправитель</DataPath>
 											<ToolTip>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Грузоотправитель</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Shipper</v8:content>
 												</v8:item>
 											</ToolTip>
 											<ShowInFooter>false</ShowInFooter>
@@ -726,6 +926,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Грузополучатель</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Consignee</v8:content>
+												</v8:item>
 											</ToolTip>
 											<ShowInFooter>false</ShowInFooter>
 											<ContextMenu name="ЗаказыСписокГрузополучательКонтекстноеМеню" id="137"/>
@@ -738,6 +942,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Начало временного окна отправления</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Departure date - begin</v8:content>
+												</v8:item>
 											</ToolTip>
 											<ShowInFooter>false</ShowInFooter>
 											<Width>9</Width>
@@ -745,6 +953,10 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>ДФ='dd.MM.yy HH:mm'</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>DF='dd.MM.yy HH:mm'</v8:content>
 												</v8:item>
 											</Format>
 											<ContextMenu name="ЗаказыСписокОтправлениеСКонтекстноеМеню" id="140"/>
@@ -757,12 +969,20 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Окончание временного окна отправления</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Date of departure - end</v8:content>
+												</v8:item>
 											</ToolTip>
 											<Width>9</Width>
 											<Format>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>ДФ='dd.MM.yy HH:mm'</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>DF='dd.MM.yy HH:mm'</v8:content>
 												</v8:item>
 											</Format>
 											<ContextMenu name="ЗаказыСписокОтправлениеПоКонтекстноеМеню" id="143"/>
@@ -775,6 +995,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Начало временного окна прибытия</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Arrival date - begin</v8:content>
+												</v8:item>
 											</ToolTip>
 											<ShowInFooter>false</ShowInFooter>
 											<Width>9</Width>
@@ -782,6 +1006,10 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>ДФ='dd.MM.yy HH:mm'</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>DF='dd.MM.yy HH:mm'</v8:content>
 												</v8:item>
 											</Format>
 											<ContextMenu name="ЗаказыСписокДоставкаСКонтекстноеМеню" id="146"/>
@@ -794,6 +1022,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Окончание временного окна прибытия</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Date of arrival - end</v8:content>
+												</v8:item>
 											</ToolTip>
 											<ShowInFooter>false</ShowInFooter>
 											<Width>9</Width>
@@ -801,6 +1033,10 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>ДФ='dd.MM.yy HH:mm'</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>DF='dd.MM.yy HH:mm'</v8:content>
 												</v8:item>
 											</Format>
 											<ContextMenu name="ЗаказыСписокДоставкаПоКонтекстноеМеню" id="149"/>
@@ -853,11 +1089,19 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Ком панель маршруты</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Com panel routes</v8:content>
+														</v8:item>
 													</Title>
 													<ToolTip>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Ком панель маршруты</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Com panel routes</v8:content>
 														</v8:item>
 													</ToolTip>
 													<ExtendedTooltip name="КомПанельМаршрутыРасширеннаяПодсказка" id="859"/>
@@ -873,10 +1117,6 @@
 																	<v8:content>Fill</v8:content>
 																</v8:item>
 															</Title>
-															<Picture>
-																<xr:Ref>CommonPicture.ЗаполнитьФорму</xr:Ref>
-																<xr:LoadTransparent>true</xr:LoadTransparent>
-															</Picture>
 															<ExtendedTooltip name="ГруппаЗаполнитьМаршрутыРасширеннаяПодсказка" id="861"/>
 															<ChildItems>
 																<Button name="МаршрутыЗаполнитьВсемиТС" id="862">
@@ -893,6 +1133,11 @@
 																	<Type>CommandBarButton</Type>
 																	<CommandName>Form.Command.МаршрутыЗаполнитьСобственнымиТССЭкипажем</CommandName>
 																	<ExtendedTooltip name="МаршрутыЗаполнитьСобственнымиТССЭкипажемРасширеннаяПодсказка" id="867"/>
+																</Button>
+																<Button name="МаршрутыЗаполнитьПривлеченнымиТС" id="868">
+																	<Type>CommandBarButton</Type>
+																	<CommandName>Form.Command.МаршрутыЗаполнитьПривлеченнымиТС</CommandName>
+																	<ExtendedTooltip name="МаршрутыЗаполнитьПривлеченнымиТСРасширеннаяПодсказка" id="869"/>
 																</Button>
 																<Button name="МаршрутыЗаполнитьТСпоЗонеОтбора" id="872">
 																	<Type>CommandBarButton</Type>
@@ -1058,6 +1303,10 @@
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Транспорт</v8:content>
 																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>Transport</v8:content>
+																</v8:item>
 															</Title>
 															<EditMode>EnterOnInput</EditMode>
 															<FooterDataPath>СводнаяИнформацияКоличествоТС</FooterDataPath>
@@ -1074,6 +1323,10 @@
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Тек. состояние</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Current state</v8:content>
 														</v8:item>
 													</Title>
 													<EditMode>EnterOnInput</EditMode>
@@ -1118,6 +1371,10 @@
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Вес (%)</v8:content>
 																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>Weight (%)</v8:content>
+																</v8:item>
 															</Title>
 															<EditMode>EnterOnInput</EditMode>
 															<AutoEditMode>true</AutoEditMode>
@@ -1151,6 +1408,10 @@
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Объем (%)</v8:content>
 																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>Volume (%)</v8:content>
+																</v8:item>
 															</Title>
 															<EditMode>EnterOnInput</EditMode>
 															<AutoEditMode>true</AutoEditMode>
@@ -1169,7 +1430,11 @@
 															<Title>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
-																	<v8:content>Колич. упаковок</v8:content>
+																	<v8:content>Упак., шт.</v8:content>
+																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>Package, pcs.</v8:content>
 																</v8:item>
 															</Title>
 															<EditMode>EnterOnInput</EditMode>
@@ -1200,6 +1465,10 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Время, чч:мм</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Time, hh:mm</v8:content>
+														</v8:item>
 													</Title>
 													<EditMode>EnterOnInput</EditMode>
 													<FooterDataPath>СводнаяИнформацияВремяВПути</FooterDataPath>
@@ -1211,10 +1480,18 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>ЧДЦ=2; ЧРД=:</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>ЧДЦ=2; ЧРД=:</v8:content>
+														</v8:item>
 													</Format>
 													<EditFormat>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
+															<v8:content>ЧДЦ=2; ЧРД=:</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
 															<v8:content>ЧДЦ=2; ЧРД=:</v8:content>
 														</v8:item>
 													</EditFormat>
@@ -1229,6 +1506,10 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Расстояние, км</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Distance (km)</v8:content>
+														</v8:item>
 													</Title>
 													<EditMode>EnterOnInput</EditMode>
 													<FooterDataPath>СводнаяИнформацияРасстояние</FooterDataPath>
@@ -1237,6 +1518,32 @@
 													<Width>6</Width>
 													<ContextMenu name="МаршрутыСписокРасстояниеКонтекстноеМеню" id="694"/>
 													<ExtendedTooltip name="МаршрутыСписокРасстояниеРасширеннаяПодсказка" id="695"/>
+												</InputField>
+												<InputField name="МаршрутыСписокПрицеп1" id="708">
+													<DataPath>МаршрутыСписок.Прицеп1</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="МаршрутыСписокПрицеп1КонтекстноеМеню" id="709"/>
+													<ExtendedTooltip name="МаршрутыСписокПрицеп1РасширеннаяПодсказка" id="710"/>
+													<Events>
+														<Event name="OnChange">МаршрутыСписокПрицеп1ПриИзменении</Event>
+														<Event name="AutoComplete">МаршрутыСписокПрицеп1АвтоПодбор</Event>
+														<Event name="StartChoice">МаршрутыСписокПрицеп1НачалоВыбора</Event>
+														<Event name="TextEditEnd">МаршрутыСписокПрицеп1ОкончаниеВводаТекста</Event>
+													</Events>
+												</InputField>
+												<InputField name="МаршрутыСписокПрицеп2" id="711">
+													<DataPath>МаршрутыСписок.Прицеп2</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="МаршрутыСписокПрицеп2КонтекстноеМеню" id="712"/>
+													<ExtendedTooltip name="МаршрутыСписокПрицеп2РасширеннаяПодсказка" id="713"/>
+													<Events>
+														<Event name="OnChange">МаршрутыСписокПрицеп2ПриИзменении</Event>
+														<Event name="AutoComplete">МаршрутыСписокПрицеп2АвтоПодбор</Event>
+														<Event name="StartChoice">МаршрутыСписокПрицеп2НачалоВыбора</Event>
+														<Event name="TextEditEnd">МаршрутыСписокПрицеп2ОкончаниеВводаТекста</Event>
+													</Events>
 												</InputField>
 											</ChildItems>
 										</Table>
@@ -1255,11 +1562,19 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Группа команды маршруты список заказов</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Team group routes list of orders</v8:content>
+												</v8:item>
 											</Title>
 											<ToolTip>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Группа команды маршруты список заказов</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Team group routes list of orders</v8:content>
 												</v8:item>
 											</ToolTip>
 											<Width>31</Width>
@@ -1271,6 +1586,10 @@
 												<Button name="ИзменитьТС" id="1135">
 													<Type>CommandBarButton</Type>
 													<CommandName>Form.Command.ИзменитьТС</CommandName>
+													<Picture>
+														<xr:Ref>CommonPicture.уатИзменитьТССиняя</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</Picture>
 													<Title>
 														<v8:item>
 															<v8:lang>en</v8:lang>
@@ -1346,6 +1665,21 @@
 												<Event name="OnGetDataAtServer">МаршрутыСписокМЛПриПолученииДанныхНаСервере</Event>
 											</Events>
 											<ChildItems>
+												<PictureField name="МаршрутыСписокЗаказовЦветДокумента" id="1151">
+													<DataPath>МаршрутыСписокМЛ.ЦветДокумента</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<HeaderPicture>
+														<xr:Ref>CommonPicture.ЦветФона</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</HeaderPicture>
+													<Width>2</Width>
+													<ValuesPicture>
+														<xr:Ref>CommonPicture.уатЦветаДокументов</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</ValuesPicture>
+													<ContextMenu name="МаршрутыСписокЗаказовЦветДокументаКонтекстноеМеню" id="1152"/>
+													<ExtendedTooltip name="МаршрутыСписокЗаказовЦветДокументаРасширеннаяПодсказка" id="1153"/>
+												</PictureField>
 												<LabelField name="МаршрутыСписокЗаказовНомер" id="797">
 													<DataPath>МаршрутыСписокМЛ.Номер</DataPath>
 													<ContextMenu name="МаршрутыСписокЗаказовНомерКонтекстноеМеню" id="798"/>
@@ -1357,11 +1691,19 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Группа отправлен</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Group sent</v8:content>
+														</v8:item>
 													</Title>
 													<ToolTip>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Группа отправлен</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Group sent</v8:content>
 														</v8:item>
 													</ToolTip>
 													<Group>InCell</Group>
@@ -1369,6 +1711,16 @@
 													<ChildItems>
 														<CheckBoxField name="МаршрутыСписокЗаказовОтправлен" id="844">
 															<DataPath>МаршрутыСписокМЛ.Отправлен</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>Sent</v8:content>
+																</v8:item>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Отправлен</v8:content>
+																</v8:item>
+															</Title>
 															<ContextMenu name="МаршрутыСписокЗаказовОтправленКонтекстноеМеню" id="845"/>
 															<ExtendedTooltip name="МаршрутыСписокЗаказовОтправленРасширеннаяПодсказка" id="846"/>
 														</CheckBoxField>
@@ -1380,6 +1732,10 @@
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>ДФ='dd.MM.yyyy HH:mm'</v8:content>
+																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>DF='dd.MM.yyyy HH:mm'</v8:content>
 																</v8:item>
 															</Format>
 															<ContextMenu name="МаршрутыСписокЗаказовДатаИВремяОтправленияКонтекстноеМеню" id="848"/>
@@ -1405,6 +1761,10 @@
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>ДФ='dd.MM.yyyy HH:mm'</v8:content>
 																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>DF='dd.MM.yyyy HH:mm'</v8:content>
+																</v8:item>
 															</Format>
 															<ContextMenu name="МаршрутыСписокЗаказовДатаИВремяВыполненияКонтекстноеМеню" id="771"/>
 															<ExtendedTooltip name="МаршрутыСписокЗаказовДатаИВремяВыполненияРасширеннаяПодсказка" id="772"/>
@@ -1426,12 +1786,21 @@
 													<ContextMenu name="МаршрутыСписокЗаказовКонтрагентКонтекстноеМеню" id="789"/>
 													<ExtendedTooltip name="МаршрутыСписокЗаказовКонтрагентРасширеннаяПодсказка" id="790"/>
 												</LabelField>
+												<LabelField name="МаршрутыСписокЗаказовКонтрагенты" id="855">
+													<DataPath>МаршрутыСписокМЛ.Контрагенты</DataPath>
+													<ContextMenu name="МаршрутыСписокЗаказовКонтрагентыКонтекстноеМеню" id="856"/>
+													<ExtendedTooltip name="МаршрутыСписокЗаказовКонтрагентыРасширеннаяПодсказка" id="857"/>
+												</LabelField>
 												<LabelField name="МаршрутыСписокЗаказовВесБрутто" id="1472">
 													<DataPath>МаршрутыСписокМЛ.ВесПредставление</DataPath>
 													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Вес</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Weight</v8:content>
 														</v8:item>
 													</Title>
 													<Width>6</Width>
@@ -1448,12 +1817,20 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Вес (%)</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Weight (%)</v8:content>
+														</v8:item>
 													</Title>
 													<Width>7</Width>
 													<Format>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>ЧЦ=3; ЧДЦ=0</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>ND=3; NFD=0</v8:content>
 														</v8:item>
 													</Format>
 													<ContextMenu name="МаршрутыСписокЗаказовПроцентЗагрузкиВесКонтекстноеМеню" id="1479"/>
@@ -1465,6 +1842,10 @@
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Объем</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Volume</v8:content>
 														</v8:item>
 													</Title>
 													<Width>6</Width>
@@ -1481,12 +1862,20 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Объем (%)</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Volume (%)</v8:content>
+														</v8:item>
 													</Title>
 													<Width>10</Width>
 													<Format>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>ЧЦ=3; ЧДЦ=0</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>ND=3; NFD=0</v8:content>
 														</v8:item>
 													</Format>
 													<ContextMenu name="МаршрутыСписокЗаказовПроцентЗагрузкиОбъемКонтекстноеМеню" id="1485"/>
@@ -1497,7 +1886,11 @@
 													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
-															<v8:content>Колич. упаковок</v8:content>
+															<v8:content>Упак., шт.</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Package, pcs.</v8:content>
 														</v8:item>
 													</Title>
 													<Width>10</Width>
@@ -1514,12 +1907,20 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Упак. (%)</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Pack. (%)</v8:content>
+														</v8:item>
 													</Title>
 													<Width>8</Width>
 													<Format>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>ЧЦ=3; ЧДЦ=0</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>ND=3; NFD=0</v8:content>
 														</v8:item>
 													</Format>
 													<ContextMenu name="МаршрутыСписокЗаказовПроцентЗагрузкиКолМестКонтекстноеМеню" id="1482"/>
@@ -1532,10 +1933,18 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Время, чч:мм</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Time, hh:mm</v8:content>
+														</v8:item>
 													</Title>
 													<Format>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
+															<v8:content>ЧДЦ=2; ЧРД=:</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
 															<v8:content>ЧДЦ=2; ЧРД=:</v8:content>
 														</v8:item>
 													</Format>
@@ -1549,10 +1958,24 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Расстояние, км</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Distance (km)</v8:content>
+														</v8:item>
 													</Title>
 													<Width>6</Width>
 													<ContextMenu name="МаршрутыСписокМЛРасстояниеКонтекстноеМеню" id="1488"/>
 													<ExtendedTooltip name="МаршрутыСписокМЛРасстояниеРасширеннаяПодсказка" id="1489"/>
+												</LabelField>
+												<LabelField name="МаршрутыСписокЗаказовПрицеп1" id="821">
+													<DataPath>МаршрутыСписокМЛ.Прицеп1</DataPath>
+													<ContextMenu name="МаршрутыСписокЗаказовПрицеп1КонтекстноеМеню" id="822"/>
+													<ExtendedTooltip name="МаршрутыСписокЗаказовПрицеп1РасширеннаяПодсказка" id="823"/>
+												</LabelField>
+												<LabelField name="МаршрутыСписокЗаказовПрицеп2" id="824">
+													<DataPath>МаршрутыСписокМЛ.Прицеп2</DataPath>
+													<ContextMenu name="МаршрутыСписокЗаказовПрицеп2КонтекстноеМеню" id="825"/>
+													<ExtendedTooltip name="МаршрутыСписокЗаказовПрицеп2РасширеннаяПодсказка" id="826"/>
 												</LabelField>
 												<LabelField name="МаршрутыСписокЗаказовСсылка" id="836">
 													<DataPath>МаршрутыСписокМЛ.Ссылка</DataPath>
@@ -1601,11 +2024,19 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа панель МЛ</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group panel ML</v8:content>
+								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа панель МЛ</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group panel ML</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Group>AlwaysHorizontal</Group>
@@ -1628,11 +2059,19 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа команды маршруты список заказов</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Team group routes list of orders</v8:content>
+										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа команды маршруты список заказов</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Team group routes list of orders</v8:content>
 										</v8:item>
 									</ToolTip>
 									<Width>31</Width>
@@ -1641,7 +2080,93 @@
 									<CommandSource>Item.СписокМЛ</CommandSource>
 									<ExtendedTooltip name="ГруппаКомандыСписокМЛРасширеннаяПодсказка" id="1123"/>
 									<ChildItems>
-										<Popup name="ПодменюСоздатьНаОсновании" id="1520">
+										<ButtonGroup name="ФормаГруппаКомандыФормы" id="1490">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Форма группа команды формы</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Form group form commands</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Форма группа команды формы</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Form group form commands</v8:content>
+												</v8:item>
+											</ToolTip>
+											<CommandSource>Form</CommandSource>
+											<ExtendedTooltip name="ФормаГруппаКомандыФормыРасширеннаяПодсказка" id="1491"/>
+											<ChildItems>
+												<Button name="ФормаКнопкаСправка" id="1588">
+													<Type>CommandBarButton</Type>
+													<CommandName>Form.StandardCommand.Help</CommandName>
+													<RepresentationInContextMenu>None</RepresentationInContextMenu>
+													<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+													<ExtendedTooltip name="ФормаКнопкаСправкаРасширеннаяПодсказка" id="1589"/>
+												</Button>
+											</ChildItems>
+										</ButtonGroup>
+										<ButtonGroup name="МЛГруппаОрганайзерОтправить" id="1671">
+											<Visible>false</Visible>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Органайзер отправить</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Send organizer</v8:content>
+												</v8:item>
+											</Title>
+											<Representation>Compact</Representation>
+											<ExtendedTooltip name="МЛГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="1672"/>
+											<ChildItems>
+												<Popup name="МЛПодменюОрганайзер" id="1673">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Органайзер</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Organizer</v8:content>
+														</v8:item>
+													</Title>
+													<Picture>
+														<xr:Ref>CommonPicture.Напоминание</xr:Ref>
+														<xr:LoadTransparent>false</xr:LoadTransparent>
+													</Picture>
+													<Representation>Picture</Representation>
+													<ExtendedTooltip name="МЛПодменюОрганайзерРасширеннаяПодсказка" id="1674"/>
+												</Popup>
+												<Popup name="МЛПодменюОтправить" id="1675">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Отправить</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Send</v8:content>
+														</v8:item>
+													</Title>
+													<Picture>
+														<xr:Ref>StdPicture.SendMessage</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</Picture>
+													<Representation>Picture</Representation>
+													<ExtendedTooltip name="МЛПодменюОтправитьРасширеннаяПодсказка" id="1676"/>
+												</Popup>
+											</ChildItems>
+										</ButtonGroup>
+										<Popup name="МЛПодменюСоздатьНаОсновании" id="1526">
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
@@ -1654,10 +2179,6 @@
 											</Title>
 											<ToolTip>
 												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Подменю создать на основании</v8:content>
-												</v8:item>
-												<v8:item>
 													<v8:lang>en</v8:lang>
 													<v8:content>Submenu create on basis</v8:content>
 												</v8:item>
@@ -1668,100 +2189,168 @@
 												<xr:LoadTransparent>true</xr:LoadTransparent>
 											</Picture>
 											<Representation>Picture</Representation>
-											<ExtendedTooltip name="ПодменюСоздатьНаОснованииРасширеннаяПодсказка" id="1521"/>
+											<ExtendedTooltip name="МЛПодменюСоздатьНаОснованииРасширеннаяПодсказка" id="1527"/>
 											<ChildItems>
-												<Button name="ДокументуатАктОтгрузки_уэСоздатьНаОсновании" id="1522">
-													<Type>CommandBarButton</Type>
-													<CommandName>0</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатАктОтгрузки_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1523"/>
-												</Button>
-												<Button name="ДокументуатАктПриемки_уэСоздатьНаОсновании" id="1524">
-													<Type>CommandBarButton</Type>
-													<CommandName>0</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатАктПриемки_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1525"/>
-												</Button>
-												<Button name="ДокументуатДоверенностьСоздатьНаОсновании" id="1526">
-													<Type>CommandBarButton</Type>
-													<CommandName>2:61ca0fd6-fc46-4511-a413-0a3838431169</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатДоверенностьСоздатьНаОснованииРасширеннаяПодсказка" id="1527"/>
-												</Button>
-												<Button name="БизнесПроцессЗаданиеСоздатьНаОсновании" id="1528">
-													<Type>CommandBarButton</Type>
-													<CommandName>BusinessProcess.Задание.StandardCommand.CreateBasedOn</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="БизнесПроцессЗаданиеСоздатьНаОснованииРасширеннаяПодсказка" id="1529"/>
-												</Button>
-												<Button name="ДокументуатЗаказПеревозчику_уэСоздатьНаОсновании" id="1530">
-													<Type>CommandBarButton</Type>
-													<CommandName>0</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатЗаказПеревозчику_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1531"/>
-												</Button>
-												<Button name="ДокументуатПоступлениеТоваровУслугСоздатьНаОсновании" id="1532">
-													<Type>CommandBarButton</Type>
-													<CommandName>Document.уатПоступлениеТоваровУслуг.StandardCommand.CreateBasedOn</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатПоступлениеТоваровУслугСоздатьНаОснованииРасширеннаяПодсказка" id="1533"/>
-												</Button>
-												<Button name="ДокументуатПутевойЛистСоздатьНаОсновании" id="1534">
-													<Type>CommandBarButton</Type>
-													<CommandName>Document.уатПутевойЛист.StandardCommand.CreateBasedOn</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатПутевойЛистСоздатьНаОснованииРасширеннаяПодсказка" id="1535"/>
-												</Button>
-												<Button name="ДокументуатРеализацияУслугСоздатьНаОсновании" id="1536">
-													<Type>CommandBarButton</Type>
-													<CommandName>Document.уатРеализацияУслуг.StandardCommand.CreateBasedOn</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатРеализацияУслугСоздатьНаОснованииРасширеннаяПодсказка" id="1537"/>
-												</Button>
-												<Button name="ДокументуатРекламация_уэСоздатьНаОсновании" id="1538">
-													<Type>CommandBarButton</Type>
-													<CommandName>0</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатРекламация_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1539"/>
-												</Button>
-												<Button name="ОбщаяКомандаСозданиеСвязанныхОбъектов" id="1540">
-													<Type>CommandBarButton</Type>
-													<CommandName>CommonCommand.СозданиеСвязанныхОбъектов</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ОбщаяКомандаСозданиеСвязанныхОбъектовРасширеннаяПодсказка" id="1541"/>
-												</Button>
-												<Button name="ДокументуатСтраховойСертификат_уэСоздатьНаОсновании" id="1542">
-													<Type>CommandBarButton</Type>
-													<CommandName>0</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатСтраховойСертификат_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1543"/>
-												</Button>
-												<Button name="ДокументуатСчетНаОплатуПокупателюСоздатьНаОсновании" id="1544">
-													<Type>CommandBarButton</Type>
-													<CommandName>Document.уатСчетНаОплатуПокупателю.StandardCommand.CreateBasedOn</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатСчетНаОплатуПокупателюСоздатьНаОснованииРасширеннаяПодсказка" id="1545"/>
-												</Button>
-												<Button name="ДокументуатСчетНаОплатуПоставщикаСоздатьНаОсновании" id="1546">
-													<Type>CommandBarButton</Type>
-													<CommandName>Document.уатСчетНаОплатуПоставщика.StandardCommand.CreateBasedOn</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатСчетНаОплатуПоставщикаСоздатьНаОснованииРасширеннаяПодсказка" id="1547"/>
-												</Button>
-												<Button name="ДокументуатТендер_уэСоздатьНаОсновании" id="1548">
-													<Type>CommandBarButton</Type>
-													<CommandName>0</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатТендер_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1549"/>
-												</Button>
-												<Button name="ДокументуатТТДСоздатьНаОсновании" id="1550">
-													<Type>CommandBarButton</Type>
-													<CommandName>Document.уатТТД.StandardCommand.CreateBasedOn</CommandName>
-													<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
-													<ExtendedTooltip name="ДокументуатТТДСоздатьНаОснованииРасширеннаяПодсказка" id="1551"/>
-												</Button>
+												<ButtonGroup name="МЛПодменюСоздатьНаОснованииВажное" id="1663">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Создать на основании (Важное)</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Print (Important)</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="МЛПодменюСоздатьНаОснованииВажноеРасширеннаяПодсказка" id="1664"/>
+												</ButtonGroup>
+												<ButtonGroup name="МЛПодменюСоздатьНаОснованииОбычное" id="1659">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Создать на основании</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Create on the basis</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Submenu create on basis</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ToolTipRepresentation>None</ToolTipRepresentation>
+													<ExtendedTooltip name="МЛПодменюСоздатьНаОснованииОбычноеРасширеннаяПодсказка" id="1660"/>
+													<ChildItems>
+														<Button name="ДокументуатАктОтгрузки_уэСоздатьНаОсновании" id="1558">
+															<Type>CommandBarButton</Type>
+															<CommandName>Document.уатАктОтгрузки_уэ.StandardCommand.CreateBasedOn</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатАктОтгрузки_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1559"/>
+														</Button>
+														<Button name="ДокументуатАктПриемки_уэСоздатьНаОсновании" id="1560">
+															<Type>CommandBarButton</Type>
+															<CommandName>Document.уатАктПриемки_уэ.StandardCommand.CreateBasedOn</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатАктПриемки_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1561"/>
+														</Button>
+														<Button name="ДокументуатДоверенностьСоздатьНаОсновании" id="1562">
+															<Type>CommandBarButton</Type>
+															<CommandName>Document.уатДоверенность.StandardCommand.CreateBasedOn</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатДоверенностьСоздатьНаОснованииРасширеннаяПодсказка" id="1563"/>
+														</Button>
+														<Button name="БизнесПроцессЗаданиеСоздатьНаОсновании" id="1564">
+															<Type>CommandBarButton</Type>
+															<CommandName>BusinessProcess.Задание.StandardCommand.CreateBasedOn</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="БизнесПроцессЗаданиеСоздатьНаОснованииРасширеннаяПодсказка" id="1565"/>
+														</Button>
+														<Button name="ДокументуатЗаказПеревозчику_уэСоздатьНаОсновании" id="1566">
+															<Type>CommandBarButton</Type>
+															<CommandName>Document.уатЗаказПеревозчику_уэ.StandardCommand.CreateBasedOn</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатЗаказПеревозчику_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1567"/>
+														</Button>
+														<Button name="ДокументуатПоступлениеТоваровУслугСоздатьНаОсновании" id="1568">
+															<Type>CommandBarButton</Type>
+															<CommandName>Document.уатПоступлениеТоваровУслуг.StandardCommand.CreateBasedOn</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатПоступлениеТоваровУслугСоздатьНаОснованииРасширеннаяПодсказка" id="1569"/>
+														</Button>
+														<Button name="ДокументуатПутевойЛистСоздатьНаОсновании" id="1570">
+															<Type>CommandBarButton</Type>
+															<CommandName>Document.уатПутевойЛист.StandardCommand.CreateBasedOn</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатПутевойЛистСоздатьНаОснованииРасширеннаяПодсказка" id="1571"/>
+														</Button>
+														<Button name="ДокументуатРеализацияУслугСоздатьНаОсновании" id="1572">
+															<Type>CommandBarButton</Type>
+															<CommandName>Document.уатРеализацияУслуг.StandardCommand.CreateBasedOn</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатРеализацияУслугСоздатьНаОснованииРасширеннаяПодсказка" id="1573"/>
+														</Button>
+														<Button name="ДокументуатРекламация_уэСоздатьНаОсновании" id="1574">
+															<Type>CommandBarButton</Type>
+															<CommandName>0</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатРекламация_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1575"/>
+														</Button>
+														<Button name="ОбщаяКомандаСозданиеСвязанныхОбъектов" id="1586">
+															<Type>CommandBarButton</Type>
+															<CommandName>CommonCommand.СозданиеСвязанныхОбъектов</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ОбщаяКомандаСозданиеСвязанныхОбъектовРасширеннаяПодсказка" id="1587"/>
+														</Button>
+														<Button name="ДокументуатСтраховойСертификат_уэСоздатьНаОсновании" id="1576">
+															<Type>CommandBarButton</Type>
+															<CommandName>0</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатСтраховойСертификат_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1577"/>
+														</Button>
+														<Button name="ДокументуатСчетНаОплатуПокупателюСоздатьНаОсновании" id="1578">
+															<Type>CommandBarButton</Type>
+															<CommandName>Document.уатСчетНаОплатуПокупателю.StandardCommand.CreateBasedOn</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатСчетНаОплатуПокупателюСоздатьНаОснованииРасширеннаяПодсказка" id="1579"/>
+														</Button>
+														<Button name="ДокументуатСчетНаОплатуПоставщикаСоздатьНаОсновании" id="1580">
+															<Type>CommandBarButton</Type>
+															<CommandName>Document.уатСчетНаОплатуПоставщика.StandardCommand.CreateBasedOn</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатСчетНаОплатуПоставщикаСоздатьНаОснованииРасширеннаяПодсказка" id="1581"/>
+														</Button>
+														<Button name="ДокументуатТендер_уэСоздатьНаОсновании" id="1582">
+															<Type>CommandBarButton</Type>
+															<CommandName>0</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатТендер_уэСоздатьНаОснованииРасширеннаяПодсказка" id="1583"/>
+														</Button>
+														<Button name="ДокументуатТТДСоздатьНаОсновании" id="1584">
+															<Type>CommandBarButton</Type>
+															<CommandName>Document.уатТТД.StandardCommand.CreateBasedOn</CommandName>
+															<DataPath>Items.СписокМЛ.CurrentData.Ссылка</DataPath>
+															<ExtendedTooltip name="ДокументуатТТДСоздатьНаОснованииРасширеннаяПодсказка" id="1585"/>
+														</Button>
+													</ChildItems>
+												</ButtonGroup>
+												<ButtonGroup name="МЛПодменюСоздатьНаОснованииПечатьСмТакже" id="1661">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Создать на основании (См. также)</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Printing (see also)</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="МЛПодменюСоздатьНаОснованииПечатьСмТакжеРасширеннаяПодсказка" id="1662"/>
+												</ButtonGroup>
 											</ChildItems>
 										</Popup>
+										<Button name="ОткрытьКартуМЛ" id="1400">
+											<Type>CommandBarButton</Type>
+											<Representation>Picture</Representation>
+											<CommandName>Form.Command.ОткрытьКарту</CommandName>
+											<Picture>
+												<xr:Ref>CommonPicture.уатКартаСинийБалун</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Карта</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Map</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="ОткрытьКартуМЛРасширеннаяПодсказка" id="1401"/>
+										</Button>
 										<Button name="ОткрытьПланировщикМЛ" id="1426">
 											<Type>CommandBarButton</Type>
 											<CommandName>Form.Command.ОткрытьПланировщик</CommandName>
@@ -1777,11 +2366,19 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа отбры МЛ</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group of ML brigades</v8:content>
+								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа отбры МЛ</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group of ML brigades</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Group>HorizontalIfPossible</Group>
@@ -1806,6 +2403,10 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Только созданные</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Only created</v8:content>
 										</v8:item>
 									</Title>
 									<TitleLocation>Right</TitleLocation>
@@ -1924,11 +2525,45 @@
 											<ContextMenu name="СписокКартинкаСтатусПроведенияДокументаКонтекстноеМеню" id="1021"/>
 											<ExtendedTooltip name="СписокКартинкаСтатусПроведенияДокументаРасширеннаяПодсказка" id="1022"/>
 										</PictureField>
+										<PictureField name="СписокКартинкаВидПеревозки" id="1023">
+											<DataPath>СписокМЛ.КартинкаВидПеревозки</DataPath>
+											<ShowInHeader>false</ShowInHeader>
+											<ValuesPicture>
+												<xr:Ref>CommonPicture.уатВидМультимодальногоЗаказа</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</ValuesPicture>
+											<ContextMenu name="СписокКартинкаВидПеревозкиКонтекстноеМеню" id="1024"/>
+											<ExtendedTooltip name="СписокКартинкаВидПеревозкиРасширеннаяПодсказка" id="1025"/>
+										</PictureField>
 										<PictureField name="СписокСтатусВыполненияДокументов" id="1026">
 											<DataPath>СписокМЛ.СтатусВыполненияДокументов</DataPath>
 											<ShowInHeader>false</ShowInHeader>
+											<ValuesPicture>
+												<xr:Ref>CommonPicture.уатСтатусВыполненияДокументов</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</ValuesPicture>
 											<ContextMenu name="СписокСтатусВыполненияДокументовКонтекстноеМеню" id="1027"/>
 											<ExtendedTooltip name="СписокСтатусВыполненияДокументовРасширеннаяПодсказка" id="1028"/>
+										</PictureField>
+										<PictureField name="СписокЕстьРасхождения" id="1029">
+											<DataPath>СписокМЛ.ЕстьРасхождения</DataPath>
+											<ShowInHeader>false</ShowInHeader>
+											<ValuesPicture>
+												<xr:Ref>CommonPicture.уатРасхожденияВАктах</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</ValuesPicture>
+											<ContextMenu name="СписокЕстьРасхожденияКонтекстноеМеню" id="1030"/>
+											<ExtendedTooltip name="СписокЕстьРасхожденияРасширеннаяПодсказка" id="1031"/>
+										</PictureField>
+										<PictureField name="СписокПрисоединенныйФайл" id="1032">
+											<DataPath>~СписокМЛ.ПрисоединенныйФайл</DataPath>
+											<ShowInHeader>false</ShowInHeader>
+											<ValuesPicture>
+												<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</ValuesPicture>
+											<ContextMenu name="СписокПрисоединенныйФайлКонтекстноеМеню" id="1033"/>
+											<ExtendedTooltip name="СписокПрисоединенныйФайлРасширеннаяПодсказка" id="1034"/>
 										</PictureField>
 										<LabelField name="СписокНомер" id="1035">
 											<DataPath>СписокМЛ.Номер</DataPath>
@@ -1953,6 +2588,21 @@
 									<DataPath>СписокМЛ.ДатаИВремяВыполненияПлан</DataPath>
 									<ContextMenu name="СписокДатаИВремяВыполненияПланКонтекстноеМеню" id="1045"/>
 									<ExtendedTooltip name="СписокДатаИВремяВыполненияПланРасширеннаяПодсказка" id="1046"/>
+								</LabelField>
+								<LabelField name="СписокСтатусВыгрузкиВWMS" id="1047">
+									<DataPath>~СписокМЛ.СтатусВыгрузкиВWMS</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Статус обмена с WMS</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Exchange status with WMS</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="СписокСтатусВыгрузкиВWMSКонтекстноеМеню" id="1048"/>
+									<ExtendedTooltip name="СписокСтатусВыгрузкиВWMSРасширеннаяПодсказка" id="1049"/>
 								</LabelField>
 								<ColumnGroup name="ГруппаОтправлен1" id="942">
 									<Title>
@@ -1980,6 +2630,16 @@
 									<ChildItems>
 										<CheckBoxField name="СписокОтправлен" id="1050">
 											<DataPath>СписокМЛ.Отправлен</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Sent</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Отправлен</v8:content>
+												</v8:item>
+											</Title>
 											<ContextMenu name="СписокОтправленКонтекстноеМеню" id="1051"/>
 											<ExtendedTooltip name="СписокОтправленРасширеннаяПодсказка" id="1052"/>
 										</CheckBoxField>
@@ -1990,6 +2650,10 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>ДФ='dd.MM.yyyy HH:mm'</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>DF='dd.MM.yyyy HH:mm'</v8:content>
 												</v8:item>
 											</Format>
 											<ContextMenu name="СписокДатаИВремяОтправленияКонтекстноеМеню" id="1054"/>
@@ -2034,6 +2698,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>ДФ='dd.MM.yyyy HH:mm'</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>DF='dd.MM.yyyy HH:mm'</v8:content>
+												</v8:item>
 											</Format>
 											<ContextMenu name="СписокДатаИВремяВыполненияКонтекстноеМеню" id="1060"/>
 											<ExtendedTooltip name="СписокДатаИВремяВыполненияРасширеннаяПодсказка" id="1061"/>
@@ -2055,10 +2723,35 @@
 									<ContextMenu name="СписокКонтрагентКонтекстноеМеню" id="1069"/>
 									<ExtendedTooltip name="СписокКонтрагентРасширеннаяПодсказка" id="1070"/>
 								</LabelField>
+								<LabelField name="СписокСуммаДоходов" id="1071">
+									<DataPath>СписокМЛ.СуммаДоходов</DataPath>
+									<ContextMenu name="СписокСуммаДоходовКонтекстноеМеню" id="1072"/>
+									<ExtendedTooltip name="СписокСуммаДоходовРасширеннаяПодсказка" id="1073"/>
+								</LabelField>
+								<LabelField name="СписокСуммаЗатрат" id="1074">
+									<DataPath>СписокМЛ.СуммаЗатрат</DataPath>
+									<ContextMenu name="СписокСуммаЗатратКонтекстноеМеню" id="1075"/>
+									<ExtendedTooltip name="СписокСуммаЗатратРасширеннаяПодсказка" id="1076"/>
+								</LabelField>
+								<LabelField name="СписокВалютаДокумента" id="1077">
+									<DataPath>СписокМЛ.ВалютаДокумента</DataPath>
+									<ContextMenu name="СписокВалютаДокументаКонтекстноеМеню" id="1078"/>
+									<ExtendedTooltip name="СписокВалютаДокументаРасширеннаяПодсказка" id="1079"/>
+								</LabelField>
+								<LabelField name="СписокДатаЗакрытия" id="1080">
+									<DataPath>СписокМЛ.ДатаЗакрытия</DataPath>
+									<ContextMenu name="СписокДатаЗакрытияКонтекстноеМеню" id="1081"/>
+									<ExtendedTooltip name="СписокДатаЗакрытияРасширеннаяПодсказка" id="1082"/>
+								</LabelField>
 								<LabelField name="СписокАдресОтправления" id="1083">
 									<DataPath>СписокМЛ.АдресОтправления</DataPath>
 									<ContextMenu name="СписокАдресОтправленияКонтекстноеМеню" id="1084"/>
 									<ExtendedTooltip name="СписокАдресОтправленияРасширеннаяПодсказка" id="1085"/>
+								</LabelField>
+								<LabelField name="СписокКонтрагенты" id="1086">
+									<DataPath>СписокМЛ.Контрагенты</DataPath>
+									<ContextMenu name="СписокКонтрагентыКонтекстноеМеню" id="1087"/>
+									<ExtendedTooltip name="СписокКонтрагентыРасширеннаяПодсказка" id="1088"/>
 								</LabelField>
 								<LabelField name="СписокАдресНазначения" id="1089">
 									<DataPath>СписокМЛ.АдресНазначения</DataPath>
@@ -2080,6 +2773,31 @@
 									<ContextMenu name="СписокОтветственныйКонтекстноеМеню" id="1099"/>
 									<ExtendedTooltip name="СписокОтветственныйРасширеннаяПодсказка" id="1100"/>
 								</LabelField>
+								<LabelField name="СписокОбъектСтроительства" id="1101">
+									<DataPath>СписокМЛ.ОбъектСтроительства</DataPath>
+									<ContextMenu name="СписокОбъектСтроительстваКонтекстноеМеню" id="1102"/>
+									<ExtendedTooltip name="СписокОбъектСтроительстваРасширеннаяПодсказка" id="1103"/>
+								</LabelField>
+								<LabelField name="СписокМаршрут" id="1104">
+									<DataPath>СписокМЛ.Маршрут</DataPath>
+									<ContextMenu name="СписокМаршрутКонтекстноеМеню" id="1105"/>
+									<ExtendedTooltip name="СписокМаршрутРасширеннаяПодсказка" id="1106"/>
+								</LabelField>
+								<LabelField name="СписокВидПеревозки" id="1107">
+									<DataPath>СписокМЛ.ВидПеревозки</DataPath>
+									<ContextMenu name="СписокВидПеревозкиКонтекстноеМеню" id="1108"/>
+									<ExtendedTooltip name="СписокВидПеревозкиРасширеннаяПодсказка" id="1109"/>
+								</LabelField>
+								<LabelField name="СписокНаправлениеПеревозки" id="1110">
+									<DataPath>СписокМЛ.НаправлениеПеревозки</DataPath>
+									<ContextMenu name="СписокНаправлениеПеревозкиКонтекстноеМеню" id="1111"/>
+									<ExtendedTooltip name="СписокНаправлениеПеревозкиРасширеннаяПодсказка" id="1112"/>
+								</LabelField>
+								<CheckBoxField name="СписокЗакрытВодителем" id="1113">
+									<DataPath>СписокМЛ.ЗакрытВодителем</DataPath>
+									<ContextMenu name="СписокЗакрытВодителемКонтекстноеМеню" id="1114"/>
+									<ExtendedTooltip name="СписокЗакрытВодителемРасширеннаяПодсказка" id="1115"/>
+								</CheckBoxField>
 								<LabelField name="СписокКомментарий" id="1116">
 									<DataPath>СписокМЛ.Комментарий</DataPath>
 									<ContextMenu name="СписокКомментарийКонтекстноеМеню" id="1117"/>
@@ -2143,11 +2861,19 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа команды маршруты список заказов</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Team group routes list of orders</v8:content>
+										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа команды маршруты список заказов</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Team group routes list of orders</v8:content>
 										</v8:item>
 									</ToolTip>
 									<Width>31</Width>
@@ -2156,7 +2882,27 @@
 									<CommandSource>Item.СписокПЛ</CommandSource>
 									<ExtendedTooltip name="ГруппаКомандыСписокПЛРасширеннаяПодсказка" id="1403"/>
 									<ChildItems>
-										<Popup name="ПЛПодменюСоздатьНаОсновании" id="1560">
+										<Button name="ОткрытьКартуПЛ" id="1404">
+											<Type>CommandBarButton</Type>
+											<Representation>Picture</Representation>
+											<CommandName>Form.Command.ОткрытьКарту</CommandName>
+											<Picture>
+												<xr:Ref>CommonPicture.уатКартаСинийБалун</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Карта</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Map</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="ОткрытьКартуПЛРасширеннаяПодсказка" id="1405"/>
+										</Button>
+										<Popup name="ПЛПодменюСоздатьНаОсновании" id="1590">
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
@@ -2183,9 +2929,9 @@
 												<xr:LoadTransparent>true</xr:LoadTransparent>
 											</Picture>
 											<Representation>Picture</Representation>
-											<ExtendedTooltip name="ПЛПодменюСоздатьНаОснованииРасширеннаяПодсказка" id="1561"/>
+											<ExtendedTooltip name="ПЛПодменюСоздатьНаОснованииРасширеннаяПодсказка" id="1591"/>
 											<ChildItems>
-												<ButtonGroup name="ПЛПодменюСоздатьНаОснованииВажное" id="1562">
+												<ButtonGroup name="ПЛПодменюСоздатьНаОснованииВажное" id="1665">
 													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
@@ -2196,9 +2942,9 @@
 															<v8:content>Print (Important)</v8:content>
 														</v8:item>
 													</Title>
-													<ExtendedTooltip name="ПЛПодменюСоздатьНаОснованииВажноеРасширеннаяПодсказка" id="1563"/>
+													<ExtendedTooltip name="ПЛПодменюСоздатьНаОснованииВажноеРасширеннаяПодсказка" id="1666"/>
 												</ButtonGroup>
-												<ButtonGroup name="ПЛПодменюСоздатьНаОснованииОбычное" id="1490">
+												<ButtonGroup name="ПЛПодменюСоздатьНаОснованииОбычное" id="1669">
 													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
@@ -2211,104 +2957,100 @@
 													</Title>
 													<ToolTip>
 														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Подменю создать на основании</v8:content>
-														</v8:item>
-														<v8:item>
 															<v8:lang>en</v8:lang>
 															<v8:content>Submenu create on basis</v8:content>
 														</v8:item>
 													</ToolTip>
 													<ToolTipRepresentation>None</ToolTipRepresentation>
-													<ExtendedTooltip name="ПЛПодменюСоздатьНаОснованииОбычноеРасширеннаяПодсказка" id="1491"/>
+													<ExtendedTooltip name="ПЛПодменюСоздатьНаОснованииОбычноеРасширеннаяПодсказка" id="1670"/>
 													<ChildItems>
-														<Button name="СписокПЛДокументуатАвансовыйОтчетСоздатьНаОсновании" id="1492">
+														<Button name="СписокПЛДокументуатАвансовыйОтчетСоздатьНаОсновании" id="1622">
 															<Type>CommandBarButton</Type>
-															<CommandName>0</CommandName>
+															<CommandName>Document.уатАвансовыйОтчет.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатАвансовыйОтчетСоздатьНаОснованииРасширеннаяПодсказка" id="1493"/>
+															<ExtendedTooltip name="СписокПЛДокументуатАвансовыйОтчетСоздатьНаОснованииРасширеннаяПодсказка" id="1623"/>
 														</Button>
-														<Button name="СписокПЛДокументуатБилетныйЛистСоздатьНаОсновании" id="1494">
+														<Button name="СписокПЛДокументуатБилетныйЛистСоздатьНаОсновании" id="1620">
 															<Type>CommandBarButton</Type>
-															<CommandName>0</CommandName>
+															<CommandName>Document.уатБилетныйЛист.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатБилетныйЛистСоздатьНаОснованииРасширеннаяПодсказка" id="1495"/>
+															<ExtendedTooltip name="СписокПЛДокументуатБилетныйЛистСоздатьНаОснованииРасширеннаяПодсказка" id="1621"/>
 														</Button>
-														<Button name="СписокПЛДокументуатВыручкаВодителейСоздатьНаОсновании" id="1496">
+														<Button name="СписокПЛДокументуатВыручкаВодителейСоздатьНаОсновании" id="1624">
 															<Type>CommandBarButton</Type>
-															<CommandName>0</CommandName>
+															<CommandName>Document.уатВыручкаВодителей.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатВыручкаВодителейСоздатьНаОснованииРасширеннаяПодсказка" id="1497"/>
+															<ExtendedTooltip name="СписокПЛДокументуатВыручкаВодителейСоздатьНаОснованииРасширеннаяПодсказка" id="1625"/>
 														</Button>
-														<Button name="СписокПЛДокументуатДТПСоздатьНаОсновании" id="1498">
+														<Button name="СписокПЛДокументуатДТПСоздатьНаОсновании" id="1626">
 															<Type>CommandBarButton</Type>
 															<CommandName>Document.уатДТП.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатДТПСоздатьНаОснованииРасширеннаяПодсказка" id="1499"/>
+															<ExtendedTooltip name="СписокПЛДокументуатДТПСоздатьНаОснованииРасширеннаяПодсказка" id="1627"/>
 														</Button>
-														<Button name="СписокПЛДокументуатЖурналМедицинскогоОсмотраВодителейСоздатьНаОсновании" id="1500">
+														<Button name="СписокПЛДокументуатЖурналМедицинскогоОсмотраВодителейСоздатьНаОсновании" id="1628">
 															<Type>CommandBarButton</Type>
-															<CommandName>0</CommandName>
+															<CommandName>Document.уатЖурналМедицинскогоОсмотраВодителей.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатЖурналМедицинскогоОсмотраВодителейСоздатьНаОснованииРасширеннаяПодсказка" id="1501"/>
+															<ExtendedTooltip name="СписокПЛДокументуатЖурналМедицинскогоОсмотраВодителейСоздатьНаОснованииРасширеннаяПодсказка" id="1629"/>
 														</Button>
-														<Button name="СписокПЛДокументуатЖурналПредрейсовогоИПослерейсовогоКонтроляТССоздатьНаОсновании" id="1502">
+														<Button name="СписокПЛДокументуатЖурналПредрейсовогоИПослерейсовогоКонтроляТССоздатьНаОсновании" id="1630">
 															<Type>CommandBarButton</Type>
-															<CommandName>0</CommandName>
+															<CommandName>Document.уатЖурналПредрейсовогоИПослерейсовогоКонтроляТС.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатЖурналПредрейсовогоИПослерейсовогоКонтроляТССоздатьНаОснованииРасширеннаяПодсказка" id="1503"/>
+															<ExtendedTooltip name="СписокПЛДокументуатЖурналПредрейсовогоИПослерейсовогоКонтроляТССоздатьНаОснованииРасширеннаяПодсказка" id="1631"/>
 														</Button>
-														<Button name="СписокПЛДокументуатЗаправкаГСМСоздатьНаОсновании" id="1504">
+														<Button name="СписокПЛДокументуатЗаправкаГСМСоздатьНаОсновании" id="1632">
 															<Type>CommandBarButton</Type>
 															<CommandName>Document.уатЗаправкаГСМ.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатЗаправкаГСМСоздатьНаОснованииРасширеннаяПодсказка" id="1505"/>
+															<ExtendedTooltip name="СписокПЛДокументуатЗаправкаГСМСоздатьНаОснованииРасширеннаяПодсказка" id="1633"/>
 														</Button>
-														<Button name="СписокПЛДокументуатКомандировкиОрганизацийСоздатьНаОсновании" id="1506">
+														<Button name="СписокПЛДокументуатКомандировкиОрганизацийСоздатьНаОсновании" id="1634">
 															<Type>CommandBarButton</Type>
 															<CommandName>Document.уатКомандировкиОрганизаций.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатКомандировкиОрганизацийСоздатьНаОснованииРасширеннаяПодсказка" id="1507"/>
+															<ExtendedTooltip name="СписокПЛДокументуатКомандировкиОрганизацийСоздатьНаОснованииРасширеннаяПодсказка" id="1635"/>
 														</Button>
-														<Button name="СписокПЛДокументуатПарковкаСоздатьНаОсновании" id="1508">
+														<Button name="СписокПЛДокументуатПарковкаСоздатьНаОсновании" id="1636">
 															<Type>CommandBarButton</Type>
-															<CommandName>0</CommandName>
+															<CommandName>Document.уатПарковка.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатПарковкаСоздатьНаОснованииРасширеннаяПодсказка" id="1509"/>
+															<ExtendedTooltip name="СписокПЛДокументуатПарковкаСоздатьНаОснованииРасширеннаяПодсказка" id="1637"/>
 														</Button>
-														<Button name="СписокПЛДокументуатПосадочнаяВедомостьСоздатьНаОсновании" id="1510">
+														<Button name="СписокПЛДокументуатПосадочнаяВедомостьСоздатьНаОсновании" id="1638">
 															<Type>CommandBarButton</Type>
-															<CommandName>0</CommandName>
+															<CommandName>Document.уатПосадочнаяВедомость.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатПосадочнаяВедомостьСоздатьНаОснованииРасширеннаяПодсказка" id="1511"/>
+															<ExtendedTooltip name="СписокПЛДокументуатПосадочнаяВедомостьСоздатьНаОснованииРасширеннаяПодсказка" id="1639"/>
 														</Button>
-														<Button name="СписокПЛДокументуатСливГСМСоздатьНаОсновании" id="1512">
+														<Button name="СписокПЛДокументуатСливГСМСоздатьНаОсновании" id="1640">
 															<Type>CommandBarButton</Type>
 															<CommandName>Document.уатСливГСМ.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатСливГСМСоздатьНаОснованииРасширеннаяПодсказка" id="1513"/>
+															<ExtendedTooltip name="СписокПЛДокументуатСливГСМСоздатьНаОснованииРасширеннаяПодсказка" id="1641"/>
 														</Button>
-														<Button name="СписокПЛДокументуатТТДСоздатьНаОсновании" id="1514">
+														<Button name="СписокПЛДокументуатТТДСоздатьНаОсновании" id="1642">
 															<Type>CommandBarButton</Type>
 															<CommandName>Document.уатТТД.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатТТДСоздатьНаОснованииРасширеннаяПодсказка" id="1515"/>
+															<ExtendedTooltip name="СписокПЛДокументуатТТДСоздатьНаОснованииРасширеннаяПодсказка" id="1643"/>
 														</Button>
-														<Button name="СписокПЛДокументуатШтрафСоздатьНаОсновании" id="1516">
+														<Button name="СписокПЛДокументуатШтрафСоздатьНаОсновании" id="1644">
 															<Type>CommandBarButton</Type>
 															<CommandName>Document.уатШтраф.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛДокументуатШтрафСоздатьНаОснованииРасширеннаяПодсказка" id="1517"/>
+															<ExtendedTooltip name="СписокПЛДокументуатШтрафСоздатьНаОснованииРасширеннаяПодсказка" id="1645"/>
 														</Button>
-														<Button name="СписокПЛБизнесПроцессЗаданиеСоздатьНаОсновании" id="1518">
+														<Button name="СписокПЛБизнесПроцессЗаданиеСоздатьНаОсновании" id="1646">
 															<Type>CommandBarButton</Type>
 															<CommandName>BusinessProcess.Задание.StandardCommand.CreateBasedOn</CommandName>
 															<DataPath>Items.СписокПЛ.CurrentData.Ссылка</DataPath>
-															<ExtendedTooltip name="СписокПЛБизнесПроцессЗаданиеСоздатьНаОснованииРасширеннаяПодсказка" id="1519"/>
+															<ExtendedTooltip name="СписокПЛБизнесПроцессЗаданиеСоздатьНаОснованииРасширеннаяПодсказка" id="1647"/>
 														</Button>
 													</ChildItems>
 												</ButtonGroup>
-												<ButtonGroup name="ПЛПодменюСоздатьНаОснованииПечатьСмТакже" id="1594">
+												<ButtonGroup name="ПЛПодменюСоздатьНаОснованииПечатьСмТакже" id="1667">
 													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
@@ -2319,7 +3061,7 @@
 															<v8:content>Printing (see also)</v8:content>
 														</v8:item>
 													</Title>
-													<ExtendedTooltip name="ПЛПодменюСоздатьНаОснованииПечатьСмТакжеРасширеннаяПодсказка" id="1595"/>
+													<ExtendedTooltip name="ПЛПодменюСоздатьНаОснованииПечатьСмТакжеРасширеннаяПодсказка" id="1668"/>
 												</ButtonGroup>
 											</ChildItems>
 										</Popup>
@@ -2355,6 +3097,10 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Только созданные</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Only created</v8:content>
 										</v8:item>
 									</Title>
 									<TitleLocation>Right</TitleLocation>
@@ -2465,6 +3211,10 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Водитель</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Driver</v8:content>
+										</v8:item>
 									</Title>
 									<ContextMenu name="СписокПЛВодитель1КонтекстноеМеню" id="1342"/>
 									<ExtendedTooltip name="СписокПЛВодитель1РасширеннаяПодсказка" id="1343"/>
@@ -2493,6 +3243,11 @@
 									<ContextMenu name="СписокПЛСотрудник2КонтекстноеМеню" id="1351"/>
 									<ExtendedTooltip name="СписокПЛСотрудник2РасширеннаяПодсказка" id="1352"/>
 								</LabelField>
+								<CheckBoxField name="СписокПЛЗакрытВодителем" id="1353">
+									<DataPath>СписокПЛ.ЗакрытВодителем</DataPath>
+									<ContextMenu name="СписокПЛЗакрытВодителемКонтекстноеМеню" id="1354"/>
+									<ExtendedTooltip name="СписокПЛЗакрытВодителемРасширеннаяПодсказка" id="1355"/>
+								</CheckBoxField>
 								<LabelField name="СписокПЛВидПЛ" id="1356">
 									<DataPath>СписокПЛ.ВидПЛ</DataPath>
 									<ContextMenu name="СписокПЛВидПЛКонтекстноеМеню" id="1357"/>
@@ -2559,11 +3314,19 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Оборудование и прицепы</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Equipment and trailers</v8:content>
+										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Оборудование и прицепы</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Equipment and trailers</v8:content>
 										</v8:item>
 									</ToolTip>
 									<Group>InCell</Group>
@@ -2575,6 +3338,10 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Оборудование и прицепы</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Equipment and trailers</v8:content>
 												</v8:item>
 											</Title>
 											<ContextMenu name="СписокПЛОборудованиеПрицеп1КонтекстноеМеню" id="1395"/>
@@ -2616,6 +3383,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Переключатель режима отображения</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Display mode radio button</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -2644,48 +3415,51 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заказы список</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Orders list</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>cfg:DynamicList</v8:Type>
 			</Type>
 			<UseAlways>
-				<Field>~ЗаказыСписок.FTL</Field>
-				<Field>~ЗаказыСписок.ВидПеревозки</Field>
-				<Field>~ЗаказыСписок.ГиперссылкаРучнойМаршрутизации</Field>
 				<Field>~ЗаказыСписок.ГиперссылкиРучнойМаршрутизации</Field>
 				<Field>~ЗаказыСписок.Груз</Field>
-				<Field>~ЗаказыСписок.ДетализацияЗакрытия</Field>
 				<Field>~ЗаказыСписок.ЕдиницаИзмерения</Field>
 				<Field>~ЗаказыСписок.ЗаказПредставление</Field>
 				<Field>~ЗаказыСписок.ИдентификаторСтроки</Field>
 				<Field>~ЗаказыСписок.Использование</Field>
 				<Field>~ЗаказыСписок.Количество</Field>
-				<Field>~ЗаказыСписок.ЛатНазначения</Field>
-				<Field>~ЗаказыСписок.ЛатОтправления</Field>
-				<Field>~ЗаказыСписок.ЛонНазначения</Field>
-				<Field>~ЗаказыСписок.ЛонОтправления</Field>
-				<Field>~ЗаказыСписок.Маршрут</Field>
-				<Field>~ЗаказыСписок.НаправлениеПеревозки</Field>
 				<Field>~ЗаказыСписок.НомерСтроки</Field>
 				<Field>~ЗаказыСписок.ПредставлениеЗаказаДляКартыOSM</Field>
+				<Field>~ЗаказыСписок.ПредставлениеЗаказаДляКартыOSM1</Field>
+				<Field>~ЗаказыСписок.ПредставлениеЗаказаДляКартыOSM2</Field>
 				<Field>~ЗаказыСписок.Размещен</Field>
 				<Field>~ЗаказыСписок.СсылкаFTL</Field>
-				<Field>~ЗаказыСписок.Статус</Field>
-				<Field>~ЗаказыСписок.ЦветДокумента</Field>
 				<Field>~ЗаказыСписок.Этап</Field>
-				<Field>~ЗаказыСписок.ЭтоЭтап</Field>
+				<Field>ЗаказыСписок.FTL</Field>
 				<Field>ЗаказыСписок.АдресНазначения</Field>
 				<Field>ЗаказыСписок.АдресНазначенияПредставление</Field>
 				<Field>ЗаказыСписок.АдресОтправления</Field>
 				<Field>ЗаказыСписок.АдресОтправленияПредставление</Field>
 				<Field>ЗаказыСписок.ВесБрутто</Field>
+				<Field>ЗаказыСписок.ВидПеревозки</Field>
+				<Field>ЗаказыСписок.ГиперссылкаРучнойМаршрутизации</Field>
 				<Field>ЗаказыСписок.Грузоотправитель</Field>
 				<Field>ЗаказыСписок.Грузополучатель</Field>
 				<Field>ЗаказыСписок.Дата</Field>
+				<Field>ЗаказыСписок.ДетализацияЗакрытия</Field>
 				<Field>ЗаказыСписок.ДоставкаПо</Field>
 				<Field>ЗаказыСписок.ДоставкаС</Field>
 				<Field>ЗаказыСписок.КоличествоМест</Field>
 				<Field>ЗаказыСписок.Контрагент</Field>
+				<Field>ЗаказыСписок.ЛатНазначения</Field>
+				<Field>ЗаказыСписок.ЛатОтправления</Field>
+				<Field>ЗаказыСписок.ЛонНазначения</Field>
+				<Field>ЗаказыСписок.ЛонОтправления</Field>
+				<Field>ЗаказыСписок.Маршрут</Field>
+				<Field>ЗаказыСписок.НаправлениеПеревозки</Field>
 				<Field>ЗаказыСписок.Номер</Field>
 				<Field>ЗаказыСписок.НомерПоУчетуЗаказчика</Field>
 				<Field>ЗаказыСписок.ОбъектСтроительства</Field>
@@ -2694,8 +3468,12 @@
 				<Field>ЗаказыСписок.ОтправлениеС</Field>
 				<Field>ЗаказыСписок.ПроцентВыполнения</Field>
 				<Field>ЗаказыСписок.Состояние</Field>
+				<Field>ЗаказыСписок.СостояниеВыполненияКартинка</Field>
 				<Field>ЗаказыСписок.СостояниеВыполненияСтрока</Field>
 				<Field>ЗаказыСписок.Ссылка</Field>
+				<Field>ЗаказыСписок.Статус</Field>
+				<Field>ЗаказыСписок.ЦветДокумента</Field>
+				<Field>ЗаказыСписок.ЭтоЭтап</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
@@ -2705,24 +3483,82 @@
 	уатЗаказГрузоотправителя.Номер КАК Номер,
 	уатЗаказГрузоотправителя.Дата КАК Дата,
 	уатЗаказГрузоотправителя.НомерПоУчетуЗаказчика КАК НомерПоУчетуЗаказчика,
+	уатЗаказГрузоотправителя.ДетализацияЗакрытия КАК ДетализацияЗакрытия,
+	уатЗаказГрузоотправителя.ЦветДокумента КАК ЦветДокумента,
 	уатЗаказГрузоотправителя.Контрагент КАК Контрагент,
 	уатЗаказГрузоотправителя.КонтактноеЛицоЗаказчика КАК КонтактноеЛицоЗаказчика,
 	уатЗаказГрузоотправителя.АдресОтправления КАК АдресОтправления,
 	уатЗаказГрузоотправителя.АдресНазначения КАК АдресНазначения,
-	СУММА(уатЗаказГрузоотправителя.ВесБрутто) КАК ВесБрутто,
-	СУММА(уатЗаказГрузоотправителя.Объем) КАК Объем,
-	СУММА(уатЗаказГрузоотправителя.КоличествоМест) КАК КоличествоМест,
+	СУММА(ВЫБОР
+			КОГДА уатЗаказГрузоотправителя.ДетализацияЗакрытия = ЗНАЧЕНИЕ(Перечисление.уатДетализацияЗаказаГрузоотправителя_уэ.ПоТоварам)
+				ТОГДА ЕСТЬNULL(уатЗаказГрузоотправителяТовары.ВесБрутто, 0)
+			ИНАЧЕ ВЫБОР
+					КОГДА уатЗаказГрузоотправителя.ДетализацияЗакрытия = ЗНАЧЕНИЕ(Перечисление.уатДетализацияЗаказаГрузоотправителя_уэ.ПоГрузовымМестам)
+						ТОГДА ЕСТЬNULL(уатЗаказГрузоотправителяГрузовойСостав.ВесБрутто, 0)
+					ИНАЧЕ уатЗаказГрузоотправителя.ВесБрутто
+				КОНЕЦ
+		КОНЕЦ) КАК ВесБрутто,
+	СУММА(ВЫБОР
+			КОГДА уатЗаказГрузоотправителя.ДетализацияЗакрытия = ЗНАЧЕНИЕ(Перечисление.уатДетализацияЗаказаГрузоотправителя_уэ.ПоТоварам)
+				ТОГДА ЕСТЬNULL(уатЗаказГрузоотправителяТовары.Объем, 0)
+			ИНАЧЕ ВЫБОР
+					КОГДА уатЗаказГрузоотправителя.ДетализацияЗакрытия = ЗНАЧЕНИЕ(Перечисление.уатДетализацияЗаказаГрузоотправителя_уэ.ПоГрузовымМестам)
+						ТОГДА ЕСТЬNULL(уатЗаказГрузоотправителяГрузовойСостав.Объем, 0)
+					ИНАЧЕ уатЗаказГрузоотправителя.Объем
+				КОНЕЦ
+		КОНЕЦ) КАК Объем,
+	СУММА(ЕСТЬNULL(ВЫБОР
+				КОГДА уатЗаказГрузоотправителя.ДетализацияЗакрытия = ЗНАЧЕНИЕ(Перечисление.уатДетализацияЗаказаГрузоотправителя_уэ.ПоТоварам)
+					ТОГДА ВЫБОР
+							КОГДА уатГрузыКПеревозке_уэОстатки.ЕдиницаИзмерения.Коэффициент = 0
+								ТОГДА уатЗаказГрузоотправителяТовары.КоличествоМест * уатГрузыКПеревозке_уэОстатки.КоличествоОстаток / уатЗаказГрузоотправителяТовары.Количество * уатГрузыКПеревозке_уэОстатки.Номенклатура.ЕдиницаХраненияОстатков.Коэффициент
+							ИНАЧЕ ЕСТЬNULL(уатЗаказГрузоотправителяТовары.КоличествоМест * уатГрузыКПеревозке_уэОстатки.КоличествоОстаток / уатЗаказГрузоотправителяТовары.Количество / уатГрузыКПеревозке_уэОстатки.ЕдиницаИзмерения.Коэффициент * уатГрузыКПеревозке_уэОстатки.Номенклатура.ЕдиницаХраненияОстатков.Коэффициент, уатЗаказГрузоотправителяТовары.КоличествоМест)
+						КОНЕЦ
+				ИНАЧЕ ВЫБОР
+						КОГДА уатЗаказГрузоотправителя.ДетализацияЗакрытия = ЗНАЧЕНИЕ(Перечисление.уатДетализацияЗаказаГрузоотправителя_уэ.ПоГрузовымМестам)
+							ТОГДА ЕСТЬNULL(ВЫБОР
+										КОГДА уатЗаказГрузоотправителяГрузовойСостав.ВидУпаковки.Коэффициент = 0
+											ТОГДА 0
+										ИНАЧЕ уатЗаказГрузоотправителяГрузовойСостав.КоличествоМест / уатЗаказГрузоотправителяГрузовойСостав.ВидУпаковки.Коэффициент
+									КОНЕЦ * уатГрузыКПеревозке_уэОстатки.КоличествоОстаток / уатЗаказГрузоотправителяГрузовойСостав.КоличествоМест, уатЗаказГрузоотправителяГрузовойСостав.КоличествоМест)
+						ИНАЧЕ уатЗаказГрузоотправителя.КоличествоМест * уатГрузыКПеревозке_уэОстатки.КоличествоОстаток / 1
+					КОНЕЦ
+			КОНЕЦ, 0)) КАК КоличествоМест,
+	уатЗаказГрузоотправителя.Маршрут КАК Маршрут,
+	уатЗаказГрузоотправителя.НаправлениеПеревозки КАК НаправлениеПеревозки,
 	уатЗаказГрузоотправителя.Грузоотправитель КАК Грузоотправитель,
 	уатЗаказГрузоотправителя.Грузополучатель КАК Грузополучатель,
 	уатЗаказГрузоотправителя.ОтправлениеС КАК ОтправлениеС,
 	уатЗаказГрузоотправителя.ОтправлениеПо КАК ОтправлениеПо,
 	уатЗаказГрузоотправителя.ДоставкаС КАК ДоставкаС,
 	уатЗаказГрузоотправителя.ДоставкаПо КАК ДоставкаПо,
+	ВЫБОР
+		КОГДА ЕСТЬNULL(уатЗаказГрузоотправителя.АдресОтправления.Лат, 0) = 0
+				И ЕСТЬNULL(уатЗаказГрузоотправителя.АдресОтправления.Лон, 0) = 0
+			ТОГДА 1
+		ИНАЧЕ 0
+	КОНЕЦ КАК АдресОтправленияУказанНаКарте,
+	ВЫБОР
+		КОГДА ЕСТЬNULL(уатЗаказГрузоотправителя.АдресНазначения.Лат, 0) = 0
+				И ЕСТЬNULL(уатЗаказГрузоотправителя.АдресНазначения.Лон, 0) = 0
+			ТОГДА 1
+		ИНАЧЕ 0
+	КОНЕЦ КАК АдресНазначенияУказанНаКарте,
+	ЗНАЧЕНИЕ(Справочник.уатСтатусы_уэ.Новый) КАК Статус,
+	уатТекущееСостояниеВыполненияЗаказов.Состояние КАК Состояние,
+	уатЗаказГрузоотправителя.FTL КАК FTL,
 	уатЗаказГрузоотправителя.АдресНазначения.Наименование КАК АдресНазначенияПредставление,
 	уатЗаказГрузоотправителя.АдресОтправления.Наименование КАК АдресОтправленияПредставление,
 	уатЗаказГрузоотправителя.ОбъектСтроительства КАК ОбъектСтроительства,
+	уатЗаказГрузоотправителя.ВидПеревозки КАК ВидПеревозки,
+	ЕСТЬNULL(уатЗаказГрузоотправителя.АдресНазначения.Лат, 0) КАК ЛатНазначения,
+	ЕСТЬNULL(уатЗаказГрузоотправителя.АдресНазначения.Лон, 0) КАК ЛонНазначения,
+	ЕСТЬNULL(уатЗаказГрузоотправителя.АдресОтправления.Лат, 0) КАК ЛатОтправления,
+	ЕСТЬNULL(уатЗаказГрузоотправителя.АдресОтправления.Лон, 0) КАК ЛонОтправления,
+	уатЗаказГрузоотправителя.ЭтоЭтап КАК ЭтоЭтап,
 	уатЗаказГрузоотправителя.Организация КАК Организация,
 	уатЗаказГрузоотправителя.Подразделение КАК Подразделение,
+	ВЫРАЗИТЬ("" КАК СТРОКА(250)) КАК ГиперссылкаРучнойМаршрутизации,
 	уатТекущееСостояниеВыполненияЗаказов.ПроцентВыполнения КАК ПроцентВыполнения,
 	ВЫРАЗИТЬ("" КАК СТРОКА(100)) КАК СостояниеВыполненияСтрока,
 	ВЫБОР
@@ -2740,96 +3576,124 @@
 								ИНАЧЕ ВЫБОР
 										КОГДА уатТекущееСостояниеВыполненияЗаказов.Состояние = ЗНАЧЕНИЕ(Перечисление.уатСостоянияВыполненияЗаказов.Отклонен)
 											ТОГДА 4
-										ИНАЧЕ ВЫБОР
-												КОГДА НЕ уатЗаказГрузоотправителя.Проведен
-													ТОГДА 0
-												ИНАЧЕ -1
-											КОНЕЦ
+										ИНАЧЕ -1
 									КОНЕЦ
 							КОНЕЦ
 					КОНЕЦ
 			КОНЕЦ
 	КОНЕЦ КАК СостояниеВыполненияКартинка,
-	ВЫБОР
-		КОГДА НЕ уатЗаказГрузоотправителя.Проведен
-			ТОГДА ЗНАЧЕНИЕ(Перечисление.уатСостоянияВыполненияЗаказов.Новый)
-		ИНАЧЕ уатТекущееСостояниеВыполненияЗаказов.Состояние
-	КОНЕЦ КАК Состояние
+	уатЗаказГрузоотправителя.Контрагент.Наименование КАК КонтрагентПредставление
 ИЗ
-	Документ.уатЗаказГрузоотправителя КАК уатЗаказГрузоотправителя
-		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрНакопления.уатЗаказыГрузоотправителей.Остатки(
-				,
-				ЗаказГрузоотправителя.ОтправлениеС &gt;= &amp;ОтправлениеС
-					И ЗаказГрузоотправителя.ОтправлениеПо &lt;= &amp;ОтправлениеПо) КАК уатЗаказыГрузоотправителейОстатки
-			ВНУТРЕННЕЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
-				уатЗаказыГрузоотправителей.ЗаказГрузоотправителя КАК ЗаказГрузоотправителя,
-				МИНИМУМ(ВЫБОР
-						КОГДА уатЗаказыГрузоотправителей.ВидДвижения = &amp;Приход
-							ТОГДА 1
-						ИНАЧЕ -1
-					КОНЕЦ) КАК ВидДвижения
-			ИЗ
-				РегистрНакопления.уатЗаказыГрузоотправителей КАК уатЗаказыГрузоотправителей
-			
-			СГРУППИРОВАТЬ ПО
-				уатЗаказыГрузоотправителей.ЗаказГрузоотправителя) КАК ВложенныйЗапрос
-			ПО уатЗаказыГрузоотправителейОстатки.ЗаказГрузоотправителя = ВложенныйЗапрос.ЗаказГрузоотправителя
-				И (ВложенныйЗапрос.ВидДвижения &gt; 0)
-		ПО уатЗаказГрузоотправителя.Ссылка = уатЗаказыГрузоотправителейОстатки.ЗаказГрузоотправителя
-		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.уатТекущееСостояниеВыполненияЗаказов КАК уатТекущееСостояниеВыполненияЗаказов
-		ПО уатЗаказГрузоотправителя.Ссылка = уатТекущееСостояниеВыполненияЗаказов.Заказ
+	РегистрНакопления.уатГрузыКПеревозке_уэ.Остатки(
+			,
+			ЗаказГрузоотправителя.ОтправлениеС &gt;= &amp;ОтправлениеС
+				И ЗаказГрузоотправителя.ОтправлениеПо &lt;= &amp;ОтправлениеПо
+				И (НЕ ЗаказГрузоотправителя.Мультимодальный
+					ИЛИ ЗаказГрузоотправителя.Мультимодальный
+						И ЗаказГрузоотправителя.ЭтоЭтап)) КАК уатГрузыКПеревозке_уэОстатки
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.уатЗаказГрузоотправителя КАК уатЗаказГрузоотправителя
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.уатТекущееСостояниеВыполненияЗаказов КАК уатТекущееСостояниеВыполненияЗаказов
+			ПО (уатТекущееСостояниеВыполненияЗаказов.Заказ = уатЗаказГрузоотправителя.Ссылка)
+		ПО уатГрузыКПеревозке_уэОстатки.ЗаказГрузоотправителя = уатЗаказГрузоотправителя.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			уатЗаказГрузоотправителяТовары.Ссылка КАК Ссылка,
+			уатЗаказГрузоотправителяТовары.Номенклатура КАК Номенклатура,
+			уатЗаказГрузоотправителяТовары.ЕдиницаИзмерения КАК ЕдиницаИзмерения,
+			СУММА(уатЗаказГрузоотправителяТовары.Количество) КАК Количество,
+			СУММА(уатЗаказГрузоотправителяТовары.ВесБрутто) КАК ВесБрутто,
+			СУММА(уатЗаказГрузоотправителяТовары.Объем) КАК Объем,
+			СУММА(уатЗаказГрузоотправителяТовары.КоличествоМест) КАК КоличествоМест,
+			МИНИМУМ(уатЗаказГрузоотправителяТовары.НомерСтроки) КАК НомерСтроки
+		ИЗ
+			Документ.уатЗаказГрузоотправителя.Товары КАК уатЗаказГрузоотправителяТовары
+		
+		СГРУППИРОВАТЬ ПО
+			уатЗаказГрузоотправителяТовары.Ссылка,
+			уатЗаказГрузоотправителяТовары.Номенклатура,
+			уатЗаказГрузоотправителяТовары.ЕдиницаИзмерения) КАК уатЗаказГрузоотправителяТовары
+		ПО уатГрузыКПеревозке_уэОстатки.ЗаказГрузоотправителя = уатЗаказГрузоотправителяТовары.Ссылка
+			И уатГрузыКПеревозке_уэОстатки.Номенклатура = уатЗаказГрузоотправителяТовары.Номенклатура
+			И уатГрузыКПеревозке_уэОстатки.ЕдиницаИзмерения = уатЗаказГрузоотправителяТовары.ЕдиницаИзмерения
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			уатЗаказГрузоотправителяГрузовойСостав.ГрузовоеМесто КАК ГрузовоеМесто,
+			СУММА(уатЗаказГрузоотправителяГрузовойСостав.ВесБрутто) КАК ВесБрутто,
+			СУММА(уатЗаказГрузоотправителяГрузовойСостав.Объем) КАК Объем,
+			СУММА(уатЗаказГрузоотправителяГрузовойСостав.КоличествоМест) КАК КоличествоМест,
+			уатЗаказГрузоотправителяГрузовойСостав.ВидУпаковки КАК ВидУпаковки,
+			уатЗаказГрузоотправителяГрузовойСостав.Ссылка КАК Ссылка,
+			МИНИМУМ(уатЗаказГрузоотправителяГрузовойСостав.НомерСтроки) КАК НомерСтроки
+		ИЗ
+			Документ.уатЗаказГрузоотправителя.ГрузовойСостав КАК уатЗаказГрузоотправителяГрузовойСостав
+		
+		СГРУППИРОВАТЬ ПО
+			уатЗаказГрузоотправителяГрузовойСостав.ГрузовоеМесто,
+			уатЗаказГрузоотправителяГрузовойСостав.ВидУпаковки,
+			уатЗаказГрузоотправителяГрузовойСостав.Ссылка) КАК уатЗаказГрузоотправителяГрузовойСостав
+		ПО уатГрузыКПеревозке_уэОстатки.ЗаказГрузоотправителя = уатЗаказГрузоотправителяГрузовойСостав.Ссылка
+			И уатГрузыКПеревозке_уэОстатки.ГрузовоеМесто = уатЗаказГрузоотправителяГрузовойСостав.ГрузовоеМесто
+			И (уатГрузыКПеревозке_уэОстатки.ГрузовоеМесто &lt;&gt; ЗНАЧЕНИЕ(Справочник.уатГрузовыеМеста_уэ.ПустаяСсылка))
+			И уатГрузыКПеревозке_уэОстатки.ЕдиницаИзмерения = уатЗаказГрузоотправителяГрузовойСостав.ВидУпаковки
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			МИНИМУМ(ВЫБОР
+					КОГДА уатГрузыКПеревозке_уэ.ВидДвижения = &amp;Приход
+						ТОГДА 1
+					ИНАЧЕ -1
+				КОНЕЦ) КАК ВидДвижения,
+			уатГрузыКПеревозке_уэ.ЗаказГрузоотправителя КАК ЗаказГрузоотправителя
+		ИЗ
+			РегистрНакопления.уатГрузыКПеревозке_уэ КАК уатГрузыКПеревозке_уэ
+		
+		СГРУППИРОВАТЬ ПО
+			уатГрузыКПеревозке_уэ.ЗаказГрузоотправителя) КАК ВложенныйЗапрос
+		ПО уатГрузыКПеревозке_уэОстатки.ЗаказГрузоотправителя = ВложенныйЗапрос.ЗаказГрузоотправителя
+			И (ВложенныйЗапрос.ВидДвижения &gt; 0)
 ГДЕ
-	уатЗаказыГрузоотправителейОстатки.КоличествоОстаток &gt; 0
+	уатГрузыКПеревозке_уэОстатки.КоличествоОстаток &gt; 0
 
 СГРУППИРОВАТЬ ПО
 	уатЗаказГрузоотправителя.Ссылка,
 	уатЗаказГрузоотправителя.Номер,
 	уатЗаказГрузоотправителя.Дата,
 	уатЗаказГрузоотправителя.НомерПоУчетуЗаказчика,
+	уатЗаказГрузоотправителя.ДетализацияЗакрытия,
+	уатЗаказГрузоотправителя.ЦветДокумента,
 	уатЗаказГрузоотправителя.Контрагент,
 	уатЗаказГрузоотправителя.АдресОтправления,
 	уатЗаказГрузоотправителя.АдресНазначения,
+	уатЗаказГрузоотправителя.Маршрут,
+	уатЗаказГрузоотправителя.НаправлениеПеревозки,
 	уатЗаказГрузоотправителя.Грузоотправитель,
 	уатЗаказГрузоотправителя.Грузополучатель,
 	уатЗаказГрузоотправителя.ОтправлениеС,
 	уатЗаказГрузоотправителя.ОтправлениеПо,
 	уатЗаказГрузоотправителя.ДоставкаС,
 	уатЗаказГрузоотправителя.ДоставкаПо,
+	ВЫБОР
+		КОГДА ЕСТЬNULL(уатЗаказГрузоотправителя.АдресОтправления.Лат, 0) = 0
+				И ЕСТЬNULL(уатЗаказГрузоотправителя.АдресОтправления.Лон, 0) = 0
+			ТОГДА 1
+		ИНАЧЕ 0
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА ЕСТЬNULL(уатЗаказГрузоотправителя.АдресНазначения.Лат, 0) = 0
+				И ЕСТЬNULL(уатЗаказГрузоотправителя.АдресНазначения.Лон, 0) = 0
+			ТОГДА 1
+		ИНАЧЕ 0
+	КОНЕЦ,
+	уатЗаказГрузоотправителя.FTL,
 	уатЗаказГрузоотправителя.АдресНазначения.Наименование,
 	уатЗаказГрузоотправителя.АдресОтправления.Наименование,
 	уатЗаказГрузоотправителя.ОбъектСтроительства,
+	уатЗаказГрузоотправителя.ВидПеревозки,
+	ЕСТЬNULL(уатЗаказГрузоотправителя.АдресНазначения.Лат, 0),
+	ЕСТЬNULL(уатЗаказГрузоотправителя.АдресНазначения.Лон, 0),
+	ЕСТЬNULL(уатЗаказГрузоотправителя.АдресОтправления.Лат, 0),
+	ЕСТЬNULL(уатЗаказГрузоотправителя.АдресОтправления.Лон, 0),
+	уатЗаказГрузоотправителя.ЭтоЭтап,
 	уатЗаказГрузоотправителя.Подразделение,
+	уатТекущееСостояниеВыполненияЗаказов.Состояние,
 	уатТекущееСостояниеВыполненияЗаказов.ПроцентВыполнения,
-	ВЫБОР
-		КОГДА уатТекущееСостояниеВыполненияЗаказов.Состояние = ЗНАЧЕНИЕ(Перечисление.уатСостоянияВыполненияЗаказов.Новый)
-			ТОГДА 0
-		ИНАЧЕ ВЫБОР
-				КОГДА уатТекущееСостояниеВыполненияЗаказов.Состояние = ЗНАЧЕНИЕ(Перечисление.уатСостоянияВыполненияЗаказов.Открыт)
-					ТОГДА 1
-				ИНАЧЕ ВЫБОР
-						КОГДА уатТекущееСостояниеВыполненияЗаказов.Состояние = ЗНАЧЕНИЕ(Перечисление.уатСостоянияВыполненияЗаказов.ЧастичноВыполнен)
-							ТОГДА 2
-						ИНАЧЕ ВЫБОР
-								КОГДА уатТекущееСостояниеВыполненияЗаказов.Состояние = ЗНАЧЕНИЕ(Перечисление.уатСостоянияВыполненияЗаказов.Выполнен)
-									ТОГДА 3
-								ИНАЧЕ ВЫБОР
-										КОГДА уатТекущееСостояниеВыполненияЗаказов.Состояние = ЗНАЧЕНИЕ(Перечисление.уатСостоянияВыполненияЗаказов.Отклонен)
-											ТОГДА 4
-										ИНАЧЕ ВЫБОР
-												КОГДА НЕ уатЗаказГрузоотправителя.Проведен
-													ТОГДА 0
-												ИНАЧЕ -1
-											КОНЕЦ
-									КОНЕЦ
-							КОНЕЦ
-					КОНЕЦ
-			КОНЕЦ
-	КОНЕЦ,
-	ВЫБОР
-		КОГДА НЕ уатЗаказГрузоотправителя.Проведен
-			ТОГДА ЗНАЧЕНИЕ(Перечисление.уатСостоянияВыполненияЗаказов.Новый)
-		ИНАЧЕ уатТекущееСостояниеВыполненияЗаказов.Состояние
-	КОНЕЦ,
+	уатЗаказГрузоотправителя.Контрагент.Наименование,
 	уатЗаказГрузоотправителя.КонтактноеЛицоЗаказчика</QueryText>
 				<MainTable>Document.уатЗаказГрузоотправителя</MainTable>
 				<GetInvisibleFieldPresentations>false</GetInvisibleFieldPresentations>
@@ -3417,6 +4281,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Принадлежность ТС</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Property</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>cfg:EnumRef.уатПринадлежностьТС</v8:Type>
@@ -3504,6 +4372,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Картинка принадлежность</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Picture of belonging</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:decimal</v8:Type>
@@ -3519,6 +4391,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Дата и время отправления план</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Departure date and time plan</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -3598,6 +4474,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Модель ТС</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Vehicle model</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>cfg:CatalogRef.уатМоделиТС</v8:Type>
@@ -3649,6 +4529,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Минимальный вес груза</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Minimum cargo weight</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:decimal</v8:Type>
@@ -3664,6 +4548,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Минимальный объем груза</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Minimum cargo volume</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -3701,6 +4589,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Прицеп1 грузоподъемность</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Trailer 1 load capacity</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:decimal</v8:Type>
@@ -3716,6 +4608,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Прицеп2 грузоподъемность</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Trailer 2 load capacity</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -3733,6 +4629,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Прицеп1 объем кузова</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Trailer 1 body volume</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:decimal</v8:Type>
@@ -3748,6 +4648,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Прицеп2 объем кузова</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Trailer 2 body volume</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -3805,6 +4709,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Маршрутный лист отправлен</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>The route sheet has been sent</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:boolean</v8:Type>
@@ -3855,6 +4763,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Представление МЛ</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Presentation of ML</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:string</v8:Type>
@@ -3888,6 +4800,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Дата окончания</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>End date</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:dateTime</v8:Type>
@@ -3901,6 +4817,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Адрес отправления</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Departure address</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -3958,6 +4878,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Текущее состояние ТС</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Current condition of the vehicle</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>cfg:CatalogRef.уатСостояниеТС</v8:Type>
@@ -3968,6 +4892,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Текущее состояние ТС</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Current condition of the vehicle</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -3992,11 +4920,7 @@
 						</v8:item>
 					</Title>
 					<Type>
-						<v8:Type>xs:string</v8:Type>
-						<v8:StringQualifiers>
-							<v8:Length>0</v8:Length>
-							<v8:AllowedLength>Variable</v8:AllowedLength>
-						</v8:StringQualifiers>
+						<v8:Type>cfg:CatalogRef.уатНаправленияПеревозок</v8:Type>
 					</Type>
 				</Column>
 				<Column name="ВидПеревозки" id="9">
@@ -4004,6 +4928,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Вид перевозки</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Transportation type</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -4015,6 +4943,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Характеристики ТС</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Vehicle characteristics</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -4283,6 +5215,36 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="ТипКартографии" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип картографии</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Cartography type</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.уатТипыЭлектронныхКарт</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВнешнийМаршрутизатор" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Внешний маршрутизатор</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>External router</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
 		<Attribute name="КоэффициентГрузоподъемности" id="17">
 			<Type>
 				<v8:Type>xs:decimal</v8:Type>
@@ -4298,6 +5260,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Коэффициент объема кузова</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Body volume coefficient</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -4315,6 +5281,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Способ пересчета планового времени по умолчанию</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>The default method for recalculating planned time</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:decimal</v8:Type>
@@ -4331,6 +5301,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Типы точек маршрута погрузка</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Types of loading waypoints</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>cfg:EnumRef.уатТипыТочекМаршрута</v8:Type>
@@ -4341,6 +5315,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Типы точек маршрута разгрузка</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Types of unloading route points</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -4353,6 +5331,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Типы точек маршрута погрузка</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Types of loading waypoints</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>cfg:EnumRef.уатТипыТочекМаршрута</v8:Type>
@@ -4364,13 +5346,13 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Детализация закрытия по заказам</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Details of closing by orders</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
+				<v8:Type>cfg:EnumRef.уатДетализацияЗаказаГрузоотправителя_уэ</v8:Type>
 			</Type>
 		</Attribute>
 		<Attribute name="НастройкаТолькоАктуальныеЗаказы" id="24">
@@ -4437,11 +5419,7 @@
 						</v8:item>
 					</Title>
 					<Type>
-						<v8:Type>xs:string</v8:Type>
-						<v8:StringQualifiers>
-							<v8:Length>0</v8:Length>
-							<v8:AllowedLength>Variable</v8:AllowedLength>
-						</v8:StringQualifiers>
+						<v8:Type>cfg:CatalogRef.уатГеозоны_уэ</v8:Type>
 					</Type>
 				</Column>
 				<Column name="Использование" id="2">
@@ -4606,6 +5584,8 @@
 	уатМаршрутныйЛист.Организация КАК Организация,
 	уатМаршрутныйЛист.Ответственный КАК Ответственный,
 	уатМаршрутныйЛист.Подразделение КАК Подразделение,
+	уатМаршрутныйЛист.Прицеп1 КАК Прицеп1,
+	уатМаршрутныйЛист.Прицеп2 КАК Прицеп2,
 	уатМаршрутныйЛист.Расстояние КАК Расстояние,
 	уатМаршрутныйЛист.Объем КАК Объем,
 	уатМаршрутныйЛист.КоличествоМест КАК КоличествоМест,
@@ -4614,6 +5594,8 @@
 			ТОГДА ЛОЖЬ
 		ИНАЧЕ ИСТИНА
 	КОНЕЦ КАК Отправлен,
+	уатМаршрутныйЛист.Контрагенты КАК Контрагенты,
+	уатМаршрутныйЛистЗаказы.ЗаказГрузоотправителя.ЦветДокумента КАК ЦветДокумента,
 	уатМаршрутныйЛист.ТС КАК ТС,
 	ВЫРАЗИТЬ("" КАК СТРОКА(100)) КАК ВесПредставление,
 	ВЫРАЗИТЬ("" КАК СТРОКА(100)) КАК ОбъемПредставление,
@@ -4824,6 +5806,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сводная информация количество мест</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Summary information number of seats</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -4838,6 +5824,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сводная информация вес МЛ</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Summary information weight ML</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -4854,6 +5844,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сводная информация количество мест</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Summary information number of seats</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -4868,6 +5862,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сводная информация обьем МЛ</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Summary information volume ML</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -4884,6 +5882,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сводная информация количество мест</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Summary information number of seats</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -4898,6 +5900,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сводная информация количество мест</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Summary information number of seats</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -4914,6 +5920,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сводная информация количество мест</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Summary information number of seats</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -4928,6 +5938,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сводная информация количество заказов</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Summary information: number of orders</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -4944,6 +5958,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сводная информация вес заказов</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Summary information on order weights</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -4958,6 +5976,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сводная информация объем заказов</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Summary information on order volume</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -4974,6 +5996,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сводная информация количество мест</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Summary information number of seats</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -4989,6 +6015,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Установить отбор гр места заказы по доп характеристикам</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Set selection of order locations based on additional characteristics</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -4999,6 +6029,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Установить отбор гр места заказы по доп характеристикам</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Set selection of order locations based on additional characteristics</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -5099,6 +6133,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Не рассчитывать выработку</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Do not calculate output</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -5189,6 +6227,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Режим открытия карты</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Map opening mode</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:decimal</v8:Type>
@@ -5204,6 +6246,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Режим открытия планировщика</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Scheduler opening mode</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -5346,6 +6392,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Список МЛ</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>RS list</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>cfg:DynamicList</v8:Type>
@@ -5383,6 +6433,7 @@
 	ДокументуатМаршрутныйЛист.КоличествоМест КАК КоличествоМест,
 	ДокументуатМаршрутныйЛист.Расстояние КАК Расстояние,
 	ДокументуатМаршрутныйЛист.ВремяВПути КАК ВремяВПути,
+	ДокументуатМаршрутныйЛист.ВидПеревозки КАК ВидПеревозки,
 	ДокументуатМаршрутныйЛист.МоментВремени КАК МоментВремени,
 	ДокументуатМаршрутныйЛист.Выполнен КАК Выполнен,
 	ВЫБОР
@@ -5392,6 +6443,25 @@
 	КОНЕЦ КАК Отправлен,
 	ДокументуатМаршрутныйЛист.ДатаИВремяОтправления КАК ДатаИВремяОтправления,
 	ДокументуатМаршрутныйЛист.Подразделение КАК Подразделение,
+	ДокументуатМаршрутныйЛист.ДатаЗакрытия КАК ДатаЗакрытия,
+	ДокументуатМаршрутныйЛист.СуммаДоходов КАК СуммаДоходов,
+	ДокументуатМаршрутныйЛист.СуммаЗатрат КАК СуммаЗатрат,
+	ДокументуатМаршрутныйЛист.Контрагенты КАК Контрагенты,
+	ВЫБОР
+		КОГДА ДокументуатМаршрутныйЛист.ВидПеревозки = ЗНАЧЕНИЕ(Справочник.уатВидыПеревозок.Авиационная)
+			ТОГДА 0
+		КОГДА ДокументуатМаршрутныйЛист.ВидПеревозки = ЗНАЧЕНИЕ(Справочник.уатВидыПеревозок.Железнодорожная)
+			ТОГДА 3
+		КОГДА ДокументуатМаршрутныйЛист.ВидПеревозки = ЗНАЧЕНИЕ(Справочник.уатВидыПеревозок.Морская)
+			ТОГДА 4
+		ИНАЧЕ ВЫБОР
+				КОГДА ДокументуатМаршрутныйЛист.ТС.ПринадлежностьТС = ЗНАЧЕНИЕ(Перечисление.уатПринадлежностьТС.Собственное)
+					ТОГДА 11
+				КОГДА ДокументуатМаршрутныйЛист.ТС.ПринадлежностьТС = ЗНАЧЕНИЕ(Перечисление.уатПринадлежностьТС.Привлеченное)
+					ТОГДА 12
+				ИНАЧЕ 1
+			КОНЕЦ
+	КОНЕЦ КАК КартинкаВидПеревозки,
 	ВЫБОР
 		КОГДА ДокументуатМаршрутныйЛист.Проведен
 			ТОГДА 1
@@ -5399,8 +6469,13 @@
 			ТОГДА 2
 		ИНАЧЕ 0
 	КОНЕЦ КАК КартинкаСтатусПроведенияДокумента,
+	ДокументуатМаршрутныйЛист.Маршрут КАК Маршрут,
 	ДокументуатМаршрутныйЛист.ОбъектСтроительства КАК ОбъектСтроительства,
-	0 КАК СтатусВыполненияДокументов
+	ДокументуатМаршрутныйЛист.НаправлениеПеревозки КАК НаправлениеПеревозки,
+	ДокументуатМаршрутныйЛист.ЗакрытВодителем КАК ЗакрытВодителем,
+	ДокументуатМаршрутныйЛист.ВалютаДокумента КАК ВалютаДокумента,
+	0 КАК СтатусВыполненияДокументов,
+	ДокументуатМаршрутныйЛист.ЕстьРасхождения КАК ЕстьРасхождения
 ИЗ
 	Документ.уатМаршрутныйЛист КАК ДокументуатМаршрутныйЛист
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.уатСостояниеТС КАК уатСостояниеТС
@@ -5531,6 +6606,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Список ПЛ</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>List of PL</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>cfg:DynamicList</v8:Type>
@@ -5597,6 +6676,7 @@
 	ДокументуатПутевойЛист.ТранспортноеСредство КАК ТранспортноеСредство,
 	ДокументуатПутевойЛист.УсловиеРаботы КАК УсловиеРаботы,
 	ДокументуатПутевойЛист.МоментВремени КАК МоментВремени,
+	ДокументуатПутевойЛист.ЗакрытВодителем КАК ЗакрытВодителем,
 	ДокументуатПутевойЛист.ОборудованиеПрицеп1 КАК ОборудованиеПрицеп1,
 	ДокументуатПутевойЛист.ОборудованиеПрицеп2 КАК ОборудованиеПрицеп2
 ИЗ
@@ -5733,6 +6813,26 @@
 			<Save>
 				<Field>НастройкаТолькоВыбранныеТСПЛ</Field>
 			</Save>
+		</Attribute>
+		<Attribute name="ИсточникВыделенияНаКарте" id="85">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Источник выделения на карте</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Source of selection on the map</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
 		</Attribute>
 		<ConditionalAppearance>
 			<dcsset:item>
@@ -7044,7 +8144,7 @@
 			<dcsset:item>
 				<dcsset:selection>
 					<dcsset:item>
-						<dcsset:field>ЗаказыСписокНомер</dcsset:field>
+						<dcsset:field>ЗаказыСписокСостояние</dcsset:field>
 					</dcsset:item>
 				</dcsset:selection>
 				<dcsset:filter>
@@ -7166,11 +8266,38 @@
 				</v8:item>
 			</ToolTip>
 			<Picture>
-				<xr:Ref>CommonPicture.уатНазначитьТССиняя</xr:Ref>
+				<xr:Ref>CommonPicture.уатПодборТС</xr:Ref>
 				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ПодобратьТСпоЗаказу</Action>
 			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОткрытьКарту" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть карту</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open the map</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть карту</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open the map</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьКарту</Action>
+			<FunctionalOptions>
+				<Item>FunctionalOption.уатИспользоватьКартографию</Item>
+			</FunctionalOptions>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ОбновитьСписок" id="6">
@@ -7207,11 +8334,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Планировщик</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Scheduler</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Открыть планировщик</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open the scheduler</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -7267,6 +8402,55 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ГруппироватьЗаказыПоКонтрагенту</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ГруппироватьЗаказыПоМаршруту" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>By route
+</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>По маршруту</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Orders grouped by route</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группировать заказы по маршруту</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ГруппироватьЗаказыПоМаршруту</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ГруппироватьЗаказыПоНаправлениямПеревозки" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>По направлениям перевозки</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>NTRS</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группировать заказы по направлениям перевозки</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group orders by shipping directions</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ГруппироватьЗаказыПоНаправлениямПеревозки</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ГруппироватьЗаказыПоДатеОтправления" id="12">
@@ -7485,6 +8669,30 @@
 			<Action>МаршрутыЗаполнитьСобственнымиТССЭкипажем</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
+		<Command name="МаршрутыЗаполнитьПривлеченнымиТС" id="21">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Привлеченные ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>External vehicles</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить привлеченными ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill by external vehicles</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>МаршрутыЗаполнитьПривлеченнымиТС</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
 		<Command name="МаршрутыЗаполнитьТСпоЗонамОтбора" id="22">
 			<Title>
 				<v8:item>
@@ -7539,11 +8747,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заполнить по разнарядке</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill in accordance with the order</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заполнить по разнарядке</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill in accordance with the order</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>МаршрутыЗаполнитьПоРазнарядке</Action>
@@ -7761,11 +8977,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заказы на ТС</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Orders for vehicles</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заказы на ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Orders for vehicles</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -7780,11 +9004,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Маршрутные листы</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Route sheets</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Маршрутные листы</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Route sheets</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -7799,11 +9031,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Путевые листы</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Travel sheets</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Путевые листы</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Travel sheets</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>

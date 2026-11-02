@@ -245,6 +245,16 @@
 				</v8:item>
 			</title>
 		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВалютаРегл</dataPath>
+			<field>ВалютаРегл</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Валюта (регл.)</v8:content>
+				</v8:item>
+			</title>
+		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
     уатНоменклатураТСОбороты.Период КАК Период,
@@ -288,7 +298,12 @@
         КОГДА уатНоменклатураТСОбороты.Регистратор ССЫЛКА Документ.уатВыдачаРасходныхМатериалов
             ТОГДА ЗНАЧЕНИЕ(Перечисление.уатПолеОтчетаСпособРемонта.ВыдачаРасходныхМатериалов)
         ИНАЧЕ ЗНАЧЕНИЕ(Перечисление.уатПолеОтчетаСпособРемонта.Прочее)
-    КОНЕЦ КАК СпособРемонта
+    КОНЕЦ КАК СпособРемонта,
+	ВЫБОР
+		КОГДА &amp;МногострановойУчет И уатНоменклатураТСОбороты.ТС.Организация.ВалютаРегламентированногоУчета &lt;&gt; ЗНАЧЕНИЕ(Справочник.Валюты.ПустаяСсылка)
+			ТОГДА уатНоменклатураТСОбороты.ТС.Организация.ВалютаРегламентированногоУчета
+		ИНАЧЕ &amp;ВалютаРеглУчета
+	КОНЕЦ КАК ВалютаРегл
 {ВЫБРАТЬ
     Период,
     Регистратор.*,
@@ -302,7 +317,8 @@
     СтоимостьУпр,
     ВидНоменклатурыТС.*,
     СпособРемонта.*,
-    ТС.*}
+    ТС.*,
+    ВалютаРегл.*}
 ИЗ
     РегистрНакопления.уатНоменклатураТС.Обороты(, , Регистратор, ) КАК уатНоменклатураТСОбороты
 {ГДЕ
@@ -367,6 +383,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>v8:StandardPeriod</v8:Type>
@@ -423,6 +443,35 @@
 		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
 		<useRestriction>true</useRestriction>
 		<expression>&amp;ПериодОтчета.ДатаОкончания</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>ВалютаРеглУчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Валюта регл учета</v8:content>
+			</v8:item>
+		</title>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+		<expression>Константы.ВалютаРегламентированногоУчета.Получить()</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>МногострановойУчет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Многострановой учет</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+		<expression>уатОбщегоНазначенияТиповые.ИспользуетсяМногострановойУчет()</expression>
 		<availableAsField>false</availableAsField>
 	</parameter>
 	<settingsVariant>

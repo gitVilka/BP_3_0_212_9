@@ -2010,6 +2010,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Надбавка на климат-контроль и кондиционер при движении, %</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Surcharge for climate control and air conditioning while driving, %</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment/>
 					<Type>
@@ -2074,6 +2078,58 @@
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>When the flag is set for the vehicle with the counter m/h the norm on m/h will be calculated from the total operating time minus the idle time</v8:content>
+						</v8:item>
+					</ToolTip>
+					<MarkNegatives>false</MarkNegatives>
+					<Mask/>
+					<MultiLine>false</MultiLine>
+					<ExtendedEdit>false</ExtendedEdit>
+					<MinValue xsi:nil="true"/>
+					<MaxValue xsi:nil="true"/>
+					<FillFromFillingValue>false</FillFromFillingValue>
+					<FillValue xsi:nil="true"/>
+					<FillChecking>DontCheck</FillChecking>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<ChoiceParameterLinks/>
+					<ChoiceParameters/>
+					<QuickChoice>Auto</QuickChoice>
+					<CreateOnInput>Auto</CreateOnInput>
+					<ChoiceForm/>
+					<LinkByType/>
+					<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+					<Indexing>DontIndex</Indexing>
+					<FullTextSearch>Use</FullTextSearch>
+					<DataHistory>Use</DataHistory>
+				</Properties>
+			</Resource>
+			<Resource uuid="7f7abe74-6d75-461e-a075-78350566e47a">
+				<Properties>
+					<Name>АлгоритмРасчета</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Алгоритм расчета</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Source value</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Type>
+						<v8:Type>v8:ValueStorage</v8:Type>
+					</Type>
+					<PasswordMode>false</PasswordMode>
+					<Format/>
+					<EditFormat/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Алгоритм (формула) расчета</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Calculation algorithm (formula)</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -2171,18 +2227,19 @@
 					<Comment>Модель ТС</Comment>
 					<Type>
 						<v8:Type>cfg:CatalogRef.уатМоделиТС</v8:Type>
+						<v8:Type>cfg:CatalogRef.уатТС</v8:Type>
 					</Type>
 					<PasswordMode>false</PasswordMode>
 					<Format/>
 					<EditFormat/>
 					<ToolTip>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Модель ТС для которой указывается норма</v8:content>
+							<v8:lang>en</v8:lang>
+							<v8:content>Vehicle model, for which norm is specified</v8:content>
 						</v8:item>
 						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Vehicle model for which norm is specified</v8:content>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Модель ТС или ТС, для которого указывается норма</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -2211,6 +2268,62 @@
 					<TypeReductionMode>TransformValues</TypeReductionMode>
 				</Properties>
 			</Dimension>
+			<Dimension uuid="9d36295e-b1ee-4a9e-a00e-d4a6b95a6dca">
+				<Properties>
+					<Name>Организация</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Организация</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Company</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+					</Type>
+					<PasswordMode>false</PasswordMode>
+					<Format/>
+					<EditFormat/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Организация для которой действуют текущие нормы</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Company for which there are current norms</v8:content>
+						</v8:item>
+					</ToolTip>
+					<MarkNegatives>false</MarkNegatives>
+					<Mask/>
+					<MultiLine>false</MultiLine>
+					<ExtendedEdit>false</ExtendedEdit>
+					<MinValue xsi:nil="true"/>
+					<MaxValue xsi:nil="true"/>
+					<FillFromFillingValue>true</FillFromFillingValue>
+					<FillValue xsi:nil="true"/>
+					<FillChecking>DontCheck</FillChecking>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<ChoiceParameterLinks/>
+					<ChoiceParameters/>
+					<QuickChoice>Auto</QuickChoice>
+					<CreateOnInput>Auto</CreateOnInput>
+					<ChoiceForm/>
+					<LinkByType/>
+					<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+					<Master>false</Master>
+					<MainFilter>true</MainFilter>
+					<DenyIncompleteValues>false</DenyIncompleteValues>
+					<Indexing>DontIndex</Indexing>
+					<FullTextSearch>Use</FullTextSearch>
+					<DataHistory>Use</DataHistory>
+					<TypeReductionMode>TransformValues</TypeReductionMode>
+				</Properties>
+			</Dimension>
 			<Dimension uuid="b3db7ee2-81b5-409e-ba8f-c91213392bda">
 				<Properties>
 					<Name>РаботаНаДвухВидахТопливаОдновременно</Name>
@@ -2218,6 +2331,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Работа на двух видах топлива одновременно</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Operation on two types of fuel simultaneously</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -2230,11 +2347,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>БЛ=Поочередно; БИ=Одновременно</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>BL=Alternately; BI=Simultaneously</v8:content>
+						</v8:item>
 					</Format>
 					<EditFormat>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>БЛ=Поочередно; БИ=Одновременно</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>BL=Alternately; BI=Simultaneously</v8:content>
 						</v8:item>
 					</EditFormat>
 					<ToolTip>
@@ -2243,6 +2368,12 @@
 							<v8:content>Нормы расхода ГСМ задаются:
 1) Поочередно -  для работы двух видах топлива поочередно или на одном виде топлива,
 2) Одновременно - для работы на двух видах топлива одновременно.</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Fuel consumption standards are set:
+1) Alternately - for operation with two types of fuel alternately or with one type of fuel,
+2) Simultaneously - for operation with two types of fuel simultaneously.</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -2273,6 +2404,14 @@
 			</Dimension>
 			<Form>ФормаСписка</Form>
 			<Form>ФормаЗаписи</Form>
+			<Form>КонструкторФормул</Form>
+			<Form>КонструкторФормулы</Form>
+			<Form>ШаблоныФормул</Form>
+			<Template>ОписаниеШаблонЛегковые</Template>
+			<Template>ОписаниеШаблонАвтобусы</Template>
+			<Template>ОписаниеШаблонГрузовые</Template>
+			<Template>ОписаниеШаблонСамосвалы</Template>
+			<Template>ОписаниеШаблонСпецавтомобили</Template>
 		</ChildObjects>
 	</InformationRegister>
 </MetaDataObject>

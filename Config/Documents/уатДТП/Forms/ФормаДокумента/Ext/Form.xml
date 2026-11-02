@@ -1,27 +1,36 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
 	<Group>Vertical</Group>
 	<AutoTime>CurrentOrLast</AutoTime>
 	<UsePostingMode>Auto</UsePostingMode>
 	<RepostOnWrite>true</RepostOnWrite>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<ButtonGroup name="ГруппаОрганайзерОтправить" id="325">
+			<ButtonGroup name="ГруппаОрганайзерОтправить" id="365">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Органайзер отправить</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Send organizer</v8:content>
+					</v8:item>
 				</Title>
 				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="326"/>
+				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="366"/>
 				<ChildItems>
-					<Popup name="ПодменюОрганайзер" id="327">
+					<Popup name="ПодменюОрганайзер" id="367">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Органайзер</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Organizer</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -29,13 +38,17 @@
 							<xr:LoadTransparent>false</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="328"/>
+						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="368"/>
 					</Popup>
-					<Popup name="ПодменюОтправить" id="329">
+					<Popup name="ПодменюОтправить" id="369">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Отправить</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Send</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -43,7 +56,7 @@
 							<xr:LoadTransparent>true</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="330"/>
+						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="370"/>
 					</Popup>
 				</ChildItems>
 			</ButtonGroup>
@@ -164,6 +177,11 @@
 					</ButtonGroup>
 				</ChildItems>
 			</Popup>
+			<Button name="ФормаЗаполнитьПоДаннымГИБДД" id="325">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ЗаполнитьПоДаннымГИБДД</CommandName>
+				<ExtendedTooltip name="ФормаЗаполнитьПоДаннымГИБДДРасширеннаяПодсказка" id="326"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -272,6 +290,9 @@
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
 									<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+									<Events>
+										<Event name="OnChange">ДатаПриИзменении</Event>
+									</Events>
 								</InputField>
 							</ChildItems>
 						</UsualGroup>
@@ -363,6 +384,9 @@
 							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="8"/>
 							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="9"/>
+							<Events>
+								<Event name="OnChange">ОрганизацияПриИзменении</Event>
+							</Events>
 						</InputField>
 						<UsualGroup name="ГруппаВодитель" id="127">
 							<Title>
@@ -1009,10 +1033,573 @@
 						</InputField>
 					</ChildItems>
 				</Page>
+				<Page name="ГруппаКузовныеЭлементы" id="327">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Кузовные элементы</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Body parts</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<TitleDataPath>Объект.КузовныеЭлементы.RowsCount</TitleDataPath>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаКузовныеЭлементыРасширеннаяПодсказка" id="328"/>
+					<ChildItems>
+						<Table name="КузовныеЭлементы" id="329">
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.КузовныеЭлементы</DataPath>
+							<CommandSet>
+								<ExcludedCommand>Add</ExcludedCommand>
+								<ExcludedCommand>Change</ExcludedCommand>
+								<ExcludedCommand>Copy</ExcludedCommand>
+								<ExcludedCommand>Delete</ExcludedCommand>
+								<ExcludedCommand>EndEdit</ExcludedCommand>
+								<ExcludedCommand>MoveDown</ExcludedCommand>
+								<ExcludedCommand>MoveUp</ExcludedCommand>
+								<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
+								<ExcludedCommand>SortListAsc</ExcludedCommand>
+								<ExcludedCommand>SortListDesc</ExcludedCommand>
+							</CommandSet>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="КузовныеЭлементыКонтекстноеМеню" id="330"/>
+							<AutoCommandBar name="КузовныеЭлементыКоманднаяПанель" id="331">
+								<ChildItems>
+									<Popup name="КузовныеЭлементыГруппаЗаполнить" id="359">
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Заполнить</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Fill in</v8:content>
+											</v8:item>
+										</Title>
+										<ExtendedTooltip name="КузовныеЭлементыГруппаЗаполнитьРасширеннаяПодсказка" id="360"/>
+										<ChildItems>
+											<Button name="КузовныеЭлементыЗаполнитьУстановленныеКузовныеЭлементы" id="363">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ЗаполнитьУстановленныеКузовныеЭлементы</CommandName>
+												<ExtendedTooltip name="КузовныеЭлементыЗаполнитьУстановленныеКузовныеЭлементыРасширеннаяПодсказка" id="364"/>
+											</Button>
+										</ChildItems>
+									</Popup>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="КузовныеЭлементыРасширеннаяПодсказка" id="332"/>
+							<SearchStringAddition name="КузовныеЭлементыСтрокаПоиска" id="333">
+								<AdditionSource>
+									<Item>КузовныеЭлементы</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="КузовныеЭлементыСтрокаПоискаКонтекстноеМеню" id="334"/>
+								<ExtendedTooltip name="КузовныеЭлементыСтрокаПоискаРасширеннаяПодсказка" id="335"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="КузовныеЭлементыСостояниеПросмотра" id="336">
+								<AdditionSource>
+									<Item>КузовныеЭлементы</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="КузовныеЭлементыСостояниеПросмотраКонтекстноеМеню" id="337"/>
+								<ExtendedTooltip name="КузовныеЭлементыСостояниеПросмотраРасширеннаяПодсказка" id="338"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="КузовныеЭлементыУправлениеПоиском" id="339">
+								<AdditionSource>
+									<Item>КузовныеЭлементы</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="КузовныеЭлементыУправлениеПоискомКонтекстноеМеню" id="340"/>
+								<ExtendedTooltip name="КузовныеЭлементыУправлениеПоискомРасширеннаяПодсказка" id="341"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="КузовныеЭлементыНомерСтроки" id="342">
+									<DataPath>Объект.КузовныеЭлементы.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="КузовныеЭлементыНомерСтрокиКонтекстноеМеню" id="343"/>
+									<ExtendedTooltip name="КузовныеЭлементыНомерСтрокиРасширеннаяПодсказка" id="344"/>
+								</LabelField>
+								<InputField name="КузовныеЭлементыКузовнойЭлемент" id="345">
+									<DataPath>Объект.КузовныеЭлементы.КузовнойЭлемент</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="КузовныеЭлементыКузовнойЭлементКонтекстноеМеню" id="346"/>
+									<ExtendedTooltip name="КузовныеЭлементыКузовнойЭлементРасширеннаяПодсказка" id="347"/>
+									<Events>
+										<Event name="OnChange">КузовныеЭлементыКузовнойЭлементПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="КузовныеЭлементыСостояние" id="348">
+									<DataPath>Объект.КузовныеЭлементы.Состояние</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="КузовныеЭлементыСостояниеКонтекстноеМеню" id="349"/>
+									<ExtendedTooltip name="КузовныеЭлементыСостояниеРасширеннаяПодсказка" id="350"/>
+								</InputField>
+								<ColumnGroup name="КузовныеЭлементыГруппаПовреждения" id="357">
+									<Group>InCell</Group>
+									<ExtendedTooltip name="КузовныеЭлементыГруппаПоврежденияРасширеннаяПодсказка" id="358"/>
+									<ChildItems>
+										<CheckBoxField name="КузовныеЭлементыНаличиеПовреждений" id="351">
+											<DataPath>Объект.КузовныеЭлементы.НаличиеПовреждений</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="КузовныеЭлементыНаличиеПоврежденийКонтекстноеМеню" id="352"/>
+											<ExtendedTooltip name="КузовныеЭлементыНаличиеПоврежденийРасширеннаяПодсказка" id="353"/>
+										</CheckBoxField>
+										<InputField name="КузовныеЭлементыХарактерПовреждений" id="354">
+											<DataPath>Объект.КузовныеЭлементы.ХарактерПовреждений</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Повреждения</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Damage</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="КузовныеЭлементыХарактерПоврежденийКонтекстноеМеню" id="355"/>
+											<ExtendedTooltip name="КузовныеЭлементыХарактерПоврежденийРасширеннаяПодсказка" id="356"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+							</ChildItems>
+						</Table>
+						<UsualGroup name="ГруппаРекомендацияКузЭл" id="429">
+							<Title>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Группа рекомендация</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Группа рекомендация</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<BackColor>#FFF4CD</BackColor>
+							<ExtendedTooltip name="ГруппаРекомендацияКузЭлРасширеннаяПодсказка" id="430"/>
+							<ChildItems>
+								<PictureDecoration name="КартинкаРекомендацияКузЭл" id="431">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Картинка рекомендация</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Picture recommendation</v8:content>
+										</v8:item>
+									</Title>
+									<Picture>
+										<xr:Ref>CommonPicture.уатИнформация16</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="КартинкаРекомендацияКузЭлКонтекстноеМеню" id="432"/>
+									<ExtendedTooltip name="КартинкаРекомендацияКузЭлРасширеннаяПодсказка" id="433"/>
+								</PictureDecoration>
+								<UsualGroup name="Группа4" id="434">
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<Group>Vertical</Group>
+									<VerticalSpacing>Half</VerticalSpacing>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="435"/>
+									<ChildItems>
+										<LabelDecoration name="НадписьРегистрацияНеисправностейКузЭл" id="436">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<TextColor>style:ТекстИнформационнойНадписи</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Для регистрации выявленных повреждений следует создать документ "Акт приема-передачи ТС" или "Заявка на ремонт".</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>To register any identified damage or malfunctions, you should create a "Vehicle Acceptance Certificate" or "Repair Request" document.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="НадписьРегистрацияНеисправностейКузЭлКонтекстноеМеню" id="437"/>
+											<ExtendedTooltip name="НадписьРегистрацияНеисправностейКузЭлРасширеннаяПодсказка" id="438"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаНеисправности" id="371">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Неисправности</v8:content>
+						</v8:item>
+					</Title>
+					<Group>AlwaysHorizontal</Group>
+					<TitleDataPath>Объект.Неисправности.RowsCount</TitleDataPath>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаНеисправностиРасширеннаяПодсказка" id="372"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаНеисправностиЛевая" id="420">
+							<Group>Vertical</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаНеисправностиЛеваяРасширеннаяПодсказка" id="421"/>
+							<ChildItems>
+								<Table name="Неисправности" id="373">
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.Неисправности</DataPath>
+									<SearchStringLocation>None</SearchStringLocation>
+									<ViewStatusLocation>None</ViewStatusLocation>
+									<SearchControlLocation>None</SearchControlLocation>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="НеисправностиКонтекстноеМеню" id="374"/>
+									<AutoCommandBar name="НеисправностиКоманднаяПанель" id="375">
+										<ChildItems>
+											<Button name="НеисправностиПоказатьФотографииНеисправностей" id="444">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ПоказатьФотографииНеисправностей</CommandName>
+												<ExtendedTooltip name="НеисправностиПоказатьФотографииНеисправностейРасширеннаяПодсказка" id="445"/>
+											</Button>
+										</ChildItems>
+									</AutoCommandBar>
+									<ExtendedTooltip name="НеисправностиРасширеннаяПодсказка" id="376"/>
+									<SearchStringAddition name="НеисправностиСтрокаПоиска" id="377">
+										<AdditionSource>
+											<Item>Неисправности</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="НеисправностиСтрокаПоискаКонтекстноеМеню" id="378"/>
+										<ExtendedTooltip name="НеисправностиСтрокаПоискаРасширеннаяПодсказка" id="379"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="НеисправностиСостояниеПросмотра" id="380">
+										<AdditionSource>
+											<Item>Неисправности</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="НеисправностиСостояниеПросмотраКонтекстноеМеню" id="381"/>
+										<ExtendedTooltip name="НеисправностиСостояниеПросмотраРасширеннаяПодсказка" id="382"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="НеисправностиУправлениеПоиском" id="383">
+										<AdditionSource>
+											<Item>Неисправности</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="НеисправностиУправлениеПоискомКонтекстноеМеню" id="384"/>
+										<ExtendedTooltip name="НеисправностиУправлениеПоискомРасширеннаяПодсказка" id="385"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnEditEnd">НеисправностиПриОкончанииРедактирования</Event>
+										<Event name="OnActivateRow">НеисправностиПриАктивизацииСтроки</Event>
+										<Event name="OnStartEdit">НеисправностиПриНачалеРедактирования</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="НеисправностиНомерСтроки" id="386">
+											<DataPath>Объект.Неисправности.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<Width>2</Width>
+											<ContextMenu name="НеисправностиНомерСтрокиКонтекстноеМеню" id="387"/>
+											<ExtendedTooltip name="НеисправностиНомерСтрокиРасширеннаяПодсказка" id="388"/>
+										</LabelField>
+										<PictureField name="НеисправностиЕстьФото" id="441">
+											<DataPath>Объект.Неисправности.ЕстьФото</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<EditMode>EnterOnInput</EditMode>
+											<HeaderPicture>
+												<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</HeaderPicture>
+											<AutoEditMode>true</AutoEditMode>
+											<ValuesPicture>
+												<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</ValuesPicture>
+											<ContextMenu name="НеисправностиЕстьФотоКонтекстноеМеню" id="442"/>
+											<ExtendedTooltip name="НеисправностиЕстьФотоРасширеннаяПодсказка" id="443"/>
+										</PictureField>
+										<InputField name="НеисправностиВидНеисправности" id="389">
+											<DataPath>Объект.Неисправности.ВидНеисправности</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="НеисправностиВидНеисправностиКонтекстноеМеню" id="390"/>
+											<ExtendedTooltip name="НеисправностиВидНеисправностиРасширеннаяПодсказка" id="391"/>
+											<Events>
+												<Event name="OnChange">НеисправностиВидНеисправностиПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="НеисправностиОписаниеНеисправности" id="392">
+											<DataPath>Объект.Неисправности.ОписаниеНеисправности</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="НеисправностиОписаниеНеисправностиКонтекстноеМеню" id="393"/>
+											<ExtendedTooltip name="НеисправностиОписаниеНеисправностиРасширеннаяПодсказка" id="394"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+								<UsualGroup name="ГруппаРекомендация" id="398">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа рекомендация</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Группа рекомендация</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа рекомендация</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Группа рекомендация</v8:content>
+										</v8:item>
+									</ToolTip>
+									<HorizontalStretch>true</HorizontalStretch>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<BackColor>#FFF4CD</BackColor>
+									<ExtendedTooltip name="ГруппаРекомендацияРасширеннаяПодсказка" id="399"/>
+									<ChildItems>
+										<PictureDecoration name="КартинкаРекомендация" id="400">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Картинка рекомендация</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Picture recommendation</v8:content>
+												</v8:item>
+											</Title>
+											<Picture>
+												<xr:Ref>CommonPicture.уатИнформация16</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</Picture>
+											<FileDragMode>AsFile</FileDragMode>
+											<ContextMenu name="КартинкаРекомендацияКонтекстноеМеню" id="401"/>
+											<ExtendedTooltip name="КартинкаРекомендацияРасширеннаяПодсказка" id="402"/>
+										</PictureDecoration>
+										<UsualGroup name="Группа3" id="403">
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<Group>Vertical</Group>
+											<VerticalSpacing>Half</VerticalSpacing>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="404"/>
+											<ChildItems>
+												<LabelDecoration name="НадписьРегистрацияНеисправностей" id="395">
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<TextColor>style:ТекстИнформационнойНадписи</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Для регистрации выявленных неисправностей следует создать документ "Акт приема-передачи ТС" или "Заявка на ремонт".</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>To register any identified damage or malfunctions, you should create a "Vehicle Acceptance Certificate" or "Repair Request" document.</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="НадписьРегистрацияНеисправностейКонтекстноеМеню" id="396"/>
+													<ExtendedTooltip name="НадписьРегистрацияНеисправностейРасширеннаяПодсказка" id="397"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаНеисправностиФото" id="407">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа неисправности фото</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа неисправности фото</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаНеисправностиФотоРасширеннаяПодсказка" id="408"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаНеисправностиФотоКоманды" id="446">
+									<Enabled>false</Enabled>
+									<Group>AlwaysHorizontal</Group>
+									<HorizontalSpacing>Half</HorizontalSpacing>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаНеисправностиФотоКомандыРасширеннаяПодсказка" id="447"/>
+									<ChildItems>
+										<Button name="ЗагрузитьФотоНеисправности" id="448">
+											<Type>UsualButton</Type>
+											<Representation>Picture</Representation>
+											<CommandName>Form.Command.ЗагрузитьФотоНеисправности</CommandName>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Добавить</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="ЗагрузитьФотоНеисправностиРасширеннаяПодсказка" id="449"/>
+										</Button>
+										<Button name="УдалитьФотоНеисправности" id="450">
+											<Type>UsualButton</Type>
+											<Representation>Picture</Representation>
+											<CommandName>Form.Command.УдалитьФотоНеисправности</CommandName>
+											<ExtendedTooltip name="УдалитьФотоНеисправностиРасширеннаяПодсказка" id="451"/>
+										</Button>
+										<Button name="ПереместитьВАрхивФотоНеисправности" id="463">
+											<Type>UsualButton</Type>
+											<CommandName>Form.Command.ПереместитьВАрхивФотоНеисправности</CommandName>
+											<ExtendedTooltip name="ПереместитьВАрхивФотоНеисправностиРасширеннаяПодсказка" id="464"/>
+										</Button>
+										<CommandBar name="ГруппаНеисправностиФотоКомандыСтрелки" id="452">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа неисправности фото команды стрелки</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа неисправности фото команды стрелки</v8:content>
+												</v8:item>
+											</ToolTip>
+											<HorizontalStretch>false</HorizontalStretch>
+											<ExtendedTooltip name="ГруппаНеисправностиФотоКомандыСтрелкиРасширеннаяПодсказка" id="453"/>
+											<ChildItems>
+												<ButtonGroup name="ГруппаНеисправностиФотоКомандыДоп" id="454">
+													<HorizontalStretch>false</HorizontalStretch>
+													<Representation>Compact</Representation>
+													<ExtendedTooltip name="ГруппаНеисправностиФотоКомандыДопРасширеннаяПодсказка" id="455"/>
+													<ChildItems>
+														<Button name="ПредыдущееФото" id="456">
+															<Type>CommandBarButton</Type>
+															<Representation>Picture</Representation>
+															<CommandName>Form.Command.ПредыдущееФотоНеисправности</CommandName>
+															<ExtendedTooltip name="ПредыдущееФотоРасширеннаяПодсказка" id="457"/>
+														</Button>
+														<Button name="СледующееФото" id="458">
+															<Type>CommandBarButton</Type>
+															<Representation>Picture</Representation>
+															<CommandName>Form.Command.СледующееФотоНеисправности</CommandName>
+															<Font bold="true" kind="AutoFont"/>
+															<ExtendedTooltip name="СледующееФотоРасширеннаяПодсказка" id="459"/>
+														</Button>
+													</ChildItems>
+												</ButtonGroup>
+											</ChildItems>
+										</CommandBar>
+										<LabelField name="ФотоНеисправностиНадписьИтого" id="460">
+											<DataPath>ФотоНеисправностиНадписьИтого</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+											<Width>15</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<TextColor>style:ТекстИнформационнойНадписи</TextColor>
+											<ContextMenu name="ФотоНеисправностиНадписьИтогоКонтекстноеМеню" id="461"/>
+											<ExtendedTooltip name="ФотоНеисправностиНадписьИтогоРасширеннаяПодсказка" id="462"/>
+										</LabelField>
+									</ChildItems>
+								</UsualGroup>
+								<PictureField name="ФотоНеисправности" id="417">
+									<DataPath>ФотоНеисправности</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Изображение</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Image</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>None</TitleLocation>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Изображение</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Image</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Width>20</Width>
+									<Height>10</Height>
+									<PictureSize>Proportionally</PictureSize>
+									<Hyperlink>true</Hyperlink>
+									<ValuesPicture>
+										<xr:Ref>StdPicture.FixTable</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</ValuesPicture>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="ФотоНеисправностиКонтекстноеМеню" id="418"/>
+									<ExtendedTooltip name="ФотоНеисправностиРасширеннаяПодсказка" id="419"/>
+									<Events>
+										<Event name="Click">ФотоНеисправностиНажатие</Event>
+									</Events>
+								</PictureField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
 				<Page name="ГруппаРаздел1" id="259">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
+							<v8:content>Раздел 1</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
 							<v8:content>Раздел 1</v8:content>
 						</v8:item>
 					</Title>
@@ -1020,6 +1607,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Сведения, подлежащие сверке с территориальными органами внутренних дел.</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Information subject to verification with territorial internal affairs bodies.</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
@@ -1032,11 +1623,19 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа справка ГИБДД</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Traffic police reference group</v8:content>
+								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа справка ГИБДД</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Traffic police reference group</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Group>AlwaysHorizontal</Group>
@@ -1062,6 +1661,10 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Учетный номер карточки МВД</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Registration number of the Ministry of Internal Affairs card</v8:content>
 										</v8:item>
 									</ToolTip>
 									<EditMode>EnterOnInput</EditMode>
@@ -1135,11 +1738,19 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа погибло ранено</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>The group was killed and wounded.</v8:content>
+								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа погибло ранено</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>The group was killed and wounded.</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Group>Vertical</Group>
@@ -1169,11 +1780,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Раздел 2</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Section 2</v8:content>
+						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Сведения внутреннего характера, подлежащие выяснению в процессе проведения служебного расследования.</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Information of an internal nature that must be clarified during the course of an internal investigation.</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
@@ -1186,11 +1805,19 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Данные водитель ТС</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Vehicle driver details</v8:content>
+								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Данные водитель ТС</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Vehicle driver details</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Group>Vertical</Group>
@@ -1206,11 +1833,19 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа данные водитель</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Driver data group</v8:content>
+										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа данные водитель</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Driver data group</v8:content>
 										</v8:item>
 									</ToolTip>
 									<Group>AlwaysHorizontal</Group>
@@ -1231,6 +1866,10 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>ФИО, квалификация, стаж, час работы, состояние здоровья</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Full name, qualifications, length of service, hours of work, health status</v8:content>
 												</v8:item>
 											</InputHint>
 											<ContextMenu name="ДанныеОВодителеКонтекстноеМеню" id="279"/>
@@ -1257,11 +1896,19 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа данные ТС</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Vehicle data group</v8:content>
+										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа данные ТС</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Vehicle data group</v8:content>
 										</v8:item>
 									</ToolTip>
 									<Group>HorizontalIfPossible</Group>
@@ -1279,6 +1926,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Данные о ТС</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Vehicle details</v8:content>
+												</v8:item>
 											</Title>
 											<TitleLocation>Top</TitleLocation>
 											<Height>3</Height>
@@ -1288,6 +1939,10 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Срок эксплуатации, пробег, дата последних ТО-1 и ТО-2</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Service life, mileage, date of last TO-1 and TO-2</v8:content>
 												</v8:item>
 											</InputHint>
 											<ContextMenu name="ДанныеОТранспортномСредствеКонтекстноеМеню" id="282"/>
@@ -1350,6 +2005,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Материальный ущерб</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Материальный ущерб</v8:content>
+								</v8:item>
 							</ToolTip>
 							<Group>AlwaysHorizontal</Group>
 							<Behavior>Usual</Behavior>
@@ -1364,6 +2023,10 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Ущерб от повреждения ТС</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Damage from damage to the vehicle</v8:content>
+										</v8:item>
 									</Title>
 									<TitleLocation>Top</TitleLocation>
 									<Width>23</Width>
@@ -1377,6 +2040,10 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Ушерб от повреждения груза</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Damage from cargo damage</v8:content>
+										</v8:item>
 									</Title>
 									<TitleLocation>Top</TitleLocation>
 									<Width>23</Width>
@@ -1389,6 +2056,10 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Ущерб от повреждения дорог и сооружений</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Damage to roads and structures</v8:content>
 										</v8:item>
 									</Title>
 									<TitleLocation>Top</TitleLocation>
@@ -1445,6 +2116,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Основание</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Base</v8:content>
+								</v8:item>
 							</Title>
 							<ContextMenu name="ДокументОснованиеКонтекстноеМеню" id="248"/>
 							<ExtendedTooltip name="ДокументОснованиеРасширеннаяПодсказка" id="249"/>
@@ -1454,6 +2129,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Дополнительные реквизиты</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Additional details</v8:content>
 								</v8:item>
 							</Title>
 							<Group>HorizontalIfPossible</Group>
@@ -1525,6 +2204,21 @@
 			<UseAlways>
 				<Field>Объект.RegisterRecords</Field>
 			</UseAlways>
+			<Columns>
+				<AdditionalColumns table="Объект.Неисправности">
+					<Column name="ЕстьФото" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Есть фото</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
 		</Attribute>
 		<Attribute name="ДопПараметрыОткрытие" id="4">
 			<Title>
@@ -1552,6 +2246,96 @@
 			</Title>
 			<Type/>
 		</Attribute>
+		<Attribute name="ФотоНеисправности" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фото неисправности</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Picture</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ФотоНеисправностиФайл" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фото неисправности файл</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Файлы</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ФотоНеисправностиНомер" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фото неисправности номер</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>2</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ФотоНеисправностиНадписьИтого" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фото неисправности надпись итого</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>30</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоказатьФотографииНеисправностей" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать фотографии неисправностей</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ПоказатьФотографииНеисправностей</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ОрганизацияПередИзменением" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация перед изменением</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Company before changing</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ЗаполнитьДанныeВодителя" id="1">
@@ -1560,11 +2344,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заполнить</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill in</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заполнить данныe водителя</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill in the driver's details</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -1581,11 +2373,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заполнить</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill in</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заполнить данные ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill in vehicle details</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -1596,11 +2396,231 @@
 			<Representation>TextPicture</Representation>
 			<ModifiesSavedData>true</ModifiesSavedData>
 		</Command>
+		<Command name="ЗаполнитьПоДаннымГИБДД" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill in</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по данным ГИБДД.
+Получение сведений о дорожно-транспортных происшествиях с участием ТС с указанным идентификационным номером (VIN), произошедших с начала 2015 года</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill out the form based on traffic police data.
+Obtain information on road accidents involving vehicles with the specified vehicle identification number (VIN) that occurred since the beginning of 2015.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.уатГИБДД</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ЗаполнитьПоДаннымГИБДД</Action>
+			<Representation>TextPicture</Representation>
+			<ModifiesSavedData>true</ModifiesSavedData>
+		</Command>
+		<Command name="ЗаполнитьУстановленныеКузовныеЭлементы" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить всеми установленными</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill with all installed</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить все установленные кузовные элементы</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill in all installed body parts</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьУстановленныеКузовныеЭлементы</Action>
+		</Command>
+		<Command name="ЗагрузитьФотоНеисправности" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить фото неисправности</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Upload a photo</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить фото неисправности</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Upload a photo</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CreateListItem</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ЗагрузитьФотоНеисправности</Action>
+		</Command>
+		<Command name="ПредыдущееФотоНеисправности" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Предыдущее фото неисправности</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Back</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Предыдущее фото неисправности</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Back</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.MoveLeft</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ПредыдущееФотоНеисправности</Action>
+		</Command>
+		<Command name="СледующееФотоНеисправности" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Следующее фото неисправности</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Forward</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Следующее фото неисправности</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Forward</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.MoveRight</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СледующееФотоНеисправности</Action>
+		</Command>
+		<Command name="УдалитьФотоНеисправности" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить фото неисправности</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить фото неисправности</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.уатОчистить</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>УдалитьФотоНеисправности</Action>
+		</Command>
+		<Command name="ПоказатьФотографииНеисправностей" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фотографии</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Information</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать фотографии неисправностей</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Show additional information</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Picture</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:TransparentPixel x="14" y="3"/>
+			</Picture>
+			<Action>ПоказатьФотографииНеисправностей</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПереместитьВАрхивФотоНеисправности" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Переместить в архив фото неисправности</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Переместить в архив фото неисправности</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ВводимыеСимволыСкрыты</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ПереместитьВАрхивФотоНеисправности</Action>
+			<Representation>Picture</Representation>
+		</Command>
 	</Commands>
 	<CommandInterface>
 		<NavigationPanel>
 			<Item>
 				<Command>CommonCommand.СвязанныеДокументы</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>InformationRegister.уатИсторияНеисправностейТС.StandardCommand.OpenByValue.ДокументОбнаружения</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>InformationRegister.уатФотографииЭлементовТС.StandardCommand.OpenByValue.ТС</Command>
 				<Type>Auto</Type>
 				<DefaultVisible>false</DefaultVisible>
 				<Visible>

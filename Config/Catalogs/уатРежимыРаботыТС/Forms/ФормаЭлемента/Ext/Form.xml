@@ -154,7 +154,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Обед</v8:content>
+					<v8:content>Обед (перерывы)</v8:content>
 				</v8:item>
 				<v8:item>
 					<v8:lang>en</v8:lang>
@@ -251,32 +251,12 @@
 						</RadioButtonField>
 					</ChildItems>
 				</UsualGroup>
-				<UsualGroup name="ГруппаОбед2" id="48">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Группа обед2</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Group lunch2</v8:content>
-						</v8:item>
-					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Группа обед2</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Group lunch2</v8:content>
-						</v8:item>
-					</ToolTip>
-					<Group>Horizontal</Group>
+				<UsualGroup name="СтраницаОбед" id="94">
+					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаОбед2РасширеннаяПодсказка" id="49"/>
+					<ExtendedTooltip name="СтраницаОбедРасширеннаяПодсказка" id="95"/>
 					<ChildItems>
 						<InputField name="Обед" id="13">
 							<DataPath>Объект.Обед</DataPath>
@@ -371,6 +351,198 @@
 								<Event name="OnChange">КонецОбедаПриИзменении</Event>
 							</Events>
 						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="СтраницаПерерывы" id="57">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Яндекс Маршрутизация</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Yandex Routing</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>NormalSeparation</Representation>
+					<ExtendedTooltip name="СтраницаПерерывыРасширеннаяПодсказка" id="58"/>
+					<ChildItems>
+						<InputField name="ГруппаБалансировкиМаршрутов" id="96">
+							<DataPath>Объект.ГруппаБалансировкиМаршрутов</DataPath>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<ContextMenu name="ГруппаБалансировкиМаршрутовКонтекстноеМеню" id="97"/>
+							<ExtendedTooltip name="ГруппаБалансировкиМаршрутовРасширеннаяПодсказка" id="98"/>
+						</InputField>
+						<Table name="Перерывы" id="59">
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.Перерывы</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПерерывыКонтекстноеМеню" id="60"/>
+							<AutoCommandBar name="ПерерывыКоманднаяПанель" id="61"/>
+							<ExtendedTooltip name="ПерерывыРасширеннаяПодсказка" id="62"/>
+							<SearchStringAddition name="ПерерывыСтрокаПоиска" id="63">
+								<AdditionSource>
+									<Item>Перерывы</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПерерывыСтрокаПоискаКонтекстноеМеню" id="64"/>
+								<ExtendedTooltip name="ПерерывыСтрокаПоискаРасширеннаяПодсказка" id="65"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПерерывыСостояниеПросмотра" id="66">
+								<AdditionSource>
+									<Item>Перерывы</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПерерывыСостояниеПросмотраКонтекстноеМеню" id="67"/>
+								<ExtendedTooltip name="ПерерывыСостояниеПросмотраРасширеннаяПодсказка" id="68"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПерерывыУправлениеПоиском" id="69">
+								<AdditionSource>
+									<Item>Перерывы</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПерерывыУправлениеПоискомКонтекстноеМеню" id="70"/>
+								<ExtendedTooltip name="ПерерывыУправлениеПоискомРасширеннаяПодсказка" id="71"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="ПерерывыДлительность" id="75">
+									<DataPath>Объект.Перерывы.Длительность</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="ПерерывыДлительностьКонтекстноеМеню" id="76"/>
+									<ExtendedTooltip name="ПерерывыДлительностьРасширеннаяПодсказка" id="77"/>
+								</InputField>
+								<ColumnGroup name="ПерерывыГруппаВремяДоПерерыва" id="84">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Время до перерыва</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Time until break</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Время до перерыва</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Time until break</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Horizontal</Group>
+									<ShowInHeader>true</ShowInHeader>
+									<ExtendedTooltip name="ПерерывыГруппаВремяДоПерерываРасширеннаяПодсказка" id="85"/>
+									<ChildItems>
+										<InputField name="ПерерывыВремяДоПерерываМинимум" id="78">
+											<DataPath>Объект.Перерывы.ВремяДоПерерываМинимум</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Не ранее</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Not earlier</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ПерерывыВремяДоПерерываМинимумКонтекстноеМеню" id="79"/>
+											<ExtendedTooltip name="ПерерывыВремяДоПерерываМинимумРасширеннаяПодсказка" id="80"/>
+										</InputField>
+										<InputField name="ПерерывыВремяДоПерерываМаксимум" id="81">
+											<DataPath>Объект.Перерывы.ВремяДоПерерываМаксимум</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Не позднее</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>No later than</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ПерерывыВремяДоПерерываМаксимумКонтекстноеМеню" id="82"/>
+											<ExtendedTooltip name="ПерерывыВремяДоПерерываМаксимумРасширеннаяПодсказка" id="83"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+							</ChildItems>
+						</Table>
+						<UsualGroup name="ГруппаОписание" id="86">
+							<Title>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group tariff</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа тариф</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group tariff</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ThroughAlign>Use</ThroughAlign>
+							<ExtendedTooltip name="ГруппаОписаниеРасширеннаяПодсказка" id="87"/>
+							<ChildItems>
+								<PictureDecoration name="ДекорацияИнформацияИзображение" id="88">
+									<Width>2</Width>
+									<Height>1</Height>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Decoration информация1</v8:content>
+										</v8:item>
+									</Title>
+									<PictureSize>AutoSize</PictureSize>
+									<Picture>
+										<xr:Ref>CommonPicture.Информация32</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="ДекорацияИнформацияИзображениеКонтекстноеМеню" id="89"/>
+									<ExtendedTooltip name="ДекорацияИнформацияИзображениеРасширеннаяПодсказка" id="90"/>
+								</PictureDecoration>
+								<LabelDecoration name="ДекорацияИнформация" id="91">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<HorizontalStretch>true</HorizontalStretch>
+									<TextColor>style:ПоясняющийТекст</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Время начала отдыха отсчитывается от времени окончания предыдущего перерыва или со старта маршрута.</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Tariff is indicate on tab "Groups"</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДекорацияИнформацияКонтекстноеМеню" id="92"/>
+									<ExtendedTooltip name="ДекорацияИнформацияРасширеннаяПодсказка" id="93"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>

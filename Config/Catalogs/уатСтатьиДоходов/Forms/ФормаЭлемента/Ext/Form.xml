@@ -56,11 +56,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Страницы</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Pages</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Страницы</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Pages</v8:content>
 				</v8:item>
 			</ToolTip>
 			<HorizontalStretch>true</HorizontalStretch>
@@ -74,11 +82,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Распределение между ТС</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Allocation between vehicles</v8:content>
+						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница распределение между ТС</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>page distribution between the vehicle</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
@@ -91,6 +107,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Способ распределения</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Allocation method</v8:content>
 								</v8:item>
 							</Title>
 							<ListChoiceMode>true</ListChoiceMode>
@@ -127,6 +147,14 @@
 										<Value xsi:type="xr:DesignTimeRef">Enum.уатСпособыРаспределенияДоходовРасходовМеждуТС.EnumValue.ПоОбъемуВыработки</Value>
 									</xr:Value>
 								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.уатСпособыРаспределенияДоходовРасходовМеждуТС.EnumValue.ПоОбъемуВыработкиМЛ</Value>
+									</xr:Value>
+								</xr:Item>
 							</ChoiceList>
 							<ContextMenu name="СпособРаспределенияМеждуТСКонтекстноеМеню" id="35"/>
 							<ExtendedTooltip name="СпособРаспределенияМеждуТСРасширеннаяПодсказка" id="36"/>
@@ -141,9 +169,28 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Параметр выработки</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Output parameter</v8:content>
+								</v8:item>
 							</Title>
 							<ContextMenu name="ПараметрВыработкиРаспределенияМеждуТСКонтекстноеМеню" id="38"/>
 							<ExtendedTooltip name="ПараметрВыработкиРаспределенияМеждуТСРасширеннаяПодсказка" id="39"/>
+						</InputField>
+						<CheckBoxField name="РаспределениеДоходовПоСцепкам" id="43">
+							<DataPath>Объект.РаспределениеДоходовПоСцепкам</DataPath>
+							<ContextMenu name="РаспределениеДоходовПоСцепкамКонтекстноеМеню" id="44"/>
+							<ExtendedTooltip name="РаспределениеДоходовПоСцепкамРасширеннаяПодсказка" id="45"/>
+							<Events>
+								<Event name="OnChange">РаспределениеДоходовПоСцепкамПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<InputField name="СпособРаспределенияВнутриСцепки" id="46">
+							<DataPath>Объект.СпособРаспределенияВнутриСцепки</DataPath>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="СпособРаспределенияВнутриСцепкиКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="СпособРаспределенияВнутриСцепкиРасширеннаяПодсказка" id="48"/>
 						</InputField>
 					</ChildItems>
 				</Page>
@@ -153,11 +200,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Распределение между аналитиками</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Allocation between analysts</v8:content>
+						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница распределение между аналитиками</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>page distribution between dimensions</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
@@ -171,26 +226,11 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Способ распределения</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Allocation method</v8:content>
+								</v8:item>
 							</Title>
-							<ListChoiceMode>true</ListChoiceMode>
-							<ChoiceList>
-								<xr:Item>
-									<xr:Presentation/>
-									<xr:CheckState>0</xr:CheckState>
-									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation/>
-										<Value xsi:type="xr:DesignTimeRef">Enum.уатСпособыРаспределенияДоходовРасходовМеждуАналитиками.EnumValue.РаспределятьПоВыработке</Value>
-									</xr:Value>
-								</xr:Item>
-								<xr:Item>
-									<xr:Presentation/>
-									<xr:CheckState>0</xr:CheckState>
-									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation/>
-										<Value xsi:type="xr:DesignTimeRef">Enum.уатСпособыРаспределенияДоходовРасходовМеждуАналитиками.EnumValue.НеРаспределять</Value>
-									</xr:Value>
-								</xr:Item>
-							</ChoiceList>
 							<ContextMenu name="СпособРаспределенияЗатратМеждуАналитикамиКонтекстноеМеню" id="21"/>
 							<ExtendedTooltip name="СпособРаспределенияЗатратМеждуАналитикамиРасширеннаяПодсказка" id="22"/>
 							<Events>
@@ -204,50 +244,125 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Параметр выработки</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Output parameter</v8:content>
+								</v8:item>
 							</Title>
 							<ContextMenu name="ПараметрВыработкиРаспределенияМеждуАналитикамиКонтекстноеМеню" id="24"/>
 							<ExtendedTooltip name="ПараметрВыработкиРаспределенияМеждуАналитикамиРасширеннаяПодсказка" id="25"/>
+							<Events>
+								<Event name="OnChange">ПараметрВыработкиРаспределенияМеждуАналитикамиПриИзменении</Event>
+							</Events>
 						</InputField>
 						<InputField name="СпособРаспределениеНепрямыхЗатратПоЗаказам" id="40">
 							<DataPath>Объект.СпособРаспределениеНепрямыхДоходовПоЗаказам</DataPath>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Распределение непрямых доходов</v8:content>
+									<v8:content>Распределение непрямых расходов</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Allocation of indirect expenses</v8:content>
 								</v8:item>
 							</Title>
+							<ContextMenu name="СпособРаспределениеНепрямыхЗатратПоЗаказамКонтекстноеМеню" id="41"/>
+							<ExtendedTooltip name="СпособРаспределениеНепрямыхЗатратПоЗаказамРасширеннаяПодсказка" id="42"/>
+						</InputField>
+						<InputField name="ПараметрВыработкиРаспределенияМеждуЗаказами" id="59">
+							<DataPath>Объект.ПараметрВыработкиРаспределенияМеждуЗаказами</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Параметр выработки для распределения между вложенными Заказами на ТС</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Output parameter for distribution between nested Orders on the TS</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<CreateButton>false</CreateButton>
 							<ListChoiceMode>true</ListChoiceMode>
 							<ChoiceList>
 								<xr:Item>
 									<xr:Presentation/>
 									<xr:CheckState>0</xr:CheckState>
 									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>По собственным заданиям транспортного средства</v8:content>
-											</v8:item>
-										</Presentation>
-										<Value xsi:type="xr:DesignTimeRef">Enum.уатРаспределениеНепрямыхДоходовРасходовПоЗаказам.EnumValue.РаспределятьПоСобственнымЗаказам</Value>
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Catalog.уатПараметрыВыработки.ВесГруза</Value>
 									</xr:Value>
 								</xr:Item>
 								<xr:Item>
 									<xr:Presentation/>
 									<xr:CheckState>0</xr:CheckState>
 									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>По заданиям всех транспортных средств</v8:content>
-											</v8:item>
-										</Presentation>
-										<Value xsi:type="xr:DesignTimeRef">Enum.уатРаспределениеНепрямыхДоходовРасходовПоЗаказам.EnumValue.РаспределятьПоВсемЗаказам</Value>
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Catalog.уатПараметрыВыработки.Объем</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Catalog.уатПараметрыВыработки.КоличествоЗаказов</Value>
 									</xr:Value>
 								</xr:Item>
 							</ChoiceList>
-							<ContextMenu name="СпособРаспределениеНепрямыхЗатратПоЗаказамКонтекстноеМеню" id="41"/>
-							<ExtendedTooltip name="СпособРаспределениеНепрямыхЗатратПоЗаказамРасширеннаяПодсказка" id="42"/>
+							<ContextMenu name="ПараметрВыработкиРаспределенияМеждуЗаказамиКонтекстноеМеню" id="60"/>
+							<ExtendedTooltip name="ПараметрВыработкиРаспределенияМеждуЗаказамиРасширеннаяПодсказка" id="61"/>
 						</InputField>
+						<UsualGroup name="ГруппаНадписьВЦелом" id="55">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаНадписьВЦеломРасширеннаяПодсказка" id="56"/>
+							<ChildItems>
+								<PictureDecoration name="ДекорацияИнформация1" id="52">
+									<Width>2</Width>
+									<Height>1</Height>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Декорация информация1</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Decoration информация1</v8:content>
+										</v8:item>
+									</Title>
+									<PictureSize>AutoSize</PictureSize>
+									<Picture>
+										<xr:Ref>CommonPicture.Информация32</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="ДекорацияИнформация1КонтекстноеМеню" id="53"/>
+									<ExtendedTooltip name="ДекорацияИнформация1РасширеннаяПодсказка" id="54"/>
+								</PictureDecoration>
+								<LabelDecoration name="Декорация1" id="49">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:ПоясняющийТекст</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Для выбранного параметра выработки используется режим ввода значений “В целом по документу”. 
+Распределение по заказам невозможно.</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>For the selected output parameter, the input mode is "Total for the document".
+Order distribution is not possible.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="Декорация1КонтекстноеМеню" id="50"/>
+									<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="51"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
 					</ChildItems>
 				</Page>
 			</ChildItems>
@@ -257,6 +372,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа дополнительные реквизиты</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Additional attributes group</v8:content>
 				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
@@ -291,6 +410,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Дополнительные параметры, используемые для инициализации подсистемы УАТ при открытии формы в объединенных решениях</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Additional parameters used to initialize the subsystem FMS when the form is opened in the joint solutions</v8:content>
 				</v8:item>
 			</Title>
 			<Type/>

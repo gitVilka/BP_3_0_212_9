@@ -263,6 +263,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Итого</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Total</v8:content>
+				</v8:item>
 			</title>
 			<appearance>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
@@ -343,6 +347,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Начисления</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Accruals</v8:content>
+				</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -353,6 +361,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Премии</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Bonuses</v8:content>
+				</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -362,6 +374,24 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Удержания</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Deductions</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Содержание</dataPath>
+			<field>Содержание</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВалютаРегл</dataPath>
+			<field>ВалютаРегл</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Валюта (регл.)</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -385,6 +415,21 @@
 			ТОГДА ДанныеПоВыработкеСотрудников.Сотрудник.Организация
 		ИНАЧЕ ДанныеПоВыработкеСотрудников.Организация
 	КОНЕЦ КАК Организация,
+	ВЫБОР
+		КОГДА ДанныеПоВыработкеСотрудников.Организация ЕСТЬ NULL
+			ТОГДА ВЫБОР
+					КОГДА &amp;МногострановойУчет
+							И ДанныеПоВыработкеСотрудников.Сотрудник.Организация.ВалютаРегламентированногоУчета &lt;&gt; ЗНАЧЕНИЕ(Справочник.Валюты.ПустаяСсылка)
+						ТОГДА ДанныеПоВыработкеСотрудников.Сотрудник.Организация.ВалютаРегламентированногоУчета
+					ИНАЧЕ &amp;ВалютаРеглУчета
+				КОНЕЦ
+		ИНАЧЕ ВЫБОР
+				КОГДА &amp;МногострановойУчет
+						И ДанныеПоВыработкеСотрудников.Организация.ВалютаРегламентированногоУчета &lt;&gt; ЗНАЧЕНИЕ(Справочник.Валюты.ПустаяСсылка)
+					ТОГДА ДанныеПоВыработкеСотрудников.Организация.ВалютаРегламентированногоУчета
+				ИНАЧЕ &amp;ВалютаРеглУчета
+			КОНЕЦ
+	КОНЕЦ КАК ВалютаРегл,
 	ДанныеПоВыработкеСотрудников.Подразделение КАК Подразделение,
 	ДанныеПоВыработкеСотрудников.ТнКм КАК ТнКм,
 	ДанныеПоВыработкеСотрудников.ВесГруза КАК ВесГруза,
@@ -704,7 +749,7 @@
 	ГДЕ
 		уатОсновныеНачисления.БазовыйПериодНачало МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода
 		И НЕ уатОсновныеНачисления.Регистратор ССЫЛКА Документ.уатНачислениеПремий
-		
+	
 	ОБЪЕДИНИТЬ ВСЕ
 	
 	ВЫБРАТЬ
@@ -765,7 +810,7 @@
 		РегистрРасчета.уатУдержания КАК уатУдержания
 	ГДЕ
 		уатУдержания.БазовыйПериодНачало МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода
-		
+	
 	ОБЪЕДИНИТЬ ВСЕ
 	
 	ВЫБРАТЬ
@@ -926,6 +971,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>v8:StandardPeriod</v8:Type>
@@ -1031,6 +1080,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Выводить время в формате ЧЧ:ММ</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Display the time in the format HH:MM</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:boolean</v8:Type>
@@ -1038,6 +1091,35 @@
 		<value xsi:type="xs:boolean">false</value>
 		<useRestriction>true</useRestriction>
 		<expression>уатПраваИНастройки.уатПолучитьПраваИНастройкиПользователя(Пользователи.АвторизованныйПользователь(), "ФорматироватьВремяВОтчетах")</expression>
+	</parameter>
+	<parameter>
+		<name>ВалютаРеглУчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Валюта регл учета</v8:content>
+			</v8:item>
+		</title>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+		<expression>Константы.ВалютаРегламентированногоУчета.Получить()</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>МногострановойУчет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Многострановой учет</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+		<expression>уатОбщегоНазначенияТиповые.ИспользуетсяМногострановойУчет()</expression>
+		<availableAsField>false</availableAsField>
 	</parameter>
 	<settingsVariant>
 		<dcsset:name>Ведомость работы водителей</dcsset:name>
@@ -1262,6 +1344,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Зарплата</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Payroll</v8:content>
 						</v8:item>
 					</dcsset:lwsTitle>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">

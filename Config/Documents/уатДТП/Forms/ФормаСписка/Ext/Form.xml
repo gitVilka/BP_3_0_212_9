@@ -4,21 +4,29 @@
 	<Group>Vertical</Group>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<ButtonGroup name="ГруппаОрганайзерОтправить" id="84">
+			<ButtonGroup name="ГруппаОрганайзерОтправить" id="94">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Органайзер отправить</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Send organizer</v8:content>
+					</v8:item>
 				</Title>
 				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="85"/>
+				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="95"/>
 				<ChildItems>
-					<Popup name="ПодменюОрганайзер" id="86">
+					<Popup name="ПодменюОрганайзер" id="96">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Органайзер</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Organizer</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -26,13 +34,17 @@
 							<xr:LoadTransparent>false</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="87"/>
+						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="97"/>
 					</Popup>
-					<Popup name="ПодменюОтправить" id="88">
+					<Popup name="ПодменюОтправить" id="98">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Отправить</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Send</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -40,7 +52,7 @@
 							<xr:LoadTransparent>true</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="89"/>
+						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="99"/>
 					</Popup>
 				</ChildItems>
 			</ButtonGroup>
@@ -161,6 +173,97 @@
 					</ButtonGroup>
 				</ChildItems>
 			</Popup>
+			<Popup name="ПодменюЗагрузкаДанных" id="84">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Загрузить</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Download</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Загрузка данных</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Loading data</v8:content>
+					</v8:item>
+				</ToolTip>
+				<Picture>
+					<xr:Ref>CommonPicture.уатЗагрузкаДанных</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ПодменюЗагрузкаДанныхРасширеннаяПодсказка" id="85"/>
+				<ChildItems>
+					<ButtonGroup name="ЗагрузкаДанныхИзШтрафовНЕТ" id="102">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Загрузка данных из штрафов НЕТ</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Downloading data from fines is NOT possible.</v8:content>
+							</v8:item>
+						</Title>
+						<ToolTip>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Загрузка данных из штрафов НЕТ</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Downloading data from fines is NOT possible.</v8:content>
+							</v8:item>
+						</ToolTip>
+						<ExtendedTooltip name="ЗагрузкаДанныхИзШтрафовНЕТРасширеннаяПодсказка" id="103"/>
+						<ChildItems>
+							<Button name="ЗагрузкаДанныхИзШтрафовНЕТПоследнихДанных" id="104">
+								<Type>CommandBarButton</Type>
+								<CommandName>Document.уатДТП.Command.ЗагрузкаДанныхИзШтрафовНЕТ</CommandName>
+								<ExtendedTooltip name="ЗагрузкаДанныхИзШтрафовНЕТПоследнихДанныхРасширеннаяПодсказка" id="105"/>
+							</Button>
+							<Button name="ФормаЗагрузкаДанныхИзШтрафовНЕТЗаПериод" id="106">
+								<Type>CommandBarButton</Type>
+								<CommandName>Document.уатДТП.Command.ЗагрузкаДанныхИзШтрафовНЕТЗаПериод</CommandName>
+								<ExtendedTooltip name="ФормаЗагрузкаДанныхИзШтрафовНЕТЗаПериодРасширеннаяПодсказка" id="107"/>
+							</Button>
+						</ChildItems>
+					</ButtonGroup>
+					<ButtonGroup name="ЗагрузкаДанныхИзГИБДД" id="100">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Загрузка данных из ГИБДД</v8:content>
+							</v8:item>
+						</Title>
+						<ToolTip>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Загрузка данных из ГИБДД</v8:content>
+							</v8:item>
+						</ToolTip>
+						<ExtendedTooltip name="ЗагрузкаДанныхИзГИБДДРасширеннаяПодсказка" id="101"/>
+						<ChildItems>
+							<Button name="ФормаДокументуатДТПЗагрузитьПоДаннымГИБДД" id="90">
+								<Type>CommandBarButton</Type>
+								<CommandName>Document.уатДТП.Command.ЗагрузитьПоДаннымГИБДД</CommandName>
+								<ExtendedTooltip name="ФормаДокументуатДТПЗагрузитьПоДаннымГИБДДРасширеннаяПодсказка" id="91"/>
+							</Button>
+							<Button name="ФормаОбновитьДанные" id="92">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ОбновитьДанные</CommandName>
+								<ExtendedTooltip name="ФормаОбновитьДанныеРасширеннаяПодсказка" id="93"/>
+							</Button>
+						</ChildItems>
+					</ButtonGroup>
+				</ChildItems>
+			</Popup>
 			<Button name="ФормаИзменитьВыделенные" id="55">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.ИзменитьВыделенные</CommandName>
@@ -265,6 +368,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Имеются присоединенные файлы</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>There are attached files</v8:content>
+						</v8:item>
 					</ToolTip>
 					<HeaderPicture>
 						<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
@@ -357,7 +464,9 @@
 			<MainAttribute>true</MainAttribute>
 			<UseAlways>
 				<Field>~Список.ТСПредставление</Field>
+				<Field>Список.ПометкаУдаления</Field>
 				<Field>Список.Ссылка</Field>
+				<Field>Список.ТС</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
@@ -475,6 +584,29 @@
 			</ToolTip>
 			<Action>ИзменитьВыделенные</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбновитьДанные" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные по данным ГИБДД</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Update data</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Update data</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьДанные</Action>
 		</Command>
 	</Commands>
 </Form>

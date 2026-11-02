@@ -101,17 +101,52 @@
 	уатПутевойЛист.ДатаВозвращения КАК ДатаВозвращения,
 	уатПутевойЛист.Организация КАК Организация,
 	уатПутевойЛист.Ссылка КАК Ссылка,
-	уатПутевойЛист.ТранспортноеСредство,
+	уатПутевойЛист.ТранспортноеСредство КАК ТранспортноеСредство,
 	ЕСТЬNULL(уатПутевойЛист.СпидометрВыезда, 0) КАК СпидометрВыезда,
 	ЕСТЬNULL(уатПутевойЛист.СпидометрВозвращения, 0) КАК СпидометрВозвращения
+ПОМЕСТИТЬ тблВрем
 ИЗ
 	Документ.уатПутевойЛист КАК уатПутевойЛист
 ГДЕ
-	уатПутевойЛист.Проведен
+	&amp;УчитыватьТПЛ &lt;&gt; "Технологические путевые листы"
+	И уатПутевойЛист.Проведен
 	И уатПутевойЛист.Рассчитан
 	И уатПутевойЛист.ДатаВыезда МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода
 	И (&amp;ОтображатьВыбывшиеТС
 			ИЛИ уатПутевойЛист.ТранспортноеСредство.ДатаВыбытия = ДАТАВРЕМЯ(1, 1, 1))
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	уатТехнологическийПутевойЛист.ДатаВыезда,
+	уатТехнологическийПутевойЛист.ДатаВозвращения,
+	уатТехнологическийПутевойЛист.Организация,
+	уатТехнологическийПутевойЛист.Ссылка,
+	уатТехнологическийПутевойЛист.ТС,
+	ЕСТЬNULL(уатТехнологическийПутевойЛист.ОдометрВыезда, 0),
+	ЕСТЬNULL(уатТехнологическийПутевойЛист.ОдометрВозвращения, 0)
+ИЗ
+	Документ.уатТехнологическийПутевойЛист КАК уатТехнологическийПутевойЛист
+ГДЕ
+	&amp;УчитыватьТПЛ &lt;&gt; "Путевые листы"
+	И уатТехнологическийПутевойЛист.Проведен
+	И уатТехнологическийПутевойЛист.Рассчитан
+	И уатТехнологическийПутевойЛист.ДатаВыезда МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода
+	И (&amp;ОтображатьВыбывшиеТС
+			ИЛИ уатТехнологическийПутевойЛист.ТС.ДатаВыбытия = ДАТАВРЕМЯ(1, 1, 1))
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	тблВрем.ДатаВыезда КАК ДатаВыезда,
+	тблВрем.ДатаВозвращения КАК ДатаВозвращения,
+	тблВрем.Организация КАК Организация,
+	тблВрем.Ссылка КАК Ссылка,
+	тблВрем.ТранспортноеСредство КАК ТранспортноеСредство,
+	тблВрем.СпидометрВыезда КАК СпидометрВыезда,
+	тблВрем.СпидометрВозвращения КАК СпидометрВозвращения
+ИЗ
+	тблВрем КАК тблВрем
 
 УПОРЯДОЧИТЬ ПО
 	ДатаВыезда</query>
@@ -202,6 +237,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -297,6 +336,38 @@
 		</valueType>
 		<value xsi:type="xs:boolean">true</value>
 		<useRestriction>false</useRestriction>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>УчитыватьТПЛ</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Отображение технологических ПЛ</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Display of technological PL</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:string</v8:Type>
+			<v8:StringQualifiers>
+				<v8:Length>0</v8:Length>
+				<v8:AllowedLength>Variable</v8:AllowedLength>
+			</v8:StringQualifiers>
+		</valueType>
+		<value xsi:type="xs:string"/>
+		<useRestriction>false</useRestriction>
+		<availableValue>
+			<value xsi:type="xs:string">Путевые листы и технологические путевые листы</value>
+		</availableValue>
+		<availableValue>
+			<value xsi:type="xs:string">Путевые листы</value>
+		</availableValue>
+		<availableValue>
+			<value xsi:type="xs:string">Технологические путевые листы</value>
+		</availableValue>
 		<use>Always</use>
 	</parameter>
 	<settingsVariant>
@@ -455,6 +526,11 @@
 					<dcscor:parameter>ТолькоРасхождения</dcscor:parameter>
 					<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
 					<dcsset:userSettingID>b835b3fb-9310-4dce-9003-e5e6259c3d2d</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>УчитыватьТПЛ</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Путевые листы и технологические путевые листы</dcscor:value>
+					<dcsset:userSettingID>462cc484-fa44-4fbd-a13f-c9bac925a963</dcsset:userSettingID>
 				</dcscor:item>
 			</dcsset:dataParameters>
 			<dcsset:order>

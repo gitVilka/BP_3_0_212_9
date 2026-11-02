@@ -173,6 +173,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Имеются присоединенные файлы</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>There are attached files</v8:content>
+								</v8:item>
 							</ToolTip>
 							<HeaderPicture>
 								<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
@@ -223,16 +227,20 @@
 							<ContextMenu name="СложныйТарифКонтекстноеМеню" id="17"/>
 							<ExtendedTooltip name="СложныйТарифExtendedTooltip" id="30"/>
 						</CheckBoxField>
-						<LabelField name="ПрименениеПредставление" id="66">
+						<LabelField name="Применение" id="66">
 							<DataPath>Список.ПрименениеПредставление</DataPath>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Применение</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Application</v8:content>
+								</v8:item>
 							</Title>
-							<ContextMenu name="ПрименениеПредставлениеКонтекстноеМеню" id="67"/>
-							<ExtendedTooltip name="ПрименениеПредставлениеРасширеннаяПодсказка" id="68"/>
+							<ContextMenu name="ПрименениеКонтекстноеМеню" id="67"/>
+							<ExtendedTooltip name="ПрименениеРасширеннаяПодсказка" id="68"/>
 						</LabelField>
 						<LabelField name="Тариф" id="18">
 							<DataPath>Список.Тариф</DataPath>
@@ -270,6 +278,11 @@
 							<ContextMenu name="РасчетПоСтрокамКонтекстноеМеню" id="21"/>
 							<ExtendedTooltip name="РасчетПоСтрокамExtendedTooltip" id="34"/>
 						</CheckBoxField>
+						<LabelField name="ИсточникВыручки" id="69">
+							<DataPath>Список.ИсточникВыручки</DataPath>
+							<ContextMenu name="ИсточникВыручкиКонтекстноеМеню" id="70"/>
+							<ExtendedTooltip name="ИсточникВыручкиРасширеннаяПодсказка" id="71"/>
+						</LabelField>
 						<LabelField name="Ссылка" id="53">
 							<DataPath>Список.Ссылка</DataPath>
 							<UserVisible>
@@ -321,11 +334,12 @@
 			</Type>
 			<MainAttribute>true</MainAttribute>
 			<UseAlways>
+				<Field>Список.Применение</Field>
 				<Field>Список.Ссылка</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
-				<DynamicDataRead>true</DynamicDataRead>
+				<DynamicDataRead>false</DynamicDataRead>
 				<QueryText>ВЫБРАТЬ
 	СправочникуатТарифыЗП.Ссылка КАК Ссылка,
 	СправочникуатТарифыЗП.ВерсияДанных КАК ВерсияДанных,
@@ -342,10 +356,29 @@
 	СправочникуатТарифыЗП.СложныйТариф КАК СложныйТариф,
 	СправочникуатТарифыЗП.Тариф КАК Тариф,
 	СправочникуатТарифыЗП.РасчетПоСтрокам КАК РасчетПоСтрокам,
-	СправочникуатТарифыЗП.ТаблицаРасчета КАК ТаблицаРасчета,
-	СправочникуатТарифыЗП.ОбластиДействия КАК ОбластиДействия,
-	СправочникуатТарифыЗП.Организации КАК Организации,
-	СправочникуатТарифыЗП.Применение,
+	СправочникуатТарифыЗП.Применение КАК Применение,
+	СправочникуатТарифыЗП.ТаблицаРасчета.(
+		Ссылка КАК Ссылка,
+		НомерСтроки КАК НомерСтроки,
+		ЗнакГруппировки1 КАК ЗнакГруппировки1,
+		ЗнакГруппировки2 КАК ЗнакГруппировки2,
+		ЗнакГруппировки3 КАК ЗнакГруппировки3,
+		ЗначениеГруппировки1 КАК ЗначениеГруппировки1,
+		ЗначениеГруппировки2 КАК ЗначениеГруппировки2,
+		ЗначениеГруппировки3 КАК ЗначениеГруппировки3,
+		Тариф КАК Тариф
+	) КАК ТаблицаРасчета,
+	СправочникуатТарифыЗП.ОбластиДействия.(
+		Ссылка КАК Ссылка,
+		НомерСтроки КАК НомерСтроки,
+		ВидОбластиДействия КАК ВидОбластиДействия,
+		ЗначениеОбластиДействия КАК ЗначениеОбластиДействия
+	) КАК ОбластиДействия,
+	СправочникуатТарифыЗП.Организации.(
+		Ссылка КАК Ссылка,
+		НомерСтроки КАК НомерСтроки,
+		Организация КАК Организация
+	) КАК Организации,
 	ВЫБОР
 		КОГДА СправочникуатТарифыЗП.ЭтоГруппа
 			ТОГДА ""
@@ -357,8 +390,20 @@
 			ТОГДА "Премии"
 		КОГДА СправочникуатТарифыЗП.Применение = 4
 			ТОГДА "Удержания"
+		КОГДА СправочникуатТарифыЗП.Применение = 5
+			ТОГДА "Заказы такси"
 		ИНАЧЕ "Путевые листы"
 	КОНЕЦ КАК ПрименениеПредставление,
+	ВЫБОР
+		КОГДА СправочникуатТарифыЗП.Применение = 1
+				И СправочникуатТарифыЗП.ВидНачисления.СпособРасчетаОплатыТруда = ЗНАЧЕНИЕ(Перечисление.уатСпособыРасчетаОплатыТруда.ПроцентомОтВыручки)
+			ТОГДА ВЫБОР
+					КОГДА СправочникуатТарифыЗП.ИсточникВыручки = 1
+						ТОГДА "Маршрутный лист"
+					ИНАЧЕ "Заказ на ТС"
+				КОНЕЦ
+		ИНАЧЕ ""
+	КОНЕЦ КАК ИсточникВыручки,
 	"" КАК ЯчейкаЕдиницаТарифа,
 	ВЫБОР
 		КОГДА СправочникуатТарифыЗП.ВидНачисления.СпособРасчетаОплатыТруда = ЗНАЧЕНИЕ(Перечисление.уатСпособыРасчетаОплатыТруда.СдельныйЗаработок)
@@ -382,6 +427,214 @@
 	Справочник.уатТарифыЗП КАК СправочникуатТарифыЗП
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
 		ПО СправочникуатТарифыЗП.Ссылка = НаличиеФайлов.ОбъектСФайлами</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
+					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ссылка</dcssch:dataPath>
+					<dcssch:field>Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Наименование</dcssch:dataPath>
+					<dcssch:field>Наименование</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭтоГруппа</dcssch:dataPath>
+					<dcssch:field>ЭтоГруппа</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
+					<dcssch:field>Предопределенный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВерсияДанных</dcssch:dataPath>
+					<dcssch:field>ВерсияДанных</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГруппировкаТарифа1</dcssch:dataPath>
+					<dcssch:field>ГруппировкаТарифа1</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Родитель</dcssch:dataPath>
+					<dcssch:field>Родитель</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПараметрВыработки</dcssch:dataPath>
+					<dcssch:field>ПараметрВыработки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГруппировкаТарифа2</dcssch:dataPath>
+					<dcssch:field>ГруппировкаТарифа2</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Организации.Организация</dcssch:dataPath>
+					<dcssch:field>Организации.Организация</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГруппировкаТарифа3</dcssch:dataPath>
+					<dcssch:field>ГруппировкаТарифа3</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидНачисления</dcssch:dataPath>
+					<dcssch:field>ВидНачисления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СложныйТариф</dcssch:dataPath>
+					<dcssch:field>СложныйТариф</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Тариф</dcssch:dataPath>
+					<dcssch:field>Тариф</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТаблицаРасчета.Тариф</dcssch:dataPath>
+					<dcssch:field>ТаблицаРасчета.Тариф</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РасчетПоСтрокам</dcssch:dataPath>
+					<dcssch:field>РасчетПоСтрокам</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИконкаМетодРасчета</dcssch:dataPath>
+					<dcssch:field>ИконкаМетодРасчета</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Иконка метод расчета</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОбластиДействия.Ссылка</dcssch:dataPath>
+					<dcssch:field>ОбластиДействия.Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТаблицаРасчета.Ссылка</dcssch:dataPath>
+					<dcssch:field>ТаблицаРасчета.Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИсточникВыручки</dcssch:dataPath>
+					<dcssch:field>ИсточникВыручки</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Источник выручки</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОбластиДействия.НомерСтроки</dcssch:dataPath>
+					<dcssch:field>ОбластиДействия.НомерСтроки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТаблицаРасчета.НомерСтроки</dcssch:dataPath>
+					<dcssch:field>ТаблицаРасчета.НомерСтроки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТаблицаРасчета.ЗнакГруппировки1</dcssch:dataPath>
+					<dcssch:field>ТаблицаРасчета.ЗнакГруппировки1</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТаблицаРасчета.ЗнакГруппировки2</dcssch:dataPath>
+					<dcssch:field>ТаблицаРасчета.ЗнакГруппировки2</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТаблицаРасчета.ЗнакГруппировки3</dcssch:dataPath>
+					<dcssch:field>ТаблицаРасчета.ЗнакГруппировки3</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТаблицаРасчета.ЗначениеГруппировки1</dcssch:dataPath>
+					<dcssch:field>ТаблицаРасчета.ЗначениеГруппировки1</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>ОбластиДействия</dcssch:dataPath>
+					<dcssch:field>ОбластиДействия</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>ТаблицаРасчета</dcssch:dataPath>
+					<dcssch:field>ТаблицаРасчета</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТаблицаРасчета.ЗначениеГруппировки2</dcssch:dataPath>
+					<dcssch:field>ТаблицаРасчета.ЗначениеГруппировки2</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЯчейкаЕдиницаТарифа</dcssch:dataPath>
+					<dcssch:field>ЯчейкаЕдиницаТарифа</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ячейка единица тарифа</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТаблицаРасчета.ЗначениеГруппировки3</dcssch:dataPath>
+					<dcssch:field>ТаблицаРасчета.ЗначениеГруппировки3</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОбластиДействия.ВидОбластиДействия</dcssch:dataPath>
+					<dcssch:field>ОбластиДействия.ВидОбластиДействия</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОбластиДействия.ЗначениеОбластиДействия</dcssch:dataPath>
+					<dcssch:field>ОбластиДействия.ЗначениеОбластиДействия</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Организации.Ссылка</dcssch:dataPath>
+					<dcssch:field>Организации.Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Организации.НомерСтроки</dcssch:dataPath>
+					<dcssch:field>Организации.НомерСтроки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>Организации</dcssch:dataPath>
+					<dcssch:field>Организации</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Применение</dcssch:dataPath>
+					<dcssch:field>Применение</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Применение</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрисоединенныйФайл</dcssch:dataPath>
+					<dcssch:field>ПрисоединенныйФайл</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Присоединенный файл</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрименениеПредставление</dcssch:dataPath>
+					<dcssch:field>ПрименениеПредставление</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Применение представление</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РасчетОтСуммыБезНДС</dcssch:dataPath>
+					<dcssch:field>РасчетОтСуммыБезНДС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РасчетБезУчетаСкидки</dcssch:dataPath>
+					<dcssch:field>РасчетБезУчетаСкидки</dcssch:field>
+				</Field>
 				<MainTable>Catalog.уатТарифыЗП</MainTable>
 				<ListSettings>
 					<dcsset:filter>

@@ -139,7 +139,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сумма</v8:content>
+					<v8:content>Сумма (регл.)</v8:content>
 				</v8:item>
 				<v8:item>
 					<v8:lang>en</v8:lang>
@@ -226,6 +226,16 @@
 				</dcscor:item>
 			</appearance>
 		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВалютаРегл</dataPath>
+			<field>ВалютаРегл</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Валюта (регл.)</v8:content>
+				</v8:item>
+			</title>
+		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
     уатТТДВыработка.Ссылка КАК ТТД,
@@ -267,6 +277,11 @@
 ВЫБРАТЬ РАЗРЕШЕННЫЕ
     уатПутевойЛист.Ссылка КАК ПутевойЛист,
     уатПутевойЛист.Организация КАК Организация,
+    ВЫБОР
+		КОГДА &amp;МногострановойУчет И уатПутевойЛист.Организация.ВалютаРегламентированногоУчета &lt;&gt; ЗНАЧЕНИЕ(Справочник.Валюты.ПустаяСсылка)
+			ТОГДА уатПутевойЛист.Организация.ВалютаРегламентированногоУчета
+		ИНАЧЕ &amp;ВалютаРеглУчета
+	КОНЕЦ КАК ВалютаРегл,
     НАЧАЛОПЕРИОДА(уатПутевойЛист.Ссылка.ДатаЗакрытия, НЕДЕЛЯ) КАК ПериодНеделя,
     НАЧАЛОПЕРИОДА(уатПутевойЛист.Ссылка.ДатаЗакрытия, ДЕНЬ) КАК ПериодДень,
     НАЧАЛОПЕРИОДА(уатПутевойЛист.Ссылка.ДатаЗакрытия, ДЕКАДА) КАК ПериодДекада,
@@ -313,6 +328,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -390,6 +409,35 @@
 		<value xsi:type="xs:boolean">false</value>
 		<useRestriction>false</useRestriction>
 		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ВалютаРеглУчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Валюта регл учета</v8:content>
+			</v8:item>
+		</title>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+		<expression>Константы.ВалютаРегламентированногоУчета.Получить()</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>МногострановойУчет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Многострановой учет</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+		<expression>уатОбщегоНазначенияТиповые.ИспользуетсяМногострановойУчет()</expression>
+		<availableAsField>false</availableAsField>
 	</parameter>
 	<settingsVariant>
 		<dcsset:name>Сверка путевых листов и ТТД</dcsset:name>

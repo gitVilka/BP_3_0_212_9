@@ -363,6 +363,10 @@
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>см3</v8:content>
 																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>cm3</v8:content>
+																</v8:item>
 															</Title>
 															<ContextMenu name="ЕдиницаИзмеренияОбъемаДвигателяКонтекстноеМеню" id="322"/>
 															<ExtendedTooltip name="ЕдиницаИзмеренияОбъемаДвигателяРасширеннаяПодсказка" id="323"/>
@@ -397,11 +401,15 @@
 											<Representation>NormalSeparation</Representation>
 											<ExtendedTooltip name="ГруппаТопливоРасширеннаяПодсказка" id="358"/>
 											<ChildItems>
-												<UsualGroup name="ГруппаОсновноеТопливо" id="756">
+												<UsualGroup name="ГруппаОсновноеТопливо" id="785">
 													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Группа основное топливо</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Primary fuel group</v8:content>
 														</v8:item>
 													</Title>
 													<ToolTip>
@@ -409,12 +417,16 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Группа основное топливо</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Primary fuel group</v8:content>
+														</v8:item>
 													</ToolTip>
 													<Group>HorizontalIfPossible</Group>
 													<Behavior>Usual</Behavior>
 													<Representation>None</Representation>
 													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ГруппаОсновноеТопливоРасширеннаяПодсказка" id="757"/>
+													<ExtendedTooltip name="ГруппаОсновноеТопливоРасширеннаяПодсказка" id="786"/>
 													<ChildItems>
 														<InputField name="ОсновноеТопливо" id="49">
 															<DataPath>Объект.ОсновноеТопливо</DataPath>
@@ -445,24 +457,32 @@
 														</InputField>
 													</ChildItems>
 												</UsualGroup>
-												<UsualGroup name="ГруппаДополнительноеТопливо" id="758">
+												<UsualGroup name="ГруппаДоплнительноеТопливо" id="787">
 													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
-															<v8:content>Группа дополнительное топливо</v8:content>
+															<v8:content>Группа доплнительное топливо</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Additional fuel group</v8:content>
 														</v8:item>
 													</Title>
 													<ToolTip>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
-															<v8:content>Группа дополнительное топливо</v8:content>
+															<v8:content>Группа доплнительное топливо</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Additional fuel group</v8:content>
 														</v8:item>
 													</ToolTip>
 													<Group>HorizontalIfPossible</Group>
 													<Behavior>Usual</Behavior>
 													<Representation>None</Representation>
 													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ГруппаДополнительноеТопливоРасширеннаяПодсказка" id="759"/>
+													<ExtendedTooltip name="ГруппаДоплнительноеТопливоРасширеннаяПодсказка" id="788"/>
 													<ChildItems>
 														<InputField name="ДополнительноеТопливо" id="51">
 															<DataPath>Объект.ДополнительноеТопливо</DataPath>
@@ -508,6 +528,10 @@
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Необходимо выбрать другой вид дополнительного топлива.</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>It is necessary to select another type of additional fuel.</v8:content>
 														</v8:item>
 													</Title>
 													<ContextMenu name="ДекорацияДопТопливоАналогКонтекстноеМеню" id="677"/>
@@ -766,6 +790,7 @@
 												</InputField>
 												<InputField name="ВидПривода" id="552">
 													<DataPath>Объект.ВидПривода</DataPath>
+													<Width>19</Width>
 													<MaxWidth>19</MaxWidth>
 													<HorizontalStretch>true</HorizontalStretch>
 													<ContextMenu name="ВидПриводаКонтекстноеМеню" id="553"/>
@@ -779,6 +804,12 @@
 													<HorizontalStretch>true</HorizontalStretch>
 													<ContextMenu name="МакетТСКонтекстноеМеню" id="62"/>
 													<ExtendedTooltip name="МакетТСExtendedTooltip" id="303"/>
+												</InputField>
+												<InputField name="МакетКузоваТС" id="782">
+													<DataPath>Объект.МакетКузоваТС</DataPath>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="МакетКузоваТСКонтекстноеМеню" id="783"/>
+													<ExtendedTooltip name="МакетКузоваТСРасширеннаяПодсказка" id="784"/>
 												</InputField>
 												<UsualGroup name="Группа4" id="555">
 													<Group>Vertical</Group>
@@ -828,6 +859,7 @@
 																	<Behavior>Usual</Behavior>
 																	<Representation>None</Representation>
 																	<ShowTitle>false</ShowTitle>
+																	<ThroughAlign>Use</ThroughAlign>
 																	<ExtendedTooltip name="ГруппаКоличествоПраваяExtendedTooltip" id="227"/>
 																	<ChildItems>
 																		<UsualGroup name="ГруппаКолеса" id="557">
@@ -837,6 +869,7 @@
 																			<Behavior>Usual</Behavior>
 																			<Representation>None</Representation>
 																			<ShowTitle>false</ShowTitle>
+																			<ThroughAlign>Use</ThroughAlign>
 																			<ExtendedTooltip name="ГруппаКолесаРасширеннаяПодсказка" id="558"/>
 																			<ChildItems>
 																				<LabelDecoration name="Колес" id="559">
@@ -883,6 +916,7 @@
 																			<Behavior>Usual</Behavior>
 																			<Representation>None</Representation>
 																			<ShowTitle>false</ShowTitle>
+																			<ThroughAlign>Use</ThroughAlign>
 																			<ExtendedTooltip name="ГруппаМестаРасширеннаяПодсказка" id="566"/>
 																			<ChildItems>
 																				<LabelDecoration name="Сидячих" id="567">
@@ -998,6 +1032,7 @@
 															<v8:content>Группа самосвал</v8:content>
 														</v8:item>
 													</ToolTip>
+													<HorizontalStretch>true</HorizontalStretch>
 													<Group>Horizontal</Group>
 													<Behavior>Usual</Behavior>
 													<Representation>WeakSeparation</Representation>
@@ -1005,6 +1040,22 @@
 													<ThroughAlign>Use</ThroughAlign>
 													<ExtendedTooltip name="ГруппаСамосвалРасширеннаяПодсказка" id="362"/>
 													<ChildItems>
+														<LabelDecoration name="Декорация3" id="578">
+															<Visible>false</Visible>
+															<Width>15</Width>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Коэффициент загрузки самосвала, %:</v8:content>
+																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>Dump truck load factor:</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="Декорация3КонтекстноеМеню" id="579"/>
+															<ExtendedTooltip name="Декорация3РасширеннаяПодсказка" id="580"/>
+														</LabelDecoration>
 														<InputField name="НормируемаяЗагрузкаСамосвала" id="59">
 															<DataPath>Объект.НормируемаяЗагрузкаСамосвала</DataPath>
 															<Title>
@@ -1232,11 +1283,19 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Грузоподъемность, т</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Load capacity, t</v8:content>
+										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Для редактирования грузоподъемности, объема кузова или количества упаковок используйте закладку "Характеристики"</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>To edit the load capacity, body volume or number of packages, use the "Characteristics" tab.</v8:content>
 										</v8:item>
 									</ToolTip>
 									<ToolTipRepresentation>Button</ToolTipRepresentation>
@@ -1261,18 +1320,26 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Для редактирования грузоподъемности, объема кузова или количества упаковок используйте закладку "Характеристики"</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>To edit the load capacity, body volume or number of packages, use the "Characteristics" tab.</v8:content>
+										</v8:item>
 									</ToolTip>
 									<ToolTipRepresentation>Button</ToolTipRepresentation>
 									<ContextMenu name="ОбъемКузоваДляМаршрутизацииКонтекстноеМеню" id="704"/>
 									<ExtendedTooltip name="ОбъемКузоваДляМаршрутизацииРасширеннаяПодсказка" id="705"/>
 								</InputField>
 								<InputField name="МаксимальноеКоличествоУпаковокДляМаршрутизации" id="739">
-									<DataPath>Объект.Грузоподъемность</DataPath>
+									<DataPath>Объект.МаксимальноеКоличествоУпаковок</DataPath>
 									<ReadOnly>true</ReadOnly>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Количество упаковок</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Number of packages</v8:content>
 										</v8:item>
 									</Title>
 									<ToolTip>
@@ -1280,8 +1347,13 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Для редактирования грузоподъемности, объема кузова или количества упаковок используйте закладку "Характеристики"</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>To edit the load capacity, body volume or number of packages, use the "Characteristics" tab.</v8:content>
+										</v8:item>
 									</ToolTip>
 									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<Width>9</Width>
 									<ContextMenu name="МаксимальноеКоличествоУпаковокДляМаршрутизацииКонтекстноеМеню" id="740"/>
 									<ExtendedTooltip name="МаксимальноеКоличествоУпаковокДляМаршрутизацииРасширеннаяПодсказка" id="741"/>
 								</InputField>
@@ -1323,37 +1395,63 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Стоимость транспорта</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Cost of transport</v8:content>
+								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>WeakSeparation</Representation>
 							<ExtendedTooltip name="ГруппаСтоимостьТранспортаРасширеннаяПодсказка" id="697"/>
 							<ChildItems>
-								<InputField name="СтоимостьТСФиксир" id="684">
-									<DataPath>Объект.СтоимостьТСФиксир</DataPath>
-									<ContextMenu name="СтоимостьТСФиксирКонтекстноеМеню" id="685"/>
-									<ExtendedTooltip name="СтоимостьТСФиксирРасширеннаяПодсказка" id="686"/>
+								<InputField name="КастомнаяСтоимостьМаршрута" id="789">
+									<DataPath>Объект.КастомнаяСтоимостьМаршрута</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ChoiceButton>true</ChoiceButton>
+									<ContextMenu name="КастомнаяСтоимостьМаршрутаКонтекстноеМеню" id="790"/>
+									<ExtendedTooltip name="КастомнаяСтоимостьМаршрутаРасширеннаяПодсказка" id="791"/>
+									<Events>
+										<Event name="OnChange">КастомнаяСтоимостьМаршрутаПриИзменении</Event>
+										<Event name="StartChoice">КастомнаяСтоимостьМаршрутаНачалоВыбора</Event>
+										<Event name="ChoiceProcessing">КастомнаяСтоимостьМаршрутаОбработкаВыбора</Event>
+									</Events>
 								</InputField>
-								<InputField name="СтоимостьТСЗаЕздку" id="711">
-									<DataPath>Объект.СтоимостьТСЗаЕздку</DataPath>
-									<ContextMenu name="СтоимостьТСЗаЕздкуКонтекстноеМеню" id="712"/>
-									<ExtendedTooltip name="СтоимостьТСЗаЕздкуРасширеннаяПодсказка" id="713"/>
-								</InputField>
-								<InputField name="СтоимостьТСЗаКм" id="687">
-									<DataPath>Объект.СтоимостьТСЗаКм</DataPath>
-									<ContextMenu name="СтоимостьТСЗаКмКонтекстноеМеню" id="688"/>
-									<ExtendedTooltip name="СтоимостьТСЗаКмРасширеннаяПодсказка" id="689"/>
-								</InputField>
-								<InputField name="СтоимостьТСЗаЧас" id="690">
-									<DataPath>Объект.СтоимостьТСЗаЧас</DataPath>
-									<ContextMenu name="СтоимостьТСЗаЧасКонтекстноеМеню" id="691"/>
-									<ExtendedTooltip name="СтоимостьТСЗаЧасРасширеннаяПодсказка" id="692"/>
-								</InputField>
-								<InputField name="СтоимостьТСЗаЗаказ" id="693">
-									<DataPath>Объект.СтоимостьТСЗаЗаказ</DataPath>
-									<ContextMenu name="СтоимостьТСЗаЗаказКонтекстноеМеню" id="694"/>
-									<ExtendedTooltip name="СтоимостьТСЗаЗаказРасширеннаяПодсказка" id="695"/>
-								</InputField>
+								<UsualGroup name="ГруппаСтоимостьТранспортаПараметры" id="792">
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаСтоимостьТранспортаПараметрыРасширеннаяПодсказка" id="793"/>
+									<ChildItems>
+										<InputField name="СтоимостьТСФиксир" id="684">
+											<DataPath>Объект.СтоимостьТСФиксир</DataPath>
+											<ContextMenu name="СтоимостьТСФиксирКонтекстноеМеню" id="685"/>
+											<ExtendedTooltip name="СтоимостьТСФиксирРасширеннаяПодсказка" id="686"/>
+										</InputField>
+										<InputField name="СтоимостьТСЗаЕздку" id="711">
+											<DataPath>Объект.СтоимостьТСЗаЕздку</DataPath>
+											<ContextMenu name="СтоимостьТСЗаЕздкуКонтекстноеМеню" id="712"/>
+											<ExtendedTooltip name="СтоимостьТСЗаЕздкуРасширеннаяПодсказка" id="713"/>
+										</InputField>
+										<InputField name="СтоимостьТСЗаКм" id="687">
+											<DataPath>Объект.СтоимостьТСЗаКм</DataPath>
+											<ContextMenu name="СтоимостьТСЗаКмКонтекстноеМеню" id="688"/>
+											<ExtendedTooltip name="СтоимостьТСЗаКмРасширеннаяПодсказка" id="689"/>
+										</InputField>
+										<InputField name="СтоимостьТСЗаЧас" id="690">
+											<DataPath>Объект.СтоимостьТСЗаЧас</DataPath>
+											<ContextMenu name="СтоимостьТСЗаЧасКонтекстноеМеню" id="691"/>
+											<ExtendedTooltip name="СтоимостьТСЗаЧасРасширеннаяПодсказка" id="692"/>
+										</InputField>
+										<InputField name="СтоимостьТСЗаЗаказ" id="693">
+											<DataPath>Объект.СтоимостьТСЗаЗаказ</DataPath>
+											<ContextMenu name="СтоимостьТСЗаЗаказКонтекстноеМеню" id="694"/>
+											<ExtendedTooltip name="СтоимостьТСЗаЗаказРасширеннаяПодсказка" id="695"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
 							</ChildItems>
 						</UsualGroup>
 					</ChildItems>
@@ -1394,6 +1492,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Серым отображаются недействующие нормы.</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Invalid standards are shown in grey.</v8:content>
 								</v8:item>
 							</ToolTip>
 							<SearchStringLocation>None</SearchStringLocation>
@@ -1445,21 +1547,51 @@
 								<Event name="BeforeRowChange">НормыРасходаГСМПередНачаломИзменения</Event>
 							</Events>
 							<ChildItems>
-								<LabelField name="НормыРасходаГСМПериод" id="136">
-									<DataPath>НормыРасходаГСМ.Период</DataPath>
+								<ColumnGroup name="НормыРасходаГСМГруппаПериод" id="750">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Дата установки</v8:content>
+											<v8:content>Нормы расхода ГСМГруппа период</v8:content>
 										</v8:item>
 										<v8:item>
 											<v8:lang>en</v8:lang>
-											<v8:content>Installation date</v8:content>
+											<v8:content>Fuel consumption rates Group period</v8:content>
 										</v8:item>
 									</Title>
-									<ContextMenu name="НормыРасходаГСМПериодКонтекстноеМеню" id="137"/>
-									<ExtendedTooltip name="НормыРасходаГСМПериодExtendedTooltip" id="254"/>
-								</LabelField>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Нормы расхода ГСМГруппа период</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Fuel consumption rates Group period</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="НормыРасходаГСМГруппаПериодРасширеннаяПодсказка" id="751"/>
+									<ChildItems>
+										<LabelField name="НормыРасходаГСМПериод" id="136">
+											<DataPath>НормыРасходаГСМ.Период</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Дата установки</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Installation date</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="НормыРасходаГСМПериодКонтекстноеМеню" id="137"/>
+											<ExtendedTooltip name="НормыРасходаГСМПериодExtendedTooltip" id="254"/>
+										</LabelField>
+										<LabelField name="НормыРасходаГСМОрганизация" id="752">
+											<DataPath>НормыРасходаГСМ.Организация</DataPath>
+											<ContextMenu name="НормыРасходаГСМОрганизацияКонтекстноеМеню" id="753"/>
+											<ExtendedTooltip name="НормыРасходаГСМОрганизацияРасширеннаяПодсказка" id="754"/>
+										</LabelField>
+									</ChildItems>
+								</ColumnGroup>
 								<ColumnGroup name="НормыРасходаГСМГруппаГСМ" id="748">
 									<ExtendedTooltip name="НормыРасходаГСМГруппаГСМРасширеннаяПодсказка" id="749"/>
 									<ChildItems>
@@ -1468,16 +1600,20 @@
 											<ContextMenu name="НормыРасходаГСМГСМКонтекстноеМеню" id="141"/>
 											<ExtendedTooltip name="НормыРасходаГСМГСМExtendedTooltip" id="255"/>
 										</LabelField>
-										<LabelField name="НормыРасходаГСМРаботаНаДвухВидахТопливаОдновременно" id="750">
+										<LabelField name="НормыРасходаГСМРежимРаботыНаДвухВидахТоплива" id="755">
 											<DataPath>НормыРасходаГСМ.РаботаНаДвухВидахТопливаОдновременно</DataPath>
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Два вида топлива</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Two types of fuel</v8:content>
+												</v8:item>
 											</Title>
-											<ContextMenu name="НормыРасходаГСМРаботаНаДвухВидахТопливаОдновременноКонтекстноеМеню" id="751"/>
-											<ExtendedTooltip name="НормыРасходаГСМРаботаНаДвухВидахТопливаОдновременноРасширеннаяПодсказка" id="752"/>
+											<ContextMenu name="НормыРасходаГСМРежимРаботыНаДвухВидахТопливаКонтекстноеМеню" id="756"/>
+											<ExtendedTooltip name="НормыРасходаГСМРежимРаботыНаДвухВидахТопливаРасширеннаяПодсказка" id="757"/>
 										</LabelField>
 									</ChildItems>
 								</ColumnGroup>
@@ -1755,6 +1891,10 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Надбавка на кондиционер, %</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Air conditioner surcharge, %</v8:content>
 												</v8:item>
 											</Title>
 											<ContextMenu name="НормыРасходаГСМНадбавкаНаКондиционерКонтекстноеМеню" id="709"/>
@@ -2053,6 +2193,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Серым отображаются недействующие нормы.</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Invalid standards are shown in grey.</v8:content>
+								</v8:item>
 							</ToolTip>
 							<SearchStringLocation>None</SearchStringLocation>
 							<ViewStatusLocation>None</ViewStatusLocation>
@@ -2157,16 +2301,20 @@
 									<ContextMenu name="НормыРасходаТЖНормаКонтекстноеМеню" id="184"/>
 									<ExtendedTooltip name="НормыРасходаТЖНормаExtendedTooltip" id="283"/>
 								</LabelField>
-								<LabelField name="НормыРасходаТЖНормаНаДопТопливо" id="753">
+								<LabelField name="НормыРасходаТЖНормаНаДопТопливо" id="758">
 									<DataPath>НормыРасходаТЖ.НормаНаДопТопливо</DataPath>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Норма, л/100л доп.</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Norm, l/100l add.</v8:content>
+										</v8:item>
 									</Title>
-									<ContextMenu name="НормыРасходаТЖНормаНаДопТопливоКонтекстноеМеню" id="754"/>
-									<ExtendedTooltip name="НормыРасходаТЖНормаНаДопТопливоРасширеннаяПодсказка" id="755"/>
+									<ContextMenu name="НормыРасходаТЖНормаНаДопТопливоКонтекстноеМеню" id="759"/>
+									<ExtendedTooltip name="НормыРасходаТЖНормаНаДопТопливоРасширеннаяПодсказка" id="760"/>
 								</LabelField>
 								<LabelField name="НормыРасходаТЖНормаНаМоточас" id="185">
 									<DataPath>НормыРасходаТЖ.НормаНаМоточас</DataPath>
@@ -2267,11 +2415,19 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Сервисная книжка</v8:content>
 											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Service book</v8:content>
+											</v8:item>
 										</Title>
 										<ToolTip>
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Сервисная книжка</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Service book</v8:content>
 											</v8:item>
 										</ToolTip>
 										<Picture>
@@ -2510,6 +2666,76 @@
 						</Table>
 					</ChildItems>
 				</Page>
+				<Page name="СтраницаКузовныеЭлементы" id="761">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Кузовные элементы</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Body parts</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаКузовныеЭлементыРасширеннаяПодсказка" id="762"/>
+					<ChildItems>
+						<Table name="КузовныеЭлементы" id="763">
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.КузовныеЭлементы</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="КузовныеЭлементыКонтекстноеМеню" id="764"/>
+							<AutoCommandBar name="КузовныеЭлементыКоманднаяПанель" id="765"/>
+							<ExtendedTooltip name="КузовныеЭлементыРасширеннаяПодсказка" id="766"/>
+							<SearchStringAddition name="КузовныеЭлементыСтрокаПоиска" id="767">
+								<AdditionSource>
+									<Item>КузовныеЭлементы</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="КузовныеЭлементыСтрокаПоискаКонтекстноеМеню" id="768"/>
+								<ExtendedTooltip name="КузовныеЭлементыСтрокаПоискаРасширеннаяПодсказка" id="769"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="КузовныеЭлементыСостояниеПросмотра" id="770">
+								<AdditionSource>
+									<Item>КузовныеЭлементы</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="КузовныеЭлементыСостояниеПросмотраКонтекстноеМеню" id="771"/>
+								<ExtendedTooltip name="КузовныеЭлементыСостояниеПросмотраРасширеннаяПодсказка" id="772"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="КузовныеЭлементыУправлениеПоиском" id="773">
+								<AdditionSource>
+									<Item>КузовныеЭлементы</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="КузовныеЭлементыУправлениеПоискомКонтекстноеМеню" id="774"/>
+								<ExtendedTooltip name="КузовныеЭлементыУправлениеПоискомРасширеннаяПодсказка" id="775"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="КузовныеЭлементыНомерСтроки" id="776">
+									<DataPath>Объект.КузовныеЭлементы.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="КузовныеЭлементыНомерСтрокиКонтекстноеМеню" id="777"/>
+									<ExtendedTooltip name="КузовныеЭлементыНомерСтрокиРасширеннаяПодсказка" id="778"/>
+								</LabelField>
+								<InputField name="КузовныеЭлементыКузовнойЭлемент" id="779">
+									<DataPath>Объект.КузовныеЭлементы.КузовнойЭлемент</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="КузовныеЭлементыКузовнойЭлементКонтекстноеМеню" id="780"/>
+									<ExtendedTooltip name="КузовныеЭлементыКузовнойЭлементРасширеннаяПодсказка" id="781"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
 				<Page name="ГруппаДополнительныеРеквизиты" id="305">
 					<Title>
 						<v8:item>
@@ -2564,6 +2790,7 @@
 	уатНормыРасходаГСММодельСрезПоследних.Период КАК Период,
 	уатНормыРасходаГСММодельСрезПоследних.ГСМ КАК ГСМ,
 	уатНормыРасходаГСММодельСрезПоследних.МодельТС КАК МодельТС,
+	уатНормыРасходаГСММодельСрезПоследних.Организация КАК Организация,
 	уатНормыРасходаГСММодельСрезПоследних.РаботаНаДвухВидахТопливаОдновременно КАК РаботаНаДвухВидахТопливаОдновременно
 ПОМЕСТИТЬ тблНормыРасходаГСМСрезПоследних
 ИЗ
@@ -2575,6 +2802,8 @@
 	РегистрСведенийуатНормыРасходаГСМ.Период КАК Период,
 	РегистрСведенийуатНормыРасходаГСМ.ГСМ КАК ГСМ,
 	РегистрСведенийуатНормыРасходаГСМ.МодельТС КАК МодельТС,
+	РегистрСведенийуатНормыРасходаГСМ.Организация КАК Организация,
+	РегистрСведенийуатНормыРасходаГСМ.РаботаНаДвухВидахТопливаОдновременно КАК РаботаНаДвухВидахТопливаОдновременно,
 	РегистрСведенийуатНормыРасходаГСМ.ЛинейнаяНорма КАК ЛинейнаяНорма,
 	РегистрСведенийуатНормыРасходаГСМ.НормаНаЕздку КАК НормаНаЕздку,
 	РегистрСведенийуатНормыРасходаГСМ.НормаНаЗапуск КАК НормаНаЗапуск,
@@ -2615,14 +2844,14 @@
 	РегистрСведенийуатНормыРасходаГСМ.НормаНаСпециальнуюРаботу9 КАК НормаНаСпециальнуюРаботу9,
 	РегистрСведенийуатНормыРасходаГСМ.НормаНаСпециальнуюРаботу10 КАК НормаНаСпециальнуюРаботу10,
 	РегистрСведенийуатНормыРасходаГСМ.НадбавкаНаКондиционер КАК НадбавкаНаКондиционер,
-	тблНормыРасходаГСМСрезПоследних.МодельТС ЕСТЬ NULL КАК НеДействует,
-	РегистрСведенийуатНормыРасходаГСМ.РаботаНаДвухВидахТопливаОдновременно КАК РаботаНаДвухВидахТопливаОдновременно
+	тблНормыРасходаГСМСрезПоследних.МодельТС ЕСТЬ NULL КАК НеДействует
 ИЗ
 	РегистрСведений.уатНормыРасходаГСМ КАК РегистрСведенийуатНормыРасходаГСМ
 		ЛЕВОЕ СОЕДИНЕНИЕ тблНормыРасходаГСМСрезПоследних КАК тблНормыРасходаГСМСрезПоследних
 		ПО РегистрСведенийуатНормыРасходаГСМ.Период = тблНормыРасходаГСМСрезПоследних.Период
 			И РегистрСведенийуатНормыРасходаГСМ.ГСМ = тблНормыРасходаГСМСрезПоследних.ГСМ
 			И РегистрСведенийуатНормыРасходаГСМ.МодельТС = тблНормыРасходаГСМСрезПоследних.МодельТС
+			И РегистрСведенийуатНормыРасходаГСМ.Организация = тблНормыРасходаГСМСрезПоследних.Организация
 			И РегистрСведенийуатНормыРасходаГСМ.РаботаНаДвухВидахТопливаОдновременно = тблНормыРасходаГСМСрезПоследних.РаботаНаДвухВидахТопливаОдновременно</QueryText>
 				<MainTable>InformationRegister.уатНормыРасходаГСМ</MainTable>
 				<ListSettings>
@@ -2842,11 +3071,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Изменить</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Change</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Изменить сервисную книжку</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Change the service book</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -2862,11 +3099,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Копировать из другой модели</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Copy from another model</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Копировать сервисную книжку из другой модели ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Copy a service book from another vehicle model</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -2881,11 +3126,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Создать</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Create</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Открыть сервисную книжку</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open the service book</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -2896,17 +3149,4 @@
 			<Representation>TextPicture</Representation>
 		</Command>
 	</Commands>
-	<CommandInterface>
-		<NavigationPanel>
-			<Item>
-				<Command>0</Command>
-				<Type>Auto</Type>
-				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
-				<DefaultVisible>false</DefaultVisible>
-				<Visible>
-					<xr:Common>false</xr:Common>
-				</Visible>
-			</Item>
-		</NavigationPanel>
-	</CommandInterface>
 </Form>

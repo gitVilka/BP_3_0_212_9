@@ -10,6 +10,31 @@
 				<CommandName>Form.Command.ИзменитьВыделенные</CommandName>
 				<ExtendedTooltip name="ФормаИзменитьВыделенныеРасширеннаяПодсказка" id="58"/>
 			</Button>
+			<Popup name="ФормаГруппаГеозоны" id="87">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Геозоны</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Geofences</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаГруппаГеозоныРасширеннаяПодсказка" id="88"/>
+				<ChildItems>
+					<Button name="ФормаОпределитьГеозону" id="89">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОпределитьГеозону</CommandName>
+						<ExtendedTooltip name="ФормаОпределитьГеозонуРасширеннаяПодсказка" id="90"/>
+					</Button>
+					<Button name="ФормаУстановитьГеозону" id="91">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УстановитьГеозону</CommandName>
+						<ExtendedTooltip name="ФормаУстановитьГеозонуРасширеннаяПодсказка" id="92"/>
+					</Button>
+				</ChildItems>
+			</Popup>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -135,6 +160,31 @@
 								<CommandName>Form.Command.ИзменитьВыделенные</CommandName>
 								<ExtendedTooltip name="СписокКонтекстноеМенюИзменитьВыделенныеРасширеннаяПодсказка" id="60"/>
 							</Button>
+							<Popup name="ФормаГруппаГеозоны1" id="93">
+								<Title>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Геозоны</v8:content>
+									</v8:item>
+									<v8:item>
+										<v8:lang>en</v8:lang>
+										<v8:content>Geofences</v8:content>
+									</v8:item>
+								</Title>
+								<ExtendedTooltip name="ФормаГруппаГеозоны1РасширеннаяПодсказка" id="94"/>
+								<ChildItems>
+									<Button name="ФормаОпределитьГеозону1" id="95">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ОпределитьГеозону</CommandName>
+										<ExtendedTooltip name="ФормаОпределитьГеозону1РасширеннаяПодсказка" id="96"/>
+									</Button>
+									<Button name="ФормаУстановитьГеозону1" id="97">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.УстановитьГеозону</CommandName>
+										<ExtendedTooltip name="ФормаУстановитьГеозону1РасширеннаяПодсказка" id="98"/>
+									</Button>
+								</ChildItems>
+							</Popup>
 						</ChildItems>
 					</ContextMenu>
 					<AutoCommandBar name="СписокКоманднаяПанель" id="19">
@@ -166,13 +216,17 @@
 						<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="50"/>
 					</SearchControlAddition>
 					<ChildItems>
-						<PictureField name="ПрисоединенныйФайл" id="84">
+						<PictureField name="ПрисоединенныйФайл" id="99">
 							<DataPath>Список.ПрисоединенныйФайл</DataPath>
 							<TitleLocation>None</TitleLocation>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Имеются присоединенные файлы</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>There are attached files</v8:content>
 								</v8:item>
 							</ToolTip>
 							<HeaderPicture>
@@ -183,8 +237,8 @@
 								<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
 								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</ValuesPicture>
-							<ContextMenu name="ПрисоединенныйФайлКонтекстноеМеню" id="85"/>
-							<ExtendedTooltip name="ПрисоединенныйФайлРасширеннаяПодсказка" id="86"/>
+							<ContextMenu name="ПрисоединенныйФайлКонтекстноеМеню" id="100"/>
+							<ExtendedTooltip name="ПрисоединенныйФайлРасширеннаяПодсказка" id="101"/>
 						</PictureField>
 						<LabelField name="Код" id="24">
 							<DataPath>Список.Код</DataPath>
@@ -199,7 +253,6 @@
 						</LabelField>
 						<LabelField name="ШифрПункта" id="51">
 							<DataPath>Список.ШифрПункта</DataPath>
-							<Visible>false</Visible>
 							<ContextMenu name="ШифрПунктаКонтекстноеМеню" id="52"/>
 							<ExtendedTooltip name="ШифрПунктаРасширеннаяПодсказка" id="53"/>
 						</LabelField>
@@ -219,9 +272,15 @@
 							<ExtendedTooltip name="ГаражРасширеннаяПодсказка" id="68"/>
 						</CheckBoxField>
 						<LabelField name="НаправлениеПеревозки" id="69">
-							<DataPath>~Список.НаправлениеПеревозки</DataPath>
+							<DataPath>Список.НаправлениеПеревозки</DataPath>
 							<ContextMenu name="НаправлениеПеревозкиКонтекстноеМеню" id="70"/>
 							<ExtendedTooltip name="НаправлениеПеревозкиРасширеннаяПодсказка" id="71"/>
+						</LabelField>
+						<LabelField name="Геозона" id="84">
+							<DataPath>Список.Геозона</DataPath>
+							<Width>20</Width>
+							<ContextMenu name="ГеозонаКонтекстноеМеню" id="85"/>
+							<ExtendedTooltip name="ГеозонаРасширеннаяПодсказка" id="86"/>
 						</LabelField>
 						<LabelField name="ВремяДоступностиС" id="72">
 							<DataPath>Список.ВремяДоступностиС</DataPath>
@@ -314,12 +373,57 @@
 			</Type>
 			<MainAttribute>true</MainAttribute>
 			<UseAlways>
+				<Field>Список.ВхождениеВГеозоны</Field>
+				<Field>Список.ЗначениеАдреса</Field>
+				<Field>Список.Лат</Field>
+				<Field>Список.Лон</Field>
+				<Field>Список.Наименование</Field>
 				<Field>Список.Ссылка</Field>
+				<Field>Список.ЭтоГруппа</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
-				<DynamicDataRead>true</DynamicDataRead>
+				<DynamicDataRead>false</DynamicDataRead>
 				<QueryText>ВЫБРАТЬ
+	уатПривязкаПунктовНазначенияКГеозонам_уэ.ПунктНазначения КАК ПунктНазначения,
+	МАКСИМУМ(ВЫБОР
+			КОГДА уатПривязкаПунктовНазначенияКГеозонам_уэ.Геозона = ЗНАЧЕНИЕ(Справочник.уатГеозоны_уэ.ПустаяСсылка)
+				ТОГДА 0
+			ИНАЧЕ уатПривязкаПунктовНазначенияКГеозонам_уэ.Геозона.ПриоритетПриРасчетеПоТарифам
+		КОНЕЦ) КАК ГеозонаПриоритет
+ПОМЕСТИТЬ ВТ_ПриоритетыГеозон
+ИЗ
+	РегистрСведений.уатПривязкаПунктовНазначенияКГеозонам_уэ КАК уатПривязкаПунктовНазначенияКГеозонам_уэ
+
+СГРУППИРОВАТЬ ПО
+	уатПривязкаПунктовНазначенияКГеозонам_уэ.ПунктНазначения
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	уатПривязкаПунктовНазначенияКГеозонам_уэ.ПунктНазначения КАК ПунктНазначения,
+	МИНИМУМ(ВЫБОР
+			КОГДА уатПривязкаПунктовНазначенияКГеозонам_уэ.Геозона = ЗНАЧЕНИЕ(Справочник.уатГеозоны_уэ.ПустаяСсылка)
+				ТОГДА ""
+			ИНАЧЕ уатПривязкаПунктовНазначенияКГеозонам_уэ.Геозона.Код
+		КОНЕЦ) КАК ГеозонаКод
+ПОМЕСТИТЬ ВТ_КодыГеозон
+ИЗ
+	РегистрСведений.уатПривязкаПунктовНазначенияКГеозонам_уэ КАК уатПривязкаПунктовНазначенияКГеозонам_уэ
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ ВТ_ПриоритетыГеозон КАК ВТ_ПриоритетыГеозон
+		ПО уатПривязкаПунктовНазначенияКГеозонам_уэ.ПунктНазначения = ВТ_ПриоритетыГеозон.ПунктНазначения
+			И (ВЫБОР
+				КОГДА уатПривязкаПунктовНазначенияКГеозонам_уэ.Геозона = ЗНАЧЕНИЕ(Справочник.уатГеозоны_уэ.ПустаяСсылка)
+					ТОГДА 0
+				ИНАЧЕ уатПривязкаПунктовНазначенияКГеозонам_уэ.Геозона.ПриоритетПриРасчетеПоТарифам
+			КОНЕЦ = ВТ_ПриоритетыГеозон.ГеозонаПриоритет)
+
+СГРУППИРОВАТЬ ПО
+	уатПривязкаПунктовНазначенияКГеозонам_уэ.ПунктНазначения
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
 	СправочникуатПунктыНазначения.Ссылка КАК Ссылка,
 	СправочникуатПунктыНазначения.ПометкаУдаления КАК ПометкаУдаления,
 	СправочникуатПунктыНазначения.Родитель КАК Родитель,
@@ -331,19 +435,32 @@
 	СправочникуатПунктыНазначения.ВремяДоступностиПо КАК ВремяДоступностиПо,
 	СправочникуатПунктыНазначения.ВремяДоступностиС КАК ВремяДоступностиС,
 	СправочникуатПунктыНазначения.Гараж КАК Гараж,
+	СправочникуатПунктыНазначения.ДоставкаВМонопаллетах КАК ДоставкаВМонопаллетах,
+	СправочникуатПунктыНазначения.ДоставкаВПаллетах КАК ДоставкаВПаллетах,
 	СправочникуатПунктыНазначения.ЗначенияПолейАдреса КАК ЗначенияПолейАдреса,
+	СправочникуатПунктыНазначения.ИнтервалВремениДляПоискаКоординат КАК ИнтервалВремениДляПоискаКоординат,
 	СправочникуатПунктыНазначения.Комиссия КАК Комиссия,
 	СправочникуатПунктыНазначения.Контрагент КАК Контрагент,
 	СправочникуатПунктыНазначения.Лат КАК Лат,
 	СправочникуатПунктыНазначения.Лон КАК Лон,
+	СправочникуатПунктыНазначения.НаправлениеПеревозки КАК НаправлениеПеревозки,
+	СправочникуатПунктыНазначения.ОтдельнаяГруппировкаПриКомплектации КАК ОтдельнаяГруппировкаПриКомплектации,
 	СправочникуатПунктыНазначения.РадиусПоиска КАК РадиусПоиска,
 	СправочникуатПунктыНазначения.Страна КАК Страна,
 	СправочникуатПунктыНазначения.ТелефонныйКод КАК ТелефонныйКод,
 	СправочникуатПунктыНазначения.ТипПункта КАК ТипПункта,
 	СправочникуатПунктыНазначения.ШифрПункта КАК ШифрПункта,
 	СправочникуатПунктыНазначения.ЗначениеАдреса КАК ЗначениеАдреса,
-	СправочникуатПунктыНазначения.Предопределенный КАК Предопределенный,
-	СправочникуатПунктыНазначения.ИмяПредопределенныхДанных КАК ИмяПредопределенныхДанных,
+	СправочникуатПунктыНазначения.СтоянкаДоп КАК СтоянкаДоп,
+	СправочникуатПунктыНазначения.СтоянкаПР КАК СтоянкаПР,
+	уатГеозоны_уэ.Ссылка КАК Геозона,
+	ВЫБОР
+		КОГДА ВТ_КодыГеозон.ПунктНазначения ЕСТЬ NULL
+			ТОГДА 2
+		КОГДА ВТ_КодыГеозон.ГеозонаКод = ""
+			ТОГДА 1
+		ИНАЧЕ 0
+	КОНЕЦ КАК ВхождениеВГеозоны,
 	ВЫБОР
 		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
 			ТОГДА ЛОЖЬ
@@ -351,6 +468,10 @@
 	КОНЕЦ КАК ПрисоединенныйФайл
 ИЗ
 	Справочник.уатПунктыНазначения КАК СправочникуатПунктыНазначения
+		ЛЕВОЕ СОЕДИНЕНИЕ ВТ_КодыГеозон КАК ВТ_КодыГеозон
+		ПО СправочникуатПунктыНазначения.Ссылка = ВТ_КодыГеозон.ПунктНазначения
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.уатГеозоны_уэ КАК уатГеозоны_уэ
+		ПО (ВТ_КодыГеозон.ГеозонаКод = уатГеозоны_уэ.Код)
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
 		ПО СправочникуатПунктыНазначения.Ссылка = НаличиеФайлов.ОбъектСФайлами</QueryText>
 				<MainTable>Catalog.уатПунктыНазначения</MainTable>
@@ -385,6 +506,45 @@
 			</Title>
 			<Type/>
 		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Геозона</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Список.ЭтоГруппа</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Список.ВхождениеВГеозоны</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">1</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Не входит в геозоны</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Not included in geofences</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
 	</Attributes>
 	<Commands>
 		<Command name="ИзменитьВыделенные" id="1">
@@ -410,6 +570,52 @@
 			</ToolTip>
 			<Action>ИзменитьВыделенные</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОпределитьГеозону" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Автоопределение</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Auto-detect</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Определить геозону</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Define a geofence</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОпределитьГеозону</Action>
+		</Command>
+		<Command name="УстановитьГеозону" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить геозону</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Set a geofence</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить геозону</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Set a geofence</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьГеозону</Action>
 		</Command>
 	</Commands>
 </Form>

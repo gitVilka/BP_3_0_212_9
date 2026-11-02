@@ -90,8 +90,8 @@
 	Если уатОбщегоНазначенияПовтИсп.ВариантПоставкиСТД() Тогда
 		МассивСтрок.Добавить(НСтр("en='Attention!';ru='Внимание!'"));           
 	Иначе
-		МассивСтрок.Добавить(НСтр("en='Using this form you can activate the software key for mobile apps.'
-		|;ru='С помощью данной формы возможна активация программного ключа для мобильного приложения.'"));
+		МассивСтрок.Добавить(НСтр("en='This form can be used to activate the software license key for the mobile application operating via a corporate (local) server.'
+		|;ru='С помощью данной формы возможна активация программного ключа для мобильного приложения в варианте работы через корпоративный (локальный) сервер.'"));
 	КонецЕсли;
 	МассивСтрок.Добавить(НСтр("en='"
 		"Activation of the software key for configuration is performed using the server console,"

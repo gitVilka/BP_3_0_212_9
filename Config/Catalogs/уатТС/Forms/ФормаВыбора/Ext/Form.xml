@@ -23,7 +23,7 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="190">
+		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="133">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -38,26 +38,14 @@
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="191"/>
+			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="134"/>
 		</UsualGroup>
-		<UsualGroup name="ГруппаОтборы" id="70">
-			<Title>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Filters</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Page selections</v8:content>
-				</v8:item>
-			</ToolTip>
+		<UsualGroup name="ГруппаОтборы" id="129">
 			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаОтборыРасширеннаяПодсказка" id="71"/>
+			<ExtendedTooltip name="ГруппаОтборыРасширеннаяПодсказка" id="130"/>
 			<ChildItems>
 				<InputField name="ОтборОрганизация" id="78">
 					<DataPath>ОтборОрганизация</DataPath>
@@ -83,6 +71,19 @@
 					<ExtendedTooltip name="ОтборПодразделениеРасширеннаяПодсказка" id="83"/>
 					<Events>
 						<Event name="OnChange">ОтборПодразделениеПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ОтборКонтрагент" id="118">
+					<DataPath>ОтборКонтрагент</DataPath>
+					<TitleLocation>Top</TitleLocation>
+					<ClearButton>true</ClearButton>
+					<SpinButton>false</SpinButton>
+					<OpenButton>false</OpenButton>
+					<CreateButton>false</CreateButton>
+					<ContextMenu name="ОтборКонтрагентКонтекстноеМеню" id="119"/>
+					<ExtendedTooltip name="ОтборКонтрагентРасширеннаяПодсказка" id="120"/>
+					<Events>
+						<Event name="OnChange">ОтборКонтрагентПриИзменении</Event>
 					</Events>
 				</InputField>
 				<InputField name="ОтборКолонна" id="72">
@@ -143,24 +144,12 @@
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ДеревоИСписокExtendedTooltip" id="46"/>
 			<ChildItems>
-				<UsualGroup name="СтраницаДерево" id="68">
-					<Title>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Groups</v8:content>
-						</v8:item>
-					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Tree page</v8:content>
-						</v8:item>
-					</ToolTip>
+				<UsualGroup name="ГруппаДерево" id="131">
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>WeakSeparation</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="СтраницаДеревоРасширеннаяПодсказка" id="69"/>
+					<ExtendedTooltip name="ГруппаДеревоРасширеннаяПодсказка" id="132"/>
 					<ChildItems>
 						<Table name="Дерево" id="2">
 							<Representation>Tree</Representation>
@@ -230,12 +219,32 @@
 						</Table>
 					</ChildItems>
 				</UsualGroup>
-				<UsualGroup name="ГруппаСписок" id="118">
+				<UsualGroup name="ГруппаСпислк" id="124">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа спислк</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>List group</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа спислк</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>List group</v8:content>
+						</v8:item>
+					</ToolTip>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаСписокРасширеннаяПодсказка" id="119"/>
+					<ExtendedTooltip name="ГруппаСпислкРасширеннаяПодсказка" id="125"/>
 					<ChildItems>
 						<Table name="Список" id="7">
 							<CommandBarLocation>None</CommandBarLocation>
@@ -354,6 +363,38 @@
 									<ContextMenu name="ПросроченныеДокументыКонтекстноеМеню" id="25"/>
 									<ExtendedTooltip name="ПросроченныеДокументыExtendedTooltip" id="51"/>
 								</PictureField>
+								<PictureField name="СтатусЗагрузкиДанныхИзМониторинга" id="126">
+									<DataPath>Список.СтатусЗагрузкиДанныхИзМониторинга</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Статус загрузки данных из системы мониторинга:
+ - зеленый: данные поступили за последние 10 минут
+ - оранжевый: последние данные поступили от 10 минут до 12 часов
+ - красный: данные не поступали более 12 часов
+ - серый: данные отсутствуют в программе</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Data download status from the monitoring system:
+- Green: Data received within the last 10 minutes
+- Orange: Latest data received between 10 minutes and 12 hours
+- Red: No data received for more than 12 hours
+- Gray: Data missing from the program</v8:content>
+										</v8:item>
+									</ToolTip>
+									<HeaderPicture>
+										<xr:Ref>CommonPicture.уатРассчитатьСпидометрПоGPS</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</HeaderPicture>
+									<ValuesPicture>
+										<xr:Ref>CommonPicture.уатЦветаДокументов</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</ValuesPicture>
+									<ContextMenu name="СтатусЗагрузкиДанныхИзМониторингаКонтекстноеМеню" id="127"/>
+									<ExtendedTooltip name="СтатусЗагрузкиДанныхИзМониторингаРасширеннаяПодсказка" id="128"/>
+								</PictureField>
 								<PictureField name="ПрисоединенныйФайл" id="115">
 									<DataPath>Список.ПрисоединенныйФайл</DataPath>
 									<TitleLocation>None</TitleLocation>
@@ -394,7 +435,7 @@
 										</v8:item>
 										<v8:item>
 											<v8:lang>en</v8:lang>
-											<v8:content>Reg. plate</v8:content>
+											<v8:content>License plate number</v8:content>
 										</v8:item>
 									</Title>
 									<ContextMenu name="ГосударственныйНомерКонтекстноеМеню" id="15"/>
@@ -417,11 +458,11 @@
 									<DataPath>Список.ДатаВводаВЭксплуатацию</DataPath>
 									<Title>
 										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Введен с</v8:content>
+											<v8:lang>en</v8:lang>
+											<v8:content>Commissioning from</v8:content>
 										</v8:item>
 										<v8:item>
-											<v8:lang>en</v8:lang>
+											<v8:lang>ru</v8:lang>
 											<v8:content>Введен с</v8:content>
 										</v8:item>
 									</Title>
@@ -470,6 +511,16 @@
 								</InputField>
 								<InputField name="ЛицензионнаяКарточка" id="40">
 									<DataPath>Список.ЛицензионнаяКарточка</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Licensing card type</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Вид лицензионной карточки</v8:content>
+										</v8:item>
+									</Title>
 									<ContextMenu name="ЛицензионнаяКарточкаКонтекстноеМеню" id="41"/>
 									<ExtendedTooltip name="ЛицензионнаяКарточкаExtendedTooltip" id="65"/>
 								</InputField>
@@ -483,11 +534,15 @@
 								</LabelField>
 							</ChildItems>
 						</Table>
-						<UsualGroup name="НастройкиОтображения" id="192">
+						<UsualGroup name="НастройкиОтображения" id="138">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Настройки отображения</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Display settings</v8:content>
 								</v8:item>
 							</Title>
 							<ToolTip>
@@ -495,29 +550,27 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Настройки отображения</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Display settings</v8:content>
+								</v8:item>
 							</ToolTip>
 							<Group>AlwaysHorizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="НастройкиОтображенияРасширеннаяПодсказка" id="193"/>
+							<ExtendedTooltip name="НастройкиОтображенияРасширеннаяПодсказка" id="139"/>
 							<ChildItems>
-								<CheckBoxField name="ОтобразитьВыбывшие" id="187">
+								<CheckBoxField name="ОтобразитьВыбывшие" id="121">
 									<DataPath>ОтобразитьВыбывшие</DataPath>
 									<TitleLocation>Right</TitleLocation>
-									<ToolTip>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>При включенном флаге отображаются все ТС, включая выбывшие из эксплуатации</v8:content>
-										</v8:item>
-									</ToolTip>
-									<ContextMenu name="ОтобразитьВыбывшиеКонтекстноеМеню" id="188"/>
-									<ExtendedTooltip name="ОтобразитьВыбывшиеРасширеннаяПодсказка" id="189"/>
+									<ContextMenu name="ОтобразитьВыбывшиеКонтекстноеМеню" id="122"/>
+									<ExtendedTooltip name="ОтобразитьВыбывшиеРасширеннаяПодсказка" id="123"/>
 									<Events>
 										<Event name="OnChange">ОтобразитьВыбывшиеПриИзменении</Event>
 									</Events>
 								</CheckBoxField>
-								<CheckBoxField name="ЕстьПросроченныеДокументыОтбор" id="197">
+								<CheckBoxField name="ЕстьПросроченныеДокументыОтбор" id="135">
 									<DataPath>ЕстьПросроченныеДокументы</DataPath>
 									<TitleLocation>Right</TitleLocation>
 									<ToolTip>
@@ -525,9 +578,13 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>При включенном флаге отображаются только ТС с просроченными документами</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>When the flag is enabled, only vehicles with expired documents are displayed.</v8:content>
+										</v8:item>
 									</ToolTip>
-									<ContextMenu name="ЕстьПросроченныеДокументыОтборКонтекстноеМеню" id="198"/>
-									<ExtendedTooltip name="ЕстьПросроченныеДокументыОтборРасширеннаяПодсказка" id="199"/>
+									<ContextMenu name="ЕстьПросроченныеДокументыОтборКонтекстноеМеню" id="136"/>
+									<ExtendedTooltip name="ЕстьПросроченныеДокументыОтборРасширеннаяПодсказка" id="137"/>
 									<Events>
 										<Event name="OnChange">ЕстьПросроченныеДокументыОтборПриИзменении</Event>
 									</Events>
@@ -594,16 +651,48 @@
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
-				<DynamicDataRead>true</DynamicDataRead>
-				<QueryText>ВЫБРАТЬ РАЗЛИЧНЫЕ
-	уатРегистрационныеДокументыПрисоединенныеФайлы.ВладелецФайла.ВладелецДокументов КАК ВладелецФайлаВладелецДокументов
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	"__ВладелецФайлаВладелецДокументов__" КАК ВладелецФайлаВладелецДокументов
 ПОМЕСТИТЬ втПрисоединенныеФайлы
 ИЗ
 	Справочник.уатРегистрационныеДокументыПрисоединенныеФайлы КАК уатРегистрационныеДокументыПрисоединенныеФайлы
 ;
 
 ////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	уатТекущееМестоположениеТСПоМониторингу.ТС КАК ТС,
+	уатТекущееМестоположениеТСПоМониторингу.Дата КАК Дата,
+	ЗНАЧЕНИЕ(Перечисление.уатИсточникФактическихДанныхДляКартографии.СистемаСпутниковогоМониторинга) КАК ИсточникФактическихДанныхДляКартографии
+ПОМЕСТИТЬ втТекущееМестоположениеТС
+ИЗ
+	РегистрСведений.уатТекущееМестоположениеТСПоМониторингу КАК уатТекущееМестоположениеТСПоМониторингу
+
+ОБЪЕДИНИТЬ ВСЕ
+
 ВЫБРАТЬ
+	уатТекущиеКоординатыМП.ТС,
+	уатТекущиеКоординатыМП.Дата,
+	ЗНАЧЕНИЕ(Перечисление.уатИсточникФактическихДанныхДляКартографии.МобильноеПриложение)
+ИЗ
+	РегистрСведений.уатТекущиеКоординатыМП КАК уатТекущиеКоординатыМП
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втТекущееМестоположениеТС.ТС КАК ТС,
+	МАКСИМУМ(втТекущееМестоположениеТС.Дата) КАК Дата,
+	МАКСИМУМ(втТекущееМестоположениеТС.ИсточникФактическихДанныхДляКартографии) КАК ИсточникФактическихДанныхДляКартографии
+ПОМЕСТИТЬ втТекущееМестоположениеТСГруппировка
+ИЗ
+	втТекущееМестоположениеТС КАК втТекущееМестоположениеТС
+
+СГРУППИРОВАТЬ ПО
+	втТекущееМестоположениеТС.ТС
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
 	СправочникуатТС.Ссылка КАК Ссылка,
 	СправочникуатТС.ВерсияДанных КАК ВерсияДанных,
 	СправочникуатТС.ПометкаУдаления КАК ПометкаУдаления,
@@ -623,6 +712,7 @@
 	СправочникуатТС.ГаражныйНомер КАК ГаражныйНомер,
 	СправочникуатТС.ГодВыпуска КАК ГодВыпуска,
 	СправочникуатТС.ГосударственныйНомер КАК ГосударственныйНомер,
+	СправочникуатТС.ГрафикРаботы КАК ГрафикРаботы,
 	СправочникуатТС.ДатаВводаВЭксплуатацию КАК ДатаВводаВЭксплуатацию,
 	СправочникуатТС.ДатаВыбытия КАК ДатаВыбытия,
 	СправочникуатТС.КодПоКлассификатору КАК КодПоКлассификатору,
@@ -645,6 +735,7 @@
 	СправочникуатТС.ОсновноеСредство КАК ОсновноеСредство,
 	СправочникуатТС.ОсновноеУсловиеРаботы КАК ОсновноеУсловиеРаботы,
 	СправочникуатТС.ОсновнойВидПЛ КАК ОсновнойВидПЛ,
+	СправочникуатТС.ОсновнойВидПеревозки КАК ОсновнойВидПеревозки,
 	СправочникуатТС.ОсновнойРежимРаботы КАК ОсновнойРежимРаботы,
 	СправочникуатТС.Подразделение КАК Подразделение,
 	СправочникуатТС.ПолезныйРазмерВысота КАК ПолезныйРазмерВысота,
@@ -657,18 +748,48 @@
 	СправочникуатТС.ТипТС КАК ТипТС,
 	СправочникуатТС.ЦветКузова КАК ЦветКузова,
 	ВЫБОР
+		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
+				И втПрисоединенныеФайлы.ВладелецФайлаВладелецДокументов ЕСТЬ NULL
+			ТОГДА ЛОЖЬ
+		ИНАЧЕ НаличиеФайлов.ЕстьФайлы
+				ИЛИ НЕ втПрисоединенныеФайлы.ВладелецФайлаВладелецДокументов ЕСТЬ NULL
+	КОНЕЦ КАК ПрисоединенныйФайл,
+	СправочникуатТС.Наименование + " (" + "__СОСТОЯНИЕ_НЕДЕЙСТВУЕТ_" + ")" КАК ТекстНеДействует,
+	ДанныеПоТО.ТС КАК ТС,
+	ВЫБОР
 		КОГДА ДанныеПоТО.Осталось &lt;= 0
 			ТОГДА 0
 		ИНАЧЕ 1
 	КОНЕЦ КАК ТО,
-	ДанныеПоТО.Осталось КАК Осталось,
+	ЕСТЬNULL(втТекущееМестоположениеТСГруппировка.Дата, ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)) КАК ДатаЗагрузкиДанныхИзМониторинга,
 	ВЫБОР
-		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
-			ТОГДА ЛОЖЬ
-		ИНАЧЕ НаличиеФайлов.ЕстьФайлы
-	КОНЕЦ КАК ПрисоединенныйФайл,
-	СправочникуатТС.Наименование + " (не действует)" КАК ТекстНеДействует,
-	0 КАК ПросроченныеДокументы
+		КОГДА СправочникуатТС.ИсточникФактическихДанныхДляКартографии = ЗНАЧЕНИЕ(Перечисление.уатИсточникФактическихДанныхДляКартографии.ПустаяСсылка)
+				ИЛИ СправочникуатТС.ИсточникФактическихДанныхДляКартографии = ЗНАЧЕНИЕ(Перечисление.уатИсточникФактическихДанныхДляКартографии.СистемаСпутниковогоМониторинга)
+					И (СправочникуатТС.ИДвСистемеНавигации = ""
+						И НЕ СправочникуатТС.ИспользуемаяСистемаGPS = ЗНАЧЕНИЕ(Справочник.уатВнешниеСистемы._1СЦСМ))
+				ИЛИ СправочникуатТС.ЭтоГруппа
+			ТОГДА 0
+		ИНАЧЕ ВЫБОР
+				КОГДА ЕСТЬNULL(втТекущееМестоположениеТСГруппировка.Дата, ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)) = ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)
+					ТОГДА 7
+				ИНАЧЕ ВЫБОР
+						КОГДА РАЗНОСТЬДАТ(ЕСТЬNULL(втТекущееМестоположениеТСГруппировка.Дата, ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)), &amp;ТекущаяДатаВремя, МИНУТА) &lt;= 10
+							ТОГДА 9
+						ИНАЧЕ ВЫБОР
+								КОГДА РАЗНОСТЬДАТ(ЕСТЬNULL(втТекущееМестоположениеТСГруппировка.Дата, ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)), &amp;ТекущаяДатаВремя, МИНУТА) &gt; 10
+										И РАЗНОСТЬДАТ(ЕСТЬNULL(втТекущееМестоположениеТСГруппировка.Дата, ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)), &amp;ТекущаяДатаВремя, ЧАС) &lt;= 12
+									ТОГДА 3
+								ИНАЧЕ ВЫБОР
+										КОГДА РАЗНОСТЬДАТ(ЕСТЬNULL(втТекущееМестоположениеТСГруппировка.Дата, ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)), &amp;ТекущаяДатаВремя, ЧАС) &gt; 12
+											ТОГДА 2
+									КОНЕЦ
+							КОНЕЦ
+					КОНЕЦ
+			КОНЕЦ
+	КОНЕЦ КАК СтатусЗагрузкиДанныхИзМониторинга,
+	0 КАК ПросроченныеДокументы,
+	СправочникуатТС.ДоступноДляАренды КАК ДоступноДляАренды,
+	СправочникуатТС.ДоступноДляТакси КАК ДоступноДляТакси
 ИЗ
 	Справочник.уатТС КАК СправочникуатТС
 		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
@@ -706,18 +827,699 @@
 		ПО СправочникуатТС.Ссылка = НаличиеФайлов.ОбъектСФайлами
 		ЛЕВОЕ СОЕДИНЕНИЕ втПрисоединенныеФайлы КАК втПрисоединенныеФайлы
 		ПО СправочникуатТС.Ссылка = втПрисоединенныеФайлы.ВладелецФайлаВладелецДокументов
+		ЛЕВОЕ СОЕДИНЕНИЕ втТекущееМестоположениеТСГруппировка КАК втТекущееМестоположениеТСГруппировка
+		ПО СправочникуатТС.Ссылка = втТекущееМестоположениеТСГруппировка.ТС
 ГДЕ
 	ВЫБОР
 			КОГДА &amp;ОтборПросроченныеДоки
 				ТОГДА СправочникуатТС.Ссылка В (&amp;МассивТССПросроченнымиДокументами)
 			ИНАЧЕ ИСТИНА
 		КОНЕЦ</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПолучательУведомленийПриОтсутствииДанных</dcssch:dataPath>
+					<dcssch:field>ПолучательУведомленийПриОтсутствииДанных</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьСекции</dcssch:dataPath>
+					<dcssch:field>УдалитьСекции</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЗаполнятьПутевойЛистСпискомОборудования</dcssch:dataPath>
+					<dcssch:field>ЗаполнятьПутевойЛистСпискомОборудования</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьИспользуемаяСистемаGPS</dcssch:dataPath>
+					<dcssch:field>УдалитьИспользуемаяСистемаGPS</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Водитель</dcssch:dataPath>
+					<dcssch:field>Водитель</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтоимостьТСЗаЗаказ</dcssch:dataPath>
+					<dcssch:field>СтоимостьТСЗаЗаказ</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МаксимальноеКоличествоУпаковок</dcssch:dataPath>
+					<dcssch:field>МаксимальноеКоличествоУпаковок</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИсточникФактическихДанныхДляКартографии</dcssch:dataPath>
+					<dcssch:field>ИсточникФактическихДанныхДляКартографии</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИДвСистемеНавигации</dcssch:dataPath>
+					<dcssch:field>ИДвСистемеНавигации</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Амортизация</dcssch:dataPath>
+					<dcssch:field>Амортизация</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КоэффициентКорректирующийВремяНаАдрес</dcssch:dataPath>
+					<dcssch:field>КоэффициентКорректирующийВремяНаАдрес</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РазрешитьНарушениеРежимаРаботы</dcssch:dataPath>
+					<dcssch:field>РазрешитьНарушениеРежимаРаботы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВремяПересменки</dcssch:dataPath>
+					<dcssch:field>ВремяПересменки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТаблицаСоответствийДатчиков</dcssch:dataPath>
+					<dcssch:field>ТаблицаСоответствийДатчиков</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерБортовогоУстройстваПлатон</dcssch:dataPath>
+					<dcssch:field>НомерБортовогоУстройстваПлатон</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИДвСервисеПарковок</dcssch:dataPath>
+					<dcssch:field>ИДвСервисеПарковок</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Грузоподъемность</dcssch:dataPath>
+					<dcssch:field>Грузоподъемность</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаПостановкиНаУчетГИБДД</dcssch:dataPath>
+					<dcssch:field>ДатаПостановкиНаУчетГИБДД</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаОкноФиксир</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаОкноФиксир</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьШтрафЗаНарушениеМинимальногоКоличестваПунктовПункт</dcssch:dataPath>
+					<dcssch:field>УдалитьШтрафЗаНарушениеМинимальногоКоличестваПунктовПункт</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОсновнойВидСообщения</dcssch:dataPath>
+					<dcssch:field>ОсновнойВидСообщения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИДвСервисеШтрафов</dcssch:dataPath>
+					<dcssch:field>ИДвСервисеШтрафов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаОкноМинутаРанее</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаОкноМинутаРанее</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИДвСервисеMultiGo</dcssch:dataPath>
+					<dcssch:field>ИДвСервисеMultiGo</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИконкаНаКарте</dcssch:dataPath>
+					<dcssch:field>ИконкаНаКарте</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УчетнаяЗаписьMultiGo</dcssch:dataPath>
+					<dcssch:field>УчетнаяЗаписьMultiGo</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИспользоватьДанныеCANшиныОдометр</dcssch:dataPath>
+					<dcssch:field>ИспользоватьДанныеCANшиныОдометр</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МетодПередвижения</dcssch:dataPath>
+					<dcssch:field>МетодПередвижения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТекстНеДействует</dcssch:dataPath>
+					<dcssch:field>ТекстНеДействует</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст не действует</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МощностьДвигателяЛС</dcssch:dataPath>
+					<dcssch:field>МощностьДвигателяЛС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИспользоватьПриАвтоматическомСозданииТехПЛ</dcssch:dataPath>
+					<dcssch:field>ИспользоватьПриАвтоматическомСозданииТехПЛ</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Организация</dcssch:dataPath>
+					<dcssch:field>Организация</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МаксимальноеЧислоПунктов</dcssch:dataPath>
+					<dcssch:field>МаксимальноеЧислоПунктов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИспользуемаяСистемаGPS</dcssch:dataPath>
+					<dcssch:field>ИспользуемаяСистемаGPS</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОбъемКузова</dcssch:dataPath>
+					<dcssch:field>ОбъемКузова</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИспользуемыйСервисПарковок</dcssch:dataPath>
+					<dcssch:field>ИспользуемыйСервисПарковок</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПолезныйРазмерВысота</dcssch:dataPath>
+					<dcssch:field>ПолезныйРазмерВысота</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИспользуемыйСервисШтрафов</dcssch:dataPath>
+					<dcssch:field>ИспользуемыйСервисШтрафов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КоличествоЕздок</dcssch:dataPath>
+					<dcssch:field>КоличествоЕздок</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЦветМаршрутаНаКарте</dcssch:dataPath>
+					<dcssch:field>ЦветМаршрутаНаКарте</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерБортовогоУстройстваАвтодор</dcssch:dataPath>
+					<dcssch:field>НомерБортовогоУстройстваАвтодор</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КоэффициентКорректировкиВремениПоездки</dcssch:dataPath>
+					<dcssch:field>КоэффициентКорректировкиВремениПоездки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КоэффициентКорректирующийВремяНаОбработкуЗаказа</dcssch:dataPath>
+					<dcssch:field>КоэффициентКорректирующийВремяНаОбработкуЗаказа</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаНевыполнениеЗаказа</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаНевыполнениеЗаказа</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МаксимальнаяПродолжительностьСмены</dcssch:dataPath>
+					<dcssch:field>МаксимальнаяПродолжительностьСмены</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаПревышениеМаксимальногоПробегаЗаСмену</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаПревышениеМаксимальногоПробегаЗаСмену</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МаксимальныйПробегЗаСмену</dcssch:dataPath>
+					<dcssch:field>МаксимальныйПробегЗаСмену</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Марка</dcssch:dataPath>
+					<dcssch:field>Марка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТипТСПоВоенкомату</dcssch:dataPath>
+					<dcssch:field>ТипТСПоВоенкомату</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МинимальноеЧислоПунктов</dcssch:dataPath>
+					<dcssch:field>МинимальноеЧислоПунктов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтоимостьТСЗаЕздку</dcssch:dataPath>
+					<dcssch:field>СтоимостьТСЗаЕздку</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтоимостьТСЗаКм</dcssch:dataPath>
+					<dcssch:field>СтоимостьТСЗаКм</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтоимостьТСЗаЧас</dcssch:dataPath>
+					<dcssch:field>СтоимостьТСЗаЧас</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтоимостьТСФиксир</dcssch:dataPath>
+					<dcssch:field>СтоимостьТСФиксир</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТипВладенияТС</dcssch:dataPath>
+					<dcssch:field>ТипВладенияТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьМинимальноеКоличествоПунктов</dcssch:dataPath>
+					<dcssch:field>УдалитьМинимальноеКоличествоПунктов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьШтрафЗаНарушениеМинимальногоКоличестваПунктов</dcssch:dataPath>
+					<dcssch:field>УдалитьШтрафЗаНарушениеМинимальногоКоличестваПунктов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УчетнаяЗаписьCервисаПарковок</dcssch:dataPath>
+					<dcssch:field>УчетнаяЗаписьCервисаПарковок</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГосударственныйНомер</dcssch:dataPath>
+					<dcssch:field>ГосударственныйНомер</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УчетнаяЗаписьCервисаШтрафов</dcssch:dataPath>
+					<dcssch:field>УчетнаяЗаписьCервисаШтрафов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидМоделиТС</dcssch:dataPath>
+					<dcssch:field>ВидМоделиТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИсточникПолученияДанныхПробегаАвтограф</dcssch:dataPath>
+					<dcssch:field>ИсточникПолученияДанныхПробегаАвтограф</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаНевыполнениеЗаказаФиксир</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаНевыполнениеЗаказаФиксир</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УчетнаяЗаписьСистемыМониторинга</dcssch:dataPath>
+					<dcssch:field>УчетнаяЗаписьСистемыМониторинга</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФормироватьУведомленияОбОпозданияхВРейсе</dcssch:dataPath>
+					<dcssch:field>ФормироватьУведомленияОбОпозданияхВРейсе</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФормироватьУведомленияПриОтсутствииДанных</dcssch:dataPath>
+					<dcssch:field>ФормироватьУведомленияПриОтсутствииДанных</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаОкноМинута</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаОкноМинута</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаОкноМинутаПозднее</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаОкноМинутаПозднее</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаОкноФиксирПозднее</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаОкноФиксирПозднее</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаПревышениеМаксимумаЗаказовФиксир</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаПревышениеМаксимумаЗаказовФиксир</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаОкноФиксирРанее</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаОкноФиксирРанее</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаПревышениеМаксимальногоПробегаЗаСменуФиксир</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаПревышениеМаксимальногоПробегаЗаСменуФиксир</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШтрафЗаПревышениеМаксимумаЗаказов</dcssch:dataPath>
+					<dcssch:field>ШтрафЗаПревышениеМаксимумаЗаказов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Подразделение</dcssch:dataPath>
+					<dcssch:field>Подразделение</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОсновнойРежимРаботы</dcssch:dataPath>
+					<dcssch:field>ОсновнойРежимРаботы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДополнительныеРеквизиты</dcssch:dataPath>
+					<dcssch:field>ДополнительныеРеквизиты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Характеристики</dcssch:dataPath>
+					<dcssch:field>Характеристики</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОбязательныеВидыДокументов</dcssch:dataPath>
+					<dcssch:field>ОбязательныеВидыДокументов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НастройкиMultiGo</dcssch:dataPath>
+					<dcssch:field>НастройкиMultiGo</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
+					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ссылка</dcssch:dataPath>
+					<dcssch:field>Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВерсияДанных</dcssch:dataPath>
+					<dcssch:field>ВерсияДанных</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
+					<dcssch:field>Предопределенный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Родитель</dcssch:dataPath>
+					<dcssch:field>Родитель</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭтоГруппа</dcssch:dataPath>
+					<dcssch:field>ЭтоГруппа</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Наименование</dcssch:dataPath>
+					<dcssch:field>Наименование</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>VIN</dcssch:dataPath>
+					<dcssch:field>VIN</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АвтоматическиСписыватьРасходТопливаНаЗапуск</dcssch:dataPath>
+					<dcssch:field>АвтоматическиСписыватьРасходТопливаНаЗапуск</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>БалансоваяСтоимость</dcssch:dataPath>
+					<dcssch:field>БалансоваяСтоимость</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВладелецТС</dcssch:dataPath>
+					<dcssch:field>ВладелецТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГабаритныйРазмерВысота</dcssch:dataPath>
+					<dcssch:field>ГабаритныйРазмерВысота</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПринадлежностьТС</dcssch:dataPath>
+					<dcssch:field>ПринадлежностьТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГабаритныйРазмерДлина</dcssch:dataPath>
+					<dcssch:field>ГабаритныйРазмерДлина</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГабаритныйРазмерШирина</dcssch:dataPath>
+					<dcssch:field>ГабаритныйРазмерШирина</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Гараж</dcssch:dataPath>
+					<dcssch:field>Гараж</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГаражныйНомер</dcssch:dataPath>
+					<dcssch:field>ГаражныйНомер</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГодВыпуска</dcssch:dataPath>
+					<dcssch:field>ГодВыпуска</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГрафикРаботы</dcssch:dataPath>
+					<dcssch:field>ГрафикРаботы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаВводаВЭксплуатацию</dcssch:dataPath>
+					<dcssch:field>ДатаВводаВЭксплуатацию</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаВыбытия</dcssch:dataPath>
+					<dcssch:field>ДатаВыбытия</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КодПоКлассификатору</dcssch:dataPath>
+					<dcssch:field>КодПоКлассификатору</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Колонна</dcssch:dataPath>
+					<dcssch:field>Колонна</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Комментарий</dcssch:dataPath>
+					<dcssch:field>Комментарий</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЛицензионнаяКарточка</dcssch:dataPath>
+					<dcssch:field>ЛицензионнаяКарточка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Модель</dcssch:dataPath>
+					<dcssch:field>Модель</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МодельДвигателя</dcssch:dataPath>
+					<dcssch:field>МодельДвигателя</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МощностьДвигателяКВт</dcssch:dataPath>
+					<dcssch:field>МощностьДвигателяКВт</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЦветКузова</dcssch:dataPath>
+					<dcssch:field>ЦветКузова</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НачальнаяНаработка</dcssch:dataPath>
+					<dcssch:field>НачальнаяНаработка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НачальныйПробег</dcssch:dataPath>
+					<dcssch:field>НачальныйПробег</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерДвигателя</dcssch:dataPath>
+					<dcssch:field>НомерДвигателя</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерКПП</dcssch:dataPath>
+					<dcssch:field>НомерКПП</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерКузова</dcssch:dataPath>
+					<dcssch:field>НомерКузова</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерЛицензионнойКарточки</dcssch:dataPath>
+					<dcssch:field>НомерЛицензионнойКарточки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерСерииЛицензионнойКарточки</dcssch:dataPath>
+					<dcssch:field>НомерСерииЛицензионнойКарточки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерШасси</dcssch:dataPath>
+					<dcssch:field>НомерШасси</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОсновноеСредство</dcssch:dataPath>
+					<dcssch:field>ОсновноеСредство</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТО</dcssch:dataPath>
+					<dcssch:field>ТО</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ТО</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОсновноеУсловиеРаботы</dcssch:dataPath>
+					<dcssch:field>ОсновноеУсловиеРаботы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОсновнойВидПЛ</dcssch:dataPath>
+					<dcssch:field>ОсновнойВидПЛ</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОсновнойВидПеревозки</dcssch:dataPath>
+					<dcssch:field>ОсновнойВидПеревозки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПолезныйРазмерДлина</dcssch:dataPath>
+					<dcssch:field>ПолезныйРазмерДлина</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПолезныйРазмерШирина</dcssch:dataPath>
+					<dcssch:field>ПолезныйРазмерШирина</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СерияЛицензионнойКарточки</dcssch:dataPath>
+					<dcssch:field>СерияЛицензионнойКарточки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СобственныйВес</dcssch:dataPath>
+					<dcssch:field>СобственныйВес</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СрокИспользования</dcssch:dataPath>
+					<dcssch:field>СрокИспользования</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТипТС</dcssch:dataPath>
+					<dcssch:field>ТипТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрисоединенныйФайл</dcssch:dataPath>
+					<dcssch:field>ПрисоединенныйФайл</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Присоединенный файл</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТС</dcssch:dataPath>
+					<dcssch:field>ТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаЗагрузкиДанныхИзМониторинга</dcssch:dataPath>
+					<dcssch:field>ДатаЗагрузкиДанныхИзМониторинга</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата загрузки данных из мониторинга</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтатусЗагрузкиДанныхИзМониторинга</dcssch:dataPath>
+					<dcssch:field>СтатусЗагрузкиДанныхИзМониторинга</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус загрузки данных из мониторинга</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПросроченныеДокументы</dcssch:dataPath>
+					<dcssch:field>ПросроченныеДокументы</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Просроченные документы</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Осталось</dcssch:dataPath>
+					<dcssch:field>Осталось</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Осталось</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КастомнаяСтоимостьМаршрута</dcssch:dataPath>
+					<dcssch:field>КастомнаяСтоимостьМаршрута</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатчикОдометр</dcssch:dataPath>
+					<dcssch:field>ДатчикОдометр</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДоступноДляАренды</dcssch:dataPath>
+					<dcssch:field>ДоступноДляАренды</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДоступноДляТакси</dcssch:dataPath>
+					<dcssch:field>ДоступноДляТакси</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИспользуютсяАгентскиеДоговоры</dcssch:dataPath>
+					<dcssch:field>ИспользуютсяАгентскиеДоговоры</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КалибровочноеЗначение</dcssch:dataPath>
+					<dcssch:field>КалибровочноеЗначение</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РазрешенныеГеозоны</dcssch:dataPath>
+					<dcssch:field>РазрешенныеГеозоны</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЗапрещенныеГеозоны</dcssch:dataPath>
+					<dcssch:field>ЗапрещенныеГеозоны</dcssch:field>
+				</Field>
+				<Parameter>
+					<dcssch:name>ДатаОкончания</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата окончания</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</dcssch:valueType>
+					<dcssch:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcssch:value>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
+				<Parameter>
+					<dcssch:name>МассивТССПросроченнымиДокументами</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Массив ТССПросроченными документами</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>cfg:CatalogRef.уатТС</v8:Type>
+					</dcssch:valueType>
+					<dcssch:value xsi:nil="true"/>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+					<dcssch:valueListAllowed>true</dcssch:valueListAllowed>
+				</Parameter>
+				<Parameter>
+					<dcssch:name>ОтборПросроченныеДоки</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отбор просроченные доки</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>xs:boolean</v8:Type>
+					</dcssch:valueType>
+					<dcssch:value xsi:type="xs:boolean">false</dcssch:value>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
+				<Parameter>
+					<dcssch:name>ТекущаяДатаВремя</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текущая дата время</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</dcssch:valueType>
+					<dcssch:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcssch:value>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
 				<MainTable>Catalog.уатТС</MainTable>
 				<ListSettings>
 					<dcsset:filter>
 						<dcsset:viewMode>Normal</dcsset:viewMode>
 						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
 					</dcsset:filter>
+					<dcsset:dataParameters>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:use>false</dcscor:use>
+							<dcscor:parameter>МассивТССПросроченнымиДокументами</dcscor:parameter>
+						</dcscor:item>
+					</dcsset:dataParameters>
 					<dcsset:order>
 						<dcsset:viewMode>Normal</dcsset:viewMode>
 						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
@@ -762,12 +1564,12 @@
 		<Attribute name="ОтборМодельТС" id="5">
 			<Title>
 				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Модель ТС</v8:content>
+					<v8:lang>en</v8:lang>
+					<v8:content>Vehicle model</v8:content>
 				</v8:item>
 				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Model of TD</v8:content>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Модель ТС</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -838,19 +1640,53 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="ОтобразитьВыбывшие" id="10">
+		<Attribute name="ОтборКонтрагент" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Owner</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Владелец</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Контрагенты</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтобразитьВыбывшие" id="11">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показывать выбывшие ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Show retired vehicles</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ЕстьПросроченныеДокументы" id="11">
+		<Attribute name="АвторизованВнешнийПользователь" id="12">
 			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Авторизован внешний пользователь</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЕстьПросроченныеДокументы" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>There are void documents</v8:content>
+				</v8:item>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Есть просроченные документы</v8:content>
@@ -948,7 +1784,7 @@
 				</v8:item>
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Отображать статусы ТС</v8:content>
+					<v8:content>Show vehicle statuses</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>

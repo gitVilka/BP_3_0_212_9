@@ -368,6 +368,16 @@
 				</v8:item>
 			</title>
 		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВалютаРегл</dataPath>
+			<field>ВалютаРегл</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Валюта (регл.)</v8:content>
+				</v8:item>
+			</title>
+		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
 	уатОборотыПоЗаправкамГСМОбороты.Период КАК Период,
@@ -413,7 +423,12 @@
 	уатОборотыПоЗаправкамГСМОбороты.СтоимостьУпрОборот КАК СтоимостьУпрОборот,
 	уатОборотыПоЗаправкамГСМОбороты.СуммаНДСОборот КАК СуммаНДСОборот,
 	уатОборотыПоЗаправкамГСМОбороты.СтоимостьОборот КАК СтоимостьОборотСНДС,
-	уатНоменклатураГСМ.ГруппаГСМ КАК ГруппаГСМ
+	уатНоменклатураГСМ.ГруппаГСМ КАК ГруппаГСМ,
+	ВЫБОР
+		КОГДА &amp;МногострановойУчет И уатОборотыПоЗаправкамГСМОбороты.Организация.ВалютаРегламентированногоУчета &lt;&gt; ЗНАЧЕНИЕ(Справочник.Валюты.ПустаяСсылка)
+			ТОГДА уатОборотыПоЗаправкамГСМОбороты.Организация.ВалютаРегламентированногоУчета
+		ИНАЧЕ &amp;ВалютаРеглУчета
+	КОНЕЦ КАК ВалютаРегл
 ИЗ
 	РегистрНакопления.уатОборотыПоЗаправкамГСМ.Обороты(
 			,
@@ -457,6 +472,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -542,6 +561,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Вид заправки</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Type of fueling</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.уатВидыДвиженияГСМ</v8:Type>
@@ -566,6 +589,35 @@
 		<availableValue>
 			<value xsi:type="dcscor:DesignTimeValue">Перечисление.уатВидыДвиженияГСМ.ЗаправкаТалоны</value>
 		</availableValue>
+	</parameter>
+	<parameter>
+		<name>ВалютаРеглУчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Валюта регл учета</v8:content>
+			</v8:item>
+		</title>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+		<expression>Константы.ВалютаРегламентированногоУчета.Получить()</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>МногострановойУчет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Многострановой учет</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+		<expression>уатОбщегоНазначенияТиповые.ИспользуетсяМногострановойУчет()</expression>
+		<availableAsField>false</availableAsField>
 	</parameter>
 	<settingsVariant>
 		<dcsset:name>Заправки ГСМ</dcsset:name>

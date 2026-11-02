@@ -442,6 +442,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Вид рабочего времени простоя</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Type of working downtime</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment/>
 					<Type>
@@ -455,6 +459,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Указанный вид времени будет использован в учете рабочего времени сотрудников по простоям в Путевых листах, и при заполнении Табелей учета рабочего времени по данным Путевых листов.</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>The specified time type will be used in recording employees' working hours for downtime in the Waybills, and when filling out Timesheets based on the Waybills data.</v8:content>
+						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
 					<Mask/>
@@ -464,7 +472,7 @@
 					<MaxValue xsi:nil="true"/>
 					<FillFromFillingValue>true</FillFromFillingValue>
 					<FillValue xsi:type="xr:DesignTimeRef">Catalog.уатВидыИспользованияРабочегоВремени.ПростойПоВинеРаботника</FillValue>
-					<FillChecking>ShowError</FillChecking>
+					<FillChecking>DontCheck</FillChecking>
 					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
 					<ChoiceParameterLinks/>
 					<ChoiceParameters/>
@@ -532,13 +540,17 @@
 					<DataHistory>Use</DataHistory>
 				</Properties>
 			</Attribute>
-			<Attribute uuid="0a9f3cc5-74db-4a03-896c-ff154393eb9d">
+			<Attribute uuid="9aee7d27-740d-4183-9eda-143e2247678f">
 				<Properties>
 					<Name>КраткоеНаименование</Name>
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Краткое наименование</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Short name</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -707,6 +719,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Если для ТС на планируемую дату выезда имеется действующее состояние, для которого снят флаг, то ТС не подставляется в Разнарядку.</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>If a vehicle has a valid status for which the flag has been removed on the planned departure date, the vehicle is not included in the Order.</v8:content>
+						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
 					<Mask/>
@@ -739,6 +755,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Уменьшать простой на время обеда</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Reduce downtime during lunch</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment/>
 					<Type>
@@ -752,6 +772,11 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Если флаг установлен, то продолжительность простоев, выработка ТС и сотрудников по простоям, рабочее время сотрудников по простоям в Путевых листах, будут уменьшены на продолжительность обеденных перерывов, попадающих в интервалы простоев.
 Флаг не влияет на значение времени простоя в табличной части Простои - это значение всегда равно временной разнице между началом и концом простоя.</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>If this flag is set, the duration of downtime, vehicle and employee output during downtime, and employee working hours during downtime in waybills will be reduced by the duration of lunch breaks that fall within the downtime intervals.
+This flag does not affect the downtime value in the Downtime tab—this value is always equal to the time difference between the start and end of the downtime.</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>

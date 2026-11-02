@@ -152,22 +152,34 @@
 			<Representation>NormalSeparation</Representation>
 			<ExtendedTooltip name="ВалютаКурсКратностьДокументаExtendedTooltip" id="51"/>
 			<ChildItems>
-				<InputField name="ДатаКурсаДокумента" id="85">
-					<DataPath>ДатаКурсаДокумента</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата курса</v8:content>
-						</v8:item>
-					</Title>
-					<Width>11</Width>
-					<ChoiceButton>true</ChoiceButton>
-					<ContextMenu name="ДатаКурсаДокументаКонтекстноеМеню" id="86"/>
-					<ExtendedTooltip name="ДатаКурсаДокументаРасширеннаяПодсказка" id="87"/>
-					<Events>
-						<Event name="OnChange">ДатаКурсаДокументаПриИзменении</Event>
-					</Events>
-				</InputField>
+				<UsualGroup name="ГруппаДатаКурсаДокумента" id="107">
+					<Group>HorizontalIfPossible</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаДатаКурсаДокументаРасширеннаяПодсказка" id="108"/>
+					<ChildItems>
+						<InputField name="ДатаКурсаДокумента" id="85">
+							<DataPath>ДатаКурсаДокумента</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата курса</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Currency date</v8:content>
+								</v8:item>
+							</Title>
+							<Width>12</Width>
+							<ChoiceButton>true</ChoiceButton>
+							<ContextMenu name="ДатаКурсаДокументаКонтекстноеМеню" id="86"/>
+							<ExtendedTooltip name="ДатаКурсаДокументаРасширеннаяПодсказка" id="87"/>
+							<Events>
+								<Event name="OnChange">ДатаКурсаДокументаПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
 				<UsualGroup name="ВалютаДокумента" id="15">
 					<Title>
 						<v8:item>
@@ -286,11 +298,19 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Валюта взаиморасчетов</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Mutual settlements currency</v8:content>
+								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Валюта взаиморасчетов по документу</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Mutual settlement currency by document</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Width>10</Width>
@@ -305,7 +325,6 @@
 						</InputField>
 						<InputField name="КурсРасчетов" id="23">
 							<DataPath>КурсРасчетов</DataPath>
-							<ReadOnly>true</ReadOnly>
 							<Width>10</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<ChoiceButton>false</ChoiceButton>
@@ -423,11 +442,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа сумма взаиморасчетов</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group course</v8:content>
+						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа сумма взаиморасчетов</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group course</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>HorizontalIfPossible</Group>
@@ -451,11 +478,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа кросс курс</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group cross course</v8:content>
+						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа кросс курс</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group cross course</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>HorizontalIfPossible</Group>
@@ -471,6 +506,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Курс, рассчитываемый как отношение курсов валют</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>The rate calculated as the ratio of exchange rates</v8:content>
+								</v8:item>
 							</ToolTip>
 							<Width>12</Width>
 							<ChoiceButton>false</ChoiceButton>
@@ -482,6 +521,10 @@
 							<Title formatted="false">
 								<v8:item>
 									<v8:lang>ru</v8:lang>
+									<v8:content>USD/EUR</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
 									<v8:content>USD/EUR</v8:content>
 								</v8:item>
 							</Title>
@@ -498,6 +541,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Пересчитать цены по курсу</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Recalculate prices at the exchange rate</v8:content>
+						</v8:item>
 					</Title>
 					<TitleLocation>Right</TitleLocation>
 					<ToolTip>
@@ -505,10 +552,33 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Пересчитать цены и суммы в табличной части документа по курсу выбранной валюты</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Recalculate prices and amounts in the table section of the document at the exchange rate of the selected currency</v8:content>
+						</v8:item>
 					</ToolTip>
 					<ContextMenu name="ПересчитатьЦеныКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="ПересчитатьЦеныExtendedTooltip" id="56"/>
 				</CheckBoxField>
+				<LabelDecoration name="ДекорацияОтносительный" id="109">
+					<TextColor>style:ПоясняющийТекст</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Используются относительные курсы валют</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>При пересчете суммовых значений из одной валюты в другую используются относительные курсы.
+Подробнее см. в описании настройки функциональности "Многострановой учет" (Администрирование - Настройки функциональности - Параметры учета - Многострановой учет - Настройка).</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="ДекорацияОтносительныйКонтекстноеМеню" id="110"/>
+					<ExtendedTooltip name="ДекорацияОтносительныйРасширеннаяПодсказка" id="111"/>
+				</LabelDecoration>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="Налоги" id="26">
@@ -784,93 +854,6 @@
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="КурсыВалют" id="13">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Курсы валют</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Exchange rates</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>v8:ValueTable</v8:Type>
-			</Type>
-			<Columns>
-				<Column name="Валюта" id="1">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Валюта</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Currency</v8:content>
-						</v8:item>
-					</Title>
-					<Type>
-						<v8:Type>cfg:CatalogRef.Валюты</v8:Type>
-					</Type>
-				</Column>
-				<Column name="Курс" id="2">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Курс</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Rate</v8:content>
-						</v8:item>
-					</Title>
-					<Type>
-						<v8:Type>xs:decimal</v8:Type>
-						<v8:NumberQualifiers>
-							<v8:Digits>10</v8:Digits>
-							<v8:FractionDigits>4</v8:FractionDigits>
-							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
-						</v8:NumberQualifiers>
-					</Type>
-				</Column>
-				<Column name="Кратность" id="3">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Кратность</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Multiplicity</v8:content>
-						</v8:item>
-					</Title>
-					<Type>
-						<v8:Type>xs:decimal</v8:Type>
-						<v8:NumberQualifiers>
-							<v8:Digits>10</v8:Digits>
-							<v8:FractionDigits>0</v8:FractionDigits>
-							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
-						</v8:NumberQualifiers>
-					</Type>
-				</Column>
-			</Columns>
-		</Attribute>
-		<Attribute name="ВалютаУчета" id="14">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Валюта учета</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Accounting currency</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>cfg:CatalogRef.Валюты</v8:Type>
 			</Type>
 		</Attribute>
 		<Attribute name="БылиВнесеныИзменения" id="15">
@@ -1422,6 +1405,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Дата курса документа</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Date of document exchange rate</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:dateTime</v8:Type>
@@ -1484,8 +1471,8 @@
 			<Type>
 				<v8:Type>xs:decimal</v8:Type>
 				<v8:NumberQualifiers>
-					<v8:Digits>12</v8:Digits>
-					<v8:FractionDigits>6</v8:FractionDigits>
+					<v8:Digits>16</v8:Digits>
+					<v8:FractionDigits>10</v8:FractionDigits>
 					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
 				</v8:NumberQualifiers>
 			</Type>
@@ -1504,8 +1491,8 @@
 			<Type>
 				<v8:Type>xs:decimal</v8:Type>
 				<v8:NumberQualifiers>
-					<v8:Digits>12</v8:Digits>
-					<v8:FractionDigits>6</v8:FractionDigits>
+					<v8:Digits>16</v8:Digits>
+					<v8:FractionDigits>10</v8:FractionDigits>
 					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
 				</v8:NumberQualifiers>
 			</Type>
@@ -1515,6 +1502,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма взаиморасчетов</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Mutual settlements amount</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1532,6 +1523,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма взаиморасчетов</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Mutual settlements amount</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:decimal</v8:Type>
@@ -1541,6 +1536,24 @@
 					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
 				</v8:NumberQualifiers>
 			</Type>
+		</Attribute>
+		<Attribute name="ДопПараметрыКурсаВалюты" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Доп параметры курса валюты</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="СтруктураДокумента" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Структура документа</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
 		</Attribute>
 	</Attributes>
 	<Commands>

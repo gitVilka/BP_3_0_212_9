@@ -19,87 +19,169 @@
 			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="5"/>
 			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="6"/>
 		</InputField>
-		<InputField name="СпособОценкиМПЗ" id="10">
-			<DataPath>Запись.СпособОценкиМПЗ</DataPath>
-			<ToolTipRepresentation>Button</ToolTipRepresentation>
-			<ContextMenu name="СпособОценкиМПЗКонтекстноеМеню" id="11"/>
-			<ExtendedTooltip name="СпособОценкиМПЗРасширеннаяПодсказка" id="12"/>
-		</InputField>
-		<UsualGroup name="ГруппаУчетПартийПоОрганизациям" id="35">
+		<UsualGroup name="ГруппаСкладскойУчет" id="49">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Склад</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа складской учет</v8:content>
+				</v8:item>
+			</ToolTip>
 			<Group>Vertical</Group>
-			<VerticalSpacing>Half</VerticalSpacing>
-			<Behavior>Usual</Behavior>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаУчетПартийПоОрганизациямРасширеннаяПодсказка" id="36"/>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ГруппаСкладскойУчетРасширеннаяПодсказка" id="50"/>
 			<ChildItems>
-				<CheckBoxField name="УчетПартийПоОрганизациям" id="7">
-					<DataPath>Запись.УчетПартийПоОрганизациям</DataPath>
-					<TitleLocation>Right</TitleLocation>
-					<ToolTipRepresentation>None</ToolTipRepresentation>
-					<CheckBoxType>Switcher</CheckBoxType>
-					<ContextMenu name="УчетПартийПоОрганизациямКонтекстноеМеню" id="8"/>
-					<ExtendedTooltip name="УчетПартийПоОрганизациямРасширеннаяПодсказка" id="9"/>
-				</CheckBoxField>
-				<UsualGroup name="Группа1" id="44">
+				<InputField name="СпособОценкиМПЗ" id="10">
+					<DataPath>Запись.СпособОценкиМПЗ</DataPath>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="СпособОценкиМПЗКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="СпособОценкиМПЗРасширеннаяПодсказка" id="12"/>
+				</InputField>
+				<UsualGroup name="ГруппаУчетПартийПоОрганизациям" id="35">
 					<Group>Vertical</Group>
-					<VerticalSpacing>None</VerticalSpacing>
+					<VerticalSpacing>Half</VerticalSpacing>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="45"/>
+					<ExtendedTooltip name="ГруппаУчетПартийПоОрганизациямРасширеннаяПодсказка" id="36"/>
 					<ChildItems>
-						<LabelDecoration name="ДекорацияУчетПартийПоОрганизациям" id="13">
-							<Width>67</Width>
+						<CheckBoxField name="УчетПартийПоОрганизациям" id="7">
+							<DataPath>Запись.УчетПартийПоОрганизациям</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ToolTipRepresentation>None</ToolTipRepresentation>
+							<CheckBoxType>Switcher</CheckBoxType>
+							<ContextMenu name="УчетПартийПоОрганизациямКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="УчетПартийПоОрганизациямРасширеннаяПодсказка" id="9"/>
+						</CheckBoxField>
+						<UsualGroup name="Группа1" id="44">
+							<Group>Vertical</Group>
+							<VerticalSpacing>None</VerticalSpacing>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="45"/>
+							<ChildItems>
+								<LabelDecoration name="ДекорацияУчетПартийПоОрганизациям" id="13">
+									<Width>70</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:ПоясняющийТекст</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Остатки партий материалов будут храниться в разрезе организаций документов-партий.
+Принадлежность материалов организациям можно увидеть в отчетах "Остатки материалов (по организациям)" и "Ведомость движения материалов (по организациям)".
+При выключенной настройке списываются партии всех организаций, в учетной политике которых эта настройка также выключена. При включенной настройке списываются партии только организации документа списания.</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Material batch balances will be stored by organization of the batch document.
+The organization ownership of materials can be viewed in the "Material Balances (by Organization)" and "Material Flow Statement (by Organization)" reports.
+When this setting is disabled, batches of all organizations whose accounting policies have this setting disabled are written off. When this setting is enabled, only batches of the organization of the write-off document are written off.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДекорацияУчетПартийПоОрганизациямКонтекстноеМеню" id="14"/>
+									<ExtendedTooltip name="ДекорацияУчетПартийПоОрганизациямРасширеннаяПодсказка" id="15"/>
+								</LabelDecoration>
+								<UsualGroup name="ГруппаПереносПартий" id="37">
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаПереносПартийРасширеннаяПодсказка" id="38"/>
+									<ChildItems>
+										<LabelDecoration name="Декорация1" id="39">
+											<TextColor>style:ПоясняющийТекст</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>При включении настройки рекомендуется выполнить</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>When enabling the setting, it is recommended to perform</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="Декорация1КонтекстноеМеню" id="40"/>
+											<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="41"/>
+										</LabelDecoration>
+										<Button name="ОткрытьФормуПереносаНаОрганизацию" id="42">
+											<Type>Hyperlink</Type>
+											<CommandName>Form.Command.ОткрытьФормуПереносаНаОрганизацию</CommandName>
+											<ExtendedTooltip name="ОткрытьФормуПереносаНаОрганизациюРасширеннаяПодсказка" id="43"/>
+										</Button>
+										<LabelDecoration name="ДекорацияСмСправку" id="46">
+											<TextColor>style:ПоясняющийТекст</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>(см. справку)</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>(see help)</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияСмСправкуКонтекстноеМеню" id="47"/>
+											<ExtendedTooltip name="ДекорацияСмСправкуРасширеннаяПодсказка" id="48"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаРемонты" id="51">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ремонты</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа ремонты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ГруппаРемонтыРасширеннаяПодсказка" id="52"/>
+			<ChildItems>
+				<CheckBoxField name="СтрогийУчетНеисправностей" id="53">
+					<DataPath>Запись.СтрогийУчетНеисправностей</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ToolTipRepresentation>None</ToolTipRepresentation>
+					<CheckBoxType>Switcher</CheckBoxType>
+					<ContextMenu name="СтрогийУчетНеисправностейКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="СтрогийУчетНеисправностейРасширеннаяПодсказка" id="55"/>
+				</CheckBoxField>
+				<UsualGroup name="ГруппаРемонтыПодсказка" id="56">
+					<Group>HorizontalIfPossible</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаРемонтыПодсказкаРасширеннаяПодсказка" id="57"/>
+					<ChildItems>
+						<LabelDecoration name="НадписьНеисправностиПодсказка" id="58">
+							<Width>70</Width>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<TextColor>style:ПоясняющийТекст</TextColor>
 							<Title formatted="false">
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Остатки партий материалов будут храниться в разрезе организаций документов-партий.
-Принадлежность материалов организациям можно увидеть в отчетах "Остатки материалов (по организациям)" и "Ведомость движения материалов (по организациям)".
-При выключенной настройке списываются партии всех организаций, в учетной политике которых эта настройка также выключена. При включенной настройке списываются партии только организации документа списания.</v8:content>
+									<v8:content>Включает возможность ведения сквозного учета неисправностей (справочник "Виды неисправностей"), указания их по мере выявления и устранения в документах "ДТП", "Акт приема-передачи ТС", "Заявка на ремонт" и "Ремонтный лист", привязки к неисправностям фотографий, ведения истории статусов устранения.
+При выключенной настройке имеется возможность указания описания неисправностей произвольным текстом, история статусов устранения не ведётся, нет возможности привязывать фотографии.</v8:content>
 								</v8:item>
 							</Title>
-							<ContextMenu name="ДекорацияУчетПартийПоОрганизациямКонтекстноеМеню" id="14"/>
-							<ExtendedTooltip name="ДекорацияУчетПартийПоОрганизациямРасширеннаяПодсказка" id="15"/>
+							<ContextMenu name="НадписьНеисправностиПодсказкаКонтекстноеМеню" id="59"/>
+							<ExtendedTooltip name="НадписьНеисправностиПодсказкаРасширеннаяПодсказка" id="60"/>
 						</LabelDecoration>
-						<UsualGroup name="ГруппаПереносПартий" id="37">
-							<Group>AlwaysHorizontal</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаПереносПартийРасширеннаяПодсказка" id="38"/>
-							<ChildItems>
-								<LabelDecoration name="Декорация1" id="39">
-									<TextColor>style:ПоясняющийТекст</TextColor>
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>При включении настройки рекомендуется выполнить</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="Декорация1КонтекстноеМеню" id="40"/>
-									<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="41"/>
-								</LabelDecoration>
-								<Button name="ОткрытьФормуПереносаНаОрганизацию" id="42">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьФормуПереносаНаОрганизацию</CommandName>
-									<ExtendedTooltip name="ОткрытьФормуПереносаНаОрганизациюРасширеннаяПодсказка" id="43"/>
-								</Button>
-								<LabelDecoration name="ДекорацияСмСправку" id="46">
-									<TextColor>style:ПоясняющийТекст</TextColor>
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>(см. справку)</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ДекорацияСмСправкуКонтекстноеМеню" id="47"/>
-									<ExtendedTooltip name="ДекорацияСмСправкуРасширеннаяПодсказка" id="48"/>
-								</LabelDecoration>
-							</ChildItems>
-						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
@@ -110,10 +192,18 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа рекомендация</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Группа рекомендация</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
+					<v8:content>Группа рекомендация</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
 					<v8:content>Группа рекомендация</v8:content>
 				</v8:item>
 			</ToolTip>
@@ -130,6 +220,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Картинка рекомендация</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Picture recommendation</v8:content>
 						</v8:item>
 					</Title>
 					<Picture>
@@ -148,8 +242,12 @@
 					<Title formatted="true">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Не рекомендуется изменять учетную политику задним числом. Это повлечет нарушение складского учета при перепроведении существующих документов.
+							<v8:content>Не рекомендуется изменять учетную политику задним числом. Это повлечет нарушение складского учета и учета неисправностей при перепроведении существующих документов.
 Для изменения учетной политики нужно ввести новую запись и указать новые значения параметров.</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>It is not recommended to change accounting policies retroactively. This will disrupt inventory control when reposting existing documents. To change an accounting policy, you must enter a new entry and specify new parameter values.</v8:content>
 						</v8:item>
 					</Title>
 					<ContextMenu name="тРекомендацияКонтекстноеМеню" id="24"/>
@@ -174,11 +272,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Перенос партий на организацию</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Transfer of parties to the organization</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Открыть форму переноса на организацию</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open the transfer form to the organization</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ОткрытьФормуПереносаНаОрганизацию</Action>

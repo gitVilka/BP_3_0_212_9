@@ -124,6 +124,10 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>В окне</v8:content>
 											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>In the window</v8:content>
+											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">1</Value>
 									</xr:Value>
@@ -136,6 +140,10 @@
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>В закладках</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>In bookmarks</v8:content>
 											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">0</Value>
@@ -158,6 +166,10 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>В окне</v8:content>
 											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>In the window</v8:content>
+											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">1</Value>
 									</xr:Value>
@@ -170,6 +182,10 @@
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>В закладках</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>In bookmarks</v8:content>
 											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">0</Value>
@@ -194,10 +210,20 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Настройка не применяется при наличии более 300 единиц ТС в информационной базе. При большом объеме ТС рекомендуется использовать функции заполнения на командной панели</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>This setting is not applied if there are more than 300 vehicles in the database. For larger vehicle volumes, it is recommended to use the populating functions on the command panel.</v8:content>
+										</v8:item>
 									</ToolTip>
 									<ToolTipRepresentation>Button</ToolTipRepresentation>
 									<ContextMenu name="НастройкаПриОткрытииЗаполнятьСпискомТСКонтекстноеМеню" id="604"/>
 									<ExtendedTooltip name="НастройкаПриОткрытииЗаполнятьСпискомТСРасширеннаяПодсказка" id="605"/>
+								</CheckBoxField>
+								<CheckBoxField name="ОтображатьЭлектронныеКартыПриОткрытии" id="1205">
+									<DataPath>ОтображатьЭлектронныеКартыПриОткрытии</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ОтображатьЭлектронныеКартыПриОткрытииКонтекстноеМеню" id="1206"/>
+									<ExtendedTooltip name="ОтображатьЭлектронныеКартыПриОткрытииРасширеннаяПодсказка" id="1207"/>
 								</CheckBoxField>
 								<CheckBoxField name="НастройкаОбновлятьСписокЗаказовАвтоматически" id="606">
 									<DataPath>НастройкаАвтоматическоеОбновлениеПриЗаписиДокументов</DataPath>
@@ -210,6 +236,9 @@
 									<TitleLocation>Right</TitleLocation>
 									<ContextMenu name="НастройкаПроверятьНахождениеВЗонеПоФактическомуМестоположениюТСКонтекстноеМеню" id="1223"/>
 									<ExtendedTooltip name="НастройкаПроверятьНахождениеВЗонеПоФактическомуМестоположениюТСРасширеннаяПодсказка" id="1224"/>
+									<Events>
+										<Event name="OnChange">НастройкаПроверятьНахождениеВЗонеПоФактическомуМестоположениюТСПриИзменении</Event>
+									</Events>
 								</CheckBoxField>
 								<InputField name="НастройкаВремяАктуальностиКоординат" id="1225">
 									<DataPath>НастройкаВремяАктуальностиКоординат</DataPath>
@@ -574,6 +603,10 @@
 																<v8:lang>ru</v8:lang>
 																<v8:content>Печатать весь пут. лист при выезде</v8:content>
 															</v8:item>
+															<v8:item>
+																<v8:lang>en</v8:lang>
+																<v8:content>Print whole waybill at departure</v8:content>
+															</v8:item>
 														</Presentation>
 														<Value xsi:type="xs:string">ПечатьВесьДокумент</Value>
 													</xr:Value>
@@ -586,6 +619,10 @@
 															<v8:item>
 																<v8:lang>ru</v8:lang>
 																<v8:content>Печатать лиц. сторону при выезде</v8:content>
+															</v8:item>
+															<v8:item>
+																<v8:lang>en</v8:lang>
+																<v8:content>Print fron. side at departure</v8:content>
 															</v8:item>
 														</Presentation>
 														<Value xsi:type="xs:string">ПечататьЛицСторону</Value>
@@ -600,6 +637,10 @@
 																<v8:lang>ru</v8:lang>
 																<v8:content>Печатать обр. сторону при выезде</v8:content>
 															</v8:item>
+															<v8:item>
+																<v8:lang>en</v8:lang>
+																<v8:content>Print rev. side at departure</v8:content>
+															</v8:item>
 														</Presentation>
 														<Value xsi:type="xs:string">ПечататьОбрСторону</Value>
 													</xr:Value>
@@ -612,6 +653,10 @@
 															<v8:item>
 																<v8:lang>ru</v8:lang>
 																<v8:content>Печатать весь пут. лист при возвращении</v8:content>
+															</v8:item>
+															<v8:item>
+																<v8:lang>en</v8:lang>
+																<v8:content>Print whole waybill at return</v8:content>
 															</v8:item>
 														</Presentation>
 														<Value xsi:type="xs:string">ПечатьВесьДокументПолная</Value>
@@ -626,6 +671,10 @@
 																<v8:lang>ru</v8:lang>
 																<v8:content>Печатать лиц. сторону при возвращении</v8:content>
 															</v8:item>
+															<v8:item>
+																<v8:lang>en</v8:lang>
+																<v8:content>Print fr. side while return</v8:content>
+															</v8:item>
 														</Presentation>
 														<Value xsi:type="xs:string">ПечататьЛицСторонуПолная</Value>
 													</xr:Value>
@@ -639,6 +688,10 @@
 																<v8:lang>ru</v8:lang>
 																<v8:content>Печатать обр. сторону при возвращении</v8:content>
 															</v8:item>
+															<v8:item>
+																<v8:lang>en</v8:lang>
+																<v8:content>Print rev. side at return</v8:content>
+															</v8:item>
 														</Presentation>
 														<Value xsi:type="xs:string">ПечататьОбрСторонуПолная</Value>
 													</xr:Value>
@@ -651,6 +704,10 @@
 															<v8:item>
 																<v8:lang>ru</v8:lang>
 																<v8:content>Маршрутный лист по заданию</v8:content>
+															</v8:item>
+															<v8:item>
+																<v8:lang>en</v8:lang>
+																<v8:content>Routing list by task</v8:content>
 															</v8:item>
 														</Presentation>
 														<Value xsi:type="xs:string">МаршрутныйЛистПоЗаданию</Value>
@@ -703,7 +760,7 @@
 										<Presentation>
 											<v8:item>
 												<v8:lang>ru</v8:lang>
-												<v8:content>Организацией, к которой приписано ТС</v8:content>
+												<v8:content>Организацией, к которой приписано ТС (только для собственных ТС)</v8:content>
 											</v8:item>
 											<v8:item>
 												<v8:lang>en</v8:lang>
@@ -753,6 +810,12 @@
 							<ContextMenu name="НастройкаОрганизацияМЛКонтекстноеМеню" id="690"/>
 							<ExtendedTooltip name="НастройкаОрганизацияМЛРасширеннаяПодсказка" id="691"/>
 						</InputField>
+						<CheckBoxField name="НастройкаНеРассчитыватьВыработку" id="2029">
+							<DataPath>НастройкаНеРассчитыватьВыработку</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="НастройкаНеРассчитыватьВыработкуКонтекстноеМеню" id="2030"/>
+							<ExtendedTooltip name="НастройкаНеРассчитыватьВыработкуРасширеннаяПодсказка" id="2031"/>
+						</CheckBoxField>
 						<CheckBoxField name="НастройкаОткрыватьФормыДокументов" id="653">
 							<DataPath>НастройкаОткрыватьФормыДокументов</DataPath>
 							<Title>
@@ -793,11 +856,7 @@
 	<Attributes>
 		<Attribute name="Объект" id="1">
 			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
+				<v8:Type>cfg:DataProcessorObject.уатАРМДиспетчера</v8:Type>
 			</Type>
 			<MainAttribute>true</MainAttribute>
 		</Attribute>
@@ -1006,6 +1065,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Не рассчитывать выработку</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Do not calculate output</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -1016,6 +1079,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Режим открытия карты</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Map opening mode</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1032,6 +1099,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Режим открытия планировщика</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Scheduler opening mode</v8:content>
 				</v8:item>
 			</Title>
 			<Type>

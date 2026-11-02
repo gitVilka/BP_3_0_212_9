@@ -600,6 +600,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Статус</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Status</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment/>
 					<Type>
@@ -612,6 +616,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Статус карты</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Card status</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -814,6 +822,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>ID карты ПЦ</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>PC ID card</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment/>
 					<Type>
@@ -830,6 +842,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>ID карты процессингового центра</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Processing center ID card</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -857,14 +873,18 @@
 			</Attribute>
 			<Attribute uuid="a6575136-a4de-44d7-bbca-f1a3539f3230">
 				<Properties>
-					<Name>Лимит</Name>
+					<Name>УдалитьЛимит</Name>
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Лимит</v8:content>
+							<v8:content>(Не используется)  лимит</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Удалить лимит</v8:content>
 						</v8:item>
 					</Synonym>
-					<Comment/>
+					<Comment>Помечено на удаление в релизе 1.1.30.1</Comment>
 					<Type>
 						<v8:Type>xs:decimal</v8:Type>
 						<v8:NumberQualifiers>
@@ -880,6 +900,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Количество литров</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Number of liters</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -1189,7 +1213,11 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Загрузить карты</v8:content>
+							<v8:content>Загрузить</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Download</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -1197,9 +1225,12 @@
 					<CommandParameterType/>
 					<ParameterUseMode>Single</ParameterUseMode>
 					<ModifiesData>true</ModifiesData>
-					<Representation>Auto</Representation>
+					<Representation>PictureAndText</Representation>
 					<ToolTip/>
-					<Picture/>
+					<Picture>
+						<xr:Ref>CommonPicture.уатЗагрузкаДанных</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
 					<Shortcut/>
 					<OnMainServerUnavalableBehavior>Auto</OnMainServerUnavalableBehavior>
 				</Properties>

@@ -8,21 +8,29 @@
 	<RepostOnWrite>true</RepostOnWrite>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<ButtonGroup name="ГруппаОрганайзерОтправить" id="124">
+			<ButtonGroup name="ГруппаОрганайзерОтправить" id="129">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Органайзер отправить</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Send organizer</v8:content>
+					</v8:item>
 				</Title>
 				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="125"/>
+				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="130"/>
 				<ChildItems>
-					<Popup name="ПодменюОрганайзер" id="126">
+					<Popup name="ПодменюОрганайзер" id="131">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Органайзер</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Organizer</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -30,13 +38,17 @@
 							<xr:LoadTransparent>false</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="127"/>
+						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="132"/>
 					</Popup>
-					<Popup name="ПодменюОтправить" id="128">
+					<Popup name="ПодменюОтправить" id="133">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Отправить</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Send</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -44,7 +56,7 @@
 							<xr:LoadTransparent>true</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="129"/>
+						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="134"/>
 					</Popup>
 				</ChildItems>
 			</ButtonGroup>
@@ -171,8 +183,10 @@
 		<Event name="AfterWrite">ПослеЗаписи</Event>
 		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
 		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="ExternalEvent">ВнешнееСобытие</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -353,8 +367,14 @@
 									</Popup>
 									<Button name="ТоварыТоварыПодбор" id="60">
 										<Type>CommandBarButton</Type>
+										<Representation>PictureAndText</Representation>
 										<CommandName>Form.Command.ТоварыПодбор</CommandName>
 										<ExtendedTooltip name="ТоварыТоварыПодборExtendedTooltip" id="81"/>
+									</Button>
+									<Button name="ТоварыДобавитьПоШтрихкоду" id="124">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ДобавитьПоШтрихкоду</CommandName>
+										<ExtendedTooltip name="ТоварыДобавитьПоШтрихкодуРасширеннаяПодсказка" id="125"/>
 									</Button>
 								</ChildItems>
 							</AutoCommandBar>
@@ -418,6 +438,14 @@
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ТоварыКоличествоКонтекстноеМеню" id="33"/>
 									<ExtendedTooltip name="ТоварыКоличествоExtendedTooltip" id="86"/>
+								</InputField>
+								<InputField name="ТоварыПричинаСписания" id="126">
+									<DataPath>Объект.Товары.ПричинаСписания</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ТоварыПричинаСписанияКонтекстноеМеню" id="127"/>
+									<ExtendedTooltip name="ТоварыПричинаСписанияРасширеннаяПодсказка" id="128"/>
 								</InputField>
 							</ChildItems>
 						</Table>
@@ -539,6 +567,40 @@
 			</Title>
 			<Type/>
 		</Attribute>
+		<Attribute name="ПоддерживаемыеТипыПодключаемогоОборудования" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Поддерживаемые типы подключаемого оборудования</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Supported peripheral types</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьПодключаемоеОборудование" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать подключаемое оборудование</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Use connected equipment</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ТоварыПодбор" id="1">
@@ -562,6 +624,10 @@
 					<v8:content>List call of products and services in selection mode to fill in a tabular part of document</v8:content>
 				</v8:item>
 			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.уатПодбор</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
 			<Action>ТоварыПодбор</Action>
 			<ModifiesSavedData>true</ModifiesSavedData>
 			<CurrentRowUse>DontUse</CurrentRowUse>
@@ -588,6 +654,35 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ЗаполнитьПоИнвентаризации</Action>
+			<ModifiesSavedData>true</ModifiesSavedData>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ДобавитьПоШтрихкоду" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить по штрихкоду</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Add by barcode</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить по штрихкоду</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Add by barcode</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.уатНовыйПоШтрихкоду</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ПоискПоШтрихкоду</Action>
 			<ModifiesSavedData>true</ModifiesSavedData>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>

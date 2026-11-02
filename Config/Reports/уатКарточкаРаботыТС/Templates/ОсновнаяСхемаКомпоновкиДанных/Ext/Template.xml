@@ -219,6 +219,7 @@
 			</title>
 			<appearance>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
 					<dcscor:parameter>Формат</dcscor:parameter>
 					<dcscor:value xsi:type="xs:string">ЧДЦ=3</dcscor:value>
 				</dcscor:item>
@@ -239,6 +240,7 @@
 			</title>
 			<appearance>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
 					<dcscor:parameter>Формат</dcscor:parameter>
 					<dcscor:value xsi:type="xs:string">ЧДЦ=3</dcscor:value>
 				</dcscor:item>
@@ -390,12 +392,88 @@
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.уатМестонахождениеТС.СрезПоследних(, ) КАК уатМестонахождениеТССрезПоследних
 		ПО уатПутевойЛист.ТранспортноеСредство = уатМестонахождениеТССрезПоследних.ТС
 ГДЕ
-	уатПутевойЛистРасходГСМ.Ссылка.Проведен
+	&amp;УчитыватьТПЛ &lt;&gt; "Технологические путевые листы"
+	И уатПутевойЛистРасходГСМ.Ссылка.Проведен
 	И уатПутевойЛистРасходГСМ.Ссылка.Рассчитан
 	И уатПутевойЛистРасходГСМ.Активен
 	И уатПутевойЛистРасходГСМ.Ссылка.ДатаЗакрытия МЕЖДУ &amp;ДатаНачала И &amp;ДатаКонца
 	И (&amp;ОтображатьВыбывшиеТС
-			ИЛИ уатПутевойЛистРасходГСМ.ТС.ДатаВыбытия = ДАТАВРЕМЯ(1, 1, 1))</query>
+			ИЛИ уатПутевойЛистРасходГСМ.ТС.ДатаВыбытия = ДАТАВРЕМЯ(1, 1, 1))
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	уатТехнологическийПутевойЛист.Ссылка,
+	НАЧАЛОПЕРИОДА(уатТехнологическийПутевойЛист.ДатаВозвращения, НЕДЕЛЯ),
+	НАЧАЛОПЕРИОДА(уатТехнологическийПутевойЛист.ДатаВозвращения, ДЕНЬ),
+	НАЧАЛОПЕРИОДА(уатТехнологическийПутевойЛист.ДатаВозвращения, ДЕКАДА),
+	НАЧАЛОПЕРИОДА(уатТехнологическийПутевойЛист.ДатаВозвращения, МЕСЯЦ),
+	НАЧАЛОПЕРИОДА(уатТехнологическийПутевойЛист.ДатаВозвращения, КВАРТАЛ),
+	НАЧАЛОПЕРИОДА(уатТехнологическийПутевойЛист.ДатаВозвращения, ПОЛУГОДИЕ),
+	НАЧАЛОПЕРИОДА(уатТехнологическийПутевойЛист.ДатаВозвращения, ГОД),
+	уатТехнологическийПутевойЛист.ТС,
+	уатТехнологическийПутевойЛист.ТС.ГосударственныйНомер,
+	уатТехнологическийПутевойЛист.ТС.ГаражныйНомер,
+	уатТехнологическийПутевойЛист.Водитель,
+	уатТехнологическийПутевойЛист.ОдометрВыезда,
+	уатТехнологическийПутевойЛист.ОдометрВозвращения,
+	уатТехнологическийПутевойЛист.ДатаВыезда,
+	уатТехнологическийПутевойЛист.ДатаВозвращения,
+	уатТехнологическийПутевойЛистРасходГСМ.ГСМ,
+	уатТехнологическийПутевойЛистРасходГСМ.РасходПоНорме,
+	уатТехнологическийПутевойЛистРасходГСМ.РасходПоФакту,
+	уатТехнологическийПутевойЛистРасходГСМ.ОстатокПриВыезде,
+	уатТехнологическийПутевойЛистРасходГСМ.Выдано,
+	0,
+	уатТехнологическийПутевойЛистРасходГСМ.ОстатокПриВозвращении,
+	ЛОЖЬ,
+	0,
+	ВЫБОР
+		КОГДА уатТехнологическийПутевойЛистРасходГСМ.РасходПоНорме &gt; уатТехнологическийПутевойЛистРасходГСМ.РасходПоФакту
+			ТОГДА уатТехнологическийПутевойЛистРасходГСМ.РасходПоНорме - уатТехнологическийПутевойЛистРасходГСМ.РасходПоФакту
+		ИНАЧЕ 0
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА уатТехнологическийПутевойЛистРасходГСМ.РасходПоНорме &lt; уатТехнологическийПутевойЛистРасходГСМ.РасходПоФакту
+			ТОГДА уатТехнологическийПутевойЛистРасходГСМ.РасходПоФакту - уатТехнологическийПутевойЛистРасходГСМ.РасходПоНорме
+		ИНАЧЕ 0
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА уатПраваИНастройки.Значение = 1
+			ТОГДА 1
+		ИНАЧЕ ВЫБОР
+				КОГДА уатПраваИНастройки.Значение = 2
+					ТОГДА 2
+				ИНАЧЕ ВЫБОР
+						КОГДА уатПраваИНастройки.Значение = 3
+							ТОГДА 3
+						ИНАЧЕ 0
+					КОНЕЦ
+			КОНЕЦ
+	КОНЕЦ,
+	ВЫРАЗИТЬ(ЕСТЬNULL(уатМестонахождениеТССрезПоследних.Организация, ЗНАЧЕНИЕ(Справочник.Организации.ПустаяСсылка)) КАК Справочник.Организации)
+ИЗ
+	Документ.уатТехнологическийПутевойЛист КАК уатТехнологическийПутевойЛист
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.уатТехнологическийПутевойЛист.РасходГСМ КАК уатТехнологическийПутевойЛистРасходГСМ
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.уатНоменклатураГСМ КАК уатНоменклатураГСМ
+			ПО уатТехнологическийПутевойЛистРасходГСМ.ГСМ = уатНоменклатураГСМ.Номенклатура
+				И (уатНоменклатураГСМ.ГруппаГСМ = ЗНАЧЕНИЕ(Перечисление.уатГруппыГСМ.Топливо)
+					ИЛИ уатНоменклатураГСМ.ГруппаГСМ = ЗНАЧЕНИЕ(Перечисление.уатГруппыГСМ.Электроэнергия))
+		ПО уатТехнологическийПутевойЛист.Ссылка = уатТехнологическийПутевойЛистРасходГСМ.Ссылка
+			И уатТехнологическийПутевойЛист.ТС = уатТехнологическийПутевойЛистРасходГСМ.ТС
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.уатПраваИНастройки КАК уатПраваИНастройки
+		ПО уатТехнологическийПутевойЛист.Организация = уатПраваИНастройки.Объект
+			И (уатПраваИНастройки.ПравоНастройка = ЗНАЧЕНИЕ(ПланВидовХарактеристик.уатПраваИНастройки.ТочностьОстатковТоплива))
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.уатМестонахождениеТС.СрезПоследних(, ) КАК уатМестонахождениеТССрезПоследних
+		ПО уатТехнологическийПутевойЛист.ТС = уатМестонахождениеТССрезПоследних.ТС
+ГДЕ
+	&amp;УчитыватьТПЛ &lt;&gt; "Путевые листы"
+	И уатТехнологическийПутевойЛистРасходГСМ.Ссылка.Проведен
+	И уатТехнологическийПутевойЛистРасходГСМ.Ссылка.Рассчитан
+	И уатТехнологическийПутевойЛистРасходГСМ.Активен
+	И уатТехнологическийПутевойЛистРасходГСМ.Ссылка.ДатаВозвращения МЕЖДУ &amp;ДатаНачала И &amp;ДатаКонца
+	И (&amp;ОтображатьВыбывшиеТС
+			ИЛИ уатТехнологическийПутевойЛистРасходГСМ.ТС.ДатаВыбытия = ДАТАВРЕМЯ(1, 1, 1))</query>
 	</dataSet>
 	<calculatedField>
 		<dataPath>Экономия</dataPath>
@@ -404,6 +482,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Экономия</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Saving</v8:content>
 			</v8:item>
 		</title>
 	</calculatedField>
@@ -414,6 +496,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Пережог</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Burnout</v8:content>
 			</v8:item>
 		</title>
 	</calculatedField>
@@ -454,12 +540,10 @@
 	<totalField>
 		<dataPath>ОстатокПриВозвращении</dataPath>
 		<expression>Сумма(ОстатокПриВозвращении)</expression>
-		<group>ПутевойЛист</group>
 	</totalField>
 	<totalField>
 		<dataPath>ОстатокПриВыезде</dataPath>
 		<expression>Сумма(ОстатокПриВыезде)</expression>
-		<group>ПутевойЛист</group>
 	</totalField>
 	<totalField>
 		<dataPath>СпидометрВозвращения</dataPath>
@@ -483,6 +567,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -568,6 +656,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:dateTime</v8:Type>
@@ -577,6 +669,38 @@
 		</valueType>
 		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
 		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>УчитыватьТПЛ</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Отображение технологических ПЛ</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Display of technological PL</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:string</v8:Type>
+			<v8:StringQualifiers>
+				<v8:Length>0</v8:Length>
+				<v8:AllowedLength>Variable</v8:AllowedLength>
+			</v8:StringQualifiers>
+		</valueType>
+		<value xsi:type="xs:string">Путевые листы</value>
+		<useRestriction>false</useRestriction>
+		<availableValue>
+			<value xsi:type="xs:string">Путевые листы и технологические путевые листы</value>
+		</availableValue>
+		<availableValue>
+			<value xsi:type="xs:string">Путевые листы</value>
+		</availableValue>
+		<availableValue>
+			<value xsi:type="xs:string">Технологические путевые листы</value>
+		</availableValue>
+		<use>Always</use>
 	</parameter>
 	<settingsVariant>
 		<dcsset:name>Карточка работы ТС</dcsset:name>
@@ -599,11 +723,11 @@
 					<dcsset:lwsTitle>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Speedometer, coun. m/h</v8:content>
+							<v8:content>Odometer, coun. m/h</v8:content>
 						</v8:item>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Спидометр, сч. м/ч</v8:content>
+							<v8:content>Одометр, сч. м/ч</v8:content>
 						</v8:item>
 					</dcsset:lwsTitle>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -676,11 +800,13 @@
 			</dcsset:selection>
 			<dcsset:filter>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">ТС</dcsset:left>
 					<dcsset:comparisonType>Equal</dcsset:comparisonType>
 					<dcsset:userSettingID>ea3410b4-2310-4ecf-ad76-f9a663e3b00e</dcsset:userSettingID>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">МестоположениеТС</dcsset:left>
 					<dcsset:comparisonType>Equal</dcsset:comparisonType>
 					<dcsset:userSettingID>c89d183d-d7bd-419f-a720-b757e44f057d</dcsset:userSettingID>
@@ -712,6 +838,11 @@
 					<dcscor:parameter>ОтображатьВыбывшиеТС</dcscor:parameter>
 					<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
 					<dcsset:userSettingID>cfe94fa1-c3c5-4f62-9bbf-d484f1787098</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>УчитыватьТПЛ</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Путевые листы и технологические путевые листы</dcscor:value>
+					<dcsset:userSettingID>a239582a-e209-4b63-ab54-dce0f08204a3</dcsset:userSettingID>
 				</dcscor:item>
 			</dcsset:dataParameters>
 			<dcsset:order>

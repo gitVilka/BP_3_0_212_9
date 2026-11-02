@@ -15,11 +15,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа отбор</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Selection group</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа отбор</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Selection group</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Group>AlwaysHorizontal</Group>
@@ -35,6 +43,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Все предметы</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>All items</v8:content>
 						</v8:item>
 					</InputHint>
 					<ContextMenu name="ОтборПредметДоговораКонтекстноеМеню" id="62"/>
@@ -204,6 +216,7 @@
 			<MainAttribute>true</MainAttribute>
 			<UseAlways>
 				<Field>Список.Основной</Field>
+				<Field>Список.ПредметДоговора</Field>
 				<Field>Список.Ссылка</Field>
 				<Field>Список.ЭтоГруппа</Field>
 			</UseAlways>
@@ -211,54 +224,62 @@
 				<ManualQuery>true</ManualQuery>
 				<DynamicDataRead>true</DynamicDataRead>
 				<QueryText>ВЫБРАТЬ
-	СправочникДоговорыКонтрагентов.Ссылка,
-	СправочникДоговорыКонтрагентов.ПометкаУдаления,
-	СправочникДоговорыКонтрагентов.Владелец,
-	СправочникДоговорыКонтрагентов.Родитель,
-	СправочникДоговорыКонтрагентов.ЭтоГруппа,
-	СправочникДоговорыКонтрагентов.Код,
-	СправочникДоговорыКонтрагентов.Наименование,
-	СправочникДоговорыКонтрагентов.ВалютаВзаиморасчетов,
-	СправочникДоговорыКонтрагентов.ВидВзаиморасчетов,
-	СправочникДоговорыКонтрагентов.ВидДоговора,
-	СправочникДоговорыКонтрагентов.Комментарий,
-	СправочникДоговорыКонтрагентов.Дата,
-	СправочникДоговорыКонтрагентов.Номер,
-	СправочникДоговорыКонтрагентов.Организация,
-	СправочникДоговорыКонтрагентов.РасчетыВУсловныхЕдиницах,
-	СправочникДоговорыКонтрагентов.ТипЦен,
-	СправочникДоговорыКонтрагентов.Контрагент,
-	СправочникДоговорыКонтрагентов.ДополнительныеРеквизиты,
-	СправочникДоговорыКонтрагентов.Предопределенный,
-	СправочникДоговорыКонтрагентов.ИмяПредопределенныхДанных,
+	СправочникДоговорыКонтрагентов.Ссылка КАК Ссылка,
+	СправочникДоговорыКонтрагентов.ПометкаУдаления КАК ПометкаУдаления,
+	СправочникДоговорыКонтрагентов.Владелец КАК Владелец,
+	СправочникДоговорыКонтрагентов.Родитель КАК Родитель,
+	СправочникДоговорыКонтрагентов.ЭтоГруппа КАК ЭтоГруппа,
+	СправочникДоговорыКонтрагентов.Код КАК Код,
+	СправочникДоговорыКонтрагентов.Наименование КАК Наименование,
+	СправочникДоговорыКонтрагентов.ВалютаВзаиморасчетов КАК ВалютаВзаиморасчетов,
+	СправочникДоговорыКонтрагентов.ВидВзаиморасчетов КАК ВидВзаиморасчетов,
+	СправочникДоговорыКонтрагентов.ВидДоговора КАК ВидДоговора,
+	СправочникДоговорыКонтрагентов.Комментарий КАК Комментарий,
+	СправочникДоговорыКонтрагентов.Дата КАК Дата,
+	СправочникДоговорыКонтрагентов.Номер КАК Номер,
+	СправочникДоговорыКонтрагентов.Организация КАК Организация,
+	СправочникДоговорыКонтрагентов.РасчетыВУсловныхЕдиницах КАК РасчетыВУсловныхЕдиницах,
+	СправочникДоговорыКонтрагентов.ТипЦен КАК ТипЦен,
+	СправочникДоговорыКонтрагентов.Контрагент КАК Контрагент,
+	СправочникДоговорыКонтрагентов.ДополнительныеРеквизиты.(
+		Ссылка КАК Ссылка,
+		НомерСтроки КАК НомерСтроки,
+		Свойство КАК Свойство,
+		Значение КАК Значение,
+		ТекстоваяСтрока КАК ТекстоваяСтрока
+	) КАК ДополнительныеРеквизиты,
+	СправочникДоговорыКонтрагентов.Предопределенный КАК Предопределенный,
+	СправочникДоговорыКонтрагентов.ИмяПредопределенныхДанных КАК ИмяПредопределенныхДанных,
 	НЕ ОсновныеДоговорыКонтрагента.Договор ЕСТЬ NULL КАК Основной,
-	СправочникДоговорыКонтрагентов.ПредметДоговора
+	ВЫБОР
+		КОГДА СправочникДоговорыКонтрагентов.ПредметДоговора = ЗНАЧЕНИЕ(перечисление.уатПредметыДоговоровКонтрагентов.ПустаяСсылка)
+			ТОГДА ЗНАЧЕНИЕ(перечисление.уатПредметыДоговоровКонтрагентов.Перевозка)
+		ИНАЧЕ СправочникДоговорыКонтрагентов.ПредметДоговора
+	КОНЕЦ КАК ПредметДоговора
 ИЗ
 	Справочник.ДоговорыКонтрагентов КАК СправочникДоговорыКонтрагентов
-	ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ОсновныеДоговорыКонтрагента КАК ОсновныеДоговорыКонтрагента
-        ПО СправочникДоговорыКонтрагентов.Организация = ОсновныеДоговорыКонтрагента.Организация
-            И СправочникДоговорыКонтрагентов.Владелец = ОсновныеДоговорыКонтрагента.Контрагент
-            И СправочникДоговорыКонтрагентов.ВидДоговора = ОсновныеДоговорыКонтрагента.ВидДоговора
-            И СправочникДоговорыКонтрагентов.Ссылка = ОсновныеДоговорыКонтрагента.Договор</QueryText>
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ОсновныеДоговорыКонтрагента КАК ОсновныеДоговорыКонтрагента
+		ПО СправочникДоговорыКонтрагентов.Организация = ОсновныеДоговорыКонтрагента.Организация
+			И СправочникДоговорыКонтрагентов.Владелец = ОсновныеДоговорыКонтрагента.Контрагент
+			И СправочникДоговорыКонтрагентов.ВидДоговора = ОсновныеДоговорыКонтрагента.ВидДоговора
+			И СправочникДоговорыКонтрагентов.Ссылка = ОсновныеДоговорыКонтрагента.Договор</QueryText>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТипДокументаЗаказЗаявка</dcssch:dataPath>
-					<dcssch:field>ТипДокументаЗаказЗаявка</dcssch:field>
+					<dcssch:dataPath>Основной</dcssch:dataPath>
+					<dcssch:field>Основной</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основной</v8:content>
+						</v8:item>
+					</dcssch:title>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПредметДоговора</dcssch:dataPath>
-					<dcssch:field>ПредметДоговора</dcssch:field>
+					<dcssch:dataPath>УдалитьСпособРасчетаДней</dcssch:dataPath>
+					<dcssch:field>УдалитьСпособРасчетаДней</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Код</dcssch:dataPath>
-					<dcssch:field>Код</dcssch:field>
+					<dcssch:dataPath>ВедениеВзаиморасчетов</dcssch:dataPath>
+					<dcssch:field>ВедениеВзаиморасчетов</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ВалютаВзаиморасчетов</dcssch:dataPath>
@@ -267,6 +288,94 @@
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Владелец</dcssch:dataPath>
 					<dcssch:field>Владелец</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КонтролироватьСуммуЗадолженности</dcssch:dataPath>
+					<dcssch:field>КонтролироватьСуммуЗадолженности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьПроизводственныйКалендарь</dcssch:dataPath>
+					<dcssch:field>УдалитьПроизводственныйКалендарь</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьДопустимоеЧислоДнейЗадолженности</dcssch:dataPath>
+					<dcssch:field>УдалитьДопустимоеЧислоДнейЗадолженности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДопустимаяСуммаЗадолженности</dcssch:dataPath>
+					<dcssch:field>ДопустимаяСуммаЗадолженности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДополнительныеРеквизиты.НомерСтроки</dcssch:dataPath>
+					<dcssch:field>ДополнительныеРеквизиты.НомерСтроки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьВидСДПоЗадолженности</dcssch:dataPath>
+					<dcssch:field>УдалитьВидСДПоЗадолженности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Контрагент</dcssch:dataPath>
+					<dcssch:field>Контрагент</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Организация</dcssch:dataPath>
+					<dcssch:field>Организация</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЗапрещатьПроведениеПриЗадолженности</dcssch:dataPath>
+					<dcssch:field>ЗапрещатьПроведениеПриЗадолженности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьУсловиеВозникновенияЗадолженности</dcssch:dataPath>
+					<dcssch:field>УдалитьУсловиеВозникновенияЗадолженности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьВидДокументаПоЗадолженности</dcssch:dataPath>
+					<dcssch:field>УдалитьВидДокументаПоЗадолженности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДополнительныеРеквизиты.ТекстоваяСтрока</dcssch:dataPath>
+					<dcssch:field>ДополнительныеРеквизиты.ТекстоваяСтрока</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПланированиеОбъемовПеревозок</dcssch:dataPath>
+					<dcssch:field>ПланированиеОбъемовПеревозок</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПредметДоговора</dcssch:dataPath>
+					<dcssch:field>ПредметДоговора</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТипДокументаЗаказЗаявка</dcssch:dataPath>
+					<dcssch:field>ТипДокументаЗаказЗаявка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТипЦен</dcssch:dataPath>
+					<dcssch:field>ТипЦен</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТребуетсяДепозит</dcssch:dataPath>
+					<dcssch:field>ТребуетсяДепозит</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Код</dcssch:dataPath>
+					<dcssch:field>Код</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидыСопроводительныхДокументов</dcssch:dataPath>
+					<dcssch:field>ВидыСопроводительныхДокументов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГрафикОплаты</dcssch:dataPath>
+					<dcssch:field>ГрафикОплаты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ссылка</dcssch:dataPath>
+					<dcssch:field>Ссылка</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Родитель</dcssch:dataPath>
@@ -301,28 +410,12 @@
 					<dcssch:field>Номер</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Контрагент</dcssch:dataPath>
-					<dcssch:field>Контрагент</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Организация</dcssch:dataPath>
-					<dcssch:field>Организация</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>РасчетыВУсловныхЕдиницах</dcssch:dataPath>
 					<dcssch:field>РасчетыВУсловныхЕдиницах</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТипЦен</dcssch:dataPath>
-					<dcssch:field>ТипЦен</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ДополнительныеРеквизиты.Ссылка</dcssch:dataPath>
 					<dcssch:field>ДополнительныеРеквизиты.Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДополнительныеРеквизиты.НомерСтроки</dcssch:dataPath>
-					<dcssch:field>ДополнительныеРеквизиты.НомерСтроки</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ДополнительныеРеквизиты.Свойство</dcssch:dataPath>
@@ -331,10 +424,6 @@
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ДополнительныеРеквизиты.Значение</dcssch:dataPath>
 					<dcssch:field>ДополнительныеРеквизиты.Значение</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДополнительныеРеквизиты.ТекстоваяСтрока</dcssch:dataPath>
-					<dcssch:field>ДополнительныеРеквизиты.ТекстоваяСтрока</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
 					<dcssch:dataPath>ДополнительныеРеквизиты</dcssch:dataPath>
@@ -347,16 +436,6 @@
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
 					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Основной</dcssch:dataPath>
-					<dcssch:field>Основной</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Основной</v8:content>
-						</v8:item>
-					</dcssch:title>
 				</Field>
 				<MainTable>Catalog.ДоговорыКонтрагентов</MainTable>
 				<ListSettings>
@@ -383,6 +462,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Форма вызова</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Call form</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -392,29 +475,35 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="ОтборПредметДоговора" id="3">
+		<Attribute name="ОтборВладелец" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Контрагент</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Counterparty</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Контрагенты</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборПредметДоговора" id="4">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Предмет договора</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Subject of the agreement</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>cfg:EnumRef.уатПредметыДоговоровКонтрагентов</v8:Type>
 			</Type>
-		</Attribute>
-		<Attribute name="ДопПараметрыОткрытие" id="5">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Дополнительные параметры, используемые для инициализации подсистемы УАТ при открытии формы в объединенных решениях</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Additional parameters used to initialize the subsystem FMS when the form is opened in the joint solutions</v8:content>
-				</v8:item>
-			</Title>
-			<Type/>
 		</Attribute>
 	</Attributes>
 </Form>

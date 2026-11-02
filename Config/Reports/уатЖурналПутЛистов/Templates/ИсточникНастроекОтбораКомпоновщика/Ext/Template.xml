@@ -124,27 +124,32 @@
 			<dataPath>Подразделение</dataPath>
 			<field>Подразделение</field>
 		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Журнал</dataPath>
+			<field>Журнал</field>
+		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
-    уатПутевойЛист.Ссылка КАК Документ,
-    уатПутевойЛист.Номер КАК НомерДокумента,
-    уатПутевойЛист.ДатаВыезда КАК ДатаВыезда,
-    уатПутевойЛист.Организация КАК Организация,
-    уатПутевойЛист.ВидПЛ КАК ВидПЛ,
-    уатПутевойЛист.ТранспортноеСредство КАК ТС,
-    уатПутевойЛист.ТранспортноеСредство.ГаражныйНомер КАК ГаражныйНомер,
-    уатПутевойЛист.Водитель1 КАК Водитель,
-    уатПутевойЛист.Водитель1.Код КАК ТабельныйНомер,
-    уатПутевойЛист.Водитель2 КАК Водитель2,
-    уатПутевойЛист.Водитель2.Код КАК ТабельныйНомер2,
-    уатПутевойЛист.Подразделение КАК Подразделение
+	уатПутевойЛист.Ссылка КАК Документ,
+	уатПутевойЛист.Номер КАК НомерДокумента,
+	уатПутевойЛист.ДатаВыезда КАК ДатаВыезда,
+	уатПутевойЛист.Организация КАК Организация,
+	уатПутевойЛист.ВидПЛ КАК ВидПЛ,
+	уатПутевойЛист.ТранспортноеСредство КАК ТС,
+	уатПутевойЛист.ТранспортноеСредство.ГаражныйНомер КАК ГаражныйНомер,
+	уатПутевойЛист.Водитель1 КАК Водитель,
+	уатПутевойЛист.Водитель1.Код КАК ТабельныйНомер,
+	уатПутевойЛист.Водитель2 КАК Водитель2,
+	уатПутевойЛист.Водитель2.Код КАК ТабельныйНомер2,
+	уатПутевойЛист.Подразделение КАК Подразделение,
+	уатПутевойЛист.Журнал КАК Журнал
 ИЗ
-    Документ.уатПутевойЛист КАК уатПутевойЛист
+	Документ.уатПутевойЛист КАК уатПутевойЛист
 ГДЕ
-    НЕ уатПутевойЛист.ПометкаУдаления
-    И уатПутевойЛист.ДатаВыезда МЕЖДУ &amp;ДатаНач И &amp;ДатаКон
-    И (&amp;ОтображатьВыбывшиеТС
-            ИЛИ уатПутевойЛист.ТранспортноеСредство.ДатаВыбытия = ДАТАВРЕМЯ(1, 1, 1))</query>
+	НЕ уатПутевойЛист.ПометкаУдаления
+	И уатПутевойЛист.ДатаВыезда МЕЖДУ &amp;ДатаНач И &amp;ДатаКон
+	И (&amp;ОтображатьВыбывшиеТС
+			ИЛИ уатПутевойЛист.ТранспортноеСредство.ДатаВыбытия = ДАТАВРЕМЯ(1, 1, 1))</query>
 	</dataSet>
 	<dataSet xsi:type="DataSetQuery">
 		<name>НаборДанных2</name>
@@ -166,6 +171,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Период срез</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Period cut</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -282,6 +291,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:dateTime</v8:Type>
@@ -299,6 +312,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период срез</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period cut</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:dateTime</v8:Type>
@@ -315,6 +332,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>ТС</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Vehicle</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -2180,6 +2201,12 @@
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
 					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Журнал</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:viewMode>Normal</dcsset:viewMode>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">ВидПЛ</dcsset:left>
 					<dcsset:comparisonType>Equal</dcsset:comparisonType>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
@@ -2232,11 +2259,6 @@
 					<dcscor:parameter>ПечататьОбложку</dcscor:parameter>
 					<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
 					<dcsset:userSettingID>b16b9210-6b8a-4441-850d-99a50a3122b3</dcsset:userSettingID>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:use>false</dcscor:use>
-					<dcscor:parameter>ТС</dcscor:parameter>
-					<dcscor:value xsi:nil="true"/>
 				</dcscor:item>
 			</dcsset:dataParameters>
 			<dcsset:order>

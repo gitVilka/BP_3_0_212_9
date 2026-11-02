@@ -3,7 +3,80 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Popup name="ПодменюСоздатьНаОсновании" id="37">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Создать на основании</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Create on the basis</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Подменю создать на основании</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Submenu create on basis</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ToolTipRepresentation>None</ToolTipRepresentation>
+				<Picture>
+					<xr:Ref>CommonPicture.уатПодменюВводаНаОсновании</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<Representation>Picture</Representation>
+				<ExtendedTooltip name="ПодменюСоздатьНаОснованииРасширеннаяПодсказка" id="38"/>
+				<ChildItems>
+					<Button name="ФормаДокументуатСписаниеТоваровСоздатьНаОсновании" id="39">
+						<Type>CommandBarButton</Type>
+						<CommandName>Document.уатСписаниеТоваров.StandardCommand.CreateBasedOn</CommandName>
+						<DataPath>Items.Список.CurrentData.Ref</DataPath>
+						<ExtendedTooltip name="ФормаДокументуатСписаниеТоваровСоздатьНаОснованииРасширеннаяПодсказка" id="40"/>
+					</Button>
+					<Button name="ФормаДокументуатОприходованиеТоваровСоздатьНаОсновании" id="41">
+						<Type>CommandBarButton</Type>
+						<CommandName>Document.уатОприходованиеТоваров.StandardCommand.CreateBasedOn</CommandName>
+						<DataPath>Items.Список.CurrentData.Ref</DataPath>
+						<ExtendedTooltip name="ФормаДокументуатОприходованиеТоваровСоздатьНаОснованииРасширеннаяПодсказка" id="42"/>
+					</Button>
+					<Button name="ФормаСоздатьНаОснованииВнутреннееПеремещениеИзвлечение" id="43">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СоздатьНаОснованииВнутреннееПеремещениеИзвлечение</CommandName>
+						<ExtendedTooltip name="ФормаСоздатьНаОснованииВнутреннееПеремещениеИзвлечениеРасширеннаяПодсказка" id="44"/>
+					</Button>
+					<Button name="ФормаСоздатьНаОснованииВнутреннееПеремещениеРазмещение" id="45">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СоздатьНаОснованииВнутреннееПеремещениеРазмещение</CommandName>
+						<ExtendedTooltip name="ФормаСоздатьНаОснованииВнутреннееПеремещениеРазмещениеРасширеннаяПодсказка" id="46"/>
+					</Button>
+					<Button name="ФормаПакетноеСписание" id="51">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ПакетноеСписание</CommandName>
+						<ExtendedTooltip name="ФормаПакетноеСписаниеРасширеннаяПодсказка" id="52"/>
+					</Button>
+					<Button name="ФормаБизнесПроцессЗаданиеСоздатьНаОсновании" id="47">
+						<Type>CommandBarButton</Type>
+						<CommandName>BusinessProcess.Задание.StandardCommand.CreateBasedOn</CommandName>
+						<DataPath>Items.Список.CurrentData.Ref</DataPath>
+						<ExtendedTooltip name="ФормаБизнесПроцессЗаданиеСоздатьНаОснованииРасширеннаяПодсказка" id="48"/>
+					</Button>
+					<Button name="ФормаОбщаяКомандаСозданиеСвязанныхОбъектов" id="49">
+						<Type>CommandBarButton</Type>
+						<CommandName>CommonCommand.СозданиеСвязанныхОбъектов</CommandName>
+						<DataPath>Items.Список.CurrentData.Ref</DataPath>
+						<ExtendedTooltip name="ФормаОбщаяКомандаСозданиеСвязанныхОбъектовРасширеннаяПодсказка" id="50"/>
+					</Button>
+				</ChildItems>
+			</Popup>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -81,6 +154,9 @@
 				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="30"/>
 				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="31"/>
 			</SearchControlAddition>
+			<Events>
+				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
+			</Events>
 			<ChildItems>
 				<LabelField name="Дата" id="4">
 					<DataPath>Список.Date</DataPath>
@@ -168,5 +244,144 @@
 			</Title>
 			<Type/>
 		</Attribute>
+		<Attribute name="флАдресноеХранение" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фл адресное хранение</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fl address storage</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
 	</Attributes>
+	<Commands>
+		<Command name="СоздатьНаОснованииВнутреннееПеремещениеИзвлечение" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Внутреннее перемещение (Извлечение из ячейки)</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Internal movement (Removal from the cell)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать на основании Внутреннее перемещение (Извлечение из ячейки)</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Create based on Internal Move (Cell Extraction)</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьНаОснованииВнутреннееПеремещениеИзвлечение</Action>
+		</Command>
+		<Command name="СоздатьНаОснованииВнутреннееПеремещениеРазмещение" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Внутреннее перемещение (Размещение в ячейке)</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Internal Movement (Cell Placement)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать на основании Внутреннее перемещение (Размещение в ячейке)</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Create based on Internal Movement (Cell Placement)</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьНаОснованииВнутреннееПеремещениеРазмещение</Action>
+		</Command>
+		<Command name="ПакетноеСписание" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пакетное списание</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Batch write-off</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пакетное списание</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Batch write-off</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПакетноеСписание</Action>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>Document.уатВнутреннееПеремещение.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>BusinessProcess.Задание.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>1</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.СозданиеСвязанныхОбъектов</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>3</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>Document.уатСписаниеТоваров.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>4</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>Document.уатОприходованиеТоваров.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>2</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
 </Form>

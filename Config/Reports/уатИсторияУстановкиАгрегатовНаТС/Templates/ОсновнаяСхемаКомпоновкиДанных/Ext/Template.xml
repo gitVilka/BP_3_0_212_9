@@ -130,6 +130,32 @@
 				</v8:item>
 			</title>
 		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтепеньИзноса</dataPath>
+			<field>СтепеньИзноса</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтепеньИзносаРасчетная</dataPath>
+			<field>СтепеньИзносаРасчетная</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Степень износа расчетная</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Estimated wear rate</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СерияНоменклатуры</dataPath>
+			<field>СерияНоменклатуры</field>
+		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
 	уатАгрегатыТС.ТС КАК ТС,
@@ -142,7 +168,14 @@
 	уатАгрегатыТС.ТС.ГосударственныйНомер КАК ТСГосНомер,
 	уатАгрегатыТС.СерияНоменклатуры.СерийныйНомер КАК АгрегатПредставление,
 	уатАгрегатыТС.СерияНоменклатуры.ТипАгрегата КАК ТипАгрегата,
-	уатАгрегатыТС.Регистратор КАК Регистратор
+	уатАгрегатыТС.Регистратор КАК Регистратор,
+	уатАгрегатыТС.СтепеньИзноса КАК СтепеньИзноса,
+	ВЫБОР
+        КОГДА уатАгрегатыТС.СерияНоменклатуры ССЫЛКА Справочник.уатСерииНоменклатуры
+        И уатАгрегатыТС.СерияНоменклатуры.Модель.НормаПробега &lt;&gt; 0
+        ТОГДА уатИзносАгрегатовОбороты.ПробегОборот / уатАгрегатыТС.СерияНоменклатуры.Модель.НормаПробега * 100
+        ИНАЧЕ 0
+    КОНЕЦ КАК СтепеньИзносаРасчетная
 {ВЫБРАТЬ
 	ТС.*,
 	Агрегат.*,
@@ -155,6 +188,9 @@
 	ТипАгрегата.*}
 ИЗ
 	РегистрСведений.уатАгрегатыТС КАК уатАгрегатыТС
+	ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.уатИзносАгрегатов.Обороты КАК уатИзносАгрегатовОбороты
+		ПО уатАгрегатыТС.ТС = уатИзносАгрегатовОбороты.ТС
+			И уатАгрегатыТС.СерияНоменклатуры = уатИзносАгрегатовОбороты.СерияНоменклатуры
 ГДЕ
 	уатАгрегатыТС.Период &lt;= &amp;Период
 {ГДЕ
@@ -181,6 +217,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>На начало дня</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>On day beginning</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:dateTime</v8:Type>
@@ -192,6 +232,48 @@
 		<useRestriction>false</useRestriction>
 		<denyIncompleteValues>true</denyIncompleteValues>
 		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Beginning of period</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>End of period</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
 	</parameter>
 	<settingsVariant>
 		<dcsset:name>История установки агрегатов на ТС</dcsset:name>
@@ -332,6 +414,20 @@
 							</dcsset:item>
 							<dcsset:item xsi:type="dcsset:GroupItemField">
 								<dcsset:field>СостояниеАгрегата</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>СтепеньИзноса</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>СтепеньИзносаРасчетная</dcsset:field>
 								<dcsset:groupType>Items</dcsset:groupType>
 								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
 								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>

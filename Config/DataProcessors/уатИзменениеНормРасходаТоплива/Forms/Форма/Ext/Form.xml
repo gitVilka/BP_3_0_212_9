@@ -80,7 +80,7 @@
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="ГруппаДатаПереключательРежимаРасширеннаяПодсказка" id="132"/>
 							<ChildItems>
-								<UsualGroup name="ГруппаДата" id="48">
+								<UsualGroup name="ГруппаДата" id="165">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -101,25 +101,39 @@
 											<v8:content>Date group</v8:content>
 										</v8:item>
 									</ToolTip>
-									<Group>Horizontal</Group>
+									<Group>AlwaysHorizontal</Group>
 									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
+									<Representation>WeakSeparation</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаДатаExtendedTooltip" id="72"/>
+									<ExtendedTooltip name="ГруппаДатаРасширеннаяПодсказка" id="166"/>
 									<ChildItems>
-										<LabelDecoration name="Декорация1" id="154">
+										<LabelDecoration name="Декорация1" id="167">
 											<Width>20</Width>
 											<Title formatted="false">
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Дата изменения:</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Date modified:</v8:content>
+												</v8:item>
 											</Title>
-											<ContextMenu name="Декорация1КонтекстноеМеню" id="155"/>
-											<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="156"/>
+											<ContextMenu name="Декорация1КонтекстноеМеню" id="168"/>
+											<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="169"/>
 										</LabelDecoration>
 										<InputField name="ДатаИзменения" id="11">
 											<DataPath>ДатаИзменения</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Дата изменения</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Change date</v8:content>
+												</v8:item>
+											</Title>
 											<TitleLocation>None</TitleLocation>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
@@ -128,26 +142,60 @@
 										</InputField>
 									</ChildItems>
 								</UsualGroup>
-								<UsualGroup name="ГруппаПереключатель" id="133">
-									<Group>HorizontalIfPossible</Group>
+								<UsualGroup name="ГруппаПереключательРежима" id="163">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа переключатель режима</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Group mode radio button</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа переключатель режима</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Group mode radio button</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>AlwaysHorizontal</Group>
 									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
+									<Representation>WeakSeparation</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаПереключательРасширеннаяПодсказка" id="134"/>
+									<ExtendedTooltip name="ГруппаПереключательРежимаРасширеннаяПодсказка" id="164"/>
 									<ChildItems>
-										<LabelDecoration name="Декорация2" id="157">
+										<LabelDecoration name="Декорация2" id="170">
 											<Width>20</Width>
 											<Title formatted="false">
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Изменение норм расхода для:</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Change in consumption rates for:</v8:content>
+												</v8:item>
 											</Title>
-											<ContextMenu name="Декорация2КонтекстноеМеню" id="158"/>
-											<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="159"/>
+											<ContextMenu name="Декорация2КонтекстноеМеню" id="171"/>
+											<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="172"/>
 										</LabelDecoration>
 										<RadioButtonField name="ПереключательРежимаРаботы" id="135">
 											<DataPath>ПереключательРежимаРаботы</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Изменение норм расхода для:</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Change in consumption rates for:</v8:content>
+												</v8:item>
+											</Title>
 											<TitleLocation>None</TitleLocation>
 											<RadioButtonType>Tumbler</RadioButtonType>
 											<ItemWidth>11</ItemWidth>
@@ -177,7 +225,7 @@
 														<Presentation>
 															<v8:item>
 																<v8:lang>en</v8:lang>
-																<v8:content>Vehicles</v8:content>
+																<v8:content>Vehicle</v8:content>
 															</v8:item>
 															<v8:item>
 																<v8:lang>ru</v8:lang>
@@ -284,6 +332,10 @@
 																<v8:lang>ru</v8:lang>
 																<v8:content>Новое значение</v8:content>
 															</v8:item>
+															<v8:item>
+																<v8:lang>en</v8:lang>
+																<v8:content>New value</v8:content>
+															</v8:item>
 														</Presentation>
 														<Value xsi:type="xs:decimal">1</Value>
 													</xr:Value>
@@ -295,15 +347,15 @@
 												<Event name="OnChange">ПереключательПроцентПриИзменении</Event>
 											</Events>
 										</RadioButtonField>
-										<InputField name="ЗначениеНормыПроцента" id="163">
+										<InputField name="ЗначениеНормыПроцента" id="160">
 											<DataPath>ЗначениеНормыПроцента</DataPath>
 											<TitleLocation>None</TitleLocation>
-											<ContextMenu name="ЗначениеНормыПроцентаКонтекстноеМеню" id="164"/>
-											<ExtendedTooltip name="ЗначениеНормыПроцентаРасширеннаяПодсказка" id="165"/>
+											<ContextMenu name="ЗначениеНормыПроцентаКонтекстноеМеню" id="161"/>
+											<ExtendedTooltip name="ЗначениеНормыПроцентаРасширеннаяПодсказка" id="162"/>
 										</InputField>
 									</ChildItems>
 								</UsualGroup>
-								<UsualGroup name="ГруппаНадбавки" id="166">
+								<UsualGroup name="ГруппаНадбавки" id="173">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -330,16 +382,16 @@
 									<Group>Vertical</Group>
 									<Behavior>Usual</Behavior>
 									<Representation>WeakSeparation</Representation>
-									<ExtendedTooltip name="ГруппаНадбавкиРасширеннаяПодсказка" id="167"/>
+									<ExtendedTooltip name="ГруппаНадбавкиРасширеннаяПодсказка" id="174"/>
 									<ChildItems>
-										<UsualGroup name="Группа1" id="168">
+										<UsualGroup name="Группа1" id="175">
 											<Group>HorizontalIfPossible</Group>
 											<Representation>None</Representation>
 											<United>false</United>
 											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="169"/>
+											<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="176"/>
 											<ChildItems>
-												<CheckBoxField name="ФлажокСезонныеНадбавки" id="170">
+												<CheckBoxField name="ФлажокСезонныеНадбавки" id="177">
 													<DataPath>ФлажокСезонныеНадбавки</DataPath>
 													<Title>
 														<v8:item>
@@ -353,17 +405,21 @@
 													</Title>
 													<TitleLocation>Right</TitleLocation>
 													<CheckBoxType>Switcher</CheckBoxType>
-													<ContextMenu name="ФлажокСезонныеНадбавкиКонтекстноеМеню" id="171"/>
-													<ExtendedTooltip name="ФлажокСезонныеНадбавкиРасширеннаяПодсказка" id="172"/>
+													<ContextMenu name="ФлажокСезонныеНадбавкиКонтекстноеМеню" id="178"/>
+													<ExtendedTooltip name="ФлажокСезонныеНадбавкиРасширеннаяПодсказка" id="179"/>
 													<Events>
 														<Event name="OnChange">ФлажокСезонныеНадбавкиПриИзменении</Event>
 													</Events>
 												</CheckBoxField>
-												<UsualGroup name="Группа3" id="173">
+												<UsualGroup name="Группа3" id="180">
 													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Группа3</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Group 3</v8:content>
 														</v8:item>
 													</Title>
 													<ToolTip>
@@ -371,14 +427,18 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Группа3</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Group 3</v8:content>
+														</v8:item>
 													</ToolTip>
 													<Group>Horizontal</Group>
 													<Behavior>Usual</Behavior>
 													<Representation>None</Representation>
 													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="174"/>
+													<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="181"/>
 													<ChildItems>
-														<LabelDecoration name="ДекорацияНадбавка" id="175">
+														<LabelDecoration name="ДекорацияНадбавка" id="182">
 															<Title formatted="false">
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
@@ -390,10 +450,10 @@
 																</v8:item>
 															</Title>
 															<HorizontalAlign>Right</HorizontalAlign>
-															<ContextMenu name="ДекорацияНадбавкаКонтекстноеМеню" id="176"/>
-															<ExtendedTooltip name="ДекорацияНадбавкаРасширеннаяПодсказка" id="177"/>
+															<ContextMenu name="ДекорацияНадбавкаКонтекстноеМеню" id="183"/>
+															<ExtendedTooltip name="ДекорацияНадбавкаРасширеннаяПодсказка" id="184"/>
 														</LabelDecoration>
-														<InputField name="СезоннаяНадбавка" id="178">
+														<InputField name="СезоннаяНадбавка" id="185">
 															<DataPath>СезоннаяНадбавка</DataPath>
 															<Title>
 																<v8:item>
@@ -409,10 +469,10 @@
 															<EditMode>EnterOnInput</EditMode>
 															<AutoEditMode>true</AutoEditMode>
 															<Width>6</Width>
-															<ContextMenu name="СезоннаяНадбавкаКонтекстноеМеню" id="179"/>
-															<ExtendedTooltip name="СезоннаяНадбавкаРасширеннаяПодсказка" id="180"/>
+															<ContextMenu name="СезоннаяНадбавкаКонтекстноеМеню" id="186"/>
+															<ExtendedTooltip name="СезоннаяНадбавкаРасширеннаяПодсказка" id="187"/>
 														</InputField>
-														<LabelDecoration name="ДекорацияНадбавка1" id="181">
+														<LabelDecoration name="ДекорацияНадбавка1" id="188">
 															<Title formatted="false">
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
@@ -424,41 +484,49 @@
 																</v8:item>
 															</Title>
 															<HorizontalAlign>Right</HorizontalAlign>
-															<ContextMenu name="ДекорацияНадбавка1КонтекстноеМеню" id="182"/>
-															<ExtendedTooltip name="ДекорацияНадбавка1РасширеннаяПодсказка" id="183"/>
+															<ContextMenu name="ДекорацияНадбавка1КонтекстноеМеню" id="189"/>
+															<ExtendedTooltip name="ДекорацияНадбавка1РасширеннаяПодсказка" id="190"/>
 														</LabelDecoration>
 													</ChildItems>
 												</UsualGroup>
 											</ChildItems>
 										</UsualGroup>
-										<UsualGroup name="Группа2" id="184">
+										<UsualGroup name="Группа2" id="191">
 											<Group>HorizontalIfPossible</Group>
 											<Representation>None</Representation>
 											<United>false</United>
 											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="185"/>
+											<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="192"/>
 											<ChildItems>
-												<CheckBoxField name="ФлажокНадбавкиНаКлиматКонтрольИКондиционер" id="186">
+												<CheckBoxField name="ФлажокНадбавкиНаКлиматКонтрольИКондиционер" id="193">
 													<DataPath>ФлажокНадбавкиНаКлиматКонтроль</DataPath>
 													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Изменять надбавки на климат-контроль и кондиционер</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Change the surcharges for climate control and air conditioning</v8:content>
+														</v8:item>
 													</Title>
 													<TitleLocation>Right</TitleLocation>
 													<CheckBoxType>Switcher</CheckBoxType>
-													<ContextMenu name="ФлажокНадбавкиНаКлиматКонтрольИКондиционерКонтекстноеМеню" id="187"/>
-													<ExtendedTooltip name="ФлажокНадбавкиНаКлиматКонтрольИКондиционерРасширеннаяПодсказка" id="188"/>
+													<ContextMenu name="ФлажокНадбавкиНаКлиматКонтрольИКондиционерКонтекстноеМеню" id="194"/>
+													<ExtendedTooltip name="ФлажокНадбавкиНаКлиматКонтрольИКондиционерРасширеннаяПодсказка" id="195"/>
 													<Events>
 														<Event name="OnChange">ФлажокНадбавкиНаКлиматКонтрольИКондиционерПриИзменении</Event>
 													</Events>
 												</CheckBoxField>
-												<UsualGroup name="Группа5" id="189">
+												<UsualGroup name="Группа5" id="196">
 													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Группа5</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Group5</v8:content>
 														</v8:item>
 													</Title>
 													<ToolTip>
@@ -466,13 +534,17 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Группа5</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Group5</v8:content>
+														</v8:item>
 													</ToolTip>
 													<Group>HorizontalIfPossible</Group>
 													<Representation>None</Representation>
 													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="190"/>
+													<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="197"/>
 													<ChildItems>
-														<LabelDecoration name="ДекорацияНадбавка3" id="191">
+														<LabelDecoration name="ДекорацияНадбавка3" id="198">
 															<Title formatted="false">
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
@@ -484,24 +556,28 @@
 																</v8:item>
 															</Title>
 															<HorizontalAlign>Right</HorizontalAlign>
-															<ContextMenu name="ДекорацияНадбавка3КонтекстноеМеню" id="192"/>
-															<ExtendedTooltip name="ДекорацияНадбавка3РасширеннаяПодсказка" id="193"/>
+															<ContextMenu name="ДекорацияНадбавка3КонтекстноеМеню" id="199"/>
+															<ExtendedTooltip name="ДекорацияНадбавка3РасширеннаяПодсказка" id="200"/>
 														</LabelDecoration>
-														<InputField name="НадбавкиНаКлиматКонтроль" id="194">
+														<InputField name="НадбавкиНаКлиматКонтроль" id="201">
 															<DataPath>НадбавкаНаКлиматКонтроль</DataPath>
 															<Title>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Надбавки на климат-контроль, %</v8:content>
 																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>Climate control surcharges, %</v8:content>
+																</v8:item>
 															</Title>
 															<TitleLocation>None</TitleLocation>
 															<Width>6</Width>
 															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-															<ContextMenu name="НадбавкиНаКлиматКонтрольКонтекстноеМеню" id="195"/>
-															<ExtendedTooltip name="НадбавкиНаКлиматКонтрольРасширеннаяПодсказка" id="196"/>
+															<ContextMenu name="НадбавкиНаКлиматКонтрольКонтекстноеМеню" id="202"/>
+															<ExtendedTooltip name="НадбавкиНаКлиматКонтрольРасширеннаяПодсказка" id="203"/>
 														</InputField>
-														<LabelDecoration name="ДекорацияНадбавка2" id="197">
+														<LabelDecoration name="ДекорацияНадбавка2" id="204">
 															<Title formatted="false">
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
@@ -513,8 +589,8 @@
 																</v8:item>
 															</Title>
 															<HorizontalAlign>Right</HorizontalAlign>
-															<ContextMenu name="ДекорацияНадбавка2КонтекстноеМеню" id="198"/>
-															<ExtendedTooltip name="ДекорацияНадбавка2РасширеннаяПодсказка" id="199"/>
+															<ContextMenu name="ДекорацияНадбавка2КонтекстноеМеню" id="205"/>
+															<ExtendedTooltip name="ДекорацияНадбавка2РасширеннаяПодсказка" id="206"/>
 														</LabelDecoration>
 													</ChildItems>
 												</UsualGroup>
@@ -1163,6 +1239,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Колонна</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Column</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>cfg:CatalogRef.уатКолонны</v8:Type>
@@ -1173,6 +1253,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Подразделение</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Subdivision</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1185,6 +1269,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Использовать только не выбывшие из эксплуатации ТС</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Use only vehicles that are not decommissioned</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -1196,6 +1284,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Значение нормы процента</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>The meaning of the interest rate</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:decimal</v8:Type>
@@ -1206,22 +1298,15 @@
 				</v8:NumberQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="ФлажокНадбавкиНаКлиматКонтроль" id="11">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Флажок надбавки на климат-контроль и кондиционер</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="НадбавкаНаКлиматКонтроль" id="12">
+		<Attribute name="НадбавкаНаКлиматКонтроль" id="11">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Надбавка на климат-контроль</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Climate control surcharge</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1231,6 +1316,21 @@
 					<v8:FractionDigits>1</v8:FractionDigits>
 					<v8:AllowedSign>Any</v8:AllowedSign>
 				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ФлажокНадбавкиНаКлиматКонтроль" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Флажок надбавки на климат-контроль и кондиционер</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Climate control and air conditioning surcharge flag</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
 	</Attributes>
@@ -1341,11 +1441,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Открыть объект</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open object</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Открыть объект</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open object</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ОткрытьОбъект</Action>

@@ -441,7 +441,7 @@
 					<ExtendedEdit>false</ExtendedEdit>
 					<MinValue xsi:nil="true"/>
 					<MaxValue xsi:nil="true"/>
-					<FillFromFillingValue>false</FillFromFillingValue>
+					<FillFromFillingValue>true</FillFromFillingValue>
 					<FillValue xsi:nil="true"/>
 					<FillChecking>DontCheck</FillChecking>
 					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
@@ -581,6 +581,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Самосвал</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Dump truck</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment>Является самосвалом</Comment>
 					<Type>
@@ -593,6 +597,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Является самосвалом</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>It is a dump truck</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -858,6 +866,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Тип кузова</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Body type</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment>Тип кузова</Comment>
 					<Type>
@@ -890,6 +902,170 @@
 					<DataHistory>Use</DataHistory>
 				</Properties>
 			</Attribute>
+			<Attribute uuid="05f34c8d-2c0b-409f-807c-1c90586d7692">
+				<Properties>
+					<Name>РодВагона</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Род вагона</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Type of carriage</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Type>
+						<v8:Type>cfg:CatalogRef.уатКлассификаторРодовПодвижногоСостава</v8:Type>
+					</Type>
+					<PasswordMode>false</PasswordMode>
+					<Format/>
+					<EditFormat/>
+					<ToolTip/>
+					<MarkNegatives>false</MarkNegatives>
+					<Mask/>
+					<MultiLine>false</MultiLine>
+					<ExtendedEdit>false</ExtendedEdit>
+					<MinValue xsi:nil="true"/>
+					<MaxValue xsi:nil="true"/>
+					<FillFromFillingValue>false</FillFromFillingValue>
+					<FillValue xsi:nil="true"/>
+					<FillChecking>DontCheck</FillChecking>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<ChoiceParameterLinks/>
+					<ChoiceParameters/>
+					<QuickChoice>Auto</QuickChoice>
+					<CreateOnInput>Auto</CreateOnInput>
+					<ChoiceForm/>
+					<LinkByType/>
+					<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+					<Use>ForItem</Use>
+					<Indexing>DontIndex</Indexing>
+					<FullTextSearch>Use</FullTextSearch>
+					<DataHistory>Use</DataHistory>
+				</Properties>
+			</Attribute>
+			<TabularSection uuid="55378740-ed53-4dd1-9aac-9a4184267850">
+				<InternalInfo>
+					<xr:GeneratedType name="CatalogTabularSection.уатТипыТС.СовместимыеТипыТС" category="TabularSection">
+						<xr:TypeId>2de7458f-8bdd-41fd-89a4-c788fc4670b7</xr:TypeId>
+						<xr:ValueId>1d0e714d-9050-42ed-90e5-5781777288b8</xr:ValueId>
+					</xr:GeneratedType>
+					<xr:GeneratedType name="CatalogTabularSectionRow.уатТипыТС.СовместимыеТипыТС" category="TabularSectionRow">
+						<xr:TypeId>eaef180c-6d48-41b0-b72b-cc91dcdfc0cf</xr:TypeId>
+						<xr:ValueId>5bc0bfc2-fe99-4ab1-9a3f-b3e9e8b0e784</xr:ValueId>
+					</xr:GeneratedType>
+				</InternalInfo>
+				<Properties>
+					<Name>СовместимыеТипыТС</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Совместимые типы ТС</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Compatible vehicle types</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Типы ТС, использование которых возможно взамен данного типа</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Types of vehicles, use of which is possible in exchange for this type</v8:content>
+						</v8:item>
+					</ToolTip>
+					<FillChecking>DontCheck</FillChecking>
+					<StandardAttributes>
+						<xr:StandardAttribute name="LineNumber">
+							<xr:LinkByType/>
+							<xr:FillChecking>DontCheck</xr:FillChecking>
+							<xr:MultiLine>false</xr:MultiLine>
+							<xr:FillFromFillingValue>false</xr:FillFromFillingValue>
+							<xr:CreateOnInput>Auto</xr:CreateOnInput>
+							<xr:TypeReductionMode>TransformValues</xr:TypeReductionMode>
+							<xr:MaxValue xsi:nil="true"/>
+							<xr:ToolTip/>
+							<xr:ExtendedEdit>false</xr:ExtendedEdit>
+							<xr:Format/>
+							<xr:ChoiceForm/>
+							<xr:QuickChoice>Auto</xr:QuickChoice>
+							<xr:ChoiceHistoryOnInput>Auto</xr:ChoiceHistoryOnInput>
+							<xr:EditFormat/>
+							<xr:PasswordMode>false</xr:PasswordMode>
+							<xr:DataHistory>Use</xr:DataHistory>
+							<xr:MarkNegatives>false</xr:MarkNegatives>
+							<xr:MinValue xsi:nil="true"/>
+							<xr:Synonym/>
+							<xr:Comment/>
+							<xr:FullTextSearch>Use</xr:FullTextSearch>
+							<xr:ChoiceParameterLinks/>
+							<xr:FillValue xsi:nil="true"/>
+							<xr:Mask/>
+							<xr:ChoiceParameters/>
+						</xr:StandardAttribute>
+					</StandardAttributes>
+					<Use>ForItem</Use>
+					<LineNumberLength>5</LineNumberLength>
+				</Properties>
+				<ChildObjects>
+					<Attribute uuid="62e283a2-b022-4699-9ec3-9e1cd395208c">
+						<Properties>
+							<Name>ТипТС</Name>
+							<Synonym>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Тип ТС</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Vehicle type</v8:content>
+								</v8:item>
+							</Synonym>
+							<Comment/>
+							<Type>
+								<v8:Type>cfg:CatalogRef.уатТипыТС</v8:Type>
+							</Type>
+							<PasswordMode>false</PasswordMode>
+							<Format/>
+							<EditFormat/>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Тип транспортного средства</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Vehicle type</v8:content>
+								</v8:item>
+							</ToolTip>
+							<MarkNegatives>false</MarkNegatives>
+							<Mask/>
+							<MultiLine>false</MultiLine>
+							<ExtendedEdit>false</ExtendedEdit>
+							<MinValue xsi:nil="true"/>
+							<MaxValue xsi:nil="true"/>
+							<FillChecking>ShowError</FillChecking>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<ChoiceParameterLinks/>
+							<ChoiceParameters/>
+							<QuickChoice>Auto</QuickChoice>
+							<CreateOnInput>Auto</CreateOnInput>
+							<ChoiceForm/>
+							<LinkByType/>
+							<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+							<Indexing>DontIndex</Indexing>
+							<FullTextSearch>Use</FullTextSearch>
+							<DataHistory>Use</DataHistory>
+						</Properties>
+					</Attribute>
+				</ChildObjects>
+			</TabularSection>
 			<TabularSection uuid="91a2fb4b-3dfa-4fa4-bed6-f20379067931">
 				<InternalInfo>
 					<xr:GeneratedType name="CatalogTabularSection.уатТипыТС.ДополнительныеРеквизиты" category="TabularSection">
@@ -1111,15 +1287,15 @@
 					</Attribute>
 				</ChildObjects>
 			</TabularSection>
-			<TabularSection uuid="a6db21f9-cc3d-42f5-95e4-3b8735a560ce">
+			<TabularSection uuid="ff687a4f-6e82-44d4-b754-35306c8e3f62">
 				<InternalInfo>
 					<xr:GeneratedType name="CatalogTabularSection.уатТипыТС.УдалитьДополнительныеРеквизиты" category="TabularSection">
-						<xr:TypeId>54ad1a06-c7d1-4344-9893-b61da0f05ccb</xr:TypeId>
-						<xr:ValueId>bb2dac96-ea4b-4c9c-8f4c-32d54f28a11f</xr:ValueId>
+						<xr:TypeId>32ede420-8139-4d54-8fca-ea303f516c7e</xr:TypeId>
+						<xr:ValueId>033b8bbf-1721-4aa1-b232-12097f164e27</xr:ValueId>
 					</xr:GeneratedType>
 					<xr:GeneratedType name="CatalogTabularSectionRow.уатТипыТС.УдалитьДополнительныеРеквизиты" category="TabularSectionRow">
-						<xr:TypeId>39006444-fa0b-4bae-a945-13a7deaa0a6c</xr:TypeId>
-						<xr:ValueId>b6ab523b-9c85-40c7-9742-449684327a0f</xr:ValueId>
+						<xr:TypeId>01891a85-bf4a-4c8f-b5e6-ea0f5ab270db</xr:TypeId>
+						<xr:ValueId>797bffd0-8692-4a9f-99b5-26227eeb068c</xr:ValueId>
 					</xr:GeneratedType>
 				</InternalInfo>
 				<Properties>
@@ -1170,7 +1346,7 @@
 					<LineNumberLength>5</LineNumberLength>
 				</Properties>
 				<ChildObjects>
-					<Attribute uuid="354ec43c-57bc-4420-ad89-72e02807f0c3">
+					<Attribute uuid="2346311a-ac7b-4534-997a-516026b41e6b">
 						<Properties>
 							<Name>Значение</Name>
 							<Synonym>
@@ -1226,7 +1402,7 @@
 							<DataHistory>Use</DataHistory>
 						</Properties>
 					</Attribute>
-					<Attribute uuid="a14ae242-6db0-4558-be6b-581f5e31a489">
+					<Attribute uuid="5844d8fd-2fb3-4580-8228-c06dfa9a0676">
 						<Properties>
 							<Name>Свойство</Name>
 							<Synonym>
@@ -1276,7 +1452,7 @@
 							<DataHistory>Use</DataHistory>
 						</Properties>
 					</Attribute>
-					<Attribute uuid="82913ba2-cd52-411e-8be5-fc57a50ca0aa">
+					<Attribute uuid="202746b5-b248-415c-b360-8afa97c982bb">
 						<Properties>
 							<Name>ТекстоваяСтрока</Name>
 							<Synonym>
@@ -1350,6 +1526,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Обязательные виды документов</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Required types of documents</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment/>
 					<ToolTip/>
@@ -1395,6 +1575,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Принадлежность</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Affiliation</v8:content>
+								</v8:item>
 							</Synonym>
 							<Comment/>
 							<Type>
@@ -1432,6 +1616,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Вид документа</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Document type</v8:content>
+								</v8:item>
 							</Synonym>
 							<Comment/>
 							<Type>
@@ -1468,6 +1656,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Категория документа</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Document category</v8:content>
 								</v8:item>
 							</Synonym>
 							<Comment/>

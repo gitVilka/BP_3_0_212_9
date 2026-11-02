@@ -44,11 +44,15 @@
 			<ContextMenu name="РодительКонтекстноеМеню" id="6"/>
 			<ExtendedTooltip name="РодительExtendedTooltip" id="17"/>
 		</InputField>
-		<UsualGroup name="ГруппаВидТСИТипКузова" id="49">
+		<UsualGroup name="ГруппаВидТСИТипКузова" id="43">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа вид ТСИТип кузова</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group type TSIT Body type</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -56,12 +60,17 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа вид ТСИТип кузова</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group type TSIT Body type</v8:content>
+				</v8:item>
 			</ToolTip>
+			<ToolTipRepresentation>None</ToolTipRepresentation>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаВидТСИТипКузоваРасширеннаяПодсказка" id="50"/>
+			<ExtendedTooltip name="ГруппаВидТСИТипКузоваРасширеннаяПодсказка" id="44"/>
 			<ChildItems>
 				<InputField name="ВидТС" id="7">
 					<DataPath>Объект.ВидТС</DataPath>
@@ -69,192 +78,404 @@
 					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ВидТСКонтекстноеМеню" id="8"/>
 					<ExtendedTooltip name="ВидТСExtendedTooltip" id="18"/>
+					<Events>
+						<Event name="OnChange">ВидТСПриИзменении</Event>
+					</Events>
 				</InputField>
-				<InputField name="ТипКузова" id="46">
+				<InputField name="ТипКузова" id="45">
 					<DataPath>Объект.ТипКузова</DataPath>
-					<ContextMenu name="ТипКузоваКонтекстноеМеню" id="47"/>
-					<ExtendedTooltip name="ТипКузоваРасширеннаяПодсказка" id="48"/>
+					<ContextMenu name="ТипКузоваКонтекстноеМеню" id="46"/>
+					<ExtendedTooltip name="ТипКузоваРасширеннаяПодсказка" id="47"/>
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
-		<UsualGroup name="Группа1" id="22">
-			<ToolTipRepresentation>None</ToolTipRepresentation>
-			<Group>HorizontalIfPossible</Group>
-			<Behavior>Usual</Behavior>
-			<Representation>WeakSeparation</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="23"/>
-			<ChildItems>
-				<UsualGroup name="ГруппаХарактеристики" id="24">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Характеристики</v8:content>
-						</v8:item>
-					</Title>
-					<Group>Vertical</Group>
-					<Behavior>Usual</Behavior>
-					<Representation>NormalSeparation</Representation>
-					<ExtendedTooltip name="ГруппаХарактеристикиРасширеннаяПодсказка" id="25"/>
-					<ChildItems>
-						<InputField name="Грузоподъемность" id="28">
-							<DataPath>Объект.Грузоподъемность</DataPath>
-							<ContextMenu name="ГрузоподъемностьКонтекстноеМеню" id="29"/>
-							<ExtendedTooltip name="ГрузоподъемностьРасширеннаяПодсказка" id="30"/>
-						</InputField>
-						<InputField name="ОбъемКузова" id="34">
-							<DataPath>Объект.ОбъемКузова</DataPath>
-							<ContextMenu name="ОбъемКузоваКонтекстноеМеню" id="35"/>
-							<ExtendedTooltip name="ОбъемКузоваРасширеннаяПодсказка" id="36"/>
-						</InputField>
-						<CheckBoxField name="Самосвал" id="31">
-							<DataPath>Объект.Самосвал</DataPath>
-							<ContextMenu name="СамосвалКонтекстноеМеню" id="32"/>
-							<ExtendedTooltip name="СамосвалРасширеннаяПодсказка" id="33"/>
-						</CheckBoxField>
-					</ChildItems>
-				</UsualGroup>
-				<UsualGroup name="ГруппаПолезныеРазмеры" id="26">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Полезные размеры</v8:content>
-						</v8:item>
-					</Title>
-					<Group>Vertical</Group>
-					<Behavior>Usual</Behavior>
-					<Representation>NormalSeparation</Representation>
-					<ExtendedTooltip name="ГруппаПолезныеРазмерыРасширеннаяПодсказка" id="27"/>
-					<ChildItems>
-						<InputField name="ПолезныйРазмерДлина" id="37">
-							<DataPath>Объект.ПолезныйРазмерДлина</DataPath>
-							<ContextMenu name="ПолезныйРазмерДлинаКонтекстноеМеню" id="38"/>
-							<ExtendedTooltip name="ПолезныйРазмерДлинаРасширеннаяПодсказка" id="39"/>
-						</InputField>
-						<InputField name="ПолезныйРазмерВысота" id="40">
-							<DataPath>Объект.ПолезныйРазмерВысота</DataPath>
-							<ContextMenu name="ПолезныйРазмерВысотаКонтекстноеМеню" id="41"/>
-							<ExtendedTooltip name="ПолезныйРазмерВысотаРасширеннаяПодсказка" id="42"/>
-						</InputField>
-						<InputField name="ПолезныйРазмерШирина" id="43">
-							<DataPath>Объект.ПолезныйРазмерШирина</DataPath>
-							<ContextMenu name="ПолезныйРазмерШиринаКонтекстноеМеню" id="44"/>
-							<ExtendedTooltip name="ПолезныйРазмерШиринаРасширеннаяПодсказка" id="45"/>
-						</InputField>
-					</ChildItems>
-				</UsualGroup>
-			</ChildItems>
-		</UsualGroup>
-		<UsualGroup name="ГруппаОбязательныеВидыДокументов" id="51">
+		<InputField name="РодВагона" id="103">
+			<DataPath>Объект.РодВагона</DataPath>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="РодВагонаКонтекстноеМеню" id="104"/>
+			<ExtendedTooltip name="РодВагонаРасширеннаяПодсказка" id="105"/>
+			<Events>
+				<Event name="OnChange">РодВагонаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="Группа1" id="67">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Обязательные виды документов</v8:content>
+					<v8:content>Группа1</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group1</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Группа обязательные виды документов</v8:content>
+					<v8:content>Группа1</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group1</v8:content>
 				</v8:item>
 			</ToolTip>
+			<ToolTipRepresentation>None</ToolTipRepresentation>
 			<Group>HorizontalIfPossible</Group>
 			<Behavior>Usual</Behavior>
-			<Representation>WeakSeparation</Representation>
-			<ExtendedTooltip name="ГруппаОбязательныеВидыДокументовРасширеннаяПодсказка" id="52"/>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="68"/>
 			<ChildItems>
-				<Table name="ОбязательныеВидыДокументов" id="53">
-					<RowSelectionMode>Cell</RowSelectionMode>
-					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
-					<AutoInsertNewRow>true</AutoInsertNewRow>
-					<EnableStartDrag>true</EnableStartDrag>
-					<EnableDrag>true</EnableDrag>
-					<DataPath>Объект.ОбязательныеВидыДокументов</DataPath>
-					<RowFilter xsi:nil="true"/>
-					<ContextMenu name="ОбязательныеВидыДокументовКонтекстноеМеню" id="54"/>
-					<AutoCommandBar name="ОбязательныеВидыДокументовКоманднаяПанель" id="55"/>
-					<ExtendedTooltip name="ОбязательныеВидыДокументовРасширеннаяПодсказка" id="56"/>
-					<SearchStringAddition name="ОбязательныеВидыДокументовСтрокаПоиска" id="57">
-						<AdditionSource>
-							<Item>ОбязательныеВидыДокументов</Item>
-							<Type>SearchStringRepresentation</Type>
-						</AdditionSource>
-						<ContextMenu name="ОбязательныеВидыДокументовСтрокаПоискаКонтекстноеМеню" id="58"/>
-						<ExtendedTooltip name="ОбязательныеВидыДокументовСтрокаПоискаРасширеннаяПодсказка" id="59"/>
-					</SearchStringAddition>
-					<ViewStatusAddition name="ОбязательныеВидыДокументовСостояниеПросмотра" id="60">
-						<AdditionSource>
-							<Item>ОбязательныеВидыДокументов</Item>
-							<Type>ViewStatusRepresentation</Type>
-						</AdditionSource>
-						<ContextMenu name="ОбязательныеВидыДокументовСостояниеПросмотраКонтекстноеМеню" id="61"/>
-						<ExtendedTooltip name="ОбязательныеВидыДокументовСостояниеПросмотраРасширеннаяПодсказка" id="62"/>
-					</ViewStatusAddition>
-					<SearchControlAddition name="ОбязательныеВидыДокументовУправлениеПоиском" id="63">
-						<AdditionSource>
-							<Item>ОбязательныеВидыДокументов</Item>
-							<Type>SearchControl</Type>
-						</AdditionSource>
-						<ContextMenu name="ОбязательныеВидыДокументовУправлениеПоискомКонтекстноеМеню" id="64"/>
-						<ExtendedTooltip name="ОбязательныеВидыДокументовУправлениеПоискомРасширеннаяПодсказка" id="65"/>
-					</SearchControlAddition>
+				<UsualGroup name="ГруппаХарактеристики" id="69">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Характеристики</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Characteristics</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>NormalSeparation</Representation>
+					<ExtendedTooltip name="ГруппаХарактеристикиРасширеннаяПодсказка" id="70"/>
 					<ChildItems>
-						<LabelField name="ОбязательныеВидыДокументовНомерСтроки" id="66">
-							<DataPath>Объект.ОбязательныеВидыДокументов.LineNumber</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="ОбязательныеВидыДокументовНомерСтрокиКонтекстноеМеню" id="67"/>
-							<ExtendedTooltip name="ОбязательныеВидыДокументовНомерСтрокиРасширеннаяПодсказка" id="68"/>
-						</LabelField>
-						<InputField name="ОбязательныеВидыДокументовПринадлежность" id="69">
-							<DataPath>Объект.ОбязательныеВидыДокументов.Принадлежность</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-							<ContextMenu name="ОбязательныеВидыДокументовПринадлежностьКонтекстноеМеню" id="70"/>
-							<ExtendedTooltip name="ОбязательныеВидыДокументовПринадлежностьРасширеннаяПодсказка" id="71"/>
+						<InputField name="Грузоподъемность" id="61">
+							<DataPath>Объект.Грузоподъемность</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Грузоподъемность, т</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Load capacity, t</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ГрузоподъемностьКонтекстноеМеню" id="62"/>
+							<ExtendedTooltip name="ГрузоподъемностьРасширеннаяПодсказка" id="63"/>
 						</InputField>
-						<InputField name="ОбязательныеВидыДокументовВидДокумента" id="72">
-							<DataPath>Объект.ОбязательныеВидыДокументов.ВидДокумента</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-							<ContextMenu name="ОбязательныеВидыДокументовВидДокументаКонтекстноеМеню" id="73"/>
-							<ExtendedTooltip name="ОбязательныеВидыДокументовВидДокументаРасширеннаяПодсказка" id="74"/>
+						<InputField name="ОбъемКузова" id="64">
+							<DataPath>Объект.ОбъемКузова</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Объем кузова, м3</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Body volume, m3</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ОбъемКузоваКонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="ОбъемКузоваРасширеннаяПодсказка" id="66"/>
 						</InputField>
-						<InputField name="ОбязательныеВидыДокументовКатегорияДокумента" id="75">
-							<DataPath>Объект.ОбязательныеВидыДокументов.КатегорияДокумента</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-							<ContextMenu name="ОбязательныеВидыДокументовКатегорияДокументаКонтекстноеМеню" id="76"/>
-							<ExtendedTooltip name="ОбязательныеВидыДокументовКатегорияДокументаРасширеннаяПодсказка" id="77"/>
+						<CheckBoxField name="Самосвал" id="71">
+							<DataPath>Объект.Самосвал</DataPath>
+							<ContextMenu name="СамосвалКонтекстноеМеню" id="72"/>
+							<ExtendedTooltip name="СамосвалРасширеннаяПодсказка" id="73"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаПолезныеРазмеры" id="48">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Полезные размеры</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Useful sizes</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>NormalSeparation</Representation>
+					<ExtendedTooltip name="ГруппаПолезныеРазмерыРасширеннаяПодсказка" id="49"/>
+					<ChildItems>
+						<InputField name="ПолезныйРазмерДлина" id="53">
+							<DataPath>Объект.ПолезныйРазмерДлина</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Длина, мм</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Length, mm</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПолезныйРазмерДлинаКонтекстноеМеню" id="54"/>
+							<ExtendedTooltip name="ПолезныйРазмерДлинаРасширеннаяПодсказка" id="55"/>
+						</InputField>
+						<InputField name="ПолезныйРазмерВысота" id="50">
+							<DataPath>Объект.ПолезныйРазмерВысота</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Высота, мм</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Height, mm</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПолезныйРазмерВысотаКонтекстноеМеню" id="51"/>
+							<ExtendedTooltip name="ПолезныйРазмерВысотаРасширеннаяПодсказка" id="52"/>
+						</InputField>
+						<InputField name="ПолезныйРазмерШирина" id="56">
+							<DataPath>Объект.ПолезныйРазмерШирина</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Ширина, мм</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Width, mm</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПолезныйРазмерШиринаКонтекстноеМеню" id="57"/>
+							<ExtendedTooltip name="ПолезныйРазмерШиринаРасширеннаяПодсказка" id="58"/>
 						</InputField>
 					</ChildItems>
-				</Table>
+				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
-		<InputField name="Комментарий" id="11">
-			<DataPath>Объект.Комментарий</DataPath>
-			<TitleLocation>Left</TitleLocation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ContextMenu name="КомментарийКонтекстноеМеню" id="12"/>
-			<ExtendedTooltip name="КомментарийExtendedTooltip" id="19"/>
-		</InputField>
-		<UsualGroup name="ГруппаДополнительныеРеквизиты" id="20">
+		<Pages name="ГруппаТаблицы" id="74">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа таблицы</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Table group</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа таблицы</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Table group</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаТаблицыРасширеннаяПодсказка" id="75"/>
+			<ChildItems>
+				<Page name="ГруппаСовместимыеТипы" id="39">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Совместимые типы ТС</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Compatible vehicle types</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа совместимые типы</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>group of compatible types</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>None</ToolTipRepresentation>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаСовместимыеТипыРасширеннаяПодсказка" id="40"/>
+					<ChildItems>
+						<Table name="СовместимыеТипыТС" id="20">
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.СовместимыеТипыТС</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СовместимыеТипыТСКонтекстноеМеню" id="21"/>
+							<AutoCommandBar name="СовместимыеТипыТСКоманднаяПанель" id="22"/>
+							<ExtendedTooltip name="СовместимыеТипыТСРасширеннаяПодсказка" id="23"/>
+							<SearchStringAddition name="СовместимыеТипыТССтрокаПоиска" id="24">
+								<AdditionSource>
+									<Item>СовместимыеТипыТС</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СовместимыеТипыТССтрокаПоискаКонтекстноеМеню" id="25"/>
+								<ExtendedTooltip name="СовместимыеТипыТССтрокаПоискаРасширеннаяПодсказка" id="26"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СовместимыеТипыТССостояниеПросмотра" id="27">
+								<AdditionSource>
+									<Item>СовместимыеТипыТС</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СовместимыеТипыТССостояниеПросмотраКонтекстноеМеню" id="28"/>
+								<ExtendedTooltip name="СовместимыеТипыТССостояниеПросмотраРасширеннаяПодсказка" id="29"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СовместимыеТипыТСУправлениеПоиском" id="30">
+								<AdditionSource>
+									<Item>СовместимыеТипыТС</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СовместимыеТипыТСУправлениеПоискомКонтекстноеМеню" id="31"/>
+								<ExtendedTooltip name="СовместимыеТипыТСУправлениеПоискомРасширеннаяПодсказка" id="32"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="СовместимыеТипыТСНомерСтроки" id="33">
+									<DataPath>Объект.СовместимыеТипыТС.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="СовместимыеТипыТСНомерСтрокиКонтекстноеМеню" id="34"/>
+									<ExtendedTooltip name="СовместимыеТипыТСНомерСтрокиРасширеннаяПодсказка" id="35"/>
+								</LabelField>
+								<InputField name="СовместимыеТипыТСТипТС" id="36">
+									<DataPath>Объект.СовместимыеТипыТС.ТипТС</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="СовместимыеТипыТСТипТСКонтекстноеМеню" id="37"/>
+									<ExtendedTooltip name="СовместимыеТипыТСТипТСРасширеннаяПодсказка" id="38"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаОбязательныеВидыДокументов" id="76">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обязательные виды документов</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Required types of documents</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа обязательные виды документов</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group of mandatory types of documents</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаОбязательныеВидыДокументовРасширеннаяПодсказка" id="77"/>
+					<ChildItems>
+						<Table name="ОбязательныеВидыДокументов" id="78">
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.ОбязательныеВидыДокументов</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ОбязательныеВидыДокументовКонтекстноеМеню" id="79"/>
+							<AutoCommandBar name="ОбязательныеВидыДокументовКоманднаяПанель" id="80"/>
+							<ExtendedTooltip name="ОбязательныеВидыДокументовРасширеннаяПодсказка" id="81"/>
+							<SearchStringAddition name="ОбязательныеВидыДокументовСтрокаПоиска" id="82">
+								<AdditionSource>
+									<Item>ОбязательныеВидыДокументов</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОбязательныеВидыДокументовСтрокаПоискаКонтекстноеМеню" id="83"/>
+								<ExtendedTooltip name="ОбязательныеВидыДокументовСтрокаПоискаРасширеннаяПодсказка" id="84"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ОбязательныеВидыДокументовСостояниеПросмотра" id="85">
+								<AdditionSource>
+									<Item>ОбязательныеВидыДокументов</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОбязательныеВидыДокументовСостояниеПросмотраКонтекстноеМеню" id="86"/>
+								<ExtendedTooltip name="ОбязательныеВидыДокументовСостояниеПросмотраРасширеннаяПодсказка" id="87"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ОбязательныеВидыДокументовУправлениеПоиском" id="88">
+								<AdditionSource>
+									<Item>ОбязательныеВидыДокументов</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ОбязательныеВидыДокументовУправлениеПоискомКонтекстноеМеню" id="89"/>
+								<ExtendedTooltip name="ОбязательныеВидыДокументовУправлениеПоискомРасширеннаяПодсказка" id="90"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ОбязательныеВидыДокументовНомерСтроки" id="91">
+									<DataPath>Объект.ОбязательныеВидыДокументов.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="ОбязательныеВидыДокументовНомерСтрокиКонтекстноеМеню" id="92"/>
+									<ExtendedTooltip name="ОбязательныеВидыДокументовНомерСтрокиРасширеннаяПодсказка" id="93"/>
+								</LabelField>
+								<InputField name="ОбязательныеВидыДокументовПринадлежность" id="94">
+									<DataPath>Объект.ОбязательныеВидыДокументов.Принадлежность</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ОбязательныеВидыДокументовПринадлежностьКонтекстноеМеню" id="95"/>
+									<ExtendedTooltip name="ОбязательныеВидыДокументовПринадлежностьРасширеннаяПодсказка" id="96"/>
+								</InputField>
+								<InputField name="ОбязательныеВидыДокументовВидДокумента" id="97">
+									<DataPath>Объект.ОбязательныеВидыДокументов.ВидДокумента</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ОбязательныеВидыДокументовВидДокументаКонтекстноеМеню" id="98"/>
+									<ExtendedTooltip name="ОбязательныеВидыДокументовВидДокументаРасширеннаяПодсказка" id="99"/>
+								</InputField>
+								<InputField name="ОбязательныеВидыДокументовКатегорияДокумента" id="100">
+									<DataPath>Объект.ОбязательныеВидыДокументов.КатегорияДокумента</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ОбязательныеВидыДокументовКатегорияДокументаКонтекстноеМеню" id="101"/>
+									<ExtendedTooltip name="ОбязательныеВидыДокументовКатегорияДокументаРасширеннаяПодсказка" id="102"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<UsualGroup name="ГруппаДополнительныеРеквизиты" id="41">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа дополнительные реквизиты</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Additional attributes group</v8:content>
 				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаДополнительныеРеквизитыExtendedTooltip" id="21"/>
+			<ExtendedTooltip name="ГруппаДополнительныеРеквизитыExtendedTooltip" id="42"/>
 		</UsualGroup>
+		<InputField name="Комментарий" id="11">
+			<DataPath>Объект.Комментарий</DataPath>
+			<TitleLocation>Left</TitleLocation>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>1</Height>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="12"/>
+			<ExtendedTooltip name="КомментарийExtendedTooltip" id="19"/>
+		</InputField>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -269,6 +490,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Дополнительные параметры, используемые для инициализации подсистемы УАТ при открытии формы в объединенных решениях</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Additional parameters used to initialize the subsystem FMS when the form is opened in the joint solutions</v8:content>
 				</v8:item>
 			</Title>
 			<Type/>

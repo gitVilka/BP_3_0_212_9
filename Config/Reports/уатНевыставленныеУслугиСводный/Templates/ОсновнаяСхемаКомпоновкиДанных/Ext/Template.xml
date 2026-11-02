@@ -14,6 +14,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Услуга</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Service</v8:content>
+				</v8:item>
 			</title>
 			<role>
 				<dcscom:dimension>true</dcscom:dimension>
@@ -69,6 +73,10 @@
 			</role>
 		</field>
 		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидПеревозки</dataPath>
+			<field>ВидПеревозки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
 			<dataPath>ПараметрВыработки</dataPath>
 			<field>ПараметрВыработки</field>
 		</field>
@@ -85,8 +93,26 @@
 			<field>ПутевойЛист</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗаказПеревозчику</dataPath>
+			<field>ЗаказПеревозчику</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
 			<dataPath>ЗаказНаТС</dataPath>
 			<field>ЗаказНаТС</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НаправлениеПеревозки</dataPath>
+			<field>НаправлениеПеревозки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Валюта</dataPath>
+			<field>Валюта</field>
 			<role>
 				<dcscom:dimension>true</dcscom:dimension>
 			</role>
@@ -99,6 +125,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Количество</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Quantity</v8:content>
+				</v8:item>
 			</title>
 			<appearance>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
@@ -106,6 +136,10 @@
 					<dcscor:value xsi:type="v8:LocalStringType">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
+							<v8:content>ЧДЦ=1</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
 							<v8:content>ЧДЦ=1</v8:content>
 						</v8:item>
 					</dcscor:value>
@@ -120,6 +154,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Sum</v8:content>
+				</v8:item>
 			</title>
 			<appearance>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
@@ -127,6 +165,10 @@
 					<dcscor:value xsi:type="v8:LocalStringType">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
+							<v8:content>ЧДЦ=2</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
 							<v8:content>ЧДЦ=2</v8:content>
 						</v8:item>
 					</dcscor:value>
@@ -141,6 +183,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма регл</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Amount compl</v8:content>
+				</v8:item>
 			</title>
 			<appearance>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
@@ -148,6 +194,10 @@
 					<dcscor:value xsi:type="v8:LocalStringType">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
+							<v8:content>ЧДЦ=2</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
 							<v8:content>ЧДЦ=2</v8:content>
 						</v8:item>
 					</dcscor:value>
@@ -162,6 +212,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма НДС</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>VAT amount</v8:content>
+				</v8:item>
 			</title>
 			<appearance>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
@@ -171,17 +225,38 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>ЧДЦ=2</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>ЧДЦ=2</v8:content>
+						</v8:item>
 					</dcscor:value>
 				</dcscor:item>
 			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Содержание</dataPath>
+			<field>Содержание</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВалютаРегл</dataPath>
+			<field>ВалютаРегл</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Валюта (регл.)</v8:content>
+				</v8:item>
+			</title>
 		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
 	ПредоставленныеУслуги.ПолучательУслуг КАК ПолучательУслуг,
 	ПредоставленныеУслуги.Организация КАК Организация,
 	ПредоставленныеУслуги.ДоговорКонтрагента КАК ДоговорКонтрагента,
+	ПредоставленныеУслуги.Валюта КАК Валюта,
 	ПредоставленныеУслуги.Номенклатура КАК Номенклатура,
+	ПредоставленныеУслуги.ОбъектСтроительства КАК ОбъектСтроительства,
 	ПредоставленныеУслуги.ЗаказНаТС КАК ЗаказНаТС,
+	ПредоставленныеУслуги.ЗаказПеревозчику КАК ЗаказПеревозчику,
 	ПредоставленныеУслуги.СтавкаНДС КАК СтавкаНДС,
 	ПредоставленныеУслуги.КоличествоОборот КАК КоличествоОборот,
 	ПредоставленныеУслуги.СуммаОборот КАК СуммаОборот,
@@ -197,8 +272,11 @@
 	ВыставленныеУслуги.ПолучательУслуг,
 	ВыставленныеУслуги.Организация,
 	ВыставленныеУслуги.ДоговорКонтрагента,
+	ВыставленныеУслуги.Валюта,
 	ВыставленныеУслуги.Номенклатура,
+	ВыставленныеУслуги.ОбъектСтроительства,
 	ВыставленныеУслуги.ЗаказНаТС,
+	ВыставленныеУслуги.ЗаказПеревозчику,
 	ВыставленныеУслуги.СтавкаНДС,
 	-ВыставленныеУслуги.КоличествоОборот,
 	-ВыставленныеУслуги.СуммаОборот,
@@ -213,8 +291,11 @@
 	КонечныйОстаток.ПолучательУслуг КАК ПолучательУслуг,
 	КонечныйОстаток.Организация КАК Организация,
 	КонечныйОстаток.ДоговорКонтрагента КАК ДоговорКонтрагента,
+	КонечныйОстаток.Валюта КАК Валюта,
 	КонечныйОстаток.Номенклатура КАК Номенклатура,
+	КонечныйОстаток.ОбъектСтроительства КАК ОбъектСтроительства,
 	КонечныйОстаток.ЗаказНаТС КАК ЗаказНаТС,
+	КонечныйОстаток.ЗаказПеревозчику КАК ЗаказПеревозчику,
 	КонечныйОстаток.СтавкаНДС КАК СтавкаНДС,
 	СУММА(КонечныйОстаток.КоличествоОборот) КАК Количество,
 	СУММА(КонечныйОстаток.СуммаОборот) КАК Сумма,
@@ -226,10 +307,13 @@
 
 СГРУППИРОВАТЬ ПО
 	КонечныйОстаток.ДоговорКонтрагента,
+	КонечныйОстаток.Валюта,
 	КонечныйОстаток.Организация,
 	КонечныйОстаток.Номенклатура,
+	КонечныйОстаток.ОбъектСтроительства,
 	КонечныйОстаток.ПолучательУслуг,
 	КонечныйОстаток.ЗаказНаТС,
+	КонечныйОстаток.ЗаказПеревозчику,
 	КонечныйОстаток.СтавкаНДС
 ;
 
@@ -239,8 +323,11 @@
 	ВложенныйЗапрос.Организация КАК Организация,
 	ВложенныйЗапрос.ДоговорКонтрагента КАК ДоговорКонтрагента,
 	ВложенныйЗапрос.ДоговорКонтрагента.Владелец КАК Контрагент,
+	ВложенныйЗапрос.Валюта КАК Валюта,
 	ВложенныйЗапрос.Номенклатура КАК Номенклатура,
+	ВложенныйЗапрос.ОбъектСтроительства КАК ОбъектСтроительства,
 	ВложенныйЗапрос.ЗаказНаТС КАК ЗаказНаТС,
+	ВложенныйЗапрос.ЗаказПеревозчику КАК ЗаказПеревозчику,
 	ВложенныйЗапрос.СтавкаНДС КАК СтавкаНДС,
 	ВложенныйЗапрос.Количество КАК Количество,
 	ВЫБОР
@@ -257,7 +344,12 @@
 		КОГДА ВложенныйЗапрос.ПолучательУслуг = ЗНАЧЕНИЕ(Перечисление.уатПолучателиУслуг.НашаОрганизация)
 			ТОГДА -ВложенныйЗапрос.СуммаНДС
 		ИНАЧЕ ВложенныйЗапрос.СуммаНДС
-	КОНЕЦ КАК СуммаНДС
+	КОНЕЦ КАК СуммаНДС,
+	ВЫБОР
+		КОГДА &amp;МногострановойУчет И ВложенныйЗапрос.Организация.ВалютаРегламентированногоУчета &lt;&gt; ЗНАЧЕНИЕ(Справочник.Валюты.ПустаяСсылка)
+			ТОГДА ВложенныйЗапрос.Организация.ВалютаРегламентированногоУчета
+		ИНАЧЕ &amp;ВалютаРеглУчета
+	КОНЕЦ КАК ВалютаРегл
 ИЗ
 	тбл2 КАК ВложенныйЗапрос
 ГДЕ
@@ -273,6 +365,7 @@
 	<totalField>
 		<dataPath>Сумма</dataPath>
 		<expression>Сумма(Сумма)</expression>
+		<group>Валюта</group>
 	</totalField>
 	<totalField>
 		<dataPath>СуммаНДС</dataPath>
@@ -327,6 +420,35 @@
 		<denyIncompleteValues>true</denyIncompleteValues>
 		<use>Always</use>
 	</parameter>
+	<parameter>
+		<name>ВалютаРеглУчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Валюта регл учета</v8:content>
+			</v8:item>
+		</title>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+		<expression>Константы.ВалютаРегламентированногоУчета.Получить()</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>МногострановойУчет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Многострановой учет</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+		<expression>уатОбщегоНазначенияТиповые.ИспользуетсяМногострановойУчет()</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
 	<settingsVariant>
 		<dcsset:name>Невыставленные услуги (сводный)</dcsset:name>
 		<dcsset:presentation xsi:type="v8:LocalStringType">
@@ -348,6 +470,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Количество</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Quantity</v8:content>
+						</v8:item>
 					</dcsset:lwsTitle>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -357,6 +483,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Сумма (вал.)</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Amount (gross)</v8:content>
+						</v8:item>
 					</dcsset:lwsTitle>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -365,6 +495,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Сумма (регл.)</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Amount (local)</v8:content>
 						</v8:item>
 					</dcsset:lwsTitle>
 				</dcsset:item>
@@ -417,6 +551,25 @@
 				<dcsset:userSettingID>5a8ac43c-a72f-4a8f-8c79-1ccb33e2d2f9</dcsset:userSettingID>
 			</dcsset:order>
 			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>Валюта</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Валюта</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>Текст</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:Field">ДоговорКонтрагента.ВалютаВзаиморасчетов</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
 				<dcsset:viewMode>Normal</dcsset:viewMode>
 				<dcsset:userSettingID>a17296aa-c6cd-478d-9d90-be145afa15e3</dcsset:userSettingID>
 			</dcsset:conditionalAppearance>
@@ -476,6 +629,13 @@
 						<dcsset:groupItems>
 							<dcsset:item xsi:type="dcsset:GroupItemField">
 								<dcsset:field>Номенклатура</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Валюта</dcsset:field>
 								<dcsset:groupType>Items</dcsset:groupType>
 								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
 								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>

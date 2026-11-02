@@ -15,6 +15,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Дерево и список</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Tree view and list</v8:content>
+				</v8:item>
 			</Title>
 			<Group>Horizontal</Group>
 			<Behavior>Usual</Behavior>
@@ -147,13 +151,17 @@
 						<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
 					</Events>
 					<ChildItems>
-						<PictureField name="ПрисоединенныйФайл" id="47">
+						<PictureField name="ПрисоединенныйФайл" id="56">
 							<DataPath>Список.ПрисоединенныйФайл</DataPath>
 							<TitleLocation>None</TitleLocation>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Имеются присоединенные файлы</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>There are attached files</v8:content>
 								</v8:item>
 							</ToolTip>
 							<HeaderPicture>
@@ -164,37 +172,62 @@
 								<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
 								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</ValuesPicture>
-							<ContextMenu name="ПрисоединенныйФайлКонтекстноеМеню" id="48"/>
-							<ExtendedTooltip name="ПрисоединенныйФайлРасширеннаяПодсказка" id="49"/>
+							<ContextMenu name="ПрисоединенныйФайлКонтекстноеМеню" id="57"/>
+							<ExtendedTooltip name="ПрисоединенныйФайлРасширеннаяПодсказка" id="58"/>
 						</PictureField>
+						<LabelField name="Код" id="12">
+							<DataPath>Список.Код</DataPath>
+							<ContextMenu name="КодКонтекстноеМеню" id="13"/>
+							<ExtendedTooltip name="КодExtendedTooltip" id="23"/>
+						</LabelField>
 						<LabelField name="Наименование" id="10">
 							<DataPath>Список.Наименование</DataPath>
 							<DefaultItem>true</DefaultItem>
 							<ContextMenu name="НаименованиеКонтекстноеМеню" id="11"/>
 							<ExtendedTooltip name="НаименованиеExtendedTooltip" id="22"/>
 						</LabelField>
-						<LabelField name="Код" id="12">
-							<DataPath>Список.Код</DataPath>
-							<ContextMenu name="КодКонтекстноеМеню" id="13"/>
-							<ExtendedTooltip name="КодExtendedTooltip" id="23"/>
-						</LabelField>
 						<LabelField name="ВидСклада" id="16">
 							<DataPath>Список.ВидСклада</DataPath>
 							<ContextMenu name="ВидСкладаКонтекстноеМеню" id="17"/>
 							<ExtendedTooltip name="ВидСкладаExtendedTooltip" id="24"/>
+						</LabelField>
+						<LabelField name="Адрес" id="47">
+							<DataPath>Список.Адрес</DataPath>
+							<ContextMenu name="АдресКонтекстноеМеню" id="48"/>
+							<ExtendedTooltip name="АдресРасширеннаяПодсказка" id="49"/>
+						</LabelField>
+						<LabelField name="КонтактноеЛицо" id="50">
+							<DataPath>Список.КонтактноеЛицо</DataPath>
+							<ContextMenu name="КонтактноеЛицоКонтекстноеМеню" id="51"/>
+							<ExtendedTooltip name="КонтактноеЛицоРасширеннаяПодсказка" id="52"/>
+						</LabelField>
+						<CheckBoxField name="АдресноеХранение" id="59">
+							<DataPath>Список.АдресноеХранение</DataPath>
+							<ContextMenu name="АдресноеХранениеКонтекстноеМеню" id="60"/>
+							<ExtendedTooltip name="АдресноеХранениеРасширеннаяПодсказка" id="61"/>
+						</CheckBoxField>
+						<LabelField name="ТранзитнаяЯчейка" id="62">
+							<DataPath>Список.ТранзитнаяЯчейка</DataPath>
+							<ContextMenu name="ТранзитнаяЯчейкаКонтекстноеМеню" id="63"/>
+							<ExtendedTooltip name="ТранзитнаяЯчейкаРасширеннаяПодсказка" id="64"/>
+						</LabelField>
+						<LabelField name="СкладСнабжения" id="65">
+							<DataPath>Список.СкладСнабжения</DataPath>
+							<ContextMenu name="СкладСнабженияКонтекстноеМеню" id="66"/>
+							<ExtendedTooltip name="СкладСнабженияРасширеннаяПодсказка" id="67"/>
 						</LabelField>
 						<LabelField name="Комментарий" id="14">
 							<DataPath>Список.Комментарий</DataPath>
 							<ContextMenu name="КомментарийКонтекстноеМеню" id="15"/>
 							<ExtendedTooltip name="КомментарийExtendedTooltip" id="25"/>
 						</LabelField>
-						<LabelField name="Ссылка" id="44">
+						<LabelField name="Ссылка" id="53">
 							<DataPath>Список.Ссылка</DataPath>
 							<UserVisible>
 								<xr:Common>false</xr:Common>
 							</UserVisible>
-							<ContextMenu name="СсылкаКонтекстноеМеню" id="45"/>
-							<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="46"/>
+							<ContextMenu name="СсылкаКонтекстноеМеню" id="54"/>
+							<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="55"/>
 						</LabelField>
 					</ChildItems>
 				</Table>
@@ -239,6 +272,7 @@
 			</Type>
 			<MainAttribute>true</MainAttribute>
 			<UseAlways>
+				<Field>~Список.Ref</Field>
 				<Field>Список.Ссылка</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
@@ -253,15 +287,20 @@
 	СправочникСклады.Наименование КАК Наименование,
 	СправочникСклады.Комментарий КАК Комментарий,
 	СправочникСклады.ВидСклада КАК ВидСклада,
-	СправочникСклады.Предопределенный КАК Предопределенный,
-	СправочникСклады.ИмяПредопределенныхДанных КАК ИмяПредопределенныхДанных,
+	уатАдресаСкладов.Адрес КАК Адрес,
+	СправочникСклады.КонтактноеЛицо КАК КонтактноеЛицо,
 	ВЫБОР
 		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
 			ТОГДА ЛОЖЬ
 		ИНАЧЕ НаличиеФайлов.ЕстьФайлы
-	КОНЕЦ КАК ПрисоединенныйФайл
+	КОНЕЦ КАК ПрисоединенныйФайл,
+	СправочникСклады.АдресноеХранение КАК АдресноеХранение,
+	СправочникСклады.ТранзитнаяЯчейка КАК ТранзитнаяЯчейка,
+	СправочникСклады.СкладСнабжения КАК СкладСнабжения
 ИЗ
 	Справочник.Склады КАК СправочникСклады
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.уатАдресаСкладов_уэ КАК уатАдресаСкладов
+		ПО СправочникСклады.Ссылка = уатАдресаСкладов.Склад
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
 		ПО СправочникСклады.Ссылка = НаличиеФайлов.ОбъектСФайлами</QueryText>
 				<MainTable>Catalog.Склады</MainTable>

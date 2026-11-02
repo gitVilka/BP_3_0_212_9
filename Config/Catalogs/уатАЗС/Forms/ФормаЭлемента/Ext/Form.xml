@@ -4,7 +4,62 @@
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<ButtonGroup name="ГруппаОрганайзерОтправить" id="206">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Органайзер отправить</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Send organizer</v8:content>
+					</v8:item>
+				</Title>
+				<Representation>Compact</Representation>
+				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="207"/>
+				<ChildItems>
+					<Popup name="ПодменюОрганайзер" id="208">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Органайзер</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Organizer</v8:content>
+							</v8:item>
+						</Title>
+						<Picture>
+							<xr:Ref>CommonPicture.Напоминание</xr:Ref>
+							<xr:LoadTransparent>false</xr:LoadTransparent>
+						</Picture>
+						<Representation>Picture</Representation>
+						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="209"/>
+					</Popup>
+					<Popup name="ПодменюОтправить" id="210">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Отправить</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Send</v8:content>
+							</v8:item>
+						</Title>
+						<Picture>
+							<xr:Ref>StdPicture.SendMessage</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<Representation>Picture</Representation>
+						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="211"/>
+					</Popup>
+				</ChildItems>
+			</ButtonGroup>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="AfterWrite">ПослеЗаписи</Event>
 		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
@@ -140,6 +195,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Источник данных:</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Data source:</v8:content>
+								</v8:item>
 							</Title>
 							<ContextMenu name="ЗаголовокВидЗагрузкиДанныхОтПЦКонтекстноеМеню" id="157"/>
 							<ExtendedTooltip name="ЗаголовокВидЗагрузкиДанныхОтПЦРасширеннаяПодсказка" id="158"/>
@@ -150,6 +209,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Вид загрузки</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Loading type</v8:content>
 								</v8:item>
 							</Title>
 							<TitleLocation>None</TitleLocation>
@@ -163,6 +226,10 @@
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Автоматическая загрузка</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Automatic import</v8:content>
 											</v8:item>
 										</Presentation>
 										<Value xsi:type="xr:DesignTimeRef">Enum.уатВидыЗагрузкиДанныхОтПЦ.EnumValue.АвтоматическаяЗагрузка</Value>
@@ -200,6 +267,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа вид обработки</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group type of processing</v8:content>
+						</v8:item>
 					</ToolTip>
 					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
@@ -213,6 +284,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Использовать обработку</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Use processing</v8:content>
 								</v8:item>
 							</Title>
 							<RadioButtonType>Tumbler</RadioButtonType>
@@ -243,6 +318,10 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Из файла</v8:content>
 											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>From file</v8:content>
+											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">1</Value>
 									</xr:Value>
@@ -259,6 +338,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа пример инструкция</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group example instructions</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Group>HorizontalIfPossible</Group>
@@ -325,6 +408,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Учетная запись:&lt;colorstyle -1&gt;**&lt;/&gt;</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Account:**</v8:content>
+								</v8:item>
 							</Title>
 							<ContextMenu name="ЗаголовокУчетнаяЗаписьПЦКонтекстноеМеню" id="131"/>
 							<ExtendedTooltip name="ЗаголовокУчетнаяЗаписьПЦРасширеннаяПодсказка" id="132"/>
@@ -335,6 +422,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Учетная запись</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Account</v8:content>
 								</v8:item>
 							</Title>
 							<TitleLocation>None</TitleLocation>
@@ -361,6 +452,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Отдел:&lt;colorstyle -1&gt;**&lt;/&gt;</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Department:**</v8:content>
 								</v8:item>
 							</Title>
 							<ContextMenu name="ЗаголовокОтделКонтекстноеМеню" id="173"/>
@@ -408,12 +503,12 @@
 							<CommandName>Form.Command.СохранитьФайлВнешнейОбработки</CommandName>
 							<Title>
 								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Сохранить</v8:content>
+									<v8:lang>en</v8:lang>
+									<v8:content>Save</v8:content>
 								</v8:item>
 								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Delete</v8:content>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сохранить</v8:content>
 								</v8:item>
 							</Title>
 							<ExtendedTooltip name="СохранитьФайлВнешнейОбработкаРасширеннаяПодсказка" id="147"/>
@@ -466,6 +561,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Профиль обмена:</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Exchange profile:</v8:content>
+								</v8:item>
 							</Title>
 							<ContextMenu name="ЗаголовокПрофильОбменаСПЦКонтекстноеМеню" id="165"/>
 							<ExtendedTooltip name="ЗаголовокПрофильОбменаСПЦРасширеннаяПодсказка" id="166"/>
@@ -487,6 +586,133 @@
 								<Event name="OnChange">ПрофильОбменаСПЦПриИзменении</Event>
 							</Events>
 						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ТегиГруппыКарт" id="188">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Теги группы карт</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Map group tags</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Теги группы карт</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Map group tags</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<VerticalSpacing>Half</VerticalSpacing>
+					<Behavior>Usual</Behavior>
+					<Representation>WeakSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ThroughAlign>Use</ThroughAlign>
+					<ExtendedTooltip name="ТегиГруппыКартРасширеннаяПодсказка" id="189"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаГруппыКарт" id="201">
+							<Group>AlwaysHorizontal</Group>
+							<HorizontalSpacing>Half</HorizontalSpacing>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаГруппыКартРасширеннаяПодсказка" id="202"/>
+							<ChildItems>
+								<LabelDecoration name="ЗаголовокГруппыКарт" id="203">
+									<Width>15</Width>
+									<TextColor>style:ButtonTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группы карт:</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Card groups:</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ЗаголовокГруппыКартКонтекстноеМеню" id="204"/>
+									<ExtendedTooltip name="ЗаголовокГруппыКартРасширеннаяПодсказка" id="205"/>
+								</LabelDecoration>
+								<InputField name="ПолеВводаГруппыКарт" id="190">
+									<DataPath>ПолеВводаГруппыКарт</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Указывается перечень групп карт по которым будет загружен документ "Отчет поставщика ПЦ". Если группы карт не выбраны,то будет сформирован отчет по всем картам для указанного договора. </v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Specify the list of card groups for which the "PC Supplier Report" document will be downloaded. If no card groups are selected, a report will be generated for all cards for the specified contract.</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<DropListButton>true</DropListButton>
+									<ChoiceButton>false</ChoiceButton>
+									<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+									<OpenButton>false</OpenButton>
+									<ListChoiceMode>true</ListChoiceMode>
+									<QuickChoice>true</QuickChoice>
+									<ChoiceForm>Catalog.уатХарактеристикиЗаказов_уэ.Form.ФормаВыбора</ChoiceForm>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Отчет будет сформирован по всем картам для указанного договора</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>The report will be generated for all cards for the specified agreement.</v8:content>
+										</v8:item>
+									</InputHint>
+									<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+									<ContextMenu name="ПолеВводаГруппыКартКонтекстноеМеню" id="191"/>
+									<ExtendedTooltip name="ПолеВводаГруппыКартРасширеннаяПодсказка" id="192"/>
+									<Events>
+										<Event name="StartChoice">ПолеВводаГруппыКартНачалоВыбора</Event>
+										<Event name="ChoiceProcessing">ПолеВводаГруппыКартОбработкаВыбора</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаОблакоГрупп" id="193">
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа облако групп</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group cloud of groups</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаОблакоГруппРасширеннаяПодсказка" id="194"/>
+							<ChildItems>
+								<LabelDecoration name="ДекорацияТегиГруппыКарт" id="195">
+									<Width>15</Width>
+									<ContextMenu name="ДекорацияТегиГруппыКартКонтекстноеМеню" id="196"/>
+									<ExtendedTooltip name="ДекорацияТегиГруппыКартРасширеннаяПодсказка" id="197"/>
+								</LabelDecoration>
+								<LabelDecoration name="ОблакоТеговГруппыКарт" id="198">
+									<ContextMenu name="ОблакоТеговГруппыКартКонтекстноеМеню" id="199"/>
+									<ExtendedTooltip name="ОблакоТеговГруппыКартРасширеннаяПодсказка" id="200"/>
+									<Events>
+										<Event name="URLProcessing">ОблакоТеговГруппыКартОбработкаНавигационнойСсылки</Event>
+									</Events>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
@@ -759,6 +985,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Адреса</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Addresses</v8:content>
+						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -846,6 +1076,48 @@
 			</Type>
 			<MainAttribute>true</MainAttribute>
 			<SavedData>true</SavedData>
+			<Columns>
+				<AdditionalColumns table="Объект.ГруппыКарт">
+					<Column name="ПометкаУдаления" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Пометка удаления</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Deletion mark</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+					<Column name="ДлинаТега" id="2">
+						<Type>
+							<v8:Type>xs:decimal</v8:Type>
+							<v8:NumberQualifiers>
+								<v8:Digits>2</v8:Digits>
+								<v8:FractionDigits>0</v8:FractionDigits>
+								<v8:AllowedSign>Any</v8:AllowedSign>
+							</v8:NumberQualifiers>
+						</Type>
+					</Column>
+					<Column name="Представление" id="3">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Представление</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Presentation</v8:content>
+							</v8:item>
+						</Title>
+						<Type/>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
 		</Attribute>
 		<Attribute name="ЦеныКонтрагентов" id="3">
 			<Title>
@@ -936,6 +1208,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Вид используемой обработки</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Type of processing used</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:decimal</v8:Type>
@@ -944,6 +1220,41 @@
 					<v8:FractionDigits>0</v8:FractionDigits>
 					<v8:AllowedSign>Any</v8:AllowedSign>
 				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПолеВводаГруппыКарт" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группы карт</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Card groups</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ВнешняяСистема" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Внешняя система</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>External system</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.уатВнешниеСистемы</v8:Type>
 			</Type>
 		</Attribute>
 	</Attributes>
@@ -1024,7 +1335,11 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Загрузить от поставщика</v8:content>
+					<v8:content>Загрузить</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Download</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -1032,8 +1347,17 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Загрузить от поставщика</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Download from supplier</v8:content>
+				</v8:item>
 			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.уатЗагрузкаДанных</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
 			<Action>ЗагрузкаТоваров</Action>
+			<Representation>TextPicture</Representation>
 		</Command>
 		<Command name="ПоказатьИнструкцию" id="5">
 			<Title>
@@ -1041,11 +1365,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показать инструкцию</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Show instructions</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показать инструкцию</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Show instructions</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ИнструкцияОткрытие</Action>
@@ -1056,26 +1388,22 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пример файла отчета открытие</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Example of opening report file</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показать пример файла в формате "xlsx"</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Show an example file in xlsx format</v8:content>
+				</v8:item>
 			</ToolTip>
 			<Action>ПримерФайлаОтчетаОткрытие</Action>
 		</Command>
 	</Commands>
-	<CommandInterface>
-		<NavigationPanel>
-			<Item>
-				<Command>3:e6a8de70-0e76-4a02-be74-84810920e304</Command>
-				<Type>Auto</Type>
-				<DefaultVisible>false</DefaultVisible>
-				<Visible>
-					<xr:Common>false</xr:Common>
-				</Visible>
-			</Item>
-		</NavigationPanel>
-	</CommandInterface>
 </Form>

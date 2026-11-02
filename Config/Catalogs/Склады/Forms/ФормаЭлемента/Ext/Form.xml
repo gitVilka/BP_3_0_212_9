@@ -22,6 +22,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа наименование код</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Name code group</v8:content>
+				</v8:item>
 			</ToolTip>
 			<Group>Horizontal</Group>
 			<Behavior>Usual</Behavior>
@@ -45,6 +49,16 @@
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
+		<InputField name="Родитель" id="5">
+			<DataPath>Объект.Parent</DataPath>
+			<SkipOnInput>true</SkipOnInput>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ClearButton>true</ClearButton>
+			<OpenButton>false</OpenButton>
+			<ContextMenu name="РодительКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="РодительExtendedTooltip" id="12"/>
+		</InputField>
 		<InputField name="ВидСклада" id="9">
 			<DataPath>Объект.ВидСклада</DataPath>
 			<EditMode>EnterOnInput</EditMode>
@@ -60,19 +74,24 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Адрес</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Address</v8:content>
+				</v8:item>
 			</Title>
 			<ContextMenu name="АдресСкладаКонтекстноеМеню" id="21"/>
 			<ExtendedTooltip name="АдресСкладаРасширеннаяПодсказка" id="22"/>
 		</InputField>
-		<InputField name="Родитель" id="5">
-			<DataPath>Объект.Parent</DataPath>
-			<SkipOnInput>true</SkipOnInput>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ClearButton>true</ClearButton>
-			<OpenButton>false</OpenButton>
-			<ContextMenu name="РодительКонтекстноеМеню" id="6"/>
-			<ExtendedTooltip name="РодительExtendedTooltip" id="12"/>
+		<InputField name="КонтактноеЛицо" id="23">
+			<DataPath>Объект.КонтактноеЛицо</DataPath>
+			<ContextMenu name="КонтактноеЛицоКонтекстноеМеню" id="24"/>
+			<ExtendedTooltip name="КонтактноеЛицоРасширеннаяПодсказка" id="25"/>
+		</InputField>
+		<InputField name="СкладСнабжения" id="83">
+			<DataPath>Объект.СкладСнабжения</DataPath>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<ContextMenu name="СкладСнабженияКонтекстноеМеню" id="84"/>
+			<ExtendedTooltip name="СкладСнабженияРасширеннаяПодсказка" id="85"/>
 		</InputField>
 		<InputField name="Комментарий" id="7">
 			<DataPath>Объект.Комментарий</DataPath>
@@ -81,11 +100,137 @@
 			<ContextMenu name="КомментарийКонтекстноеМеню" id="8"/>
 			<ExtendedTooltip name="КомментарийExtendedTooltip" id="17"/>
 		</InputField>
+		<UsualGroup name="ГруппаАдресноеХранение" id="29">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адресное хранение</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Bin location system</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<ThroughAlign>Use</ThroughAlign>
+			<ExtendedTooltip name="ГруппаАдресноеХранениеРасширеннаяПодсказка" id="30"/>
+			<ChildItems>
+				<CheckBoxField name="АдресноеХранение" id="26">
+					<DataPath>Объект.АдресноеХранение</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Использовать адресное хранение (ячеистый склад)</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Use address storage (cellular warehouse)</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>CheckBox</CheckBoxType>
+					<ContextMenu name="АдресноеХранениеКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="АдресноеХранениеРасширеннаяПодсказка" id="28"/>
+					<Events>
+						<Event name="OnChange">АдресноеХранениеПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<InputField name="РазделительНаименованияЯчеек" id="80">
+					<DataPath>Объект.РазделительНаименованияЯчеек</DataPath>
+					<TitleHeight>2</TitleHeight>
+					<DropListButton>true</DropListButton>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">-</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">_</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">/</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">.</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>пробел</v8:content>
+									</v8:item>
+									<v8:item>
+										<v8:lang>en</v8:lang>
+										<v8:content>space</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string"> </Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>нет</v8:content>
+									</v8:item>
+									<v8:item>
+										<v8:lang>en</v8:lang>
+										<v8:content>no</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string"/>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="РазделительНаименованияЯчеекКонтекстноеМеню" id="81"/>
+					<ExtendedTooltip name="РазделительНаименованияЯчеекРасширеннаяПодсказка" id="82"/>
+				</InputField>
+				<InputField name="ТранзитнаяЯчейка" id="31">
+					<DataPath>Объект.ТранзитнаяЯчейка</DataPath>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ТранзитнаяЯчейкаКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ТранзитнаяЯчейкаРасширеннаяПодсказка" id="33"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаДополнительныеРеквизиты" id="18">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа дополнительные реквизиты</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Additional attributes group</v8:content>
 				</v8:item>
 			</Title>
 			<Group>Vertical</Group>

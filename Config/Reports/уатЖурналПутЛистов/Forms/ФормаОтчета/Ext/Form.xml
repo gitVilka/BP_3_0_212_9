@@ -11,8 +11,6 @@
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
-	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
-	<SaveDataInSettings>UseList</SaveDataInSettings>
 	<Group>Vertical</Group>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
@@ -37,7 +35,6 @@
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
-		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 		<Event name="OnClose">ПриЗакрытии</Event>
 	</Events>
@@ -113,29 +110,69 @@
 					</Picture>
 					<ExtendedTooltip name="УстановитьПериодРасширеннаяПодсказка" id="39"/>
 				</Button>
-				<LabelDecoration name="ДекорацияДоп1" id="70">
-					<Width>2</Width>
-					<HorizontalStretch>false</HorizontalStretch>
-					<ContextMenu name="ДекорацияДоп1КонтекстноеМеню" id="71"/>
-					<ExtendedTooltip name="ДекорацияДоп1РасширеннаяПодсказка" id="72"/>
-				</LabelDecoration>
-				<CheckBoxField name="ПечататьОбложку" id="28">
-					<DataPath>ПечататьОбложку</DataPath>
+				<CheckBoxField name="ПечататьТитульныйЛист" id="28">
+					<DataPath>ПечататьТитульныйЛист</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Титульный лист</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Front page</v8:content>
+						</v8:item>
+					</Title>
 					<TitleLocation>Right</TitleLocation>
-					<ContextMenu name="ПечататьОбложкуКонтекстноеМеню" id="29"/>
-					<ExtendedTooltip name="ПечататьОбложкуРасширеннаяПодсказка" id="30"/>
+					<ContextMenu name="ПечататьТитульныйЛистКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ПечататьТитульныйЛистРасширеннаяПодсказка" id="30"/>
 				</CheckBoxField>
-				<CheckBoxField name="ОтображатьВторогоВодителя" id="67">
-					<DataPath>ОтображатьВторогоВодителя</DataPath>
+				<CheckBoxField name="ПечататьПоследнийЛист" id="75">
+					<DataPath>ПечататьПоследнийЛист</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Последний лист</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>The last leaf</v8:content>
+						</v8:item>
+					</Title>
 					<TitleLocation>Right</TitleLocation>
-					<ContextMenu name="ОтображатьВторогоВодителяКонтекстноеМеню" id="68"/>
-					<ExtendedTooltip name="ОтображатьВторогоВодителяРасширеннаяПодсказка" id="69"/>
+					<ContextMenu name="ПечататьПоследнийЛистКонтекстноеМеню" id="76"/>
+					<ExtendedTooltip name="ПечататьПоследнийЛистРасширеннаяПодсказка" id="77"/>
 				</CheckBoxField>
 				<CheckBoxField name="ТСВыбыло" id="31">
 					<DataPath>ТСВыбыло</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выбывшие ТС</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Decommissioning vehicle</v8:content>
+						</v8:item>
+					</Title>
 					<TitleLocation>Right</TitleLocation>
 					<ContextMenu name="ТСВыбылоКонтекстноеМеню" id="32"/>
 					<ExtendedTooltip name="ТСВыбылоРасширеннаяПодсказка" id="33"/>
+				</CheckBoxField>
+				<CheckBoxField name="ОтображатьВторогоВодителя" id="67">
+					<DataPath>ОтображатьВторогоВодителя</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Второй водитель</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Second driver</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="ОтображатьВторогоВодителяКонтекстноеМеню" id="68"/>
+					<ExtendedTooltip name="ОтображатьВторогоВодителяРасширеннаяПодсказка" id="69"/>
 				</CheckBoxField>
 			</ChildItems>
 		</UsualGroup>
@@ -265,24 +302,6 @@
 				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ВидПЛ" id="4">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Вид документов</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Document type</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>cfg:EnumRef.уатВидыПЛ</v8:Type>
-			</Type>
-			<Save>
-				<Field>ВидПЛ</Field>
-			</Save>
-		</Attribute>
 		<Attribute name="НачалоПериода" id="5">
 			<Title>
 				<v8:item>
@@ -319,29 +338,11 @@
 				</v8:DateQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="Организация" id="7">
+		<Attribute name="ПечататьТитульныйЛист" id="8">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Организация</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Company</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>cfg:CatalogRef.Организации</v8:Type>
-			</Type>
-			<Save>
-				<Field>Организация</Field>
-			</Save>
-		</Attribute>
-		<Attribute name="ПечататьОбложку" id="8">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Печатать обложку</v8:content>
+					<v8:content>Печатать титульный лист</v8:content>
 				</v8:item>
 				<v8:item>
 					<v8:lang>en</v8:lang>
@@ -351,9 +352,6 @@
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
-			<Save>
-				<Field>ПечататьОбложку</Field>
-			</Save>
 		</Attribute>
 		<Attribute name="ТСВыбыло" id="9">
 			<Title>
@@ -369,9 +367,6 @@
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
-			<Save>
-				<Field>ТСВыбыло</Field>
-			</Save>
 		</Attribute>
 		<Attribute name="URLСхемы" id="1">
 			<Title>
@@ -460,9 +455,6 @@
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
-			<Save>
-				<Field>ОтображатьВторогоВодителя</Field>
-			</Save>
 		</Attribute>
 		<Attribute name="АдресСхемыКомпоновкиДанныхСортировка" id="3">
 			<Title>
@@ -496,6 +488,21 @@
 			</Title>
 			<Type>
 				<v8:Type>dcsset:SettingsComposer</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПечататьПоследнийЛист" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Печатать последний лист</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Print cover</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
 	</Attributes>

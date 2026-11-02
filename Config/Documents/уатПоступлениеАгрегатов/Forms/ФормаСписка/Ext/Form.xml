@@ -11,6 +11,10 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Органайзер отправить</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Send organizer</v8:content>
+					</v8:item>
 				</Title>
 				<Representation>Compact</Representation>
 				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="82"/>
@@ -20,6 +24,10 @@
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Органайзер</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Organizer</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -34,6 +42,10 @@
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Отправить</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Send</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -260,6 +272,16 @@
 				<PictureField name="ПрисоединенныйФайл" id="75">
 					<DataPath>Список.ПрисоединенныйФайл</DataPath>
 					<TitleLocation>None</TitleLocation>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имеются присоединенные файлы</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>There are attached files</v8:content>
+						</v8:item>
+					</ToolTip>
 					<HeaderPicture>
 						<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
 						<xr:LoadTransparent>true</xr:LoadTransparent>
@@ -312,15 +334,15 @@
 					<ContextMenu name="ДоговорКонтрагентаКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="ДоговорКонтрагентаExtendedTooltip" id="31"/>
 				</LabelField>
-				<LabelField name="ВалютаДокумента" id="69">
+				<LabelField name="ВалютаДокумента" id="72">
 					<DataPath>Список.ВалютаДокумента</DataPath>
-					<ContextMenu name="ВалютаДокументаКонтекстноеМеню" id="70"/>
-					<ExtendedTooltip name="ВалютаДокументаРасширеннаяПодсказка" id="71"/>
+					<ContextMenu name="ВалютаДокументаКонтекстноеМеню" id="73"/>
+					<ExtendedTooltip name="ВалютаДокументаРасширеннаяПодсказка" id="74"/>
 				</LabelField>
-				<LabelField name="СуммаДокумента" id="72">
+				<LabelField name="СуммаДокумента" id="69">
 					<DataPath>Список.СуммаДокумента</DataPath>
-					<ContextMenu name="СуммаДокументаКонтекстноеМеню" id="73"/>
-					<ExtendedTooltip name="СуммаДокументаРасширеннаяПодсказка" id="74"/>
+					<ContextMenu name="СуммаДокументаКонтекстноеМеню" id="70"/>
+					<ExtendedTooltip name="СуммаДокументаРасширеннаяПодсказка" id="71"/>
 				</LabelField>
 				<LabelField name="Комментарий" id="18">
 					<DataPath>Список.Комментарий</DataPath>
@@ -331,12 +353,12 @@
 					<DataPath>Список.ДатаВходящегоДокумента</DataPath>
 					<Title>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата вх. док.</v8:content>
+							<v8:lang>en</v8:lang>
+							<v8:content>Date of incoming document</v8:content>
 						</v8:item>
 						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Date income document</v8:content>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата вх. док.</v8:content>
 						</v8:item>
 					</Title>
 					<ContextMenu name="ДатаВходящегоДокументаКонтекстноеМеню" id="21"/>
@@ -346,12 +368,12 @@
 					<DataPath>Список.НомерВходящегоДокумента</DataPath>
 					<Title>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Номер вх. док.</v8:content>
+							<v8:lang>en</v8:lang>
+							<v8:content>Number of incoming document</v8:content>
 						</v8:item>
 						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Number incoming. document.</v8:content>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер вх. док.</v8:content>
 						</v8:item>
 					</Title>
 					<ContextMenu name="НомерВходящегоДокументаКонтекстноеМеню" id="23"/>
@@ -392,9 +414,11 @@
 	ДокументуатПоступлениеАгрегатов.ДокументОснование КАК ДокументОснование,
 	ДокументуатПоступлениеАгрегатов.Комментарий КАК Комментарий,
 	ДокументуатПоступлениеАгрегатов.Контрагент КАК Контрагент,
+	ДокументуатПоступлениеАгрегатов.МОЛ КАК МОЛ,
 	ДокументуатПоступлениеАгрегатов.НомерВходящегоДокумента КАК НомерВходящегоДокумента,
 	ДокументуатПоступлениеАгрегатов.Организация КАК Организация,
 	ДокументуатПоступлениеАгрегатов.Ответственный КАК Ответственный,
+	ДокументуатПоступлениеАгрегатов.Подразделение КАК Подразделение,
 	ДокументуатПоступлениеАгрегатов.Склад КАК Склад,
 	ДокументуатПоступлениеАгрегатов.СуммаДокумента КАК СуммаДокумента,
 	ДокументуатПоступлениеАгрегатов.МоментВремени КАК МоментВремени,
@@ -402,8 +426,7 @@
 		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
 			ТОГДА ЛОЖЬ
 		ИНАЧЕ НаличиеФайлов.ЕстьФайлы
-	КОНЕЦ КАК ПрисоединенныйФайл,
-	ДокументуатПоступлениеАгрегатов.Подразделение КАК Подразделение
+	КОНЕЦ КАК ПрисоединенныйФайл
 ИЗ
 	Документ.уатПоступлениеАгрегатов КАК ДокументуатПоступлениеАгрегатов
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
@@ -480,16 +503,4 @@
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>
-	<CommandInterface>
-		<CommandBar>
-			<Item>
-				<Command>0:2baf6d7a-12ed-4f22-ad96-92bb31b747ff</Command>
-				<Type>Auto</Type>
-				<DefaultVisible>false</DefaultVisible>
-				<Visible>
-					<xr:Common>false</xr:Common>
-				</Visible>
-			</Item>
-		</CommandBar>
-	</CommandInterface>
 </Form>

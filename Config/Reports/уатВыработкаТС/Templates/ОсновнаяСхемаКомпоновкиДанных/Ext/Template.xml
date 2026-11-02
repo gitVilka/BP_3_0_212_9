@@ -7,6 +7,13 @@
 	<dataSet xsi:type="DataSetQuery">
 		<name>НаборДанных1</name>
 		<field xsi:type="DataSetFieldField">
+			<dataPath>Колонна</dataPath>
+			<field>Колонна</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
 			<dataPath>Контрагент</dataPath>
 			<field>Контрагент</field>
 			<role>
@@ -117,6 +124,10 @@
 			<field>ТСГарНомер</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Gar. number</v8:content>
+				</v8:item>
+				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Гар. номер</v8:content>
 				</v8:item>
@@ -130,6 +141,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Гос. номер</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>License plate number</v8:content>
+				</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -140,17 +155,35 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>ТС / Оборудование</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Vehicle / Equipment</v8:content>
+				</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>Количество</dataPath>
 			<field>Количество</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Quantity</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
 			<appearance>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>Формат</dcscor:parameter>
 					<dcscor:value xsi:type="v8:LocalStringType">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
+							<v8:content>ЧДЦ=3</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
 							<v8:content>ЧДЦ=3</v8:content>
 						</v8:item>
 					</dcscor:value>
@@ -165,7 +198,39 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Модель ТС</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Vehicle model</v8:content>
+				</v8:item>
 			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Маршрут</dataPath>
+			<field>Маршрут</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектСтроительства</dataPath>
+			<field>ОбъектСтроительства</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидПеревозки</dataPath>
+			<field>ВидПеревозки</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НаправлениеПеревозки</dataPath>
+			<field>НаправлениеПеревозки</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
 		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
@@ -184,6 +249,11 @@
     уатВыработкаОбороты.ПараметрВыработки КАК ПараметрВыработки,
     уатВыработкаОбороты.Подразделение КАК Подразделение,
     уатВыработкаОбороты.Контрагент КАК Контрагент,
+    уатВыработкаОбороты.Колонна КАК Колонна,
+    уатВыработкаОбороты.ОбъектСтроительства КАК ОбъектСтроительства,
+    уатВыработкаОбороты.Маршрут КАК Маршрут,
+    уатВыработкаОбороты.ВидПеревозки КАК ВидПеревозки,
+    уатВыработкаОбороты.НаправлениеПеревозки КАК НаправлениеПеревозки,
     уатВыработкаОбороты.КоличествоОборот КАК Количество,
     ВЫБОР
         КОГДА уатВыработкаОбороты.ТС.ВидМоделиТС = ЗНАЧЕНИЕ(Перечисление.уатВидыМоделейТС.Автотранспорт)
@@ -206,53 +276,6 @@
     (&amp;ОтображатьВыбывшиеТС
             ИЛИ уатВыработкаОбороты.ТС.ДатаВыбытия = ДАТАВРЕМЯ(1, 1, 1))</query>
 	</dataSet>
-	<dataSet xsi:type="DataSetQuery">
-		<name>НаборДанных2</name>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>Колонна</dataPath>
-			<field>Колонна</field>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>ТС</dataPath>
-			<field>ТС</field>
-			<role>
-				<dcscom:dimension>true</dcscom:dimension>
-			</role>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>Период</dataPath>
-			<field>Период</field>
-			<title xsi:type="v8:LocalStringType">
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Период</v8:content>
-				</v8:item>
-			</title>
-		</field>
-		<dataSource>ИсточникДанных1</dataSource>
-		<query>ВЫБРАТЬ
-	&amp;ПериодСрез КАК Период,
-	уатМестонахождениеТССрезПоследних.Колонна КАК Колонна,
-	уатМестонахождениеТССрезПоследних.ТС КАК ТС
-ИЗ
-	РегистрСведений.уатМестонахождениеТС.СрезПоследних(&amp;ПериодСрез, ТС = &amp;ТС) КАК уатМестонахождениеТССрезПоследних</query>
-	</dataSet>
-	<dataSetLink>
-		<sourceDataSet>НаборДанных1</sourceDataSet>
-		<destinationDataSet>НаборДанных2</destinationDataSet>
-		<sourceExpression>Период</sourceExpression>
-		<destinationExpression>Период</destinationExpression>
-		<parameter>ПериодСрез</parameter>
-		<parameterListAllowed>false</parameterListAllowed>
-	</dataSetLink>
-	<dataSetLink>
-		<sourceDataSet>НаборДанных1</sourceDataSet>
-		<destinationDataSet>НаборДанных2</destinationDataSet>
-		<sourceExpression>ТС</sourceExpression>
-		<destinationExpression>ТС</destinationExpression>
-		<parameter>ТС</parameter>
-		<parameterListAllowed>false</parameterListAllowed>
-	</dataSetLink>
 	<totalField>
 		<dataPath>Количество</dataPath>
 		<expression>ВЫБОР
@@ -270,6 +293,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -290,6 +317,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Начало периода</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Beginning of period</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:dateTime</v8:Type>
@@ -308,6 +339,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Конец периода</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>End of period</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -328,6 +363,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Отображать выбывшие ТС</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Show decommissioning vehicles</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:boolean</v8:Type>
@@ -343,6 +382,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Выводить время в формате ЧЧ:ММ</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Display the time in the format HH:MM</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:boolean</v8:Type>
@@ -350,61 +393,18 @@
 		<value xsi:type="xs:boolean">false</value>
 		<useRestriction>true</useRestriction>
 		<expression>уатПраваИНастройки.уатПолучитьПраваИНастройкиПользователя(Пользователи.АвторизованныйПользователь(), "ФорматироватьВремяВОтчетах")</expression>
-	</parameter>
-	<parameter>
-		<name>Период</name>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>ru</v8:lang>
-				<v8:content>Период</v8:content>
-			</v8:item>
-		</title>
-		<valueType>
-			<v8:Type>xs:dateTime</v8:Type>
-			<v8:DateQualifiers>
-				<v8:DateFractions>DateTime</v8:DateFractions>
-			</v8:DateQualifiers>
-		</valueType>
-		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
-		<useRestriction>false</useRestriction>
-	</parameter>
-	<parameter>
-		<name>ПериодСрез</name>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>ru</v8:lang>
-				<v8:content>Период срез</v8:content>
-			</v8:item>
-		</title>
-		<valueType>
-			<v8:Type>xs:dateTime</v8:Type>
-			<v8:DateQualifiers>
-				<v8:DateFractions>DateTime</v8:DateFractions>
-			</v8:DateQualifiers>
-		</valueType>
-		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
-		<useRestriction>true</useRestriction>
-	</parameter>
-	<parameter>
-		<name>ТС</name>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>ru</v8:lang>
-				<v8:content>ТС</v8:content>
-			</v8:item>
-		</title>
-		<valueType>
-			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.уатТС</v8:Type>
-		</valueType>
-		<value xsi:nil="true"/>
-		<useRestriction>true</useRestriction>
+		<use>Always</use>
 	</parameter>
 	<settingsVariant>
-		<dcsset:name>Выработка транспортных средств</dcsset:name>
+		<dcsset:name>Выработка ТС по Путевым листам</dcsset:name>
 		<dcsset:presentation xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>ru</v8:lang>
-				<v8:content>Выработка транспортных средств</v8:content>
+				<v8:content>Выработка ТС по Путевым листам</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Vehicles output</v8:content>
 			</v8:item>
 		</dcsset:presentation>
 		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
@@ -416,30 +416,6 @@
 				<dcsset:userSettingID>c9f5a9ba-290f-4237-be65-aa4c08f70a19</dcsset:userSettingID>
 			</dcsset:selection>
 			<dcsset:filter>
-				<dcsset:item xsi:type="dcsset:FilterItemComparison">
-					<dcsset:use>false</dcsset:use>
-					<dcsset:left xsi:type="dcscor:Field">Организация</dcsset:left>
-					<dcsset:comparisonType>Equal</dcsset:comparisonType>
-					<dcsset:userSettingID>ec71b6fd-d42a-424d-b728-02cff0d3e303</dcsset:userSettingID>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:FilterItemComparison">
-					<dcsset:use>false</dcsset:use>
-					<dcsset:left xsi:type="dcscor:Field">Колонна</dcsset:left>
-					<dcsset:comparisonType>Equal</dcsset:comparisonType>
-					<dcsset:userSettingID>4847edf7-5ecc-4cca-ae97-bb1e38815e23</dcsset:userSettingID>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:FilterItemComparison">
-					<dcsset:use>false</dcsset:use>
-					<dcsset:left xsi:type="dcscor:Field">ПараметрВыработки</dcsset:left>
-					<dcsset:comparisonType>Equal</dcsset:comparisonType>
-					<dcsset:userSettingID>1447ff2f-972e-4b90-8e46-81d86dbff531</dcsset:userSettingID>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:FilterItemComparison">
-					<dcsset:use>false</dcsset:use>
-					<dcsset:left xsi:type="dcscor:Field">ТС</dcsset:left>
-					<dcsset:comparisonType>Equal</dcsset:comparisonType>
-					<dcsset:userSettingID>28ad812d-c4ff-4c2c-b1ea-debc8685d485</dcsset:userSettingID>
-				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
 					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">ТСОборудование</dcsset:left>
@@ -455,6 +431,36 @@
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>a5a36653-3036-438e-aba5-b88a34b29bc4</dcsset:userSettingID>
 				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ТС</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>b41cddfd-67e0-49c9-a31b-f6702ade7223</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Колонна</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>4847edf7-5ecc-4cca-ae97-bb1e38815e23</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ОбъектСтроительства</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>c89bd337-b7bc-4b4c-b965-96cb9817b7ea</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Маршрут</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>05555911-0929-4f3f-bb2a-b0eac6d011be</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидПеревозки</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>a1af4b5f-fb4d-49f7-ac29-539ef5cea339</dcsset:userSettingID>
+				</dcsset:item>
 				<dcsset:viewMode>Normal</dcsset:viewMode>
 				<dcsset:userSettingID>96a03355-b6f0-4550-a32c-c1f0fbcc5fc6</dcsset:userSettingID>
 			</dcsset:filter>
@@ -464,7 +470,7 @@
 					<dcscor:value xsi:type="v8:StandardPeriod">
 						<v8:variant xsi:type="v8:StandardPeriodVariant">ThisMonth</v8:variant>
 					</dcscor:value>
-					<dcsset:userSettingID>182160c6-e54d-439a-a9b3-b72ac74b7c7c</dcsset:userSettingID>
+					<dcsset:userSettingID>a0cf2488-6be6-4d43-a410-8ab87573619e</dcsset:userSettingID>
 				</dcscor:item>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:use>false</dcscor:use>
@@ -481,6 +487,7 @@
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>ОтображатьВыбывшиеТС</dcscor:parameter>
 					<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>5fb91218-f753-42f5-82fd-486a9b474ee8</dcsset:userSettingID>
 				</dcscor:item>
 			</dcsset:dataParameters>
@@ -518,6 +525,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>ЧДЦ=2; ЧРД=:</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>ЧДЦ=2; ЧРД=:</v8:content>
+								</v8:item>
 							</dcscor:value>
 						</dcscor:item>
 					</dcsset:appearance>
@@ -551,6 +562,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>ЧДЦ=2</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>ЧДЦ=2</v8:content>
+								</v8:item>
 							</dcscor:value>
 						</dcscor:item>
 					</dcsset:appearance>
@@ -576,6 +591,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>ЧДЦ=3</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>ЧДЦ=3</v8:content>
+								</v8:item>
 							</dcscor:value>
 						</dcscor:item>
 					</dcsset:appearance>
@@ -591,6 +610,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Выработка транспортных средств</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Vehicles output</v8:content>
 						</v8:item>
 					</dcscor:value>
 				</dcscor:item>

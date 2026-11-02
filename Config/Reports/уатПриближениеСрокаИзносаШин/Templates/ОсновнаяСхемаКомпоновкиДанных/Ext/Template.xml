@@ -156,6 +156,10 @@
 			<field>Склад</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
+			<dataPath>МОЛ</dataPath>
+			<field>МОЛ</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
 			<dataPath>СрокСлужбы</dataPath>
 			<field>СрокСлужбы</field>
 			<title xsi:type="v8:LocalStringType">
@@ -284,12 +288,16 @@
 			</role>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>СтепеньИзносаРасчетная</dataPath>
-			<field>СтепеньИзносаРасчетная</field>
+			<dataPath>СтепеньИзноса</dataPath>
+			<field>СтепеньИзноса</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Степень износа расчетная, %</v8:content>
+					<v8:content>Степень износа, %</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Degree of wear, %</v8:content>
 				</v8:item>
 			</title>
 			<appearance>
@@ -301,9 +309,47 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>ЧДЦ=1</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>ЧДЦ=1</v8:content>
+						</v8:item>
 					</dcscor:value>
 				</dcscor:item>
 			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтепеньИзносаРасчетная</dataPath>
+			<field>СтепеньИзносаРасчетная</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Степень износа расчетная, %</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Estimated wear rate, %</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧДЦ=1</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>ЧДЦ=1</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УдалитьМОЛ</dataPath>
+			<field>УдалитьМОЛ</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>НормаВыработки</dataPath>
@@ -311,6 +357,10 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
+					<v8:content>Норма выработки</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
 					<v8:content>Норма выработки</v8:content>
 				</v8:item>
 			</title>
@@ -323,6 +373,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Текущая выработка</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Current production</v8:content>
+				</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -333,6 +387,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Остаток выработки</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Remaining production</v8:content>
+				</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -342,6 +400,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Износ</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Wear </v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -400,6 +462,7 @@
 		ИНАЧЕ NULL
 	КОНЕЦ КАК ДнейОсталось,
 	ОбщийПробег.Регистратор КАК Регистратор,
+	ВЫРАЗИТЬ(ЕСТЬNULL(ШиныТС.СтепеньИзноса, 0) КАК ЧИСЛО(15,1)) КАК СтепеньИзноса,
 	ВЫРАЗИТЬ(ВЫБОР
 		КОГДА ОбщийПробег.СерияНоменклатуры.Модель.ВариантНачисленияИзноса = ЗНАЧЕНИЕ(Перечисление.уатВариантыНачисленияИзносаАгрегатов.Период)
 			ТОГДА ВЫБОР
@@ -444,7 +507,7 @@
 	</totalField>
 	<totalField>
 		<dataPath>Количество</dataPath>
-		<expression>Сумма(Количество)</expression>
+		<expression>Количество(Различные Шина)</expression>
 	</totalField>
 	<totalField>
 		<dataPath>ВыработкаОсталось</dataPath>
@@ -469,20 +532,28 @@
 		<expression>ДатаПроизводства</expression>
 	</totalField>
 	<totalField>
+		<dataPath>СтепеньИзноса</dataPath>
+		<expression>Максимум(СтепеньИзноса)</expression>
+		<group>Шина</group>
+		<group>Шина Иерархия</group>
+	</totalField>
+	<totalField>
 		<dataPath>СтепеньИзносаРасчетная</dataPath>
 		<expression>Окр(ВЫБОР
-        КОГДА Шина.Модель.ВариантНачисленияИзноса = ЗНАЧЕНИЕ(Перечисление.уатВариантыНачисленияИзносаАгрегатов.Период)
-            ТОГДА ВЫБОР
-                    КОГДА Максимум(Шина.ПервоначальнаяСтоимость) &lt;&gt; 0
-                        ТОГДА Сумма(Износ) / Максимум(Шина.ПервоначальнаяСтоимость) * 100
-                    ИНАЧЕ 0
-                КОНЕЦ
-        ИНАЧЕ ВЫБОР
-                КОГДА Максимум(Шина.Модель.НормаПробега) &lt;&gt; 0
-                    ТОГДА Сумма(Выработка) / Максимум(Шина.Модель.НормаПробега) * 100
-                ИНАЧЕ 0
-            КОНЕЦ
-    КОНЕЦ, 1)</expression>
+		КОГДА Шина.Модель.ВариантНачисленияИзноса = ЗНАЧЕНИЕ(Перечисление.уатВариантыНачисленияИзносаАгрегатов.Период)
+			ТОГДА ВЫБОР
+					КОГДА Максимум(Шина.ПервоначальнаяСтоимость) &lt;&gt; 0
+						ТОГДА Сумма(Износ) / Максимум(Шина.ПервоначальнаяСтоимость) * 100
+					ИНАЧЕ 0
+				КОНЕЦ
+		ИНАЧЕ ВЫБОР
+				КОГДА Максимум(Шина.Модель.НормаПробега) &lt;&gt; 0
+					ТОГДА Сумма(Выработка) / Максимум(Шина.Модель.НормаПробега) * 100
+				ИНАЧЕ 0
+			КОНЕЦ
+	КОНЕЦ, 1)</expression>
+		<group>Шина</group>
+		<group>Шина Иерархия</group>
 	</totalField>
 	<parameter>
 		<name>Период</name>
@@ -671,6 +742,9 @@
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>СтепеньИзносаРасчетная</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтепеньИзноса</dcsset:field>
 				</dcsset:item>
 				<dcsset:viewMode>Normal</dcsset:viewMode>
 				<dcsset:userSettingID>d03b8b5c-d9d5-417a-9047-f8e40d6452b1</dcsset:userSettingID>

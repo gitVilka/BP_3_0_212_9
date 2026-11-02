@@ -18,8 +18,22 @@
 			</role>
 		</field>
 		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидПеревозки</dataPath>
+			<field>ВидПеревозки</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
 			<dataPath>Подразделение</dataPath>
 			<field>Подразделение</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектСтроительства</dataPath>
+			<field>ОбъектСтроительства</field>
 			<role>
 				<dcscom:dimension>true</dcscom:dimension>
 			</role>
@@ -64,6 +78,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Раздел</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Section</v8:content>
+				</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -73,6 +91,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Статья доходов / расходов</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Income / expense item</v8:content>
 				</v8:item>
 			</title>
 			<role>
@@ -87,6 +109,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Sum</v8:content>
+				</v8:item>
 			</title>
 			<appearance>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
@@ -96,9 +122,20 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>ЧЦ=15; ЧДЦ=2; ЧО=0</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>ND=15; NFD=2; NN=0</v8:content>
+						</v8:item>
 					</dcscor:value>
 				</dcscor:item>
 			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НаправлениеПеревозки</dataPath>
+			<field>НаправлениеПеревозки</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>СуммаДоходовРасходовБезНДС</dataPath>
@@ -108,46 +145,75 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма без НДС</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Amount without VAT</v8:content>
+				</v8:item>
 			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧЦ=15; ЧДЦ=2; ЧО=0</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>ND=15; NFD=2; NN=0</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</appearance>
 		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
-    "Доходы" КАК Раздел,
-    уатФинансовыеРезультатыОбороты.СтатьяДоходов КАК СтатьяДоходовРасходов,
-    уатФинансовыеРезультатыОбороты.Организация КАК Организация,
-    уатФинансовыеРезультатыОбороты.Подразделение КАК Подразделение,
-    уатФинансовыеРезультатыОбороты.ТС КАК ТС,
-    уатФинансовыеРезультатыОбороты.Заказ КАК Заказ,
-    уатФинансовыеРезультатыОбороты.Контрагент КАК Контрагент,
-    уатФинансовыеРезультатыОбороты.Маршрут КАК Маршрут,
-    уатФинансовыеРезультатыОбороты.СуммаДоходовУпрОборот КАК СуммаДоходовРасходов,
+	&amp;СтрокаДоходы КАК Раздел,
+	уатФинансовыеРезультатыОбороты.СтатьяДоходов КАК СтатьяДоходовРасходов,
+	уатФинансовыеРезультатыОбороты.Организация КАК Организация,
+	уатФинансовыеРезультатыОбороты.Подразделение КАК Подразделение,
+	уатФинансовыеРезультатыОбороты.ТС КАК ТС,
+	уатФинансовыеРезультатыОбороты.Заказ КАК Заказ,
+	уатФинансовыеРезультатыОбороты.Контрагент КАК Контрагент,
+	уатФинансовыеРезультатыОбороты.ОбъектСтроительства КАК ОбъектСтроительства,
+	уатФинансовыеРезультатыОбороты.Маршрут КАК Маршрут,
+	уатФинансовыеРезультатыОбороты.ВидПеревозки КАК ВидПеревозки,
+	уатФинансовыеРезультатыОбороты.НаправлениеПеревозки КАК НаправлениеПеревозки,
+	уатФинансовыеРезультатыОбороты.СуммаДоходовУпрОборот КАК СуммаДоходовРасходов,
 	уатФинансовыеРезультатыОбороты.СуммаДоходовБезНДСУпрОборот КАК СуммаДоходовРасходовБезНДС
 ИЗ
-    РегистрНакопления.уатФинансовыеРезультаты.Обороты(, , , ) КАК уатФинансовыеРезультатыОбороты
+	РегистрНакопления.уатФинансовыеРезультаты.Обороты(, , , ) КАК уатФинансовыеРезультатыОбороты
 
 ОБЪЕДИНИТЬ ВСЕ
 
 ВЫБРАТЬ
-    "Расходы",
-    уатФинансовыеРезультатыОбороты.СтатьяРасходов,
-    уатФинансовыеРезультатыОбороты.Организация,
-    уатФинансовыеРезультатыОбороты.Подразделение,
-    уатФинансовыеРезультатыОбороты.ТС,
-    уатФинансовыеРезультатыОбороты.Заказ,
-    уатФинансовыеРезультатыОбороты.Контрагент,
-    уатФинансовыеРезультатыОбороты.Маршрут,
-    -уатФинансовыеРезультатыОбороты.СуммаРасходовУпрОборот,
+	&amp;СтрокаРасходы,
+	уатФинансовыеРезультатыОбороты.СтатьяРасходов,
+	уатФинансовыеРезультатыОбороты.Организация,
+	уатФинансовыеРезультатыОбороты.Подразделение,
+	уатФинансовыеРезультатыОбороты.ТС,
+	уатФинансовыеРезультатыОбороты.Заказ,
+	уатФинансовыеРезультатыОбороты.Контрагент,
+	уатФинансовыеРезультатыОбороты.ОбъектСтроительства,
+	уатФинансовыеРезультатыОбороты.Маршрут,
+	уатФинансовыеРезультатыОбороты.ВидПеревозки,
+	уатФинансовыеРезультатыОбороты.НаправлениеПеревозки,
+	-уатФинансовыеРезультатыОбороты.СуммаРасходовУпрОборот,
 	-уатФинансовыеРезультатыОбороты.СуммаРасходовБезНДСУпрОборот
 ИЗ
-    РегистрНакопления.уатФинансовыеРезультаты.Обороты(, , , ) КАК уатФинансовыеРезультатыОбороты</query>
+	РегистрНакопления.уатФинансовыеРезультаты.Обороты(, , , ) КАК уатФинансовыеРезультатыОбороты</query>
 	</dataSet>
 	<calculatedField>
 		<dataPath>ИтогПрибыльУбыток</dataPath>
-		<expression>"Прибыль / (убыток)"</expression>
+		<expression>НСтр("ru = 'Прибыль / (убыток)'; en = 'Profit / (loss)'")</expression>
 		<title xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Показатель "Прибыль / (убыток)"</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Indicator "Profit / (loss)"</v8:content>
 			</v8:item>
 		</title>
 	</calculatedField>
@@ -165,6 +231,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -185,6 +255,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Начало периода</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Beginning of period</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:dateTime</v8:Type>
@@ -204,6 +278,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Конец периода</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>End of period</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:dateTime</v8:Type>
@@ -216,12 +294,62 @@
 		<expression>&amp;ПериодОтчета.ДатаОкончания</expression>
 		<availableAsField>false</availableAsField>
 	</parameter>
+	<parameter>
+		<name>СтрокаДоходы</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Строка доходы</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Incomes line</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:string</v8:Type>
+			<v8:StringQualifiers>
+				<v8:Length>0</v8:Length>
+				<v8:AllowedLength>Variable</v8:AllowedLength>
+			</v8:StringQualifiers>
+		</valueType>
+		<value xsi:type="xs:string">Доходы</value>
+		<useRestriction>true</useRestriction>
+		<expression>НСтр("ru='Доходы';en='Incomes'")</expression>
+	</parameter>
+	<parameter>
+		<name>СтрокаРасходы</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Строка расходы</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Expenses line</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:string</v8:Type>
+			<v8:StringQualifiers>
+				<v8:Length>0</v8:Length>
+				<v8:AllowedLength>Variable</v8:AllowedLength>
+			</v8:StringQualifiers>
+		</valueType>
+		<value xsi:type="xs:string">Расходы</value>
+		<useRestriction>true</useRestriction>
+		<expression>НСтр("ru='Расходы';en='Expenses'")</expression>
+	</parameter>
 	<settingsVariant>
 		<dcsset:name>Анализ финансовых результатов</dcsset:name>
 		<dcsset:presentation xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Анализ финансовых результатов</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Analysis of financial results</v8:content>
 			</v8:item>
 		</dcsset:presentation>
 		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
@@ -257,7 +385,7 @@
 					<dcscor:value xsi:type="v8:StandardPeriod">
 						<v8:variant xsi:type="v8:StandardPeriodVariant">ThisMonth</v8:variant>
 					</dcscor:value>
-					<dcsset:userSettingID>16ab13bb-983b-4a49-b600-b42bd8cb6bb9</dcsset:userSettingID>
+					<dcsset:userSettingID>baefe0d0-7e2f-4e11-8db9-225f5f391dcb</dcsset:userSettingID>
 				</dcscor:item>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:use>false</dcscor:use>
@@ -287,6 +415,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Анализ финансовых результатов</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Analysis of financial results</v8:content>
 						</v8:item>
 					</dcscor:value>
 				</dcscor:item>
@@ -339,6 +471,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Оформление жирным раздела отчета</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Format report section in bold</v8:content>
 								</v8:item>
 							</dcsset:presentation>
 							<dcsset:useInFieldsHeader>DontUse</dcsset:useInFieldsHeader>
@@ -403,6 +539,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Оформление жирным итогового показателя "Прибыль / (убыток)"</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Put total indicator "Profit / (loss)" in bold</v8:content>
 								</v8:item>
 							</dcsset:presentation>
 							<dcsset:useInFieldsHeader>DontUse</dcsset:useInFieldsHeader>

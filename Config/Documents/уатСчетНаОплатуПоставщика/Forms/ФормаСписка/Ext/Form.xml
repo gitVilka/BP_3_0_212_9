@@ -4,21 +4,43 @@
 	<Group>Vertical</Group>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<ButtonGroup name="ГруппаОрганайзерОтправить" id="89">
+			<Button name="ФормаСоздать" id="96">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Create</CommandName>
+				<ExtendedTooltip name="ФормаСоздатьРасширеннаяПодсказка" id="97"/>
+			</Button>
+			<Button name="ФормаСкопировать" id="98">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Copy</CommandName>
+				<ExtendedTooltip name="ФормаСкопироватьРасширеннаяПодсказка" id="99"/>
+			</Button>
+			<ButtonGroup name="ФормаГруппаКомандыФормы" id="94">
+				<CommandSource>FormCommandPanelGlobalCommands</CommandSource>
+				<ExtendedTooltip name="ФормаГруппаКомандыФормыРасширеннаяПодсказка" id="95"/>
+			</ButtonGroup>
+			<ButtonGroup name="ГруппаОрганайзерОтправить" id="124">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Органайзер отправить</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Send organizer</v8:content>
+					</v8:item>
 				</Title>
 				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="90"/>
+				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="125"/>
 				<ChildItems>
-					<Popup name="ПодменюОрганайзер" id="91">
+					<Popup name="ПодменюОрганайзер" id="126">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Органайзер</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Organizer</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -26,13 +48,17 @@
 							<xr:LoadTransparent>false</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="92"/>
+						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="127"/>
 					</Popup>
-					<Popup name="ПодменюОтправить" id="93">
+					<Popup name="ПодменюОтправить" id="128">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Отправить</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Send</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -40,7 +66,7 @@
 							<xr:LoadTransparent>true</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="94"/>
+						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="129"/>
 					</Popup>
 				</ChildItems>
 			</ButtonGroup>
@@ -171,6 +197,7 @@
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="ExternalEvent">ВнешнееСобытие</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -218,6 +245,21 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="4">
 				<ChildItems>
+					<Button name="СписокКонтекстноеМенюСоздать" id="100">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.Список.StandardCommand.Create</CommandName>
+						<ExtendedTooltip name="СписокКонтекстноеМенюСоздатьРасширеннаяПодсказка" id="101"/>
+					</Button>
+					<Button name="СписокКонтекстноеМенюСкопировать" id="102">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.Список.StandardCommand.Copy</CommandName>
+						<ExtendedTooltip name="СписокКонтекстноеМенюСкопироватьРасширеннаяПодсказка" id="103"/>
+					</Button>
+					<Button name="СписокКонтекстноеМенюИзменить" id="104">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.Список.StandardCommand.Change</CommandName>
+						<ExtendedTooltip name="СписокКонтекстноеМенюИзменитьРасширеннаяПодсказка" id="105"/>
+					</Button>
 					<Button name="СписокКонтекстноеМенюИзменитьВыделенные" id="68">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.ИзменитьВыделенные</CommandName>
@@ -273,36 +315,110 @@
 					<ContextMenu name="ПрисоединенныйФайлКонтекстноеМеню" id="87"/>
 					<ExtendedTooltip name="ПрисоединенныйФайлРасширеннаяПодсказка" id="88"/>
 				</PictureField>
-				<LabelField name="Дата" id="10">
-					<DataPath>Список.Дата</DataPath>
-					<ContextMenu name="ДатаКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="12"/>
-				</LabelField>
-				<LabelField name="Номер" id="7">
-					<DataPath>Список.Номер</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<ContextMenu name="НомерКонтекстноеМеню" id="8"/>
-					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="9"/>
+				<ColumnGroup name="ГруппаДатаНомер" id="106">
+					<Group>Horizontal</Group>
+					<ExtendedTooltip name="ГруппаДатаНомерРасширеннаяПодсказка" id="107"/>
+					<ChildItems>
+						<LabelField name="Номер" id="7">
+							<DataPath>Список.Номер</DataPath>
+							<DefaultItem>true</DefaultItem>
+							<ContextMenu name="НомерКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="9"/>
+						</LabelField>
+						<LabelField name="Дата" id="10">
+							<DataPath>Список.Дата</DataPath>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="11"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="12"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="Контрагент" id="16">
+					<DataPath>Список.Контрагент</DataPath>
+					<ContextMenu name="КонтрагентКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="18"/>
 				</LabelField>
 				<LabelField name="ДоговорКонтрагента" id="13">
 					<DataPath>Список.ДоговорКонтрагента</DataPath>
 					<ContextMenu name="ДоговорКонтрагентаКонтекстноеМеню" id="14"/>
 					<ExtendedTooltip name="ДоговорКонтрагентаРасширеннаяПодсказка" id="15"/>
 				</LabelField>
-				<LabelField name="Контрагент" id="16">
-					<DataPath>Список.Контрагент</DataPath>
-					<ContextMenu name="КонтрагентКонтекстноеМеню" id="17"/>
-					<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="18"/>
+				<LabelField name="ВалютаДокумента" id="22">
+					<DataPath>Список.ВалютаДокумента</DataPath>
+					<ContextMenu name="ВалютаДокументаКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ВалютаДокументаРасширеннаяПодсказка" id="24"/>
 				</LabelField>
+				<LabelField name="СуммаДокумента" id="46">
+					<DataPath>Список.СуммаДокумента</DataPath>
+					<ContextMenu name="СуммаДокументаКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="СуммаДокументаРасширеннаяПодсказка" id="48"/>
+				</LabelField>
+				<ColumnGroup name="ГруппаСостояниеОплаты" id="116">
+					<Group>InCell</Group>
+					<ExtendedTooltip name="ГруппаСостояниеОплатыРасширеннаяПодсказка" id="117"/>
+					<ChildItems>
+						<PictureField name="ОплаченоСостояние" id="118">
+							<DataPath>Список.ОплаченоСостояние</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ValuesPicture>
+								<xr:Ref>CommonPicture.уатСостоянияОплатыЗаказов</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</ValuesPicture>
+							<ContextMenu name="ОплаченоСостояниеКонтекстноеМеню" id="119"/>
+							<ExtendedTooltip name="ОплаченоСостояниеРасширеннаяПодсказка" id="120"/>
+						</PictureField>
+						<LabelField name="ОплаченоПредставление" id="121">
+							<DataPath>Список.ОплаченоПредставление</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Оплачено</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Paid</v8:content>
+								</v8:item>
+							</Title>
+							<Width>16</Width>
+							<ContextMenu name="ОплаченоПредставлениеКонтекстноеМеню" id="122"/>
+							<ExtendedTooltip name="ОплаченоПредставлениеРасширеннаяПодсказка" id="123"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
 				<LabelField name="Организация" id="19">
 					<DataPath>Список.Организация</DataPath>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="20"/>
 					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="21"/>
 				</LabelField>
-				<LabelField name="ВалютаДокумента" id="22">
-					<DataPath>Список.ВалютаДокумента</DataPath>
-					<ContextMenu name="ВалютаДокументаКонтекстноеМеню" id="23"/>
-					<ExtendedTooltip name="ВалютаДокументаРасширеннаяПодсказка" id="24"/>
+				<CheckBoxField name="ТребуетСогласования" id="130">
+					<DataPath>Список.ТребуетСогласования</DataPath>
+					<ContextMenu name="ТребуетСогласованияКонтекстноеМеню" id="131"/>
+					<ExtendedTooltip name="ТребуетСогласованияРасширеннаяПодсказка" id="132"/>
+				</CheckBoxField>
+				<CheckBoxField name="Согласован" id="133">
+					<DataPath>Список.Согласован</DataPath>
+					<ContextMenu name="СогласованКонтекстноеМеню" id="134"/>
+					<ExtendedTooltip name="СогласованРасширеннаяПодсказка" id="135"/>
+				</CheckBoxField>
+				<LabelField name="СогласованиеДО" id="136">
+					<DataPath>Список.СогласованиеДО</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Согласование в ДО</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Coordination in DO</v8:content>
+						</v8:item>
+					</Title>
+					<Width>17</Width>
+					<ContextMenu name="СогласованиеДОКонтекстноеМеню" id="137"/>
+					<ExtendedTooltip name="СогласованиеДОРасширеннаяПодсказка" id="138"/>
+				</LabelField>
+				<LabelField name="Ответственный" id="37">
+					<DataPath>Список.Ответственный</DataPath>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="39"/>
 				</LabelField>
 				<LabelField name="Комментарий" id="25">
 					<DataPath>Список.Комментарий</DataPath>
@@ -319,11 +435,6 @@
 					<ContextMenu name="КурсВзаиморасчетовКонтекстноеМеню" id="32"/>
 					<ExtendedTooltip name="КурсВзаиморасчетовРасширеннаяПодсказка" id="33"/>
 				</LabelField>
-				<LabelField name="Ответственный" id="37">
-					<DataPath>Список.Ответственный</DataPath>
-					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="38"/>
-					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="39"/>
-				</LabelField>
 				<LabelField name="СтруктурнаяЕдиница" id="40">
 					<DataPath>Список.СтруктурнаяЕдиница</DataPath>
 					<ContextMenu name="СтруктурнаяЕдиницаКонтекстноеМеню" id="41"/>
@@ -334,16 +445,62 @@
 					<ContextMenu name="СуммаВключаетНДСКонтекстноеМеню" id="44"/>
 					<ExtendedTooltip name="СуммаВключаетНДСРасширеннаяПодсказка" id="45"/>
 				</CheckBoxField>
-				<LabelField name="СуммаДокумента" id="46">
-					<DataPath>Список.СуммаДокумента</DataPath>
-					<ContextMenu name="СуммаДокументаКонтекстноеМеню" id="47"/>
-					<ExtendedTooltip name="СуммаДокументаРасширеннаяПодсказка" id="48"/>
-				</LabelField>
 				<CheckBoxField name="УчитыватьНДС" id="49">
 					<DataPath>Список.УчитыватьНДС</DataPath>
 					<ContextMenu name="УчитыватьНДСКонтекстноеМеню" id="50"/>
 					<ExtendedTooltip name="УчитыватьНДСРасширеннаяПодсказка" id="51"/>
 				</CheckBoxField>
+				<ColumnGroup name="ГруппаДатаНомерВходящегоДокумента" id="114">
+					<Group>Horizontal</Group>
+					<ExtendedTooltip name="ГруппаДатаНомерВходящегоДокументаРасширеннаяПодсказка" id="115"/>
+					<ChildItems>
+						<LabelField name="ДатаВходящегоДокумента" id="108">
+							<DataPath>Список.ДатаВходящегоДокумента</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата вх. док.</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Date of incoming document</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДатаВходящегоДокументаКонтекстноеМеню" id="109"/>
+							<ExtendedTooltip name="ДатаВходящегоДокументаРасширеннаяПодсказка" id="110"/>
+						</LabelField>
+						<LabelField name="НомерВходящегоДокумента" id="111">
+							<DataPath>Список.НомерВходящегоДокумента</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Номер вх. док.</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Incoming doc. no.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="НомерВходящегоДокументаКонтекстноеМеню" id="112"/>
+							<ExtendedTooltip name="НомерВходящегоДокументаРасширеннаяПодсказка" id="113"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="ПредставлениеСостояния" id="91">
+					<DataPath>~Список.ПредставлениеСостояния</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состояние ЭДО</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Status of EDI</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПредставлениеСостоянияКонтекстноеМеню" id="92"/>
+					<ExtendedTooltip name="ПредставлениеСостоянияРасширеннаяПодсказка" id="93"/>
+				</LabelField>
 				<LabelField name="Ссылка" id="63">
 					<DataPath>Список.Ссылка</DataPath>
 					<UserVisible>
@@ -363,12 +520,13 @@
 			<MainAttribute>true</MainAttribute>
 			<UseAlways>
 				<Field>Список.ОбщееСостояние</Field>
+				<Field>Список.СогласованиеДО</Field>
 				<Field>Список.СостояниеОригиналаПервичногоДокумента</Field>
 				<Field>Список.Ссылка</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
-				<DynamicDataRead>true</DynamicDataRead>
+				<DynamicDataRead>false</DynamicDataRead>
 				<QueryText>ВЫБРАТЬ
 	ДокументуатСчетНаОплатуПоставщика.Ссылка КАК Ссылка,
 	ДокументуатСчетНаОплатуПоставщика.ПометкаУдаления КАК ПометкаУдаления,
@@ -403,11 +561,323 @@
 		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
 			ТОГДА ЛОЖЬ
 		ИНАЧЕ НаличиеФайлов.ЕстьФайлы
-	КОНЕЦ КАК ПрисоединенныйФайл
+	КОНЕЦ КАК ПрисоединенныйФайл,
+	ЕСТЬNULL(ВЫБОР
+			КОГДА уатТекущееСостояниеОплаты.Состояние = ЗНАЧЕНИЕ(Перечисление.уатСостоянияВыполненияЗаказов.Новый)
+				ТОГДА 0
+			КОГДА уатТекущееСостояниеОплаты.Состояние = ЗНАЧЕНИЕ(Перечисление.уатСостоянияВыполненияЗаказов.ЧастичноВыполнен)
+				ТОГДА 2
+			КОГДА уатТекущееСостояниеОплаты.Состояние = ЗНАЧЕНИЕ(Перечисление.уатСостоянияВыполненияЗаказов.Выполнен)
+				ТОГДА 3
+			ИНАЧЕ -1
+		КОНЕЦ, -1) КАК ОплаченоСостояние,
+	ВЫБОР
+		КОГДА ДокументуатСчетНаОплатуПоставщика.ДоговорКонтрагента.ВедениеВзаиморасчетов = ЗНАЧЕНИЕ(Перечисление.ВедениеВзаиморасчетовПоДоговорам.ПоЗаказамНаТС)
+				ИЛИ ДокументуатСчетНаОплатуПоставщика.ДоговорКонтрагента.ВедениеВзаиморасчетов = ЗНАЧЕНИЕ(Перечисление.ВедениеВзаиморасчетовПоДоговорам.ПоНакладным)
+				ИЛИ ДокументуатСчетНаОплатуПоставщика.ДоговорКонтрагента.ВедениеВзаиморасчетов = ЗНАЧЕНИЕ(Перечисление.ВедениеВзаиморасчетовПоДоговорам.ПоСчетам)
+				ИЛИ ДокументуатСчетНаОплатуПоставщика.ДоговорКонтрагента.ВедениеВзаиморасчетов = ЗНАЧЕНИЕ(Перечисление.ВедениеВзаиморасчетовПоДоговорам.ПоДокументуАрендаТС)
+			ТОГДА ЕСТЬNULL(уатТекущееСостояниеОплаты.ОплаченоПредставление, "")
+		ИНАЧЕ "Не доступно"
+	КОНЕЦ КАК ОплаченоПредставление,
+	СогласованиеДО.Состояние КАК СогласованиеДО,
+	ДокументуатСчетНаОплатуПоставщика.ТребуетСогласования КАК ТребуетСогласования,
+	НЕ Согласования.КоличествоСогласований ЕСТЬ NULL КАК Согласован
 ИЗ
 	Документ.уатСчетНаОплатуПоставщика КАК ДокументуатСчетНаОплатуПоставщика
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
-		ПО ДокументуатСчетНаОплатуПоставщика.Ссылка = НаличиеФайлов.ОбъектСФайлами</QueryText>
+		ПО ДокументуатСчетНаОплатуПоставщика.Ссылка = НаличиеФайлов.ОбъектСФайлами
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.уатТекущееСостояниеОплаты КАК уатТекущееСостояниеОплаты
+		ПО ДокументуатСчетНаОплатуПоставщика.Ссылка = уатТекущееСостояниеОплаты.Документ
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			СостоянияСогласованияВДокументообороте.Состояние КАК Состояние,
+			СостоянияСогласованияВДокументообороте.Установил КАК Установил,
+			СостоянияСогласованияВДокументообороте.ДатаУстановки КАК ДатаУстановки,
+			ОбъектыИнтегрированныеС1СДокументооборотом.Объект КАК Объект
+		ИЗ
+			РегистрСведений.ОбъектыИнтегрированныеС1СДокументооборотом КАК ОбъектыИнтегрированныеС1СДокументооборотом
+				ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.СостоянияСогласованияВДокументообороте КАК СостоянияСогласованияВДокументообороте
+				ПО ОбъектыИнтегрированныеС1СДокументооборотом.ИдентификаторОбъектаДО = СостоянияСогласованияВДокументообороте.ИдентификаторОбъектаДО) КАК СогласованиеДО
+		ПО ДокументуатСчетНаОплатуПоставщика.Ссылка = СогласованиеДО.Объект
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ РАЗЛИЧНЫЕ
+			тблДокумент.Ссылка КАК Документ,
+			КОЛИЧЕСТВО(уатСогласование.Ссылка) КАК КоличествоСогласований
+		ИЗ
+			Документ.уатПотребностьВПеревозке_уэ КАК тблДокумент
+				ВНУТРЕННЕЕ СОЕДИНЕНИЕ БизнесПроцесс.уатСогласование КАК уатСогласование
+				ПО тблДокумент.Ссылка = уатСогласование.Предмет
+		ГДЕ
+			уатСогласование.Завершен
+			И (уатСогласование.РезультатСогласования = ЗНАЧЕНИЕ(Перечисление.уатРезультатыСогласования.Согласовано)
+					ИЛИ уатСогласование.РезультатСогласования = ЗНАЧЕНИЕ(Перечисление.уатРезультатыСогласования.СогласованоСЗамечаниями))
+			И НЕ уатСогласование.ПометкаУдаления
+		
+		СГРУППИРОВАТЬ ПО
+			тблДокумент.Ссылка) КАК Согласования
+		ПО ДокументуатСчетНаОплатуПоставщика.Ссылка = Согласования.Документ</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаКурса</dcssch:dataPath>
+					<dcssch:field>ДатаКурса</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТребуетСогласования</dcssch:dataPath>
+					<dcssch:field>ТребуетСогласования</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Товары</dcssch:dataPath>
+					<dcssch:field>Товары</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаОтгрузки</dcssch:dataPath>
+					<dcssch:field>ДатаОтгрузки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьСтавкаНДС</dcssch:dataPath>
+					<dcssch:field>УдалитьСтавкаНДС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СозданПеревозчиком</dcssch:dataPath>
+					<dcssch:field>СозданПеревозчиком</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ссылка</dcssch:dataPath>
+					<dcssch:field>Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьОбъектСтроительства</dcssch:dataPath>
+					<dcssch:field>УдалитьОбъектСтроительства</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрисоединенныйФайл</dcssch:dataPath>
+					<dcssch:field>ПрисоединенныйФайл</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Присоединенный файл</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭтапОплаты</dcssch:dataPath>
+					<dcssch:field>ЭтапОплаты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СостояниеОригиналаПервичногоДокумента</dcssch:dataPath>
+					<dcssch:field>СостояниеОригиналаПервичногоДокумента</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состояние оригинала первичного документа</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаОтправкиСД</dcssch:dataPath>
+					<dcssch:field>ДатаОтправкиСД</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Услуги</dcssch:dataPath>
+					<dcssch:field>Услуги</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДополнительныеРеквизиты</dcssch:dataPath>
+					<dcssch:field>ДополнительныеРеквизиты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьДополнительныеРеквизиты</dcssch:dataPath>
+					<dcssch:field>УдалитьДополнительныеРеквизиты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Номер</dcssch:dataPath>
+					<dcssch:field>Номер</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Дата</dcssch:dataPath>
+					<dcssch:field>Дата</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Проведен</dcssch:dataPath>
+					<dcssch:field>Проведен</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВалютаДокумента</dcssch:dataPath>
+					<dcssch:field>ВалютаДокумента</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаКон</dcssch:dataPath>
+					<dcssch:field>ДатаКон</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Организация</dcssch:dataPath>
+					<dcssch:field>Организация</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Контрагент</dcssch:dataPath>
+					<dcssch:field>Контрагент</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КонтактноеЛицо</dcssch:dataPath>
+					<dcssch:field>КонтактноеЛицо</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаНач</dcssch:dataPath>
+					<dcssch:field>ДатаНач</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаОплаты</dcssch:dataPath>
+					<dcssch:field>ДатаОплаты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УчитыватьНДС</dcssch:dataPath>
+					<dcssch:field>УчитыватьНДС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДоговорКонтрагента</dcssch:dataPath>
+					<dcssch:field>ДоговорКонтрагента</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДокументОснование</dcssch:dataPath>
+					<dcssch:field>ДокументОснование</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтруктурнаяЕдиница</dcssch:dataPath>
+					<dcssch:field>СтруктурнаяЕдиница</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Комментарий</dcssch:dataPath>
+					<dcssch:field>Комментарий</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КратностьВзаиморасчетов</dcssch:dataPath>
+					<dcssch:field>КратностьВзаиморасчетов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КурсВзаиморасчетов</dcssch:dataPath>
+					<dcssch:field>КурсВзаиморасчетов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ответственный</dcssch:dataPath>
+					<dcssch:field>Ответственный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СуммаВключаетНДС</dcssch:dataPath>
+					<dcssch:field>СуммаВключаетНДС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СуммаДокумента</dcssch:dataPath>
+					<dcssch:field>СуммаДокумента</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаВходящегоДокумента</dcssch:dataPath>
+					<dcssch:field>ДатаВходящегоДокумента</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерВходящегоДокумента</dcssch:dataPath>
+					<dcssch:field>НомерВходящегоДокумента</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МоментВремени</dcssch:dataPath>
+					<dcssch:field>МоментВремени</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОбщееСостояние</dcssch:dataPath>
+					<dcssch:field>ОбщееСостояние</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Общее состояние</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СостояниеОригиналПолучен</dcssch:dataPath>
+					<dcssch:field>СостояниеОригиналПолучен</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состояние оригинал получен</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОплаченоСостояние</dcssch:dataPath>
+					<dcssch:field>ОплаченоСостояние</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Оплачено состояние</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОплаченоПредставление</dcssch:dataPath>
+					<dcssch:field>ОплаченоПредставление</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Оплачено представление</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Установил</dcssch:dataPath>
+					<dcssch:field>Установил</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Документ</dcssch:dataPath>
+					<dcssch:field>Документ</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КоличествоСогласований</dcssch:dataPath>
+					<dcssch:field>КоличествоСогласований</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество согласований</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СогласованиеДО</dcssch:dataPath>
+					<dcssch:field>СогласованиеДО</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Согласование ДО</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Согласован</dcssch:dataPath>
+					<dcssch:field>Согласован</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Согласован</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Состояние</dcssch:dataPath>
+					<dcssch:field>Состояние</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаУстановки</dcssch:dataPath>
+					<dcssch:field>ДатаУстановки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Объект</dcssch:dataPath>
+					<dcssch:field>Объект</dcssch:field>
+				</Field>
 				<MainTable>Document.уатСчетНаОплатуПоставщика</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -453,6 +923,107 @@
 			</Title>
 			<Type/>
 		</Attribute>
+		<Attribute name="АвторизованВнешнийПользователь" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Авторизован внешний пользователь</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>An external user is authorized</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АвторизованныйКонтрагент" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Авторизованный контрагент</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Authorized counterparty</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Контрагенты</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="УровеньДоступаКУслугам" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Уровень доступа к услугам</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Level of access to services</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.уатУровеньДоступаКУслугам</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьПодключаемоеОборудование" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать подключаемое оборудование</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Use connected equipment</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоддерживаемыеТипыПодключаемогоОборудования" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Поддерживаемые типы подключаемого оборудования</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Supported peripheral types</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОплаченоПредставление</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.ОплаченоПредставление</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:string">Не доступно</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:НедоступныеДанныеЦвет</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
 	</Attributes>
 	<Commands>
 		<Command name="ИзменитьВыделенные" id="1">

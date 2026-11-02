@@ -39,15 +39,15 @@
 							<xr:Value name="Role.ДобавлениеИзменениеПапокИФайлов">false</xr:Value>
 							<xr:Value name="Role.РедактированиеРеквизитовОбъектов">false</xr:Value>
 							<xr:Value name="e7048e4e-20d6-4086-b74f-54589c713501">true</xr:Value>
-							<xr:Value name="Role.уатГСМ">false</xr:Value>
-							<xr:Value name="Role.уатДиспетчер">false</xr:Value>
-							<xr:Value name="Role.уатКадровик">false</xr:Value>
-							<xr:Value name="Role.уатКладовщик">false</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольГСМ">false</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольДиспетчер">false</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольКадровик">false</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольКладовщик">false</xr:Value>
 							<xr:Value name="947e5674-8e17-4ab8-bed7-679a1416d359">false</xr:Value>
 							<xr:Value name="efcb8a2e-825b-4fd0-ab6a-7faae18fbbee">false</xr:Value>
-							<xr:Value name="Role.уатМеханик">false</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольМеханик">false</xr:Value>
 							<xr:Value name="Role.уатТиповаяКонфигурация">false</xr:Value>
-							<xr:Value name="Role.уатЭкономист">true</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольЭкономист">true</xr:Value>
 							<xr:Value name="94373072-7855-42db-a3f3-cb06b455d4a4">false</xr:Value>
 							<xr:Value name="Role.ЧтениеДополнительныхСведений">false</xr:Value>
 						</UserVisible>
@@ -70,15 +70,15 @@
 							<xr:Value name="Role.ДобавлениеИзменениеПапокИФайлов">false</xr:Value>
 							<xr:Value name="Role.РедактированиеРеквизитовОбъектов">false</xr:Value>
 							<xr:Value name="e7048e4e-20d6-4086-b74f-54589c713501">true</xr:Value>
-							<xr:Value name="Role.уатГСМ">false</xr:Value>
-							<xr:Value name="Role.уатДиспетчер">false</xr:Value>
-							<xr:Value name="Role.уатКадровик">false</xr:Value>
-							<xr:Value name="Role.уатКладовщик">false</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольГСМ">false</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольДиспетчер">false</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольКадровик">false</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольКладовщик">false</xr:Value>
 							<xr:Value name="947e5674-8e17-4ab8-bed7-679a1416d359">false</xr:Value>
 							<xr:Value name="efcb8a2e-825b-4fd0-ab6a-7faae18fbbee">false</xr:Value>
-							<xr:Value name="Role.уатМеханик">false</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольМеханик">false</xr:Value>
 							<xr:Value name="Role.уатТиповаяКонфигурация">false</xr:Value>
-							<xr:Value name="Role.уатЭкономист">true</xr:Value>
+							<xr:Value name="Role.уатПрикладнаяРольЭкономист">true</xr:Value>
 							<xr:Value name="94373072-7855-42db-a3f3-cb06b455d4a4">false</xr:Value>
 							<xr:Value name="Role.ЧтениеДополнительныхСведений">false</xr:Value>
 						</UserVisible>
@@ -211,18 +211,26 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Софт фон</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Soft background</v8:content>
+					</v8:item>
 				</ToolTip>
+				<Picture>
+					<xr:Ref>CommonPicture.сфпСофтФон48</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
 				<ExtendedTooltip name="СофтФонРасширеннаяПодсказка" id="96"/>
 				<ChildItems>
 					<Button name="сфпИсторияТелефонныхЗвонков" id="97">
 						<Type>CommandBarButton</Type>
-						<CommandName>0</CommandName>
+						<CommandName>CommonCommand.сфпИсторияТелефонныхЗвонков</CommandName>
 						<DataPath>Items.Список.CurrentData.Ref</DataPath>
 						<ExtendedTooltip name="сфпИсторияТелефонныхЗвонковРасширеннаяПодсказка" id="98"/>
 					</Button>
 					<Button name="сфпПозвонить" id="99">
 						<Type>CommandBarButton</Type>
-						<CommandName>0</CommandName>
+						<CommandName>CommonCommand.сфпПозвонить</CommandName>
 						<DataPath>Items.Список.CurrentData.Ref</DataPath>
 						<ExtendedTooltip name="сфпПозвонитьРасширеннаяПодсказка" id="100"/>
 					</Button>
@@ -291,6 +299,10 @@
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>ЭДО</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>EDI</v8:content>
 					</v8:item>
 				</Title>
 				<ExtendedTooltip name="КомандыЭДОРасширеннаяПодсказка" id="102"/>

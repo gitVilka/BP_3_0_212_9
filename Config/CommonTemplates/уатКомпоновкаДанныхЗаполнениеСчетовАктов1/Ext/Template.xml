@@ -24,6 +24,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Количество</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Quantity</v8:content>
+				</v8:item>
 			</title>
 			<useRestriction>
 				<condition>true</condition>
@@ -68,6 +72,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Sum</v8:content>
+				</v8:item>
 			</title>
 			<useRestriction>
 				<condition>true</condition>
@@ -80,6 +88,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма НДС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>VAT amount</v8:content>
 				</v8:item>
 			</title>
 			<useRestriction>
@@ -94,7 +106,14 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Объект строительства</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Construction object</v8:content>
+				</v8:item>
 			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>Заказ</dataPath>
@@ -103,6 +122,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заказ на ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Order</v8:content>
 				</v8:item>
 			</title>
 			<role>
@@ -121,6 +144,16 @@
 			<role>
 				<dcscom:dimension>true</dcscom:dimension>
 			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидПеревозки</dataPath>
+			<field>ВидПеревозки</field>
+			<useRestriction>
+				<condition>true</condition>
+			</useRestriction>
+			<attributeUseRestriction>
+				<condition>true</condition>
+			</attributeUseRestriction>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>ПараметрВыработки</dataPath>
@@ -162,6 +195,13 @@
 			</role>
 		</field>
 		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗаказПеревозчику</dataPath>
+			<field>ЗаказПеревозчику</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
 			<dataPath>ЗаказНаТС</dataPath>
 			<field>ЗаказНаТС</field>
 			<useRestriction>
@@ -179,6 +219,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Модель ТС</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Vehicle model</v8:content>
+				</v8:item>
 			</title>
 			<useRestriction>
 				<condition>true</condition>
@@ -194,6 +238,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пункт прибытия</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Point of arrival</v8:content>
 				</v8:item>
 			</title>
 			<useRestriction>
@@ -211,17 +259,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пункт отправления</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Point of departure</v8:content>
+				</v8:item>
 			</title>
-			<useRestriction>
-				<condition>true</condition>
-			</useRestriction>
-			<attributeUseRestriction>
-				<condition>true</condition>
-			</attributeUseRestriction>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>Сотрудник</dataPath>
-			<field>Сотрудник</field>
 			<useRestriction>
 				<condition>true</condition>
 			</useRestriction>
@@ -237,6 +279,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Водитель</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Driver</v8:content>
+				</v8:item>
 			</title>
 			<useRestriction>
 				<condition>true</condition>
@@ -248,16 +294,20 @@
 		<field xsi:type="DataSetFieldField">
 			<dataPath>Регистратор</dataPath>
 			<field>Регистратор</field>
+			<role>
+				<dcscom:periodNumber>2</dcscom:periodNumber>
+				<dcscom:periodType>Main</dcscom:periodType>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НаправлениеПеревозки</dataPath>
+			<field>НаправлениеПеревозки</field>
 			<useRestriction>
 				<condition>true</condition>
 			</useRestriction>
 			<attributeUseRestriction>
 				<condition>true</condition>
 			</attributeUseRestriction>
-			<role>
-				<dcscom:periodNumber>2</dcscom:periodNumber>
-				<dcscom:periodType>Main</dcscom:periodType>
-			</role>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>ДокСортировка</dataPath>
@@ -266,6 +316,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Док сортировка</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Doc sorting</v8:content>
 				</v8:item>
 			</title>
 			<useRestriction>
@@ -283,6 +337,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Дата доставки</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Time</v8:content>
+				</v8:item>
 			</title>
 			<useRestriction>
 				<condition>true</condition>
@@ -295,6 +353,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Это выставленные услуги</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>These are the services on display</v8:content>
 				</v8:item>
 			</title>
 			<useRestriction>
@@ -313,12 +375,20 @@
 			</role>
 		</field>
 		<field xsi:type="DataSetFieldField">
+			<dataPath>Валюта</dataPath>
+			<field>Валюта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
 			<dataPath>ПунктОтправленияСсылка</dataPath>
 			<field>ПунктОтправленияСсылка</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пункт отправления</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Point of departure</v8:content>
 				</v8:item>
 			</title>
 			<useRestriction>
@@ -336,6 +406,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пункт прибытия</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Destination</v8:content>
+				</v8:item>
 			</title>
 			<useRestriction>
 				<field>true</field>
@@ -351,6 +425,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пункт отправления (наименование)</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Departure point (name)</v8:content>
 				</v8:item>
 			</title>
 			<useRestriction>
@@ -368,6 +446,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пункт прибытия (наименование)</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Arrival point (name)</v8:content>
+				</v8:item>
 			</title>
 			<useRestriction>
 				<field>true</field>
@@ -383,6 +465,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Услуга</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Service</v8:content>
 				</v8:item>
 			</title>
 			<role>
@@ -401,12 +487,20 @@
 	уатПредоставленныеУслугиОбороты.ПутевойЛист КАК ПутевойЛист,
 	уатПредоставленныеУслугиОбороты.ТС КАК ТС,
 	ЕСТЬNULL(уатПредоставленныеУслугиОбороты.ТС.Модель, ЗНАЧЕНИЕ(Справочник.уатМоделиТС.ПустаяСсылка)) КАК МодельТС,
-	ВЫБОР КОГДА уатПредоставленныеУслугиОбороты.ПутевойЛист = ЗНАЧЕНИЕ(Документ.уатПутевойЛист.ПустаяСсылка) ТОГДА
-		ЕСТЬNULL(ВодителиТС.Сотрудник, ЗНАЧЕНИЕ(Справочник.Сотрудники.ПустаяСсылка))
-		ИНАЧЕ уатПредоставленныеУслугиОбороты.ПутевойЛист.Водитель1 КОНЕЦ КАК Водитель,
+	ВЫБОР
+		КОГДА уатПредоставленныеУслугиОбороты.Регистратор ССЫЛКА Документ.уатМаршрутныйЛист
+			ТОГДА уатПредоставленныеУслугиОбороты.Регистратор.Водитель1
+		КОГДА уатПредоставленныеУслугиОбороты.Регистратор ССЫЛКА Документ.уатЗаказПеревозчику_уэ
+			ТОГДА уатПредоставленныеУслугиОбороты.Регистратор.Водитель
+		ИНАЧЕ ВЫБОР
+				КОГДА уатПредоставленныеУслугиОбороты.ПутевойЛист = ЗНАЧЕНИЕ(Документ.уатПутевойЛист.ПустаяСсылка)
+					ТОГДА ЗНАЧЕНИЕ(Справочник.Сотрудники.ПустаяСсылка)
+				ИНАЧЕ уатПредоставленныеУслугиОбороты.ПутевойЛист.Водитель1
+			КОНЕЦ
+	КОНЕЦ КАК Водитель,
 	уатПредоставленныеУслугиОбороты.Номенклатура КАК Услуга,
-	уатПредоставленныеУслугиОбороты.Содержание КАК Содержание,
 	уатПредоставленныеУслугиОбороты.Маршрут КАК Маршрут,
+	уатПредоставленныеУслугиОбороты.ОбъектСтроительства КАК ОбъектСтроительства,
 	уатПредоставленныеУслугиОбороты.ПараметрВыработки КАК ПараметрВыработки,
 	уатПредоставленныеУслугиОбороты.КоличествоОборот КАК Количество,
 	уатПредоставленныеУслугиОбороты.СуммаОборот КАК Сумма,
@@ -428,16 +522,17 @@
 		КОГДА уатПредоставленныеУслугиОбороты.ЗаказНаТС.АдресОтправления ССЫЛКА Справочник.уатПунктыНазначения
 			ТОГДА уатПредоставленныеУслугиОбороты.ЗаказНаТС.АдресОтправления.Наименование
 		КОГДА ТИПЗНАЧЕНИЯ(уатПредоставленныеУслугиОбороты.ЗаказНаТС.АдресОтправления) = ТИП(СТРОКА)
-			ТОГДА ВЫРАЗИТЬ (уатПредоставленныеУслугиОбороты.ЗаказНаТС.АдресОтправления КАК СТРОКА(500))
+			ТОГДА ВЫРАЗИТЬ(уатПредоставленныеУслугиОбороты.ЗаказНаТС.АдресОтправления КАК СТРОКА(500))
 		ИНАЧЕ ""
 	КОНЕЦ КАК ПунктОтправленияНаименование,
 	ВЫБОР
 		КОГДА уатПредоставленныеУслугиОбороты.ЗаказНаТС.АдресНазначения ССЫЛКА Справочник.уатПунктыНазначения
 			ТОГДА уатПредоставленныеУслугиОбороты.ЗаказНаТС.АдресНазначения.Наименование
 		КОГДА ТИПЗНАЧЕНИЯ(уатПредоставленныеУслугиОбороты.ЗаказНаТС.АдресНазначения) = ТИП(СТРОКА)
-			ТОГДА ВЫРАЗИТЬ (уатПредоставленныеУслугиОбороты.ЗаказНаТС.АдресНазначения КАК СТРОКА(500))
+			ТОГДА ВЫРАЗИТЬ(уатПредоставленныеУслугиОбороты.ЗаказНаТС.АдресНазначения КАК СТРОКА(500))
 		ИНАЧЕ ""
 	КОНЕЦ КАК ПунктПрибытияНаименование,
+	уатПредоставленныеУслугиОбороты.ЗаказПеревозчику КАК ЗаказПеревозчику,
 	уатПредоставленныеУслугиОбороты.СтавкаНДС КАК СтавкаНДС,
 	уатПредоставленныеУслугиОбороты.Регистратор КАК Регистратор,
 	уатПредоставленныеУслугиОбороты.НомерСтроки КАК НомерСтроки,
@@ -454,25 +549,21 @@
 			ТОГДА уатПредоставленныеУслугиОбороты.ЗаказНаТС
 		ИНАЧЕ уатПредоставленныеУслугиОбороты.Регистратор
 	КОНЕЦ КАК ДокСортировка,
-	ЛОЖЬ КАК ЭтоВыставленныеУслуги
+	ЛОЖЬ КАК ЭтоВыставленныеУслуги,
+	ВЫБОР
+		КОГДА уатПредоставленныеУслугиОбороты.Валюта = ЗНАЧЕНИЕ(Справочник.Валюты.ПустаяСсылка)
+			ТОГДА уатПредоставленныеУслугиОбороты.ДоговорКонтрагента.ВалютаВзаиморасчетов
+		ИНАЧЕ уатПредоставленныеУслугиОбороты.Валюта
+	КОНЕЦ КАК Валюта,
+	уатПредоставленныеУслугиОбороты.Содержание КАК Содержание
 ИЗ
 	РегистрНакопления.уатПредоставленныеУслуги.Обороты(
 			ДАТАВРЕМЯ(1, 1, 1),
 			&amp;КонПериода,
 			Запись,
 			ДоговорКонтрагента = &amp;ДоговорКонтрагента
-				И Организация = &amp;Организация) КАК уатПредоставленныеУслугиОбороты
-		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
-			уатЭкипажТС.ТС КАК ТС,
-			МАКСИМУМ(уатЭкипажТС.Сотрудник) КАК Сотрудник
-		ИЗ
-			РегистрСведений.уатЭкипажТС КАК уатЭкипажТС
-		ГДЕ
-			уатЭкипажТС.ЧленЭкипажа = ЗНАЧЕНИЕ(Перечисление.уатЧленыЭкипажа.ОсновнойВодитель)
-		
-		СГРУППИРОВАТЬ ПО
-			уатЭкипажТС.ТС) КАК ВодителиТС
-		ПО уатПредоставленныеУслугиОбороты.ТС = ВодителиТС.ТС
+				И Организация = &amp;Организация
+				И ПолучательУслуг = &amp;ПолучательУслуг) КАК уатПредоставленныеУслугиОбороты		
 ГДЕ
 	(&amp;ПоТТД
 				И уатПредоставленныеУслугиОбороты.Регистратор ССЫЛКА Документ.уатТТД
@@ -480,9 +571,13 @@
 				И уатПредоставленныеУслугиОбороты.Регистратор ССЫЛКА Документ.уатЗаказГрузоотправителя
 			ИЛИ &amp;ПоКорректировке
 				И уатПредоставленныеУслугиОбороты.Регистратор ССЫЛКА Документ.уатКорректировкаЗаписейРегистров
-			)
+			ИЛИ &amp;ПоМаршрутнымЛистам
+				И уатПредоставленныеУслугиОбороты.Регистратор ССЫЛКА Документ.уатМаршрутныйЛист
+			ИЛИ &amp;ПоЗаказамПеревозчику
+				И уатПредоставленныеУслугиОбороты.Регистратор ССЫЛКА Документ.уатЗаказПеревозчику_уэ)
 
-ОБЪЕДИНИТЬ ВСЕ	
+ОБЪЕДИНИТЬ ВСЕ
+
 ВЫБРАТЬ
 	НЕОПРЕДЕЛЕНО,
 	НЕОПРЕДЕЛЕНО,
@@ -490,7 +585,7 @@
 	НЕОПРЕДЕЛЕНО,
 	уатВыставленныеУслугиОбороты.Номенклатура,
 	НЕОПРЕДЕЛЕНО,
-	НЕОПРЕДЕЛЕНО,
+	уатВыставленныеУслугиОбороты.ОбъектСтроительства,
 	НЕОПРЕДЕЛЕНО,
 	уатВыставленныеУслугиОбороты.КоличествоОборот,
 	уатВыставленныеУслугиОбороты.СуммаОборот,
@@ -522,24 +617,32 @@
 			ТОГДА ВЫРАЗИТЬ(уатВыставленныеУслугиОбороты.ЗаказНаТС.АдресНазначения КАК СТРОКА(500))
 		ИНАЧЕ ""
 	КОНЕЦ,
+	уатВыставленныеУслугиОбороты.ЗаказПеревозчику,
 	уатВыставленныеУслугиОбороты.СтавкаНДС,
 	НЕОПРЕДЕЛЕНО,
 	НЕОПРЕДЕЛЕНО,
 	ДАТАВРЕМЯ(1, 1, 1),
 	НЕОПРЕДЕЛЕНО,
-	ИСТИНА
+	ИСТИНА,
+	ВЫБОР
+		КОГДА уатВыставленныеУслугиОбороты.Валюта = ЗНАЧЕНИЕ(Справочник.Валюты.ПустаяСсылка)
+			ТОГДА уатВыставленныеУслугиОбороты.ДоговорКонтрагента.ВалютаВзаиморасчетов
+		ИНАЧЕ уатВыставленныеУслугиОбороты.Валюта
+	КОНЕЦ,
+	NULL
 ИЗ
 	РегистрНакопления.уатВыставленныеУслуги.Обороты(
-				ДАТАВРЕМЯ(1, 1, 1),
-				&amp;КонПериода,
-				,
-				Организация = &amp;Организация
-					И ДоговорКонтрагента = &amp;ДоговорКонтрагента) КАК уатВыставленныеУслугиОбороты
+			ДАТАВРЕМЯ(1, 1, 1),
+			&amp;КонПериода,
+			,
+			Организация = &amp;Организация
+				И ДоговорКонтрагента = &amp;ДоговорКонтрагента
+				И ПолучательУслуг = &amp;ПолучательУслуг) КАК уатВыставленныеУслугиОбороты
 
 УПОРЯДОЧИТЬ ПО
 	ДатаДоставки,
 	ДокСортировка,
-	Номенклатура</query>
+	уатПредоставленныеУслугиОбороты.Номенклатура</query>
 	</dataSet>
 	<parameter>
 		<name>НачалоПериода</name>
@@ -547,6 +650,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Начало периода</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Beginning of period</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -566,6 +673,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Конец периода</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>End of period</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:dateTime</v8:Type>
@@ -584,6 +695,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Договор контрагента</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Counterparty contract</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ДоговорыКонтрагентов</v8:Type>
@@ -599,6 +714,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Организация</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Company</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
@@ -613,6 +732,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Кон периода</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>End of period</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -632,6 +755,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Вид сортировки</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Sorting type</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:decimal</v8:Type>
@@ -646,11 +773,53 @@
 		<availableAsField>false</availableAsField>
 	</parameter>
 	<parameter>
+		<name>ПолучательУслуг</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Получатель услуг</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Recipient of service</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.уатПолучателиУслуг</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
 		<name>ПоЗаказамГрузоотправителей</name>
 		<title xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>По заказам грузоотправителей</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>By consignors orders</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>ПоЗаказамПеревозчику</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>По заказам перевозчику</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>On order to carrier</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -667,6 +836,29 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>По корректировке</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>By adjustment</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>ПоМаршрутнымЛистам</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>По маршрутным листам</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>By routing lists</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:boolean</v8:Type>
@@ -682,6 +874,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>По ТТД</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>By goods shipping documents</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:boolean</v8:Type>
@@ -696,10 +892,16 @@
 		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
 			<dcsset:selection>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НомерСтроки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>Водитель</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>Заказ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЗаказПеревозчику</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>Количество</dcsset:field>
@@ -712,6 +914,9 @@
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>Услуга</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбъектСтроительства</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>ПараметрВыработки</dcsset:field>
@@ -741,9 +946,6 @@
 					<dcsset:field>Регистратор</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>НомерСтроки</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>ЭтоВыставленныеУслуги</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -753,6 +955,9 @@
 					<dcsset:field>ДокСортировка</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Валюта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>Содержание</dcsset:field>
 				</dcsset:item>
 			</dcsset:selection>
@@ -760,6 +965,11 @@
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
 					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">Номенклатура</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ОбъектСтроительства</dcsset:left>
 					<dcsset:comparisonType>Equal</dcsset:comparisonType>
 				</dcsset:item>
 			</dcsset:filter>

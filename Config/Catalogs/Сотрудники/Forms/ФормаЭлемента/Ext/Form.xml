@@ -90,11 +90,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа шапка сведения</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group header information</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа шапка сведения</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group header information</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Group>AlwaysHorizontal</Group>
@@ -197,6 +205,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа шапка правая</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group hat right</v8:content>
+						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
@@ -227,6 +239,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Водитель</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Driver</v8:content>
 								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
@@ -271,6 +287,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа шапка2</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group hat2</v8:content>
 				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
@@ -391,11 +411,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Гиперссылки кадровая история</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Hyperlinks to personnel history</v8:content>
+						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Гиперссылки кадровая история</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Hyperlinks to personnel history</v8:content>
 						</v8:item>
 					</ToolTip>
 					<HorizontalStretch>true</HorizontalStretch>
@@ -427,6 +455,10 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>История переводов</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Transfer history</v8:content>
 								</v8:item>
 							</Title>
 							<ExtendedTooltip name="ИсторияРасширеннаяПодсказка" id="429"/>
@@ -1196,11 +1228,124 @@
 						</Table>
 					</ChildItems>
 				</Page>
+				<Page name="ГруппаСпецодеждаИИнструменты" id="477">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Спецодежда и инструменты</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Workwear and tools</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаСпецодеждаИИнструментыРасширеннаяПодсказка" id="478"/>
+					<ChildItems>
+						<Table name="СпецодеждаИнструменты" id="479">
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<EnableStartDrag>true</EnableStartDrag>
+							<DataPath>СпецодеждаИнструменты</DataPath>
+							<RowPictureDataPath>~СпецодеждаИнструменты.DefaultPicture</RowPictureDataPath>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="СпецодеждаИнструментыКонтекстноеМеню" id="480"/>
+							<AutoCommandBar name="СпецодеждаИнструментыКоманднаяПанель" id="481">
+								<ChildItems>
+									<Button name="СпецодеждаИнструментыПерейтиОтчетОбеспеченностьСпецодеждой" id="501">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ПерейтиОтчетОбеспеченностьСпецодеждой</CommandName>
+										<ExtendedTooltip name="СпецодеждаИнструментыПерейтиОтчетОбеспеченностьСпецодеждойРасширеннаяПодсказка" id="502"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СпецодеждаИнструментыРасширеннаяПодсказка" id="482"/>
+							<SearchStringAddition name="СпецодеждаИнструментыСтрокаПоиска" id="483">
+								<AdditionSource>
+									<Item>СпецодеждаИнструменты</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СпецодеждаИнструментыСтрокаПоискаКонтекстноеМеню" id="484"/>
+								<ExtendedTooltip name="СпецодеждаИнструментыСтрокаПоискаРасширеннаяПодсказка" id="485"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СпецодеждаИнструментыСостояниеПросмотра" id="486">
+								<AdditionSource>
+									<Item>СпецодеждаИнструменты</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СпецодеждаИнструментыСостояниеПросмотраКонтекстноеМеню" id="487"/>
+								<ExtendedTooltip name="СпецодеждаИнструментыСостояниеПросмотраРасширеннаяПодсказка" id="488"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СпецодеждаИнструментыУправлениеПоиском" id="489">
+								<AdditionSource>
+									<Item>СпецодеждаИнструменты</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СпецодеждаИнструментыУправлениеПоискомКонтекстноеМеню" id="490"/>
+								<ExtendedTooltip name="СпецодеждаИнструментыУправлениеПоискомРасширеннаяПодсказка" id="491"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="СпецодеждаИнструментыНоменклатура" id="498">
+									<DataPath>СпецодеждаИнструменты.Номенклатура</DataPath>
+									<ContextMenu name="СпецодеждаИнструментыНоменклатураКонтекстноеМеню" id="499"/>
+									<ExtendedTooltip name="СпецодеждаИнструментыНоменклатураРасширеннаяПодсказка" id="500"/>
+								</LabelField>
+								<LabelField name="СпецодеждаИнструментыНоменклатураМодельСпецодеждыИлиИнструментаРазмер" id="503">
+									<DataPath>СпецодеждаИнструменты.Номенклатура.МодельСпецодеждыИлиИнструмента.Размер</DataPath>
+									<ContextMenu name="СпецодеждаИнструментыНоменклатураМодельСпецодеждыИлиИнструментаРазмерКонтекстноеМеню" id="504"/>
+									<ExtendedTooltip name="СпецодеждаИнструментыНоменклатураМодельСпецодеждыИлиИнструментаРазмерРасширеннаяПодсказка" id="505"/>
+								</LabelField>
+								<LabelField name="СпецодеждаИнструментыНоменклатураМодельСпецодеждыИлиИнструментаСезонность" id="506">
+									<DataPath>СпецодеждаИнструменты.Номенклатура.МодельСпецодеждыИлиИнструмента.Сезонность</DataPath>
+									<ContextMenu name="СпецодеждаИнструментыНоменклатураМодельСпецодеждыИлиИнструментаСезонностьКонтекстноеМеню" id="507"/>
+									<ExtendedTooltip name="СпецодеждаИнструментыНоменклатураМодельСпецодеждыИлиИнструментаСезонностьРасширеннаяПодсказка" id="508"/>
+								</LabelField>
+								<LabelField name="СпецодеждаИнструментыКоличество" id="495">
+									<DataPath>СпецодеждаИнструменты.Количество</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Quantity</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Количество</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="СпецодеждаИнструментыКоличествоКонтекстноеМеню" id="496"/>
+									<ExtendedTooltip name="СпецодеждаИнструментыКоличествоРасширеннаяПодсказка" id="497"/>
+								</LabelField>
+								<LabelField name="СпецодеждаИнструментыДатаВыдачи" id="492">
+									<DataPath>СпецодеждаИнструменты.ДатаВыдачи</DataPath>
+									<ContextMenu name="СпецодеждаИнструментыДатаВыдачиКонтекстноеМеню" id="493"/>
+									<ExtendedTooltip name="СпецодеждаИнструментыДатаВыдачиРасширеннаяПодсказка" id="494"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
 				<Page name="ГруппаДополнительно" id="378">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Дополнительно</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Additionally</v8:content>
 						</v8:item>
 					</Title>
 					<ToolTip>
@@ -1542,6 +1687,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Статус</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Status</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -1556,6 +1705,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Кадровая история</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Employment record</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1589,6 +1742,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Игнорировать наличие дублей</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Ignore the presence of duplicates</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -1600,10 +1757,162 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Список дублей</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>List of duplicates</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>v8:ValueListType</v8:Type>
 			</Type>
+		</Attribute>
+		<Attribute name="СпецодеждаИнструменты" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Спецодежда инструменты</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Workwear tools</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	уатСпецодеждаИИнструментыСотрудниковОстатки.Номенклатура КАК Номенклатура,
+	уатСпецодеждаИИнструментыСотрудниковОстатки.ДатаВыдачи КАК ДатаВыдачи,
+	уатСпецодеждаИИнструментыСотрудниковОстатки.КоличествоОстаток КАК Количество
+ИЗ
+	РегистрНакопления.уатСпецодеждаИИнструментыСотрудников.Остатки(&amp;Период, Сотрудник = &amp;Сотрудник) КАК уатСпецодеждаИИнструментыСотрудниковОстатки
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	уатСпецодеждаИИнструментыСотрудниковОбороты.Номенклатура,
+	уатСпецодеждаИИнструментыСотрудниковОбороты.ДатаВыдачи,
+	уатСпецодеждаИИнструментыСотрудниковОбороты.КоличествоПриход
+ИЗ
+	РегистрНакопления.уатСпецодеждаИИнструментыСотрудников.Обороты(
+			,
+			&amp;Период,
+			,
+			Сотрудник = &amp;Сотрудник
+				И НЕ Номенклатура.МодельСпецодеждыИлиИнструмента.ВозможностьВозврата
+				И (Номенклатура.МодельСпецодеждыИлиИнструмента.СрокИспользования = 0
+					ИЛИ ДОБАВИТЬКДАТЕ(ДатаВыдачи, МЕСЯЦ, Номенклатура.МодельСпецодеждыИлиИнструмента.СрокИспользования) &gt; &amp;Период)) КАК уатСпецодеждаИИнструментыСотрудниковОбороты</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Сотрудник</dcssch:dataPath>
+					<dcssch:field>Сотрудник</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Номенклатура</dcssch:dataPath>
+					<dcssch:field>Номенклатура</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаВыдачи</dcssch:dataPath>
+					<dcssch:field>ДатаВыдачи</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Количество</dcssch:dataPath>
+					<dcssch:field>Количество</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Должность</dcssch:dataPath>
+					<dcssch:field>Должность</dcssch:field>
+				</Field>
+				<Parameter>
+					<dcssch:name>НачалоПериода</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Начало периода</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</dcssch:valueType>
+					<dcssch:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcssch:value>
+					<dcssch:useRestriction>false</dcssch:useRestriction>
+				</Parameter>
+				<Parameter>
+					<dcssch:name>КонецПериода</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Конец периода</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</dcssch:valueType>
+					<dcssch:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcssch:value>
+					<dcssch:useRestriction>false</dcssch:useRestriction>
+				</Parameter>
+				<Parameter>
+					<dcssch:name>Период</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</dcssch:valueType>
+					<dcssch:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcssch:value>
+					<dcssch:useRestriction>false</dcssch:useRestriction>
+				</Parameter>
+				<Parameter>
+					<dcssch:name>Сотрудник</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сотрудник</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>cfg:CatalogRef.Сотрудники</v8:Type>
+					</dcssch:valueType>
+					<dcssch:value xsi:nil="true"/>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
 		</Attribute>
 	</Attributes>
 	<Commands>
@@ -1613,11 +1922,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>График сотрудника</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Employee schedule</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Печать графика сотрудника</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Printing an employee's schedule</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -1667,6 +1984,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>История переводов</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Transfer history</v8:content>
+				</v8:item>
 			</ToolTip>
 			<Action>ИсторияПереводов</Action>
 		</Command>
@@ -1676,11 +1997,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Обновить текущее место работы</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Update your current job</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Обновить текущее место работы</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Update your current job</v8:content>
 				</v8:item>
 			</ToolTip>
 		</Command>
@@ -1690,14 +2019,50 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>По сотруднику, связанному с физ.лицом</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>By employee associated with an individual</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заполнить регистрационные документы сотрудника по связанному физ лицу</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Complete the employee registration documents for the associated individual</v8:content>
+				</v8:item>
 			</ToolTip>
 			<Action>ЗаполнитьДокументыСотрудникаПоФизЛицу</Action>
+		</Command>
+		<Command name="ПерейтиОтчетОбеспеченностьСпецодеждой" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обеспеченность спецодеждой и инструментами</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Provision of special clothing and tools</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть отчет "Обеспеченность спецодеждой и инструментами" с отбором по текущему сотруднику</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open the "Provision of Workwear and Tools" report with filtering by the current employee</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Report</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ПерейтиОтчетОбеспеченностьСпецодеждой</Action>
+			<Representation>TextPicture</Representation>
 		</Command>
 	</Commands>
 	<Parameters>

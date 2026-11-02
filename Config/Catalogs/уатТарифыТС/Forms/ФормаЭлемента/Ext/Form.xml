@@ -4,7 +4,16 @@
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОтладочныйРежимСетка" id="419">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОтладочныйРежимСетка</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОтладочныйРежимСеткаРасширеннаяПодсказка" id="420"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="AfterWrite">ПослеЗаписи</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -116,6 +125,10 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Метод расчета</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Calculation method</v8:content>
 										</v8:item>
 									</Title>
 									<ToolTip>
@@ -244,6 +257,48 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 							<ContextMenu name="НоменклатураУслугиКонтекстноеМеню" id="18"/>
 							<ExtendedTooltip name="НоменклатураУслугиExtendedTooltip" id="98"/>
 						</InputField>
+						<UsualGroup name="ГруппаТарифнаяСетка2" id="536">
+							<VerticalStretch>false</VerticalStretch>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаТарифнаяСетка2РасширеннаяПодсказка" id="537"/>
+							<ChildItems>
+								<CheckBoxField name="ТарифнаяСетка" id="426">
+									<DataPath>Объект.ТарифнаяСетка</DataPath>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<VerticalAlign>Center</VerticalAlign>
+									<CheckBoxType>Switcher</CheckBoxType>
+									<ContextMenu name="ТарифнаяСеткаКонтекстноеМеню" id="427"/>
+									<ExtendedTooltip name="ТарифнаяСеткаРасширеннаяПодсказка" id="428">
+										<Title formatted="true">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Тарифы типа "Тарифная сетка" подходят для табличных тарифов и позволяют
+существенно ускорить расчет стоимости услуг в документах.&lt;link Инструкция по заполнению&gt;
+Инструкция по заполнению&lt;/&gt;</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Tariff grids are suitable for table-based tariffs and allow you to significantly speed up the calculation of service costs in documents. Instructions for completing</v8:content>
+											</v8:item>
+										</Title>
+										<Events>
+											<Event name="URLProcessing">ТарифнаяСеткаРасширеннаяПодсказкаОбработкаНавигационнойСсылки</Event>
+										</Events>
+									</ExtendedTooltip>
+									<Events>
+										<Event name="OnChange">ТарифнаяСеткаПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<Button name="ФормаРедактированиеТарифов" id="293">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.РедактированиеТарифов</CommandName>
+									<ExtendedTooltip name="ФормаРедактированиеТарифовРасширеннаяПодсказка" id="294"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
@@ -348,6 +403,127 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 									<ShowTitle>false</ShowTitle>
 									<ExtendedTooltip name="ГруппаРасчетЛеваяРасширеннаяПодсказка" id="257"/>
 									<ChildItems>
+										<RadioButtonField name="Применение" id="604">
+											<DataPath>Объект.Применение</DataPath>
+											<RadioButtonType>Tumbler</RadioButtonType>
+											<ChoiceList>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Заказы на ТС</v8:content>
+															</v8:item>
+															<v8:item>
+																<v8:lang>en</v8:lang>
+																<v8:content>Orders for vehicles</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xr:DesignTimeRef">Enum.уатПрименениеТарифов.EnumValue.ЗаказыГрузоотправителя</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Заказы такси</v8:content>
+															</v8:item>
+															<v8:item>
+																<v8:lang>en</v8:lang>
+																<v8:content>Taxi orders</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xr:DesignTimeRef">Enum.уатПрименениеТарифов.EnumValue.ЗаказыТакси</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Аренда</v8:content>
+															</v8:item>
+															<v8:item>
+																<v8:lang>en</v8:lang>
+																<v8:content>Rent</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xr:DesignTimeRef">Enum.уатПрименениеТарифов.EnumValue.Аренда</Value>
+													</xr:Value>
+												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="ПрименениеКонтекстноеМеню" id="605"/>
+											<ExtendedTooltip name="ПрименениеРасширеннаяПодсказка" id="606"/>
+											<Events>
+												<Event name="OnChange">ПрименениеПриИзменении</Event>
+											</Events>
+										</RadioButtonField>
+										<UsualGroup name="ГруппаСкидкаНаценка" id="544">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа скидка наценка</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Group discount markup</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа скидка наценка</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Group discount markup</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ThroughAlign>Use</ThroughAlign>
+											<ExtendedTooltip name="ГруппаСкидкаНаценкаРасширеннаяПодсказка" id="545"/>
+											<ChildItems>
+												<CheckBoxField name="Скидка" id="541">
+													<DataPath>Объект.Скидка</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Вариант тарифа</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Tariff option</v8:content>
+														</v8:item>
+													</Title>
+													<CheckBoxType>Tumbler</CheckBoxType>
+													<EditFormat>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>БЛ=Наценка; БИ=Скидка</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>ML=Markup; BI=Discount</v8:content>
+														</v8:item>
+													</EditFormat>
+													<ContextMenu name="СкидкаКонтекстноеМеню" id="542"/>
+													<ExtendedTooltip name="СкидкаРасширеннаяПодсказка" id="543"/>
+													<Events>
+														<Event name="OnChange">СкидкаПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+											</ChildItems>
+										</UsualGroup>
 										<RadioButtonField name="УсловиеПримененияФиксТарифа" id="446">
 											<DataPath>Объект.УсловиеПримененияФиксТарифа</DataPath>
 											<Title>
@@ -404,6 +580,15 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 												<Event name="OnChange">УсловиеПримененияФиксТарифаПриИзменении</Event>
 											</Events>
 										</RadioButtonField>
+										<CheckBoxField name="Перепробег" id="613">
+											<DataPath>Объект.Перепробег</DataPath>
+											<CheckBoxType>Switcher</CheckBoxType>
+											<ContextMenu name="ПерепробегКонтекстноеМеню" id="614"/>
+											<ExtendedTooltip name="ПерепробегРасширеннаяПодсказка" id="615"/>
+											<Events>
+												<Event name="OnChange">ПерепробегПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
 										<UsualGroup name="ГруппаПараметрВыработки" id="50">
 											<Title>
 												<v8:item>
@@ -443,6 +628,7 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 															<v8:content>Output parameter</v8:content>
 														</v8:item>
 													</Title>
+													<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 													<EditMode>EnterOnInput</EditMode>
 													<MarkRequiredComplete>true</MarkRequiredComplete>
 													<AutoEditMode>true</AutoEditMode>
@@ -454,6 +640,174 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 														<Event name="OnChange">ПараметрВыработкиПриИзменении</Event>
 													</Events>
 												</InputField>
+												<LabelField name="ДокументыПараметраВыработки" id="180">
+													<DataPath>ДокументыПараметраВыработки</DataPath>
+													<Visible>false</Visible>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>ваывавы</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>ваывавы</v8:content>
+														</v8:item>
+													</Title>
+													<TitleLocation>None</TitleLocation>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<MaxWidth>60</MaxWidth>
+													<TextColor>style:ПоясняющийТекст</TextColor>
+													<ContextMenu name="ДокументыПараметраВыработкиКонтекстноеМеню" id="181"/>
+													<ExtendedTooltip name="ДокументыПараметраВыработкиРасширеннаяПодсказка" id="182"/>
+												</LabelField>
+											</ChildItems>
+										</UsualGroup>
+										<InputField name="ТипПункта" id="449">
+											<DataPath>Объект.ТипПункта</DataPath>
+											<Visible>false</Visible>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="ТипПунктаКонтекстноеМеню" id="450"/>
+											<ExtendedTooltip name="ТипПунктаРасширеннаяПодсказка" id="451"/>
+										</InputField>
+										<InputField name="ТипТочкиМаршрута" id="272">
+											<DataPath>Объект.ТипТочкиМаршрута</DataPath>
+											<Visible>false</Visible>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="ТипТочкиМаршрутаКонтекстноеМеню" id="273"/>
+											<ExtendedTooltip name="ТипТочкиМаршрутаРасширеннаяПодсказка" id="274"/>
+										</InputField>
+										<InputField name="ВидСкладскойОперации" id="452">
+											<DataPath>Объект.ВидСкладскойОперации</DataPath>
+											<Visible>false</Visible>
+											<HorizontalStretch>true</HorizontalStretch>
+											<ContextMenu name="ВидСкладскойОперацииКонтекстноеМеню" id="453"/>
+											<ExtendedTooltip name="ВидСкладскойОперацииРасширеннаяПодсказка" id="454"/>
+											<Events>
+												<Event name="OnChange">ВидСкладскойОперацииПриИзменении</Event>
+											</Events>
+										</InputField>
+										<Button name="НастроитьНормуБесплатногоХранения" id="458">
+											<Type>Hyperlink</Type>
+											<CommandName>Form.Command.НастроитьНормуБесплатногоХранения</CommandName>
+											<ExtendedTooltip name="НастроитьНормуБесплатногоХраненияРасширеннаяПодсказка" id="459"/>
+										</Button>
+										<InputField name="БазаТарифа" id="455">
+											<DataPath>Объект.БазаТарифа</DataPath>
+											<Visible>false</Visible>
+											<ContextMenu name="БазаТарифаКонтекстноеМеню" id="456"/>
+											<ExtendedTooltip name="БазаТарифаРасширеннаяПодсказка" id="457"/>
+											<Events>
+												<Event name="OnChange">БазаТарифаПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="ВидУпаковки" id="300">
+											<DataPath>Объект.ВидУпаковки</DataPath>
+											<Visible>false</Visible>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="ВидУпаковкиКонтекстноеМеню" id="301"/>
+											<ExtendedTooltip name="ВидУпаковкиРасширеннаяПодсказка" id="302"/>
+											<Events>
+												<Event name="OnChange">ВидУпаковкиПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="ТипКонтейнера" id="601">
+											<DataPath>Объект.ТипКонтейнера</DataPath>
+											<Visible>false</Visible>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="ТипКонтейнераКонтекстноеМеню" id="602"/>
+											<ExtendedTooltip name="ТипКонтейнераРасширеннаяПодсказка" id="603"/>
+											<Events>
+												<Event name="OnChange">ТипКонтейнераПриИзменении</Event>
+											</Events>
+										</InputField>
+										<UsualGroup name="ГруппаКоличествоБесплатныхЕдиниц" id="534">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа количество бесплатных единиц</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Group number of free units</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа количество бесплатных единиц</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Group number of free units</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаКоличествоБесплатныхЕдиницРасширеннаяПодсказка" id="535"/>
+											<ChildItems>
+												<InputField name="КоличествоБесплатныхЕдиниц" id="486">
+													<DataPath>Объект.КоличествоБесплатныхЕдиниц</DataPath>
+													<Width>12</Width>
+													<HorizontalStretch>false</HorizontalStretch>
+													<ContextMenu name="КоличествоБесплатныхЕдиницКонтекстноеМеню" id="487"/>
+													<ExtendedTooltip name="КоличествоБесплатныхЕдиницРасширеннаяПодсказка" id="488"/>
+													<Events>
+														<Event name="OnChange">КоличествоБесплатныхЕдиницПриИзменении</Event>
+													</Events>
+												</InputField>
+												<InputField name="КоличествоБесплатныхЕдиницВременной" id="619">
+													<DataPath>КоличествоБесплатныхЕдиницВременной</DataPath>
+													<Visible>false</Visible>
+													<Width>12</Width>
+													<HorizontalStretch>false</HorizontalStretch>
+													<ChoiceButton>false</ChoiceButton>
+													<SpinButton>true</SpinButton>
+													<EditFormat>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>ЧРД=:; ЧРГ=</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>ЧРД=:; ЧРГ=</v8:content>
+														</v8:item>
+													</EditFormat>
+													<ContextMenu name="КоличествоБесплатныхЕдиницВременнойКонтекстноеМеню" id="620"/>
+													<ExtendedTooltip name="КоличествоБесплатныхЕдиницВременнойРасширеннаяПодсказка" id="621"/>
+													<Events>
+														<Event name="OnChange">КоличествоБесплатныхЕдиницВременнойПриИзменении</Event>
+													</Events>
+												</InputField>
+												<LabelField name="ПараметрВыработкиЕдиницаИзмерения" id="570">
+													<DataPath>Объект.ПараметрВыработки.ЕдиницаИзмерения</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<Width>5</Width>
+													<HorizontalStretch>false</HorizontalStretch>
+													<ContextMenu name="ПараметрВыработкиЕдиницаИзмеренияКонтекстноеМеню" id="571"/>
+													<ExtendedTooltip name="ПараметрВыработкиЕдиницаИзмеренияРасширеннаяПодсказка" id="572"/>
+												</LabelField>
+												<LabelDecoration name="ПараметрВыработкиБесплЕдиницаИзмеренияВременный" id="625">
+													<Visible>false</Visible>
+													<Width>5</Width>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>ч:мин</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>h:min</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ПараметрВыработкиБесплЕдиницаИзмеренияВременныйКонтекстноеМеню" id="626"/>
+													<ExtendedTooltip name="ПараметрВыработкиБесплЕдиницаИзмеренияВременныйРасширеннаяПодсказка" id="627"/>
+												</LabelDecoration>
 											</ChildItems>
 										</UsualGroup>
 										<UsualGroup name="ГруппаТариф" id="265">
@@ -502,6 +856,9 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 													<HorizontalStretch>false</HorizontalStretch>
 													<ContextMenu name="ТарифКонтекстноеМеню" id="22"/>
 													<ExtendedTooltip name="ТарифExtendedTooltip" id="89"/>
+													<Events>
+														<Event name="OnChange">ТарифПриИзменении</Event>
+													</Events>
 												</InputField>
 												<LabelDecoration name="ДекорацияТариф" id="262">
 													<Width>9</Width>
@@ -510,6 +867,108 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 												</LabelDecoration>
 											</ChildItems>
 										</UsualGroup>
+										<UsualGroup name="ГруппаСкидкаНаценкаПервыеЗаказы" id="551">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Применяется только на первые Заказы на ТС</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Applies only to the first orders for the vehicle.</v8:content>
+												</v8:item>
+											</Title>
+											<Group>HorizontalIfPossible</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ThroughAlign>Use</ThroughAlign>
+											<ExtendedTooltip name="ГруппаСкидкаНаценкаПервыеЗаказыРасширеннаяПодсказка" id="552"/>
+											<ChildItems>
+												<InputField name="КоличествоПервыхЗаказовНаТС" id="548">
+													<DataPath>Объект.КоличествоПервыхЗаказовНаТС</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Только на первые Заказы на ТС</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Only for first orders on TS</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTipRepresentation>Button</ToolTipRepresentation>
+													<Width>12</Width>
+													<SpinButton>true</SpinButton>
+													<ContextMenu name="КоличествоПервыхЗаказовНаТСКонтекстноеМеню" id="549"/>
+													<ExtendedTooltip name="КоличествоПервыхЗаказовНаТСРасширеннаяПодсказка" id="550"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<CheckBoxField name="РасчетОтСуммыБезНДС" id="607">
+											<DataPath>Объект.РасчетОтСуммыБезНДС</DataPath>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<CheckBoxType>Switcher</CheckBoxType>
+											<EditFormat>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>БЛ='Отдельной строкой'; БИ='К базовой услуге'</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>BL='Separate line'; BI='For basic service'</v8:content>
+												</v8:item>
+											</EditFormat>
+											<EqualItemsWidth>false</EqualItemsWidth>
+											<ContextMenu name="РасчетОтСуммыБезНДСКонтекстноеМеню" id="608"/>
+											<ExtendedTooltip name="РасчетОтСуммыБезНДСРасширеннаяПодсказка" id="609"/>
+										</CheckBoxField>
+										<CheckBoxField name="РасчетБезУчетаСкидки" id="610">
+											<DataPath>Объект.РасчетБезУчетаСкидки</DataPath>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<CheckBoxType>Switcher</CheckBoxType>
+											<EditFormat>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>БЛ='Отдельной строкой'; БИ='К базовой услуге'</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>BL='Separate line'; BI='For basic service'</v8:content>
+												</v8:item>
+											</EditFormat>
+											<EqualItemsWidth>false</EqualItemsWidth>
+											<ContextMenu name="РасчетБезУчетаСкидкиКонтекстноеМеню" id="611"/>
+											<ExtendedTooltip name="РасчетБезУчетаСкидкиРасширеннаяПодсказка" id="612"/>
+										</CheckBoxField>
+										<CheckBoxField name="ДобавлятьСкидкуНаценкуОтдельнойСтрокой" id="538">
+											<DataPath>Объект.ДобавлятьСкидкуНаценкуОтдельнойСтрокой</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Добавлять отдельной строкой</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Add on a separate line</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<CheckBoxType>Switcher</CheckBoxType>
+											<EditFormat>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>БЛ='Отдельной строкой'; БИ='К базовой услуге'</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>BL='Separate line'; BI='For basic service'</v8:content>
+												</v8:item>
+											</EditFormat>
+											<EqualItemsWidth>false</EqualItemsWidth>
+											<ContextMenu name="ДобавлятьСкидкуНаценкуОтдельнойСтрокойКонтекстноеМеню" id="539"/>
+											<ExtendedTooltip name="ДобавлятьСкидкуНаценкуОтдельнойСтрокойРасширеннаяПодсказка" id="540"/>
+										</CheckBoxField>
 										<UsualGroup name="ГруппаМинимальнаяВыработка" id="270">
 											<Title>
 												<v8:item>
@@ -591,16 +1050,20 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 																		<Event name="OnChange">МинВыработкаВременнойПриИзменении</Event>
 																	</Events>
 																</InputField>
-																<LabelDecoration name="ПараметрВыработкиЕдиницаИзмеренияВременный" id="595">
+																<LabelDecoration name="ПараметрВыработкиЕдиницаИзмеренияВременный" id="622">
 																	<Width>5</Width>
 																	<Title formatted="false">
 																		<v8:item>
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>ч:мин</v8:content>
 																		</v8:item>
+																		<v8:item>
+																			<v8:lang>en</v8:lang>
+																			<v8:content>h:min</v8:content>
+																		</v8:item>
 																	</Title>
-																	<ContextMenu name="ПараметрВыработкиЕдиницаИзмеренияВременныйКонтекстноеМеню" id="596"/>
-																	<ExtendedTooltip name="ПараметрВыработкиЕдиницаИзмеренияВременныйРасширеннаяПодсказка" id="597"/>
+																	<ContextMenu name="ПараметрВыработкиЕдиницаИзмеренияВременныйКонтекстноеМеню" id="623"/>
+																	<ExtendedTooltip name="ПараметрВыработкиЕдиницаИзмеренияВременныйРасширеннаяПодсказка" id="624"/>
 																</LabelDecoration>
 															</ChildItems>
 														</UsualGroup>
@@ -616,14 +1079,13 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 																	<ToolTip>
 																		<v8:item>
 																			<v8:lang>ru</v8:lang>
-																			<v8:content>Минимальное количество выработки по указанному параметру выработки, используемое при расчете стоимости услуг по тарифам. Если количество в документе меньше, чем минимальное количество по тарифу, то расчет выполняется по минимальному количеству.</v8:content>
+																			<v8:content>Минимальное количество выработки по указанному параметру выработки, которое учитывается при расчете стоимости услуг по тарифам. Если количество выработки меньше чем минимальное, то цена услуги будет пересчитана по минимальной стоимости по тарифу.</v8:content>
 																		</v8:item>
 																		<v8:item>
 																			<v8:lang>en</v8:lang>
 																			<v8:content>The minimum amount of output for the specified output parameter, which is taken into account when calculating the cost of services at tariffs. If the amount of output is less than the minimum, the price of the service will be recalculated at the minimum cost according to the tariff.</v8:content>
 																		</v8:item>
 																	</ToolTip>
-																	<ToolTipRepresentation>Button</ToolTipRepresentation>
 																	<EditMode>EnterOnInput</EditMode>
 																	<AutoEditMode>true</AutoEditMode>
 																	<Width>12</Width>
@@ -646,6 +1108,132 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 														</UsualGroup>
 													</ChildItems>
 												</UsualGroup>
+												<UsualGroup name="ГруппаМинимальнаяСтоимость" id="280">
+													<Group>Horizontal</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>None</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаМинимальнаяСтоимостьРасширеннаяПодсказка" id="281"/>
+													<ChildItems>
+														<InputField name="МинимальнаяСтоимость" id="277">
+															<DataPath>Объект.МинимальнаяСтоимость</DataPath>
+															<ToolTip>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Минимальная стоимость услуги по указанному параметру выработки. Если полученная в результате расчета стоимость услуги в документе меньше, чем минимальная стоимость по тарифу, расчет выполняется по минимальной стоимости.</v8:content>
+																</v8:item>
+																<v8:item>
+																	<v8:lang>en</v8:lang>
+																	<v8:content>The minimum cost of a service for the specified output parameter. If the resulting service cost in the document is less than the minimum cost specified in the tariff, the calculation is performed using the minimum cost.</v8:content>
+																</v8:item>
+															</ToolTip>
+															<Width>12</Width>
+															<ContextMenu name="МинимальнаяСтоимостьКонтекстноеМеню" id="278"/>
+															<ExtendedTooltip name="МинимальнаяСтоимостьРасширеннаяПодсказка" id="279"/>
+															<Events>
+																<Event name="OnChange">МинимальнаяСтоимостьПриИзменении</Event>
+															</Events>
+														</InputField>
+														<LabelField name="ВладелецВалюта" id="285">
+															<DataPath>Объект.Owner.Валюта</DataPath>
+															<TitleLocation>None</TitleLocation>
+															<Width>6</Width>
+															<HorizontalStretch>false</HorizontalStretch>
+															<ContextMenu name="ВладелецВалютаКонтекстноеМеню" id="286"/>
+															<ExtendedTooltip name="ВладелецВалютаРасширеннаяПодсказка" id="287"/>
+														</LabelField>
+													</ChildItems>
+												</UsualGroup>
+												<InputField name="Депозит" id="616">
+													<DataPath>Объект.Депозит</DataPath>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Укажите депозит</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Specify the deposit</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Width>12</Width>
+													<ContextMenu name="ДепозитКонтекстноеМеню" id="617"/>
+													<ExtendedTooltip name="ДепозитРасширеннаяПодсказка" id="618"/>
+													<Events>
+														<Event name="OnChange">МинимальнаяСтоимостьПриИзменении</Event>
+													</Events>
+												</InputField>
+												<RadioButtonField name="СпособЗаполненияКоличества" id="290">
+													<DataPath>Объект.СпособЗаполненияКоличества</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Количество равно</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>The quantity is equal</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTipRepresentation>Button</ToolTipRepresentation>
+													<RadioButtonType>Tumbler</RadioButtonType>
+													<ColumnsCount>3</ColumnsCount>
+													<ChoiceList>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Фактическому</v8:content>
+																	</v8:item>
+																	<v8:item>
+																		<v8:lang>en</v8:lang>
+																		<v8:content>Quantity equal to actual</v8:content>
+																	</v8:item>
+																</Presentation>
+																<Value xsi:type="xs:decimal">0</Value>
+															</xr:Value>
+														</xr:Item>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Минимальному</v8:content>
+																	</v8:item>
+																	<v8:item>
+																		<v8:lang>en</v8:lang>
+																		<v8:content>Amount equal to minimum</v8:content>
+																	</v8:item>
+																</Presentation>
+																<Value xsi:type="xs:decimal">1</Value>
+															</xr:Value>
+														</xr:Item>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Единице</v8:content>
+																	</v8:item>
+																	<v8:item>
+																		<v8:lang>en</v8:lang>
+																		<v8:content>Quantity equal 1</v8:content>
+																	</v8:item>
+																</Presentation>
+																<Value xsi:type="xs:decimal">2</Value>
+															</xr:Value>
+														</xr:Item>
+													</ChoiceList>
+													<ContextMenu name="СпособЗаполненияКоличестваКонтекстноеМеню" id="291"/>
+													<ExtendedTooltip name="СпособЗаполненияКоличестваРасширеннаяПодсказка" id="292"/>
+												</RadioButtonField>
 											</ChildItems>
 										</UsualGroup>
 										<LabelDecoration name="ДекорацияДоп2" id="592">
@@ -689,6 +1277,10 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Тариф применяется только совместно с базовыми тарифами. Базовым тарифом является тариф с услугой из списка базовых услуг.</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>This tariff applies only in conjunction with basic tariffs. A basic tariff is a tariff that includes a service from the list of basic services.</v8:content>
 														</v8:item>
 													</Title>
 													<ContextMenu name="тПодсказкаТарифПроцентомКонтекстноеМеню" id="590"/>
@@ -830,6 +1422,10 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 												<v8:lang>ru</v8:lang>
 												<v8:content>Добавить</v8:content>
 											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Add</v8:content>
+											</v8:item>
 										</Title>
 										<ExtendedTooltip name="НастройкиОтбораДобавитьЭлементОтбораРасширеннаяПодсказка" id="177"/>
 									</Button>
@@ -925,6 +1521,140 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 								<Event name="OnChange">НастройкиОтбораПриИзменении</Event>
 							</Events>
 						</Table>
+						<UsualGroup name="ГруппаРекомендация" id="466">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа рекомендация</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Группа рекомендация</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа рекомендация</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Группа рекомендация</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<BackColor>#FFF4CD</BackColor>
+							<ExtendedTooltip name="ГруппаРекомендацияРасширеннаяПодсказка" id="467"/>
+							<ChildItems>
+								<PictureDecoration name="КартинкаРекомендация" id="463">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Картинка рекомендация</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Picture recommendation</v8:content>
+										</v8:item>
+									</Title>
+									<Picture>
+										<xr:Ref>CommonPicture.уатИнформация16</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="КартинкаРекомендацияКонтекстноеМеню" id="464"/>
+									<ExtendedTooltip name="КартинкаРекомендацияРасширеннаяПодсказка" id="465"/>
+								</PictureDecoration>
+								<UsualGroup name="Группа2" id="471">
+									<Group>Vertical</Group>
+									<VerticalSpacing>Half</VerticalSpacing>
+									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="472"/>
+									<ChildItems>
+										<LabelDecoration name="тРекомендация" id="460">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>80</MaxWidth>
+											<HorizontalStretch>true</HorizontalStretch>
+											<TextColor>style:ТекстИнформационнойНадписи</TextColor>
+											<Title formatted="true">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>1. При большом количестве тарифов не следует устанавливать отборы на закладке "Область действия". Для ускорения расчета стоимости услуг по тарифам рекомендуется объединить все однотипные тарифы в единый тариф с типом "Тарифная сетка".</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>1. If you have a large number of tariffs, do not set filters on the "Scope" tab. To speed up the calculation of service costs for tariffs, we recommend combining all similar tariffs into a single tariff with the "Tariff Grid" type.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="тРекомендацияКонтекстноеМеню" id="461"/>
+											<ExtendedTooltip name="тРекомендацияРасширеннаяПодсказка" id="462"/>
+										</LabelDecoration>
+										<LabelDecoration name="тРекомендацияСсылка" id="468">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<HorizontalStretch>true</HorizontalStretch>
+											<Title formatted="true">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Инструкция по заполнению тарифной сетки</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Instructions for filling out the tariff grid</v8:content>
+												</v8:item>
+											</Title>
+											<Hyperlink>true</Hyperlink>
+											<ContextMenu name="тРекомендацияСсылкаКонтекстноеМеню" id="469"/>
+											<ExtendedTooltip name="тРекомендацияСсылкаРасширеннаяПодсказка" id="470"/>
+											<Events>
+												<Event name="Click">тРекомендацияСсылкаНажатие</Event>
+											</Events>
+										</LabelDecoration>
+										<LabelDecoration name="тРекомендацияГеозоны" id="496">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>80</MaxWidth>
+											<TextColor>style:ТекстИнформационнойНадписи</TextColor>
+											<Title formatted="true">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>2. При использовании тарифов с вложенными или пересекающимися геозонами в области действия следует учитывать особенности расчета, описанные в инструкции.</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>2. When using tariffs with nested or overlapping geozones in the area of ​​effect, the calculation features described in the instructions should be taken into account.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="тРекомендацияГеозоныКонтекстноеМеню" id="497"/>
+											<ExtendedTooltip name="тРекомендацияГеозоныРасширеннаяПодсказка" id="498"/>
+										</LabelDecoration>
+										<LabelDecoration name="тРекомендацияГеозоныСсылка" id="499">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<HorizontalStretch>true</HorizontalStretch>
+											<Title formatted="true">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Инструкция по заполнению тарифов с геозонами</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Instructions for filling out tariffs with geofences</v8:content>
+												</v8:item>
+											</Title>
+											<Hyperlink>true</Hyperlink>
+											<ContextMenu name="тРекомендацияГеозоныСсылкаКонтекстноеМеню" id="500"/>
+											<ExtendedTooltip name="тРекомендацияГеозоныСсылкаРасширеннаяПодсказка" id="501"/>
+											<Events>
+												<Event name="Click">тРекомендацияГеозоныСсылкаНажатие</Event>
+											</Events>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
 					</ChildItems>
 				</Page>
 				<Page name="ГруппаСтраницаТаблицаРасчета" id="60">
@@ -958,11 +1688,19 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа страница таблица расчета левая</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group page calculation table left</v8:content>
+								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа страница таблица расчета левая</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group page calculation table left</v8:content>
 								</v8:item>
 							</ToolTip>
 							<VerticalStretch>true</VerticalStretch>
@@ -1027,6 +1765,7 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 											<ExtendedTooltip name="ГруппировкаТарифа1ExtendedTooltip" id="107"/>
 											<Events>
 												<Event name="OnChange">ГруппировкаТарифаПриИзменении</Event>
+												<Event name="StartChoice">ГруппировкаТарифаНачалоВыбора</Event>
 											</Events>
 										</InputField>
 										<InputField name="ГруппировкаТарифа2" id="9">
@@ -1056,6 +1795,7 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 											<ExtendedTooltip name="ГруппировкаТарифа2ExtendedTooltip" id="108"/>
 											<Events>
 												<Event name="OnChange">ГруппировкаТарифаПриИзменении</Event>
+												<Event name="StartChoice">ГруппировкаТарифаНачалоВыбора</Event>
 											</Events>
 										</InputField>
 										<InputField name="ГруппировкаТарифа3" id="11">
@@ -1085,6 +1825,7 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 											<ExtendedTooltip name="ГруппировкаТарифа3ExtendedTooltip" id="109"/>
 											<Events>
 												<Event name="OnChange">ГруппировкаТарифаПриИзменении</Event>
+												<Event name="StartChoice">ГруппировкаТарифаНачалоВыбора</Event>
 											</Events>
 										</InputField>
 										<InputField name="ГруппировкаТарифа4" id="523">
@@ -1114,6 +1855,7 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 											<ExtendedTooltip name="ГруппировкаТарифа4РасширеннаяПодсказка" id="525"/>
 											<Events>
 												<Event name="OnChange">ГруппировкаТарифаПриИзменении</Event>
+												<Event name="StartChoice">ГруппировкаТарифаНачалоВыбора</Event>
 											</Events>
 										</InputField>
 										<LabelDecoration name="ДекорацияДопГруппировки" id="579">
@@ -1129,10 +1871,18 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа подсказка</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Группа подсказка</v8:content>
+										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
+											<v8:content>Группа подсказка</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
 											<v8:content>Группа подсказка</v8:content>
 										</v8:item>
 									</ToolTip>
@@ -1150,6 +1900,10 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Картинка подсказка</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Picture hint</v8:content>
 												</v8:item>
 											</Title>
 											<Picture>
@@ -1175,6 +1929,10 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>В случае выбора в качестве значения группировки сложного тарифа параметра, который не рассчитывается в документе, выработка будет равна 0.</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>If you select a parameter that is not calculated in the document as the value for the complex tariff grouping, the output will be equal to 0.</v8:content>
 														</v8:item>
 													</Title>
 													<ContextMenu name="тПодсказкаКонтекстноеМеню" id="484"/>
@@ -1242,6 +2000,10 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 											<v8:lang>ru</v8:lang>
 											<v8:content>Значение</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Meaning</v8:content>
+										</v8:item>
 									</Title>
 									<Group>Horizontal</Group>
 									<ShowInHeader>true</ShowInHeader>
@@ -1292,6 +2054,10 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Значение</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Meaning</v8:content>
 										</v8:item>
 									</Title>
 									<Group>Horizontal</Group>
@@ -1344,6 +2110,10 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 											<v8:lang>ru</v8:lang>
 											<v8:content>Значение</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Meaning</v8:content>
+										</v8:item>
 									</Title>
 									<Group>Horizontal</Group>
 									<ShowInHeader>true</ShowInHeader>
@@ -1395,6 +2165,10 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 											<v8:lang>ru</v8:lang>
 											<v8:content>Значение</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Meaning</v8:content>
+										</v8:item>
 									</Title>
 									<Group>Horizontal</Group>
 									<ShowInHeader>true</ShowInHeader>
@@ -1405,6 +2179,10 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
+													<v8:content>?</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
 													<v8:content>?</v8:content>
 												</v8:item>
 											</Title>
@@ -1422,6 +2200,10 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Значение</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Meaning</v8:content>
 												</v8:item>
 											</Title>
 											<EditMode>EnterOnInput</EditMode>
@@ -1441,6 +2223,548 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 								</InputField>
 							</ChildItems>
 						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаТарифнаяСетка" id="317">
+					<Visible>false</Visible>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тарифная сетка</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Tariff scale</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаТарифнаяСеткаРасширеннаяПодсказка" id="318"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаГруппировки2" id="408">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа группировки1</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group grouping1</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа группировки1</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group grouping1</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаГруппировки2РасширеннаяПодсказка" id="409"/>
+							<ChildItems>
+								<InputField name="ГруппировкаТарифа1Сетка" id="505">
+									<DataPath>Объект.ГруппировкаТарифа1</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>1)</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>1)</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<HorizontalStretch>false</HorizontalStretch>
+									<DropListButton>false</DropListButton>
+									<ChoiceButton>true</ChoiceButton>
+									<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+									<ClearButton>true</ClearButton>
+									<CreateButton>false</CreateButton>
+									<QuickChoice>false</QuickChoice>
+									<TextEdit>false</TextEdit>
+									<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+									<ContextMenu name="ГруппировкаТарифа1СеткаКонтекстноеМеню" id="506"/>
+									<ExtendedTooltip name="ГруппировкаТарифа1СеткаРасширеннаяПодсказка" id="507"/>
+								</InputField>
+								<InputField name="ГруппировкаТарифа2Сетка" id="508">
+									<DataPath>Объект.ГруппировкаТарифа2</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>2)</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>2)</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<HorizontalStretch>false</HorizontalStretch>
+									<DropListButton>false</DropListButton>
+									<ChoiceButton>true</ChoiceButton>
+									<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+									<ClearButton>true</ClearButton>
+									<CreateButton>false</CreateButton>
+									<QuickChoice>false</QuickChoice>
+									<TextEdit>false</TextEdit>
+									<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+									<ContextMenu name="ГруппировкаТарифа2СеткаКонтекстноеМеню" id="509"/>
+									<ExtendedTooltip name="ГруппировкаТарифа2СеткаРасширеннаяПодсказка" id="510"/>
+								</InputField>
+								<InputField name="ГруппировкаТарифа3Сетка" id="511">
+									<DataPath>Объект.ГруппировкаТарифа3</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>3)</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>3)</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<HorizontalStretch>false</HorizontalStretch>
+									<DropListButton>false</DropListButton>
+									<ChoiceButton>true</ChoiceButton>
+									<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+									<ClearButton>true</ClearButton>
+									<CreateButton>false</CreateButton>
+									<QuickChoice>false</QuickChoice>
+									<TextEdit>false</TextEdit>
+									<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+									<ContextMenu name="ГруппировкаТарифа3СеткаКонтекстноеМеню" id="512"/>
+									<ExtendedTooltip name="ГруппировкаТарифа3СеткаРасширеннаяПодсказка" id="513"/>
+								</InputField>
+								<InputField name="ГруппировкаТарифа4Сетка" id="595">
+									<DataPath>Объект.ГруппировкаТарифа4</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>4)</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>3)</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<HorizontalStretch>false</HorizontalStretch>
+									<DropListButton>false</DropListButton>
+									<ChoiceButton>true</ChoiceButton>
+									<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+									<ClearButton>true</ClearButton>
+									<CreateButton>false</CreateButton>
+									<QuickChoice>false</QuickChoice>
+									<TextEdit>false</TextEdit>
+									<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+									<ContextMenu name="ГруппировкаТарифа4СеткаКонтекстноеМеню" id="596"/>
+									<ExtendedTooltip name="ГруппировкаТарифа4СеткаРасширеннаяПодсказка" id="597"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="СтрокиТарифнойСетки" id="319">
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.СтрокиТарифнойСетки</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Строки тарифной сетки</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Scale of charges lines</v8:content>
+								</v8:item>
+							</Title>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СтрокиТарифнойСеткиКонтекстноеМеню" id="320"/>
+							<AutoCommandBar name="СтрокиТарифнойСеткиКоманднаяПанель" id="321"/>
+							<ExtendedTooltip name="СтрокиТарифнойСеткиРасширеннаяПодсказка" id="322"/>
+							<SearchStringAddition name="СтрокиТарифнойСеткиСтрокаПоиска" id="323">
+								<AdditionSource>
+									<Item>СтрокиТарифнойСетки</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СтрокиТарифнойСеткиСтрокаПоискаКонтекстноеМеню" id="324"/>
+								<ExtendedTooltip name="СтрокиТарифнойСеткиСтрокаПоискаРасширеннаяПодсказка" id="325"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СтрокиТарифнойСеткиСостояниеПросмотра" id="326">
+								<AdditionSource>
+									<Item>СтрокиТарифнойСетки</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СтрокиТарифнойСеткиСостояниеПросмотраКонтекстноеМеню" id="327"/>
+								<ExtendedTooltip name="СтрокиТарифнойСеткиСостояниеПросмотраРасширеннаяПодсказка" id="328"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СтрокиТарифнойСеткиУправлениеПоиском" id="329">
+								<AdditionSource>
+									<Item>СтрокиТарифнойСетки</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СтрокиТарифнойСеткиУправлениеПоискомКонтекстноеМеню" id="330"/>
+								<ExtendedTooltip name="СтрокиТарифнойСеткиУправлениеПоискомРасширеннаяПодсказка" id="331"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnActivateRow">СтрокиТарифнойСеткиПриАктивизацииСтроки</Event>
+								<Event name="OnStartEdit">СтрокиТарифнойСеткиПриНачалеРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="СтрокиТарифнойСеткиНомерСтроки" id="332">
+									<DataPath>Объект.СтрокиТарифнойСетки.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="СтрокиТарифнойСеткиНомерСтрокиКонтекстноеМеню" id="333"/>
+									<ExtendedTooltip name="СтрокиТарифнойСеткиНомерСтрокиРасширеннаяПодсказка" id="334"/>
+								</LabelField>
+								<InputField name="СтрокиТарифнойСеткиТариф" id="338">
+									<DataPath>Объект.СтрокиТарифнойСетки.Тариф</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="СтрокиТарифнойСеткиТарифКонтекстноеМеню" id="339"/>
+									<ExtendedTooltip name="СтрокиТарифнойСеткиТарифРасширеннаяПодсказка" id="340"/>
+								</InputField>
+								<InputField name="СтрокиТарифнойСеткиМинимальнаяВыработка" id="341">
+									<DataPath>Объект.СтрокиТарифнойСетки.МинимальнаяВыработка</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Мин. выработка</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Min. output</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="СтрокиТарифнойСеткиМинимальнаяВыработкаКонтекстноеМеню" id="342"/>
+									<ExtendedTooltip name="СтрокиТарифнойСеткиМинимальнаяВыработкаРасширеннаяПодсказка" id="343"/>
+								</InputField>
+								<InputField name="СтрокиТарифнойСеткиМинимальнаяСтоимость" id="344">
+									<DataPath>Объект.СтрокиТарифнойСетки.МинимальнаяСтоимость</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Мин. стоимость</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Min. cost</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="СтрокиТарифнойСеткиМинимальнаяСтоимостьКонтекстноеМеню" id="345"/>
+									<ExtendedTooltip name="СтрокиТарифнойСеткиМинимальнаяСтоимостьРасширеннаяПодсказка" id="346"/>
+								</InputField>
+								<InputField name="СтрокиТарифнойСеткиСпособЗаполненияКоличества" id="347">
+									<DataPath>Объект.СтрокиТарифнойСетки.СпособЗаполненияКоличества</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Способ заполн. колич.</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Method fill. quantity.</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="СтрокиТарифнойСеткиСпособЗаполненияКоличестваКонтекстноеМеню" id="348"/>
+									<ExtendedTooltip name="СтрокиТарифнойСеткиСпособЗаполненияКоличестваРасширеннаяПодсказка" id="349"/>
+								</InputField>
+								<InputField name="СтрокиТарифнойСеткиID" id="335">
+									<DataPath>Объект.СтрокиТарифнойСетки.ID</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="СтрокиТарифнойСеткиIDКонтекстноеМеню" id="336"/>
+									<ExtendedTooltip name="СтрокиТарифнойСеткиIDРасширеннаяПодсказка" id="337"/>
+								</InputField>
+								<InputField name="СтрокиТарифнойСеткиОбластьДействияПредставление" id="421">
+									<DataPath>Объект.СтрокиТарифнойСетки.ОбластьДействияПредставление</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="СтрокиТарифнойСеткиОбластьДействияПредставлениеКонтекстноеМеню" id="422"/>
+									<ExtendedTooltip name="СтрокиТарифнойСеткиОбластьДействияПредставлениеРасширеннаяПодсказка" id="423"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+						<UsualGroup name="Группа1" id="381">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="382"/>
+							<ChildItems>
+								<Table name="ЗначенияТарифнойСетки" id="350">
+									<TitleLocation>Auto</TitleLocation>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.ЗначенияТарифнойСетки</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Значения тарифной сетки (для сложных тарифов)</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Values of tariff (for complex pricing)</v8:content>
+										</v8:item>
+									</Title>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ЗначенияТарифнойСеткиКонтекстноеМеню" id="351"/>
+									<AutoCommandBar name="ЗначенияТарифнойСеткиКоманднаяПанель" id="352"/>
+									<ExtendedTooltip name="ЗначенияТарифнойСеткиРасширеннаяПодсказка" id="353"/>
+									<SearchStringAddition name="ЗначенияТарифнойСеткиСтрокаПоиска" id="354">
+										<AdditionSource>
+											<Item>ЗначенияТарифнойСетки</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ЗначенияТарифнойСеткиСтрокаПоискаКонтекстноеМеню" id="355"/>
+										<ExtendedTooltip name="ЗначенияТарифнойСеткиСтрокаПоискаРасширеннаяПодсказка" id="356"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ЗначенияТарифнойСеткиСостояниеПросмотра" id="357">
+										<AdditionSource>
+											<Item>ЗначенияТарифнойСетки</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ЗначенияТарифнойСеткиСостояниеПросмотраКонтекстноеМеню" id="358"/>
+										<ExtendedTooltip name="ЗначенияТарифнойСеткиСостояниеПросмотраРасширеннаяПодсказка" id="359"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ЗначенияТарифнойСеткиУправлениеПоиском" id="360">
+										<AdditionSource>
+											<Item>ЗначенияТарифнойСетки</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ЗначенияТарифнойСеткиУправлениеПоискомКонтекстноеМеню" id="361"/>
+										<ExtendedTooltip name="ЗначенияТарифнойСеткиУправлениеПоискомРасширеннаяПодсказка" id="362"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnStartEdit">ЗначенияТарифнойСеткиПриНачалеРедактирования</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ЗначенияТарифнойСеткиНомерСтроки" id="363">
+											<DataPath>Объект.ЗначенияТарифнойСетки.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ЗначенияТарифнойСеткиНомерСтрокиКонтекстноеМеню" id="364"/>
+											<ExtendedTooltip name="ЗначенияТарифнойСеткиНомерСтрокиРасширеннаяПодсказка" id="365"/>
+										</LabelField>
+										<InputField name="ЗначенияТарифнойСеткиЗначениеГруппировки1" id="369">
+											<DataPath>Объект.ЗначенияТарифнойСетки.ЗначениеГруппировки1</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группировка 1</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Group 1</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ЗначенияТарифнойСеткиЗначениеГруппировки1КонтекстноеМеню" id="370"/>
+											<ExtendedTooltip name="ЗначенияТарифнойСеткиЗначениеГруппировки1РасширеннаяПодсказка" id="371"/>
+										</InputField>
+										<InputField name="ЗначенияТарифнойСеткиЗначениеГруппировки2" id="372">
+											<DataPath>Объект.ЗначенияТарифнойСетки.ЗначениеГруппировки2</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группировка 2</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Grouping 2</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ЗначенияТарифнойСеткиЗначениеГруппировки2КонтекстноеМеню" id="373"/>
+											<ExtendedTooltip name="ЗначенияТарифнойСеткиЗначениеГруппировки2РасширеннаяПодсказка" id="374"/>
+										</InputField>
+										<InputField name="ЗначенияТарифнойСеткиЗначениеГруппировки3" id="375">
+											<DataPath>Объект.ЗначенияТарифнойСетки.ЗначениеГруппировки3</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группировка 3</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Group 3</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ЗначенияТарифнойСеткиЗначениеГруппировки3КонтекстноеМеню" id="376"/>
+											<ExtendedTooltip name="ЗначенияТарифнойСеткиЗначениеГруппировки3РасширеннаяПодсказка" id="377"/>
+										</InputField>
+										<InputField name="ЗначенияТарифнойСеткиЗначениеГруппировки4" id="598">
+											<DataPath>Объект.ЗначенияТарифнойСетки.ЗначениеГруппировки4</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группировка 4</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Group 4</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ЗначенияТарифнойСеткиЗначениеГруппировки4КонтекстноеМеню" id="599"/>
+											<ExtendedTooltip name="ЗначенияТарифнойСеткиЗначениеГруппировки4РасширеннаяПодсказка" id="600"/>
+										</InputField>
+										<InputField name="ЗначенияТарифнойСеткиТариф" id="378">
+											<DataPath>Объект.ЗначенияТарифнойСетки.Тариф</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ЗначенияТарифнойСеткиТарифКонтекстноеМеню" id="379"/>
+											<ExtendedTooltip name="ЗначенияТарифнойСеткиТарифРасширеннаяПодсказка" id="380"/>
+										</InputField>
+										<InputField name="ЗначенияТарифнойСеткиID" id="366">
+											<DataPath>Объект.ЗначенияТарифнойСетки.ID</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ЗначенияТарифнойСеткиIDКонтекстноеМеню" id="367"/>
+											<ExtendedTooltip name="ЗначенияТарифнойСеткиIDРасширеннаяПодсказка" id="368"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+								<Table name="ОбластиТарифнойСетки" id="383">
+									<TitleLocation>Auto</TitleLocation>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.ОбластиТарифнойСетки</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Область действия</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Scope</v8:content>
+										</v8:item>
+									</Title>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ОбластиТарифнойСеткиКонтекстноеМеню" id="384"/>
+									<AutoCommandBar name="ОбластиТарифнойСеткиКоманднаяПанель" id="385"/>
+									<ExtendedTooltip name="ОбластиТарифнойСеткиРасширеннаяПодсказка" id="386"/>
+									<SearchStringAddition name="ОбластиТарифнойСеткиСтрокаПоиска" id="387">
+										<AdditionSource>
+											<Item>ОбластиТарифнойСетки</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ОбластиТарифнойСеткиСтрокаПоискаКонтекстноеМеню" id="388"/>
+										<ExtendedTooltip name="ОбластиТарифнойСеткиСтрокаПоискаРасширеннаяПодсказка" id="389"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ОбластиТарифнойСеткиСостояниеПросмотра" id="390">
+										<AdditionSource>
+											<Item>ОбластиТарифнойСетки</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ОбластиТарифнойСеткиСостояниеПросмотраКонтекстноеМеню" id="391"/>
+										<ExtendedTooltip name="ОбластиТарифнойСеткиСостояниеПросмотраРасширеннаяПодсказка" id="392"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ОбластиТарифнойСеткиУправлениеПоиском" id="393">
+										<AdditionSource>
+											<Item>ОбластиТарифнойСетки</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ОбластиТарифнойСеткиУправлениеПоискомКонтекстноеМеню" id="394"/>
+										<ExtendedTooltip name="ОбластиТарифнойСеткиУправлениеПоискомРасширеннаяПодсказка" id="395"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnStartEdit">ОбластиТарифнойСеткиПриНачалеРедактирования</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ОбластиТарифнойСеткиНомерСтроки" id="396">
+											<DataPath>Объект.ОбластиТарифнойСетки.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ОбластиТарифнойСеткиНомерСтрокиКонтекстноеМеню" id="397"/>
+											<ExtendedTooltip name="ОбластиТарифнойСеткиНомерСтрокиРасширеннаяПодсказка" id="398"/>
+										</LabelField>
+										<InputField name="ОбластиТарифнойСеткиВидОбластиДействия" id="402">
+											<DataPath>Объект.ОбластиТарифнойСетки.ВидОбластиДействия</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Вид</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Type</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ОбластиТарифнойСеткиВидОбластиДействияКонтекстноеМеню" id="403"/>
+											<ExtendedTooltip name="ОбластиТарифнойСеткиВидОбластиДействияРасширеннаяПодсказка" id="404"/>
+										</InputField>
+										<InputField name="ОбластиТарифнойСеткиЗначениеОбластиДействия" id="405">
+											<DataPath>Объект.ОбластиТарифнойСетки.ЗначениеОбластиДействия</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Значение</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Value</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ОбластиТарифнойСеткиЗначениеОбластиДействияКонтекстноеМеню" id="406"/>
+											<ExtendedTooltip name="ОбластиТарифнойСеткиЗначениеОбластиДействияРасширеннаяПодсказка" id="407"/>
+										</InputField>
+										<CheckBoxField name="ОбластиТарифнойСеткиЭтоГруппа" id="443">
+											<DataPath>Объект.ОбластиТарифнойСетки.ЭтоГруппа</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ОбластиТарифнойСеткиЭтоГруппаКонтекстноеМеню" id="444"/>
+											<ExtendedTooltip name="ОбластиТарифнойСеткиЭтоГруппаРасширеннаяПодсказка" id="445"/>
+										</CheckBoxField>
+										<InputField name="ОбластиТарифнойСеткиID" id="399">
+											<DataPath>Объект.ОбластиТарифнойСетки.ID</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ОбластиТарифнойСеткиIDКонтекстноеМеню" id="400"/>
+											<ExtendedTooltip name="ОбластиТарифнойСеткиIDРасширеннаяПодсказка" id="401"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
 					</ChildItems>
 				</Page>
 			</ChildItems>
@@ -1481,6 +2805,25 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 				</v8:item>
 			</Title>
 			<Type/>
+		</Attribute>
+		<Attribute name="ДокументыПараметраВыработки" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документы параметра выработки</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Documents output parameter</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
 		</Attribute>
 		<Attribute name="МинВыработкаВременной" id="5">
 			<Title>
@@ -1540,5 +2883,250 @@ The percentage of the amount is calculated using the formula &lt;Tariff value&gt
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="ПрейскурантПоставщика" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прейскурант поставщика</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Supplier price list</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="КоличествоБесплатныхЕдиницВременной" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Min output temporary</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество бесплатных единиц</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>МетодРасчета</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Применение</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатПрименениеТарифов.ЗаказыТакси</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ПрейскурантПоставщика</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.МетодРасчета</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатМетодыРасчетаПоТарифам.ПроцентомОтСуммы</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Percent from expenses</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Процентом от расходов</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>МетодРасчета</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Применение</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатПрименениеТарифов.ЗаказыТакси</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ПрейскурантПоставщика</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.МетодРасчета</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатМетодыРасчетаПоТарифам.ПроцентомОтВыручки</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Percent from incom</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Процентом от доходов</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
 	</Attributes>
+	<Commands>
+		<Command name="РедактированиеТарифов" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Edit</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Редактирование тарифов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть обработку "Редактирование тарифов"</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open processing of "Tariff edit"</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.DataProcessor</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>РедактированиеТарифов</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПростойТариф" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Простой тариф</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Simple tariff</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Простой тариф</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Simple tariff</v8:content>
+				</v8:item>
+			</ToolTip>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СложныйТариф" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сложный тариф</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Complex tariff</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сложный тариф</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Complex tariff</v8:content>
+				</v8:item>
+			</ToolTip>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОтладочныйРежимСетка" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Technical professional mode</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим технического специалиста</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отладочный режим сетка</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Debug mode mesh</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтладочныйРежимСетка</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="НастроитьНормуБесплатногоХранения" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настроить норму бесплатного хранения</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Set up free storage limits</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настроить норму бесплатного хранения</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Set up free storage limits</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>НастроитьНормуБесплатногоХранения</Action>
+		</Command>
+	</Commands>
 </Form>

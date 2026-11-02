@@ -198,6 +198,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Имеются присоединенные файлы</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>There are attached files</v8:content>
+								</v8:item>
 							</ToolTip>
 							<HeaderPicture>
 								<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
@@ -220,6 +224,11 @@
 							<DataPath>Список.Код</DataPath>
 							<ContextMenu name="КодКонтекстноеМеню" id="22"/>
 							<ExtendedTooltip name="КодРасширеннаяПодсказка" id="23"/>
+						</LabelField>
+						<LabelField name="НазначениеМакета" id="55">
+							<DataPath>Список.НазначениеМакета</DataPath>
+							<ContextMenu name="НазначениеМакетаКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="НазначениеМакетаРасширеннаяПодсказка" id="57"/>
 						</LabelField>
 						<LabelField name="Ссылка" id="47">
 							<DataPath>Список.Ссылка</DataPath>
@@ -330,11 +339,70 @@
 		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
 			ТОГДА ЛОЖЬ
 		ИНАЧЕ НаличиеФайлов.ЕстьФайлы
-	КОНЕЦ КАК ПрисоединенныйФайл
+	КОНЕЦ КАК ПрисоединенныйФайл,
+	СправочникуатМакетыТС.НазначениеМакета КАК НазначениеМакета
 ИЗ
 	Справочник.уатМакетыТС КАК СправочникуатМакетыТС
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
 		ПО СправочникуатМакетыТС.Ссылка = НаличиеФайлов.ОбъектСФайлами</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НазначениеМакета</dcssch:dataPath>
+					<dcssch:field>НазначениеМакета</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
+					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ссылка</dcssch:dataPath>
+					<dcssch:field>Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ХранилищеМакета</dcssch:dataPath>
+					<dcssch:field>ХранилищеМакета</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Код</dcssch:dataPath>
+					<dcssch:field>Код</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Родитель</dcssch:dataPath>
+					<dcssch:field>Родитель</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Наименование</dcssch:dataPath>
+					<dcssch:field>Наименование</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭтоГруппа</dcssch:dataPath>
+					<dcssch:field>ЭтоГруппа</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДеревоМакета</dcssch:dataPath>
+					<dcssch:field>ДеревоМакета</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ХранитьМакетВоВнешнемФайле</dcssch:dataPath>
+					<dcssch:field>ХранитьМакетВоВнешнемФайле</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
+					<dcssch:field>Предопределенный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрисоединенныйФайл</dcssch:dataPath>
+					<dcssch:field>ПрисоединенныйФайл</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Присоединенный файл</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
 				<MainTable>Catalog.уатМакетыТС</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -420,11 +488,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заполнить макеты ТС</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill out the vehicle layouts</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заполнить макеты ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill out the vehicle layouts</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ЗаполнитьМакетыТС</Action>

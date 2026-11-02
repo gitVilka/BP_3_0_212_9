@@ -133,6 +133,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>ЧДЦ=3</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>ЧДЦ=3</v8:content>
+						</v8:item>
 					</dcscor:value>
 				</dcscor:item>
 			</appearance>
@@ -144,28 +148,60 @@
 				<dcscom:dimension>true</dcscom:dimension>
 			</role>
 		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Маршрут</dataPath>
+			<field>Маршрут</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидПеревозки</dataPath>
+			<field>ВидПеревозки</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектСтроительства</dataPath>
+			<field>ОбъектСтроительства</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НаправлениеПеревозки</dataPath>
+			<field>НаправлениеПеревозки</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
-	уатВыработкаОбороты.Период КАК Период,
-	НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, ДЕНЬ) КАК ПериодДень,
-	НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, НЕДЕЛЯ) КАК ПериодНеделя,
-	НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, ДЕКАДА) КАК ПериодДекада,
-	НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, МЕСЯЦ) КАК ПериодМесяц,
-	НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, КВАРТАЛ) КАК ПериодКвартал,
-	НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, ПОЛУГОДИЕ) КАК ПериодПолугодие,
-	НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, ГОД) КАК ПериодГод,
-	уатВыработкаОбороты.Регистратор КАК Регистратор,
-	уатВыработкаОбороты.Организация КАК Организация,
-	уатВыработкаОбороты.Сотрудник КАК Сотрудник,
-	уатВыработкаОбороты.ПараметрВыработки КАК ПараметрВыработки,
-	уатВыработкаОбороты.Подразделение КАК Подразделение,
-	уатВыработкаОбороты.Контрагент КАК Контрагент,
-	уатВыработкаОбороты.Колонна КАК Колонна,
-	уатВыработкаОбороты.КоличествоОборот КАК Количество
+    уатВыработкаОбороты.Период КАК Период,
+    НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, ДЕНЬ) КАК ПериодДень,
+    НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, НЕДЕЛЯ) КАК ПериодНеделя,
+    НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, ДЕКАДА) КАК ПериодДекада,
+    НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, МЕСЯЦ) КАК ПериодМесяц,
+    НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, КВАРТАЛ) КАК ПериодКвартал,
+    НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, ПОЛУГОДИЕ) КАК ПериодПолугодие,
+    НАЧАЛОПЕРИОДА(уатВыработкаОбороты.Период, ГОД) КАК ПериодГод,
+    уатВыработкаОбороты.Регистратор КАК Регистратор,
+    уатВыработкаОбороты.Организация КАК Организация,
+    уатВыработкаОбороты.Сотрудник КАК Сотрудник,
+    уатВыработкаОбороты.ПараметрВыработки КАК ПараметрВыработки,
+    уатВыработкаОбороты.Подразделение КАК Подразделение,
+    уатВыработкаОбороты.Контрагент КАК Контрагент,
+    уатВыработкаОбороты.Колонна КАК Колонна,
+    уатВыработкаОбороты.ОбъектСтроительства КАК ОбъектСтроительства,
+    уатВыработкаОбороты.Маршрут КАК Маршрут,
+    уатВыработкаОбороты.ВидПеревозки КАК ВидПеревозки,
+    уатВыработкаОбороты.НаправлениеПеревозки КАК НаправлениеПеревозки,
+    уатВыработкаОбороты.КоличествоОборот КАК Количество
 ИЗ
-	РегистрНакопления.уатВыработкаСотрудников.Обороты(, , Регистратор, ) КАК уатВыработкаОбороты
+    РегистрНакопления.уатВыработкаСотрудников.Обороты(, , Регистратор, ) КАК уатВыработкаОбороты
 ГДЕ
-	(&amp;ОтображатьУволенных
+    (&amp;ОтображатьУволенных
             ИЛИ уатВыработкаОбороты.Сотрудник.ДатаУвольнения = ДАТАВРЕМЯ(1, 1, 1))</query>
 	</dataSet>
 	<totalField>
@@ -184,6 +220,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -282,11 +322,11 @@
 		<use>Always</use>
 	</parameter>
 	<settingsVariant>
-		<dcsset:name>Выработка сотрудников</dcsset:name>
+		<dcsset:name>Выработка сотрудников по Путевым листам</dcsset:name>
 		<dcsset:presentation xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>ru</v8:lang>
-				<v8:content>Выработка сотрудников</v8:content>
+				<v8:content>Выработка сотрудников по Путевым листам</v8:content>
 			</v8:item>
 			<v8:item>
 				<v8:lang>en</v8:lang>
@@ -304,21 +344,26 @@
 			<dcsset:filter>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
 					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Организация</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">Подразделение</dcsset:left>
 					<dcsset:comparisonType>Equal</dcsset:comparisonType>
 					<dcsset:userSettingID>d407f1b4-9b1d-43a6-86e1-eaf1e78e9828</dcsset:userSettingID>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
 					<dcsset:use>false</dcsset:use>
-					<dcsset:left xsi:type="dcscor:Field">Колонна</dcsset:left>
-					<dcsset:comparisonType>Equal</dcsset:comparisonType>
-					<dcsset:userSettingID>4847edf7-5ecc-4cca-ae97-bb1e38815e23</dcsset:userSettingID>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:FilterItemComparison">
-					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">Сотрудник</dcsset:left>
 					<dcsset:comparisonType>Equal</dcsset:comparisonType>
 					<dcsset:userSettingID>1ad60463-0485-4655-b957-1451341f39ee</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ПараметрВыработки</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>a3c2f2be-b41a-4dd7-90de-0c3fcc81ac8e</dcsset:userSettingID>
 				</dcsset:item>
 				<dcsset:viewMode>Normal</dcsset:viewMode>
 				<dcsset:userSettingID>96a03355-b6f0-4550-a32c-c1f0fbcc5fc6</dcsset:userSettingID>
@@ -344,6 +389,7 @@
 					<dcsset:userSettingID>a5ae8d55-dfa5-4011-a7a2-c6361c017ae6</dcsset:userSettingID>
 				</dcscor:item>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
 					<dcscor:parameter>ОтображатьУволенных</dcscor:parameter>
 					<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
 					<dcsset:userSettingID>5fb91218-f753-42f5-82fd-486a9b474ee8</dcsset:userSettingID>
@@ -462,6 +508,7 @@
 			</dcsset:conditionalAppearance>
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
 					<dcscor:parameter>Заголовок</dcscor:parameter>
 					<dcscor:value xsi:type="v8:LocalStringType">
 						<v8:item>

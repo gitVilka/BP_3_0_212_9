@@ -6,12 +6,12 @@
 	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<Button name="СписокКонтекстноеМенюПроверитьДокументы" id="72">
+			<Button name="ПроверитьДокументы" id="72">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.ПроверитьДокументы</CommandName>
-				<ExtendedTooltip name="СписокКонтекстноеМенюПроверитьДокументыРасширеннаяПодсказка" id="73"/>
+				<ExtendedTooltip name="ПроверитьДокументыРасширеннаяПодсказка" id="73"/>
 			</Button>
-			<Popup name="ПодменюСоздатьНаОсновании" id="247">
+			<Popup name="ПодменюСоздатьНаОсновании" id="268">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
@@ -38,9 +38,9 @@
 					<xr:LoadTransparent>true</xr:LoadTransparent>
 				</Picture>
 				<Representation>Picture</Representation>
-				<ExtendedTooltip name="ПодменюСоздатьНаОснованииРасширеннаяПодсказка" id="248"/>
+				<ExtendedTooltip name="ПодменюСоздатьНаОснованииРасширеннаяПодсказка" id="269"/>
 				<ChildItems>
-					<ButtonGroup name="ПодменюСоздатьНаОснованииВажное" id="249">
+					<ButtonGroup name="ПодменюСоздатьНаОснованииВажное" id="270">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
@@ -51,9 +51,9 @@
 								<v8:content>Print (Important)</v8:content>
 							</v8:item>
 						</Title>
-						<ExtendedTooltip name="ПодменюСоздатьНаОснованииВажноеРасширеннаяПодсказка" id="250"/>
+						<ExtendedTooltip name="ПодменюСоздатьНаОснованииВажноеРасширеннаяПодсказка" id="271"/>
 					</ButtonGroup>
-					<ButtonGroup name="ПодменюСоздатьНаОснованииОбычное" id="251">
+					<ButtonGroup name="ПодменюСоздатьНаОснованииОбычное" id="272">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
@@ -71,9 +71,9 @@
 							</v8:item>
 						</ToolTip>
 						<ToolTipRepresentation>None</ToolTipRepresentation>
-						<ExtendedTooltip name="ПодменюСоздатьНаОснованииОбычноеРасширеннаяПодсказка" id="252"/>
+						<ExtendedTooltip name="ПодменюСоздатьНаОснованииОбычноеРасширеннаяПодсказка" id="273"/>
 					</ButtonGroup>
-					<ButtonGroup name="ПодменюСоздатьНаОснованииПечатьСмТакже" id="253">
+					<ButtonGroup name="ПодменюСоздатьНаОснованииПечатьСмТакже" id="274">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
@@ -89,8 +89,12 @@
 								<v8:lang>ru</v8:lang>
 								<v8:content>Подменю создать на основании печать см также</v8:content>
 							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Submenu create based on print see also</v8:content>
+							</v8:item>
 						</ToolTip>
-						<ExtendedTooltip name="ПодменюСоздатьНаОснованииПечатьСмТакжеРасширеннаяПодсказка" id="254"/>
+						<ExtendedTooltip name="ПодменюСоздатьНаОснованииПечатьСмТакжеРасширеннаяПодсказка" id="275"/>
 					</ButtonGroup>
 				</ChildItems>
 			</Popup>
@@ -216,19 +220,15 @@
 				<CommandName>Form.Command.ИзменитьВыделенные</CommandName>
 				<ExtendedTooltip name="ФормаИзменитьВыделенныеРасширеннаяПодсказка" id="214"/>
 			</Button>
-			<Button name="ФормаПодписать" id="257">
+			<Button name="ФормаПодписать" id="247">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.Подписать</CommandName>
-				<ExtendedTooltip name="ФормаПодписатьРасширеннаяПодсказка" id="258"/>
-			</Button>
-			<Button name="ФормаОтправитьQR" id="255">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ОтправитьQR</CommandName>
-				<ExtendedTooltip name="ФормаОтправитьQRРасширеннаяПодсказка" id="256"/>
+				<ExtendedTooltip name="ФормаПодписатьРасширеннаяПодсказка" id="248"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
@@ -295,6 +295,11 @@
 						<CommandName>Form.Command.ИзменитьВыделенные</CommandName>
 						<ExtendedTooltip name="СписокКонтекстноеМенюИзменитьВыделенныеРасширеннаяПодсказка" id="216"/>
 					</Button>
+					<Button name="СписокКонтекстноеМенюПодписать" id="249">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.Подписать</CommandName>
+						<ExtendedTooltip name="СписокКонтекстноеМенюПодписатьРасширеннаяПодсказка" id="250"/>
+					</Button>
 				</ChildItems>
 			</ContextMenu>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
@@ -337,6 +342,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Имеются присоединенные файлы</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>There are attached files</v8:content>
 						</v8:item>
 					</ToolTip>
 					<HeaderPicture>
@@ -391,14 +400,14 @@
 					<ContextMenu name="РассчитанКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="РассчитанExtendedTooltip" id="51"/>
 				</CheckBoxField>
-				<LabelField name="Статус" id="259">
+				<LabelField name="Статус" id="276">
 					<DataPath>Список.Статус</DataPath>
 					<CellHyperlink>true</CellHyperlink>
 					<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
 					<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
 					<Width>25</Width>
-					<ContextMenu name="СтатусКонтекстноеМеню" id="260"/>
-					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="261"/>
+					<ContextMenu name="СтатусКонтекстноеМеню" id="277"/>
+					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="278"/>
 				</LabelField>
 				<LabelField name="ДатаВыезда" id="16">
 					<DataPath>Список.ДатаВыезда</DataPath>
@@ -457,11 +466,21 @@
 					<ContextMenu name="Сотрудник2КонтекстноеМеню" id="37"/>
 					<ExtendedTooltip name="Сотрудник2ExtendedTooltip" id="60"/>
 				</LabelField>
-				<LabelField name="ВидПЛ" id="8">
-					<DataPath>Список.ВидПЛ</DataPath>
-					<ContextMenu name="ВидПЛКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="ВидПЛExtendedTooltip" id="61"/>
-				</LabelField>
+				<CheckBoxField name="ЗакрытВодителем" id="265">
+					<DataPath>Список.ЗакрытВодителем</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Закрыт</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Closed</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ЗакрытВодителемКонтекстноеМеню" id="266"/>
+					<ExtendedTooltip name="ЗакрытВодителемРасширеннаяПодсказка" id="267"/>
+				</CheckBoxField>
 				<LabelField name="ДатаЗакрытия" id="18">
 					<DataPath>Список.ДатаЗакрытия</DataPath>
 					<ContextMenu name="ДатаЗакрытияКонтекстноеМеню" id="19"/>
@@ -471,6 +490,169 @@
 					<DataPath>Список.ДействителенДо</DataPath>
 					<ContextMenu name="ДействителенДоКонтекстноеМеню" id="21"/>
 					<ExtendedTooltip name="ДействителенДоExtendedTooltip" id="63"/>
+				</LabelField>
+				<ColumnGroup name="ГруппаПодписи" id="251">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Подписи</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Signatures</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Подписи ответственных лиц</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Signatures of responsible persons</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<ExtendedTooltip name="ГруппаПодписиРасширеннаяПодсказка" id="252"/>
+					<ChildItems>
+						<PictureField name="СостояниеПодписиДиспетчера" id="253">
+							<DataPath>Список.СостояниеПодписиДиспетчера</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Д</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>D</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>None</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подпись диспетчера</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Dispatcher's signature</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HeaderPicture>
+								<xr:Ref>CommonPicture.уатПодписьДиспетчера</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</HeaderPicture>
+							<ValuesPicture>
+								<xr:Ref>CommonPicture.уатСостоянияПодписейПутевогоЛиста</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</ValuesPicture>
+							<ContextMenu name="СостояниеПодписиДиспетчераКонтекстноеМеню" id="254"/>
+							<ExtendedTooltip name="СостояниеПодписиДиспетчераРасширеннаяПодсказка" id="255"/>
+						</PictureField>
+						<PictureField name="СостояниеПодписиВодителя" id="256">
+							<DataPath>Список.СостояниеПодписиВодителя</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>В</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>IN</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>None</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подпись водителя</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HeaderPicture>
+								<xr:Ref>CommonPicture.уатПодписьВодителя</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</HeaderPicture>
+							<ValuesPicture>
+								<xr:Ref>CommonPicture.уатСостоянияПодписейПутевогоЛиста</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</ValuesPicture>
+							<ContextMenu name="СостояниеПодписиВодителяКонтекстноеМеню" id="257"/>
+							<ExtendedTooltip name="СостояниеПодписиВодителяРасширеннаяПодсказка" id="258"/>
+						</PictureField>
+						<PictureField name="СостояниеПодписиМедработника" id="259">
+							<DataPath>Список.СостояниеПодписиМедработника</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>М</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>M</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>None</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подпись мед. работника</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Signature of a medical worker</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HeaderPicture>
+								<xr:Ref>CommonPicture.уатПодписьМедработника</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</HeaderPicture>
+							<ValuesPicture>
+								<xr:Ref>CommonPicture.уатСостоянияПодписейПутевогоЛиста</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</ValuesPicture>
+							<ContextMenu name="СостояниеПодписиМедработникаКонтекстноеМеню" id="260"/>
+							<ExtendedTooltip name="СостояниеПодписиМедработникаРасширеннаяПодсказка" id="261"/>
+						</PictureField>
+						<PictureField name="СостояниеПодписиКонтролера" id="262">
+							<DataPath>Список.СостояниеПодписиКонтролера</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>К</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>TO</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>None</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подпись контролера</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Signature of the controller</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HeaderPicture>
+								<xr:Ref>CommonPicture.уатПодписьКонтролераТС</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</HeaderPicture>
+							<ValuesPicture>
+								<xr:Ref>CommonPicture.уатСостоянияПодписейПутевогоЛиста</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</ValuesPicture>
+							<ContextMenu name="СостояниеПодписиКонтролераКонтекстноеМеню" id="263"/>
+							<ExtendedTooltip name="СостояниеПодписиКонтролераРасширеннаяПодсказка" id="264"/>
+						</PictureField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="ВидПЛ" id="8">
+					<DataPath>Список.ВидПЛ</DataPath>
+					<ContextMenu name="ВидПЛКонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="ВидПЛExtendedTooltip" id="61"/>
 				</LabelField>
 				<LabelField name="Организация" id="24">
 					<DataPath>Список.Организация</DataPath>
@@ -622,7 +804,7 @@
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
-				<DynamicDataRead>true</DynamicDataRead>
+				<DynamicDataRead>false</DynamicDataRead>
 				<QueryText>ВЫБРАТЬ
 	ДокументуатПутевойЛист.Ссылка КАК Ссылка,
 	ДокументуатПутевойЛист.ПометкаУдаления КАК ПометкаУдаления,
@@ -684,6 +866,11 @@
 			ТОГДА ЛОЖЬ
 		ИНАЧЕ НаличиеФайлов.ЕстьФайлы
 	КОНЕЦ КАК ПрисоединенныйФайл,
+	уатСостоянияПодписиПутевыхЛистов.ДиспетчерИконка КАК СостояниеПодписиДиспетчера,
+	уатСостоянияПодписиПутевыхЛистов.ВодительИконка КАК СостояниеПодписиВодителя,
+	уатСостоянияПодписиПутевыхЛистов.МедработникИконка КАК СостояниеПодписиМедработника,
+	уатСостоянияПодписиПутевыхЛистов.КонтролерИконка КАК СостояниеПодписиКонтролера,
+	ДокументуатПутевойЛист.ЗакрытВодителем КАК ЗакрытВодителем,
 	ВЫБОР
 		КОГДА уатСтатусыПЛСрезПоследних.Статус ЕСТЬ NULL
 			ТОГДА ВЫБОР
@@ -697,8 +884,10 @@
 	Документ.уатПутевойЛист КАК ДокументуатПутевойЛист
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
 		ПО ДокументуатПутевойЛист.Ссылка = НаличиеФайлов.ОбъектСФайлами
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.уатСостоянияПодписиПутевыхЛистов КАК уатСостоянияПодписиПутевыхЛистов
+		ПО ДокументуатПутевойЛист.Ссылка = уатСостоянияПодписиПутевыхЛистов.ПутевойЛист
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.уатСтатусыПЛ.СрезПоследних КАК уатСтатусыПЛСрезПоследних
-		ПО ДокументуатПутевойЛист.Ссылка = уатСтатусыПЛСрезПоследних.ПутевойЛист</QueryText>
+		ПО (уатСтатусыПЛСрезПоследних.ПутевойЛист = ДокументуатПутевойЛист.Ссылка)</QueryText>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>НулевойПробегВыезда</dcssch:dataPath>
 					<dcssch:field>НулевойПробегВыезда</dcssch:field>
@@ -716,20 +905,32 @@
 					<dcssch:field>КоличествоЗапусков</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОбъектСтроительства</dcssch:dataPath>
+					<dcssch:field>ОбъектСтроительства</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ВидСообщения</dcssch:dataPath>
 					<dcssch:field>ВидСообщения</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>МедработникВозврат</dcssch:dataPath>
-					<dcssch:field>МедработникВозврат</dcssch:field>
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидПЛ</dcssch:dataPath>
-					<dcssch:field>ВидПЛ</dcssch:field>
+					<dcssch:dataPath>Журнал</dcssch:dataPath>
+					<dcssch:field>Журнал</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РаботаНаДвухВидахТопливаОдновременно</dcssch:dataPath>
-					<dcssch:field>РаботаНаДвухВидахТопливаОдновременно</dcssch:field>
+					<dcssch:dataPath>ПланЗатрат</dcssch:dataPath>
+					<dcssch:field>ПланЗатрат</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВыпустилМеханик</dcssch:dataPath>
+					<dcssch:field>ВыпустилМеханик</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НеВыполнятьАвтоРасчетФОВ</dcssch:dataPath>
+					<dcssch:field>НеВыполнятьАвтоРасчетФОВ</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ОбязательныйПослерейсовыйМедосмотр</dcssch:dataPath>
@@ -744,24 +945,16 @@
 					<dcssch:field>УполномоченныйНаПроставлениеОдометраПриВозврате</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыдалДиспетчер</dcssch:dataPath>
-					<dcssch:field>ВыдалДиспетчер</dcssch:field>
+					<dcssch:dataPath>ПробегПоGPS</dcssch:dataPath>
+					<dcssch:field>ПробегПоGPS</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РасчетФактРасходаГСМ</dcssch:dataPath>
-					<dcssch:field>РасчетФактРасходаГСМ</dcssch:field>
+					<dcssch:dataPath>ВидПЛ</dcssch:dataPath>
+					<dcssch:field>ВидПЛ</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаВыезда</dcssch:dataPath>
-					<dcssch:field>ДатаВыезда</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыработкаТС</dcssch:dataPath>
-					<dcssch:field>ВыработкаТС</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КонтрольТранспорта</dcssch:dataPath>
-					<dcssch:field>КонтрольТранспорта</dcssch:field>
+					<dcssch:dataPath>РаботаНаДвухВидахТопливаОдновременно</dcssch:dataPath>
+					<dcssch:field>РаботаНаДвухВидахТопливаОдновременно</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ВыдатьГорючее</dcssch:dataPath>
@@ -774,6 +967,44 @@
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Медорганизация</dcssch:dataPath>
 					<dcssch:field>Медорганизация</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МедработникВозврат</dcssch:dataPath>
+					<dcssch:field>МедработникВозврат</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаВыезда</dcssch:dataPath>
+					<dcssch:field>ДатаВыезда</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РасчетФактРасходаГСМ</dcssch:dataPath>
+					<dcssch:field>РасчетФактРасходаГСМ</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВыдалДиспетчер</dcssch:dataPath>
+					<dcssch:field>ВыдалДиспетчер</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РасшифровкаРасходаГСМ</dcssch:dataPath>
+					<dcssch:field>РасшифровкаРасходаГСМ</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВыработкаТС</dcssch:dataPath>
+					<dcssch:field>ВыработкаТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СостояниеПодписиКонтролера</dcssch:dataPath>
+					<dcssch:field>СостояниеПодписиКонтролера</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состояние подписи контролера</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КонтрольТранспорта</dcssch:dataPath>
+					<dcssch:field>КонтрольТранспорта</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ОтменаРейса</dcssch:dataPath>
@@ -790,6 +1021,10 @@
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>УполномоченныйНаПроставлениеОдометраПриВыезде</dcssch:dataPath>
 					<dcssch:field>УполномоченныйНаПроставлениеОдометраПриВыезде</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаОбновленияДанныхМониторинга</dcssch:dataPath>
+					<dcssch:field>ДатаОбновленияДанныхМониторинга</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ВыработкаСотрудников</dcssch:dataPath>
@@ -816,6 +1051,14 @@
 					<dcssch:field>Простои</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Водитель2</dcssch:dataPath>
+					<dcssch:field>Водитель2</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрочиеРасходы</dcssch:dataPath>
+					<dcssch:field>ПрочиеРасходы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>НеПересчитыватьРасходГСМ</dcssch:dataPath>
 					<dcssch:field>НеПересчитыватьРасходГСМ</dcssch:field>
 				</Field>
@@ -832,6 +1075,10 @@
 					<dcssch:field>РасходТехническихЖидкостей</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФактическиОтработанноеВремя</dcssch:dataPath>
+					<dcssch:field>ФактическиОтработанноеВремя</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ДополнительныеРеквизиты</dcssch:dataPath>
 					<dcssch:field>ДополнительныеРеквизиты</dcssch:field>
 				</Field>
@@ -846,10 +1093,6 @@
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Ссылка</dcssch:dataPath>
 					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Номер</dcssch:dataPath>
@@ -876,24 +1119,12 @@
 					<dcssch:field>МедработникВыезд</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Водитель2</dcssch:dataPath>
-					<dcssch:field>Водитель2</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Водитель2Стажер</dcssch:dataPath>
 					<dcssch:field>Водитель2Стажер</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ВыдатьКоличествоГорючего</dcssch:dataPath>
 					<dcssch:field>ВыдатьКоличествоГорючего</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПланЗатрат</dcssch:dataPath>
-					<dcssch:field>ПланЗатрат</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыпустилМеханик</dcssch:dataPath>
-					<dcssch:field>ВыпустилМеханик</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ДействителенДо</dcssch:dataPath>
@@ -1018,8 +1249,38 @@
 					</dcssch:title>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПутевойЛист</dcssch:dataPath>
-					<dcssch:field>ПутевойЛист</dcssch:field>
+					<dcssch:dataPath>СостояниеПодписиДиспетчера</dcssch:dataPath>
+					<dcssch:field>СостояниеПодписиДиспетчера</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состояние подписи диспетчера</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СостояниеПодписиВодителя</dcssch:dataPath>
+					<dcssch:field>СостояниеПодписиВодителя</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состояние подписи водителя</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СостояниеПодписиМедработника</dcssch:dataPath>
+					<dcssch:field>СостояниеПодписиМедработника</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состояние подписи медработника</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЗакрытВодителем</dcssch:dataPath>
+					<dcssch:field>ЗакрытВодителем</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Статус</dcssch:dataPath>
@@ -1032,8 +1293,8 @@
 					</dcssch:title>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РасшифровкаРасходаГСМ</dcssch:dataPath>
-					<dcssch:field>РасшифровкаРасходаГСМ</dcssch:field>
+					<dcssch:dataPath>ПутевойЛист</dcssch:dataPath>
+					<dcssch:field>ПутевойЛист</dcssch:field>
 				</Field>
 				<Parameter>
 					<dcssch:name>Период</dcssch:name>
@@ -1260,12 +1521,7 @@
 			</Title>
 			<Type/>
 		</Attribute>
-		<Attribute name="флЭД" id="10">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ПравоРедактированияДокумента" id="14">
+		<Attribute name="ПравоРедактированияДокумента" id="10">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -1330,28 +1586,15 @@
 			<Action>ИзменитьВыделенные</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
-		<Command name="ОтправитьQR" id="2">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>QR-код для ГИБДД</v8:content>
-				</v8:item>
-			</Title>
-			<Picture>
-				<xr:Ref>CommonPicture.уатQRКод</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>ОтправитьQR</Action>
-			<FunctionalOptions>
-				<Item>FunctionalOption.ИспользоватьОбменЭД</Item>
-			</FunctionalOptions>
-			<Representation>Picture</Representation>
-		</Command>
-		<Command name="Подписать" id="3">
+		<Command name="Подписать" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Подписать</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Subscribe</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -1359,29 +1602,17 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Подписать</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Subscribe</v8:content>
+				</v8:item>
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.ПодписанЭП</xr:Ref>
 				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>Подписать</Action>
-			<FunctionalOptions>
-				<Item>FunctionalOption.ИспользоватьОбменЭД</Item>
-			</FunctionalOptions>
 			<Representation>TextPicture</Representation>
 		</Command>
 	</Commands>
-	<CommandInterface>
-		<CommandBar>
-			<Item>
-				<Command>0:2baf6d7a-12ed-4f22-ad96-92bb31b747ff</Command>
-				<Type>Auto</Type>
-				<CommandGroup>CommandGroup.Печать</CommandGroup>
-				<DefaultVisible>false</DefaultVisible>
-				<Visible>
-					<xr:Common>false</xr:Common>
-				</Visible>
-			</Item>
-		</CommandBar>
-	</CommandInterface>
 </Form>

@@ -6,21 +6,29 @@
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<ButtonGroup name="ГруппаОрганайзерОтправить" id="112">
+			<ButtonGroup name="ГруппаОрганайзерОтправить" id="152">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Органайзер отправить</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Send organizer</v8:content>
+					</v8:item>
 				</Title>
 				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="113"/>
+				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="153"/>
 				<ChildItems>
-					<Popup name="ПодменюОрганайзер" id="114">
+					<Popup name="ПодменюОрганайзер" id="154">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Органайзер</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Organizer</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -28,13 +36,17 @@
 							<xr:LoadTransparent>false</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="115"/>
+						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="155"/>
 					</Popup>
-					<Popup name="ПодменюОтправить" id="116">
+					<Popup name="ПодменюОтправить" id="156">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Отправить</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Send</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -42,7 +54,7 @@
 							<xr:LoadTransparent>true</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="117"/>
+						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="157"/>
 					</Popup>
 				</ChildItems>
 			</ButtonGroup>
@@ -52,6 +64,7 @@
 		<Event name="AfterWrite">ПослеЗаписи</Event>
 		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
 		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -63,11 +76,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа шапка</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Header group</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Header group</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Group>Horizontal</Group>
@@ -82,11 +103,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа левая</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Left group</v8:content>
+						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа левая</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Left group</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
@@ -99,6 +128,7 @@
 							<DataPath>Объект.Description</DataPath>
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
+							<Width>40</Width>
 							<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
 							<ExtendedTooltip name="НаименованиеExtendedTooltip" id="63"/>
 						</InputField>
@@ -109,87 +139,41 @@
 							<ContextMenu name="РодительКонтекстноеМеню" id="6"/>
 							<ExtendedTooltip name="РодительExtendedTooltip" id="64"/>
 						</InputField>
-						<UsualGroup name="Группа2" id="23">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Действует с</v8:content>
-								</v8:item>
-							</Title>
+						<UsualGroup name="Группа3" id="104">
 							<Group>Horizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="Группа2ExtendedTooltip" id="65"/>
+							<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="105"/>
 							<ChildItems>
-								<InputField name="ДатаНачала" id="11">
-									<DataPath>Объект.ДатаНачала</DataPath>
+								<CheckBoxField name="ПрейскурантПоставщика" id="98">
+									<DataPath>Объект.ПрейскурантПоставщика</DataPath>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Период действия с</v8:content>
+											<v8:content>Прейскурант поставщика:</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Supplier price list:</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ДатаНачалаКонтекстноеМеню" id="12"/>
-									<ExtendedTooltip name="ДатаНачалаExtendedTooltip" id="66"/>
+									<TitleLocation>Right</TitleLocation>
+									<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+									<ContextMenu name="ПрейскурантПоставщикаКонтекстноеМеню" id="99"/>
+									<ExtendedTooltip name="ПрейскурантПоставщикаРасширеннаяПодсказка" id="100"/>
+									<Events>
+										<Event name="OnChange">ПрейскурантПоставщикаПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<InputField name="Контрагент" id="101">
+									<DataPath>Объект.Контрагент</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>31</MaxWidth>
+									<ContextMenu name="КонтрагентКонтекстноеМеню" id="102"/>
+									<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="103"/>
 								</InputField>
-								<InputField name="ДатаОкончания" id="13">
-									<DataPath>Объект.ДатаОкончания</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>по</v8:content>
-										</v8:item>
-									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ДатаОкончанияКонтекстноеМеню" id="14"/>
-									<ExtendedTooltip name="ДатаОкончанияExtendedTooltip" id="67"/>
-								</InputField>
-								<Button name="НастройкаПериода" id="58">
-									<Type>UsualButton</Type>
-									<UserVisible>
-										<xr:Common>true</xr:Common>
-										<xr:Value name="99a39102-8dfb-4af3-b773-b0e0f5741bb8">false</xr:Value>
-										<xr:Value name="3e2ec882-f528-4931-9620-464f70c8fad0">false</xr:Value>
-										<xr:Value name="Role.ДобавлениеИзменениеДополнительныхОтчетовИОбработок">false</xr:Value>
-										<xr:Value name="Role.ИзменениеДополнительныхСведений">false</xr:Value>
-										<xr:Value name="Role.ИзменениеМакетовПечатныхФорм">false</xr:Value>
-										<xr:Value name="Role.ЧтениеДополнительныхОтчетовИОбработок">false</xr:Value>
-										<xr:Value name="db82191f-77bd-44da-8b33-86f01018e25a">false</xr:Value>
-										<xr:Value name="Role.ПолныеПрава">true</xr:Value>
-										<xr:Value name="1a1de318-8260-40f3-89e2-12d9f2ebea1f">false</xr:Value>
-										<xr:Value name="a5a01ca9-0841-472b-94dd-0c4039dc6b96">false</xr:Value>
-										<xr:Value name="Role.ДобавлениеИзменениеПапокИФайлов">false</xr:Value>
-										<xr:Value name="Role.РедактированиеРеквизитовОбъектов">false</xr:Value>
-										<xr:Value name="737ead15-5393-4de4-9335-67d1839433b5">false</xr:Value>
-										<xr:Value name="e7048e4e-20d6-4086-b74f-54589c713501">true</xr:Value>
-										<xr:Value name="Role.уатГСМ">false</xr:Value>
-										<xr:Value name="Role.уатДиспетчер">false</xr:Value>
-										<xr:Value name="3d18df4a-3c11-4cd8-bab0-f329ea5b9e9d">false</xr:Value>
-										<xr:Value name="Role.уатКадровик">false</xr:Value>
-										<xr:Value name="Role.уатКладовщик">false</xr:Value>
-										<xr:Value name="947e5674-8e17-4ab8-bed7-679a1416d359">false</xr:Value>
-										<xr:Value name="efcb8a2e-825b-4fd0-ab6a-7faae18fbbee">false</xr:Value>
-										<xr:Value name="Role.уатМеханик">false</xr:Value>
-										<xr:Value name="Role.уатТиповаяКонфигурация">false</xr:Value>
-										<xr:Value name="d5a20409-bfac-45ef-895a-9b92954c048c">false</xr:Value>
-										<xr:Value name="Role.уатЭкономист">true</xr:Value>
-										<xr:Value name="5007b794-3666-4917-88bd-fdefe73d3dfc">false</xr:Value>
-										<xr:Value name="94373072-7855-42db-a3f3-cb06b455d4a4">false</xr:Value>
-										<xr:Value name="Role.ЧтениеДополнительныхСведений">false</xr:Value>
-									</UserVisible>
-									<CommandName>Form.Command.НастройкаПериода</CommandName>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>...</v8:content>
-										</v8:item>
-									</Title>
-									<ExtendedTooltip name="НастройкаПериодаExtendedTooltip" id="68"/>
-								</Button>
 							</ChildItems>
 						</UsualGroup>
 					</ChildItems>
@@ -200,11 +184,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа правая</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Right group</v8:content>
+						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа правая</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Right group</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
@@ -228,23 +220,18 @@
 							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="16"/>
 							<ExtendedTooltip name="ОрганизацияExtendedTooltip" id="71"/>
 						</InputField>
-						<UsualGroup name="ГруппаВалюта" id="22">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа валюта</v8:content>
-								</v8:item>
-							</Title>
+						<UsualGroup name="Группа1" id="22">
 							<Group>Horizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаВалютаРасширеннаяПодсказка" id="72"/>
+							<ExtendedTooltip name="Группа1ExtendedTooltip" id="72"/>
 							<ChildItems>
 								<InputField name="Валюта" id="7">
 									<DataPath>Объект.Валюта</DataPath>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
+									<Width>12</Width>
 									<HorizontalStretch>false</HorizontalStretch>
 									<ContextMenu name="ВалютаКонтекстноеМеню" id="8"/>
 									<ExtendedTooltip name="ВалютаExtendedTooltip" id="73"/>
@@ -255,6 +242,10 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Вкл. НДС</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Incl. VAT</v8:content>
 										</v8:item>
 									</Title>
 									<TitleLocation>Right</TitleLocation>
@@ -275,11 +266,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа страницы</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Pages group</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Pages group</v8:content>
 				</v8:item>
 			</ToolTip>
 			<PagesRepresentation>TabsOnTop</PagesRepresentation>
@@ -291,11 +290,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Тарифы</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Tariffs</v8:content>
+						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа страница тарифы</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group page tariffs</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
@@ -348,17 +355,17 @@
 											<xr:Value name="Role.РедактированиеРеквизитовОбъектов">false</xr:Value>
 											<xr:Value name="737ead15-5393-4de4-9335-67d1839433b5">false</xr:Value>
 											<xr:Value name="e7048e4e-20d6-4086-b74f-54589c713501">true</xr:Value>
-											<xr:Value name="Role.уатГСМ">false</xr:Value>
-											<xr:Value name="Role.уатДиспетчер">false</xr:Value>
+											<xr:Value name="Role.уатПрикладнаяРольГСМ">false</xr:Value>
+											<xr:Value name="Role.уатПрикладнаяРольДиспетчер">false</xr:Value>
 											<xr:Value name="3d18df4a-3c11-4cd8-bab0-f329ea5b9e9d">false</xr:Value>
-											<xr:Value name="Role.уатКадровик">false</xr:Value>
-											<xr:Value name="Role.уатКладовщик">false</xr:Value>
+											<xr:Value name="Role.уатПрикладнаяРольКадровик">false</xr:Value>
+											<xr:Value name="Role.уатПрикладнаяРольКладовщик">false</xr:Value>
 											<xr:Value name="947e5674-8e17-4ab8-bed7-679a1416d359">false</xr:Value>
 											<xr:Value name="efcb8a2e-825b-4fd0-ab6a-7faae18fbbee">false</xr:Value>
-											<xr:Value name="Role.уатМеханик">false</xr:Value>
+											<xr:Value name="Role.уатПрикладнаяРольМеханик">false</xr:Value>
 											<xr:Value name="Role.уатТиповаяКонфигурация">false</xr:Value>
 											<xr:Value name="d5a20409-bfac-45ef-895a-9b92954c048c">false</xr:Value>
-											<xr:Value name="Role.уатЭкономист">true</xr:Value>
+											<xr:Value name="Role.уатПрикладнаяРольЭкономист">true</xr:Value>
 											<xr:Value name="5007b794-3666-4917-88bd-fdefe73d3dfc">false</xr:Value>
 											<xr:Value name="94373072-7855-42db-a3f3-cb06b455d4a4">false</xr:Value>
 											<xr:Value name="Role.ЧтениеДополнительныхСведений">false</xr:Value>
@@ -371,6 +378,12 @@
 										<Visible>false</Visible>
 										<CommandName>Form.Command.Калькулятор</CommandName>
 										<ExtendedTooltip name="ТарифыКалькуляторExtendedTooltip" id="78"/>
+									</Button>
+									<Button name="ТарифыРедактированиеТарифов" id="142">
+										<Type>CommandBarButton</Type>
+										<Representation>PictureAndText</Representation>
+										<CommandName>Form.Command.РедактированиеТарифов</CommandName>
+										<ExtendedTooltip name="ТарифыРедактированиеТарифовРасширеннаяПодсказка" id="143"/>
 									</Button>
 								</ChildItems>
 							</AutoCommandBar>
@@ -404,30 +417,38 @@
 							</Events>
 							<ChildItems>
 								<LabelField name="ТарифыНаименование" id="28">
-									<DataPath>Тарифы.Description</DataPath>
+									<DataPath>Тарифы.Наименование</DataPath>
 									<Width>20</Width>
 									<ContextMenu name="ТарифыНаименованиеКонтекстноеМеню" id="29"/>
 									<ExtendedTooltip name="ТарифыНаименованиеExtendedTooltip" id="80"/>
 								</LabelField>
-								<LabelField name="ТарифыНоменклатураУслуги" id="109">
+								<LabelField name="ТарифыНоменклатураУслуги" id="136">
 									<DataPath>Тарифы.НоменклатураУслуги</DataPath>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Услуга</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Service</v8:content>
+										</v8:item>
 									</Title>
 									<Width>20</Width>
-									<ContextMenu name="ТарифыНоменклатураУслугиКонтекстноеМеню" id="110"/>
-									<ExtendedTooltip name="ТарифыНоменклатураУслугиРасширеннаяПодсказка" id="111"/>
+									<ContextMenu name="ТарифыНоменклатураУслугиКонтекстноеМеню" id="137"/>
+									<ExtendedTooltip name="ТарифыНоменклатураУслугиРасширеннаяПодсказка" id="138"/>
 								</LabelField>
-								<PictureField name="ТарифыИконкаМетодРасчета" id="106">
+								<PictureField name="ТарифыИконкаМетодРасчета" id="149">
 									<DataPath>Тарифы.ИконкаМетодРасчета</DataPath>
 									<TitleLocation>None</TitleLocation>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Метод расчета</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Calculation method</v8:content>
 										</v8:item>
 									</ToolTip>
 									<Width>2</Width>
@@ -436,16 +457,16 @@
 										<xr:Ref>CommonPicture.уатТарифВсеМетоды</xr:Ref>
 										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</ValuesPicture>
-									<ContextMenu name="ТарифыИконкаМетодРасчетаКонтекстноеМеню" id="107"/>
-									<ExtendedTooltip name="ТарифыИконкаМетодРасчетаРасширеннаяПодсказка" id="108"/>
+									<ContextMenu name="ТарифыИконкаМетодРасчетаКонтекстноеМеню" id="150"/>
+									<ExtendedTooltip name="ТарифыИконкаМетодРасчетаРасширеннаяПодсказка" id="151"/>
 								</PictureField>
-								<LabelField name="ТарифыМетодРасчета" id="98">
+								<LabelField name="ТарифыМетодРасчета" id="130">
 									<DataPath>Тарифы.МетодРасчета</DataPath>
 									<UserVisible>
 										<xr:Common>false</xr:Common>
 									</UserVisible>
-									<ContextMenu name="ТарифыМетодРасчетаКонтекстноеМеню" id="99"/>
-									<ExtendedTooltip name="ТарифыМетодРасчетаРасширеннаяПодсказка" id="100"/>
+									<ContextMenu name="ТарифыМетодРасчетаКонтекстноеМеню" id="131"/>
+									<ExtendedTooltip name="ТарифыМетодРасчетаРасширеннаяПодсказка" id="132"/>
 								</LabelField>
 								<LabelField name="ТарифыПараметрВыработки" id="38">
 									<DataPath>Тарифы.ПараметрВыработки</DataPath>
@@ -457,12 +478,31 @@
 									<ContextMenu name="ТарифыТарифКонтекстноеМеню" id="47"/>
 									<ExtendedTooltip name="ТарифыТарифExtendedTooltip" id="82"/>
 								</LabelField>
+								<CheckBoxField name="ТарифыТарифнаяСетка" id="139">
+									<DataPath>Тарифы.ТарифнаяСетка</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сетка</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Net</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ТарифыТарифнаяСеткаКонтекстноеМеню" id="140"/>
+									<ExtendedTooltip name="ТарифыТарифнаяСеткаРасширеннаяПодсказка" id="141"/>
+								</CheckBoxField>
 								<CheckBoxField name="ТарифыСложныйТариф" id="44">
 									<DataPath>Тарифы.СложныйТариф</DataPath>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Сложный</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Complex</v8:content>
 										</v8:item>
 									</Title>
 									<ContextMenu name="ТарифыСложныйТарифКонтекстноеМеню" id="45"/>
@@ -475,34 +515,128 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Область действия</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Scope</v8:content>
+										</v8:item>
 									</Title>
 									<ContextMenu name="ТарифыОбластьДействияПредставлениеКонтекстноеМеню" id="55"/>
 									<ExtendedTooltip name="ТарифыОбластьДействияПредставлениеExtendedTooltip" id="83"/>
-								</LabelField>
-								<LabelField name="ТарифыВремяНачала" id="50">
-									<ContextMenu name="ТарифыВремяНачалаКонтекстноеМеню" id="51"/>
-									<ExtendedTooltip name="ТарифыВремяНачалаExtendedTooltip" id="86"/>
-								</LabelField>
-								<LabelField name="ТарифыВремяОкончания" id="52">
-									<ContextMenu name="ТарифыВремяОкончанияКонтекстноеМеню" id="53"/>
-									<ExtendedTooltip name="ТарифыВремяОкончанияExtendedTooltip" id="87"/>
 								</LabelField>
 							</ChildItems>
 						</Table>
 					</ChildItems>
 				</Page>
-				<Page name="ГруппаСтраницаДополнительно" id="101">
+				<Page name="ГруппаСтраницаПериоды" id="106">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Периоды действия</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Validity periods</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Периоды действия</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Validity periods</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаСтраницаПериодыРасширеннаяПодсказка" id="107"/>
+					<ChildItems>
+						<Table name="ПериодыДействия" id="108">
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<EnableStartDrag>true</EnableStartDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>ПериодыДействия</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="ПериодыДействияКонтекстноеМеню" id="109"/>
+							<AutoCommandBar name="ПериодыДействияКоманднаяПанель" id="110"/>
+							<ExtendedTooltip name="ПериодыДействияРасширеннаяПодсказка" id="111"/>
+							<SearchStringAddition name="ПериодыДействияСтрокаПоиска" id="112">
+								<AdditionSource>
+									<Item>ПериодыДействия</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПериодыДействияСтрокаПоискаКонтекстноеМеню" id="113"/>
+								<ExtendedTooltip name="ПериодыДействияСтрокаПоискаРасширеннаяПодсказка" id="114"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПериодыДействияСостояниеПросмотра" id="115">
+								<AdditionSource>
+									<Item>ПериодыДействия</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПериодыДействияСостояниеПросмотраКонтекстноеМеню" id="116"/>
+								<ExtendedTooltip name="ПериодыДействияСостояниеПросмотраРасширеннаяПодсказка" id="117"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПериодыДействияУправлениеПоиском" id="118">
+								<AdditionSource>
+									<Item>ПериодыДействия</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПериодыДействияУправлениеПоискомКонтекстноеМеню" id="119"/>
+								<ExtendedTooltip name="ПериодыДействияУправлениеПоискомРасширеннаяПодсказка" id="120"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ПериодыДействияДатаНачала" id="121">
+									<DataPath>ПериодыДействия.ДатаНачала</DataPath>
+									<ContextMenu name="ПериодыДействияДатаНачалаКонтекстноеМеню" id="122"/>
+									<ExtendedTooltip name="ПериодыДействияДатаНачалаРасширеннаяПодсказка" id="123"/>
+								</LabelField>
+								<LabelField name="ПериодыДействияДатаОкончания" id="124">
+									<DataPath>ПериодыДействия.ДатаОкончания</DataPath>
+									<ContextMenu name="ПериодыДействияДатаОкончанияКонтекстноеМеню" id="125"/>
+									<ExtendedTooltip name="ПериодыДействияДатаОкончанияРасширеннаяПодсказка" id="126"/>
+								</LabelField>
+								<LabelField name="ПериодыДействияРегистратор" id="127">
+									<DataPath>ПериодыДействия.Recorder</DataPath>
+									<ContextMenu name="ПериодыДействияРегистраторКонтекстноеМеню" id="128"/>
+									<ExtendedTooltip name="ПериодыДействияРегистраторРасширеннаяПодсказка" id="129"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаСтраницаДополнительно" id="144">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Дополнительно</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Add. inf.</v8:content>
+						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="ГруппаСтраницаДополнительноРасширеннаяПодсказка" id="102"/>
+					<ExtendedTooltip name="ГруппаСтраницаДополнительноРасширеннаяПодсказка" id="145"/>
 					<ChildItems>
-						<RadioButtonField name="ПриоритетТарифов" id="103">
+						<RadioButtonField name="ПриоритетТарифов" id="146">
 							<DataPath>Объект.ПриоритетТарифов</DataPath>
 							<RadioButtonType>Tumbler</RadioButtonType>
 							<ChoiceList>
@@ -514,6 +648,10 @@
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Максимальный</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Maximum</v8:content>
 											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">0</Value>
@@ -528,13 +666,34 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Минимальный</v8:content>
 											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Minimum</v8:content>
+											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">1</Value>
 									</xr:Value>
 								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>All tariffs</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Все тарифы</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">2</Value>
+									</xr:Value>
+								</xr:Item>
 							</ChoiceList>
-							<ContextMenu name="ПриоритетТарифовКонтекстноеМеню" id="104"/>
-							<ExtendedTooltip name="ПриоритетТарифовРасширеннаяПодсказка" id="105"/>
+							<ContextMenu name="ПриоритетТарифовКонтекстноеМеню" id="147"/>
+							<ExtendedTooltip name="ПриоритетТарифовРасширеннаяПодсказка" id="148"/>
 						</RadioButtonField>
 					</ChildItems>
 				</Page>
@@ -563,37 +722,47 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Тарифы</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Tariffs</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>cfg:DynamicList</v8:Type>
 			</Type>
 			<UseAlways>
-				<Field>Тарифы.Owner</Field>
+				<Field>~Тарифы.Owner</Field>
+				<Field>Тарифы.Владелец</Field>
+				<Field>Тарифы.МетодРасчета</Field>
+				<Field>Тарифы.ПараметрВыработки</Field>
+				<Field>Тарифы.СложныйТариф</Field>
+				<Field>Тарифы.Ссылка</Field>
+				<Field>Тарифы.ТарифнаяСетка</Field>
+				<Field>Тарифы.ЭтоГруппа</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
 				<DynamicDataRead>true</DynamicDataRead>
 				<QueryText>ВЫБРАТЬ
-	СправочникуатТарифыТС.Ссылка,
-	СправочникуатТарифыТС.ВерсияДанных,
-	СправочникуатТарифыТС.ПометкаУдаления,
-	СправочникуатТарифыТС.Предопределенный,
-	СправочникуатТарифыТС.Владелец,
-	СправочникуатТарифыТС.Родитель,
-	СправочникуатТарифыТС.ЭтоГруппа,
-	СправочникуатТарифыТС.Наименование,
-	СправочникуатТарифыТС.ГруппировкаТарифа1,
-	СправочникуатТарифыТС.ГруппировкаТарифа2,
-	СправочникуатТарифыТС.ГруппировкаТарифа3,
-	СправочникуатТарифыТС.ПараметрВыработки,
-	СправочникуатТарифыТС.МинимальнаяВыработка,
-	СправочникуатТарифыТС.НоменклатураУслуги,
-	СправочникуатТарифыТС.СложныйТариф,
-	СправочникуатТарифыТС.Тариф,
-	СправочникуатТарифыТС.МетодРасчета,
-	СправочникуатТарифыТС.ОбластьДействия,
-	СправочникуатТарифыТС.Тарифы,
-	СправочникуатТарифыТС.ОбластьДействияПредставление,
+	СправочникуатТарифыТС.Ссылка КАК Ссылка,
+	СправочникуатТарифыТС.ВерсияДанных КАК ВерсияДанных,
+	СправочникуатТарифыТС.ПометкаУдаления КАК ПометкаУдаления,
+	СправочникуатТарифыТС.Предопределенный КАК Предопределенный,
+	СправочникуатТарифыТС.Владелец КАК Владелец,
+	СправочникуатТарифыТС.Родитель КАК Родитель,
+	СправочникуатТарифыТС.ЭтоГруппа КАК ЭтоГруппа,
+	СправочникуатТарифыТС.Наименование КАК Наименование,
+	СправочникуатТарифыТС.ГруппировкаТарифа1 КАК ГруппировкаТарифа1,
+	СправочникуатТарифыТС.ГруппировкаТарифа2 КАК ГруппировкаТарифа2,
+	СправочникуатТарифыТС.ГруппировкаТарифа3 КАК ГруппировкаТарифа3,
+	СправочникуатТарифыТС.ПараметрВыработки КАК ПараметрВыработки,
+	СправочникуатТарифыТС.МинимальнаяВыработка КАК МинимальнаяВыработка,
+	СправочникуатТарифыТС.НоменклатураУслуги КАК НоменклатураУслуги,
+	СправочникуатТарифыТС.СложныйТариф КАК СложныйТариф,
+	СправочникуатТарифыТС.Тариф КАК Тариф,
+	СправочникуатТарифыТС.МетодРасчета КАК МетодРасчета,
+	СправочникуатТарифыТС.ОбластьДействияПредставление КАК ОбластьДействияПредставление,
+	СправочникуатТарифыТС.ТарифнаяСетка КАК ТарифнаяСетка,
 	ВЫБОР
 		КОГДА СправочникуатТарифыТС.МетодРасчета = ЗНАЧЕНИЕ(Перечисление.уатМетодыРасчетаПоТарифам.ПоПараметруВыработки)
 			ТОГДА 0
@@ -630,38 +799,70 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Дополнительные параметры, используемые для инициализации подсистемы УАТ при открытии формы в объединенных решениях</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Additional parameters used to initialize the subsystem FMS when the form is opened in the joint solutions</v8:content>
+				</v8:item>
 			</Title>
 			<Type/>
 		</Attribute>
-	</Attributes>
-	<Commands>
-		<Command name="НастройкаПериода" id="1">
+		<Attribute name="ПериодыДействия" id="4">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Настройка периода</v8:content>
+					<v8:content>Периоды действия</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Validity periods</v8:content>
 				</v8:item>
 			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Настройка периода</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>НастройкаПериода</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-		</Command>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>false</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<MainTable>InformationRegister.уатПрейскурантыТС</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
 		<Command name="СкопироватьТарифыИз" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Скопировать тарифы из ...</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Copy rates from ...</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Скопировать тарифы из</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Copy tariffs from</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>СкопироватьТарифыИз</Action>
@@ -673,14 +874,50 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Калькулятор</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Calculator</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Калькулятор</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Calculator</v8:content>
+				</v8:item>
 			</ToolTip>
 			<Action>Калькулятор</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="РедактированиеТарифов" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Редактирование тарифов</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Edit</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть обработку "Редактирование тарифов"</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open processing of "Tariff edit"</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.DataProcessor</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>РедактированиеТарифов</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>

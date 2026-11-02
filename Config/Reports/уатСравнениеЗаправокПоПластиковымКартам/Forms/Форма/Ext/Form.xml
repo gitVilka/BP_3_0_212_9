@@ -4,62 +4,41 @@
 	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<CommandSet>
-		<ExcludedCommand>Abort</ExcludedCommand>
-		<ExcludedCommand>Cancel</ExcludedCommand>
-		<ExcludedCommand>CancelEdit</ExcludedCommand>
-		<ExcludedCommand>ChangeSettingsStructure</ExcludedCommand>
-		<ExcludedCommand>ChangeVariant</ExcludedCommand>
-		<ExcludedCommand>Close</ExcludedCommand>
-		<ExcludedCommand>EndEdit</ExcludedCommand>
-		<ExcludedCommand>Generate</ExcludedCommand>
-		<ExcludedCommand>Ignore</ExcludedCommand>
-		<ExcludedCommand>LoadReportSettings</ExcludedCommand>
-		<ExcludedCommand>LoadVariant</ExcludedCommand>
-		<ExcludedCommand>No</ExcludedCommand>
-		<ExcludedCommand>OK</ExcludedCommand>
-		<ExcludedCommand>Print</ExcludedCommand>
-		<ExcludedCommand>ReportSettings</ExcludedCommand>
-		<ExcludedCommand>RestoreValues</ExcludedCommand>
-		<ExcludedCommand>Retry</ExcludedCommand>
-		<ExcludedCommand>Save</ExcludedCommand>
-		<ExcludedCommand>SaveReportSettings</ExcludedCommand>
-		<ExcludedCommand>SaveValues</ExcludedCommand>
-		<ExcludedCommand>SaveVariant</ExcludedCommand>
-		<ExcludedCommand>StandardSettings</ExcludedCommand>
-		<ExcludedCommand>Yes</ExcludedCommand>
-	</CommandSet>
 	<ReportFormType>Main</ReportFormType>
 	<AutoShowState>Auto</AutoShowState>
 	<ReportResultViewMode>Auto</ReportResultViewMode>
 	<ViewModeApplicationOnSetReportResult>Auto</ViewModeApplicationOnSetReportResult>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
 		<ChildItems>
 			<Button name="ФормаСформироватьОтчет" id="41">
 				<Type>CommandBarButton</Type>
 				<Representation>PictureAndText</Representation>
 				<DefaultButton>true</DefaultButton>
 				<CommandName>Form.Command.СформироватьОтчет</CommandName>
+				<Picture>
+					<xr:Ref>StdPicture.GenerateReport</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаСформироватьОтчетExtendedTooltip" id="47"/>
 			</Button>
-			<ButtonGroup name="ГруппаКоманднаяПанельНастройки" id="45">
-				<ExtendedTooltip name="ГруппаКоманднаяПанельНастройкиРасширеннаяПодсказка" id="48"/>
-				<ChildItems>
-					<Button name="ФормаНовоеОкно" id="42">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.StandardCommand.NewWindow</CommandName>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ФормаНовоеОкноExtendedTooltip" id="49"/>
-					</Button>
-					<Button name="ФормаПечать" id="46">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Item.ТабДокумент.StandardCommand.Print</CommandName>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ФормаПечатьExtendedTooltip" id="50"/>
-					</Button>
-				</ChildItems>
-			</ButtonGroup>
+			<Button name="ФормаПечать" id="46">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Item.ТабДокумент.StandardCommand.Print</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаПечатьExtendedTooltip" id="50"/>
+			</Button>
+			<Button name="ФормаИзменитьФорму" id="76">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="77"/>
+			</Button>
+			<Button name="ФормаСправка" id="78">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="79"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -198,6 +177,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Контроль</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Control</v8:content>
+								</v8:item>
 							</Title>
 							<GroupVerticalAlign>Center</GroupVerticalAlign>
 							<Group>Horizontal</Group>
@@ -220,6 +203,10 @@
 														<v8:lang>ru</v8:lang>
 														<v8:content>Да</v8:content>
 													</v8:item>
+													<v8:item>
+														<v8:lang>en</v8:lang>
+														<v8:content>Yes</v8:content>
+													</v8:item>
 												</Presentation>
 												<Value xsi:type="xs:decimal">1</Value>
 											</xr:Value>
@@ -232,6 +219,10 @@
 													<v8:item>
 														<v8:lang>ru</v8:lang>
 														<v8:content>Нет</v8:content>
+													</v8:item>
+													<v8:item>
+														<v8:lang>en</v8:lang>
+														<v8:content>No</v8:content>
 													</v8:item>
 												</Presentation>
 												<Value xsi:type="xs:decimal">2</Value>

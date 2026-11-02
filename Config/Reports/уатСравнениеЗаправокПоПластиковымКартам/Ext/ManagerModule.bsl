@@ -34,9 +34,9 @@
 	
 	НастройкиВарианта.Описание = 
 		НСтр("en='Report is intended to compare the actual fueling of POL according to documents Fueling and data provided by suppliers of PC and to documents Report of PC supplier.';ru='Отчет предназначен для сравнения фактических заправок ГСМ по документам Заправка ГСМ и данных, предоставляемых поставщиками ПЦ по документам Отчет поставщика ПЦ.'");
-	
+		
 	НастройкиВарианта.НастройкиДляПоиска.НаименованияПолей = ""
-		+ НСтр("en='Vehicle';ru='ТС'") + Символы.ПС
+		+ НСтр("en = 'Vehicle'; ru = 'ТС'") + Символы.ПС
 		+ НСтр("en='Fuels';ru='ГСМ'") + Символы.ПС
 		+ НСтр("en='Quantity';ru='Количество'") + Символы.ПС
 		+ НСтр("en='Cost';ru='Стоимость'") + Символы.ПС

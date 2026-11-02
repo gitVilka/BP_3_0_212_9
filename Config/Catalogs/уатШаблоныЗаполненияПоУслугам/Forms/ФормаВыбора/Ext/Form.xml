@@ -109,6 +109,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Заказы на ТС</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Orders for vehicles</v8:content>
+						</v8:item>
 					</Title>
 					<ContextMenu name="ИспользоватьДанныеЗаказНаТСКонтекстноеМеню" id="35"/>
 					<ExtendedTooltip name="ИспользоватьДанныеЗаказНаТСРасширеннаяПодсказка" id="36"/>
@@ -135,6 +139,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Маршрутные листы</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Route sheets</v8:content>
+						</v8:item>
 					</Title>
 					<ContextMenu name="ИспользоватьДанныеМаршрутныйЛистКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="ИспользоватьДанныеМаршрутныйЛистРасширеннаяПодсказка" id="30"/>
@@ -144,6 +152,10 @@
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
+							<v8:content>Рекламации</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
 							<v8:content>Рекламации</v8:content>
 						</v8:item>
 					</Title>
@@ -156,6 +168,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Корректировка записей</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Correcting entries</v8:content>
 						</v8:item>
 					</Title>
 					<ContextMenu name="ИспользоватьДанныеКорректировкаЗаписейКонтекстноеМеню" id="26"/>
@@ -172,6 +188,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Свертка по полям</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Convolution by fields</v8:content>
 						</v8:item>
 					</Title>
 					<ContextMenu name="СворачиватьПоПолямДетализацииКонтекстноеМеню" id="41"/>
@@ -244,7 +264,10 @@
 	СправочникуатШаблоныЗаполненияПоУслугам.Предопределенный КАК Предопределенный,
 	СправочникуатШаблоныЗаполненияПоУслугам.ИмяПредопределенныхДанных КАК ИмяПредопределенныхДанных
 ИЗ
-	Справочник.уатШаблоныЗаполненияПоУслугам КАК СправочникуатШаблоныЗаполненияПоУслугам</QueryText>
+	Справочник.уатШаблоныЗаполненияПоУслугам КАК СправочникуатШаблоныЗаполненияПоУслугам
+ГДЕ
+	(НЕ &amp;ВариантПоставкиСТД
+			ИЛИ СправочникуатШаблоныЗаполненияПоУслугам.Ссылка &lt;&gt; ЗНАЧЕНИЕ(Справочник.уатШаблоныЗаполненияПоУслугам.СтандартныеНастройкиПоступление))</QueryText>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Наименование</dcssch:dataPath>
 					<dcssch:field>Наименование</dcssch:field>
@@ -353,6 +376,20 @@
 					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
 					<dcssch:field>Предопределенный</dcssch:field>
 				</Field>
+				<Parameter>
+					<dcssch:name>ВариантПоставкиСТД</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вариант поставки СТД</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>xs:boolean</v8:Type>
+					</dcssch:valueType>
+					<dcssch:value xsi:type="xs:boolean">false</dcssch:value>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
 				<MainTable>Catalog.уатШаблоныЗаполненияПоУслугам</MainTable>
 				<ListSettings>
 					<dcsset:filter>

@@ -5,6 +5,10 @@
 			<v8:lang>ru</v8:lang>
 			<v8:content>Планировщик</v8:content>
 		</v8:item>
+		<v8:item>
+			<v8:lang>en</v8:lang>
+			<v8:content>Scheduler</v8:content>
+		</v8:item>
 	</Title>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
@@ -68,7 +72,7 @@
 							<v8:content>Group panel scheduler</v8:content>
 						</v8:item>
 					</ToolTip>
-					<Group>Horizontal</Group>
+					<Group>AlwaysHorizontal</Group>
 					<HorizontalAlign>Left</HorizontalAlign>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
@@ -330,7 +334,16 @@
 									<xr:Presentation/>
 									<xr:CheckState>0</xr:CheckState>
 									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation/>
+										<Presentation>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Do not use</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Не использовать</v8:content>
+											</v8:item>
+										</Presentation>
 										<Value xsi:type="xs:string">Не использовать</Value>
 									</xr:Value>
 								</xr:Item>
@@ -338,7 +351,33 @@
 									<xr:Presentation/>
 									<xr:CheckState>0</xr:CheckState>
 									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation/>
+										<Presentation>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Vehicle property</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Принадлежность ТС</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:string">Принадлежность ТС</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Vehicle type</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Тип ТС</v8:content>
+											</v8:item>
+										</Presentation>
 										<Value xsi:type="xs:string">Тип ТС</Value>
 									</xr:Value>
 								</xr:Item>
@@ -359,12 +398,16 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>БЛ=План; БИ=Факт</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>BL=Plan; BI=Fact</v8:content>
+								</v8:item>
 							</EditFormat>
 							<ItemWidth>9</ItemWidth>
 							<ContextMenu name="ПланировщикОтображатьФактДатыКонтекстноеМеню" id="15"/>
 							<ExtendedTooltip name="ПланировщикОтображатьФактДатыРасширеннаяПодсказка" id="16"/>
 						</CheckBoxField>
-						<RadioButtonField name="ПланФакт" id="188">
+						<RadioButtonField name="ПланФакт" id="78">
 							<DataPath>ПланФакт</DataPath>
 							<TitleLocation>None</TitleLocation>
 							<RadioButtonType>Tumbler</RadioButtonType>
@@ -380,6 +423,10 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>План</v8:content>
 											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Plan</v8:content>
+											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">0</Value>
 									</xr:Value>
@@ -393,13 +440,17 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Факт</v8:content>
 											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Fact</v8:content>
+											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">1</Value>
 									</xr:Value>
 								</xr:Item>
 							</ChoiceList>
-							<ContextMenu name="ПланФактКонтекстноеМеню" id="189"/>
-							<ExtendedTooltip name="ПланФактРасширеннаяПодсказка" id="190"/>
+							<ContextMenu name="ПланФактКонтекстноеМеню" id="79"/>
+							<ExtendedTooltip name="ПланФактРасширеннаяПодсказка" id="80"/>
 							<Events>
 								<Event name="OnChange">ПланФактПриИзменении</Event>
 							</Events>
@@ -483,6 +534,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Расширенное заполнение</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Extended filling</v8:content>
+								</v8:item>
 							</Title>
 							<GroupVerticalAlign>Bottom</GroupVerticalAlign>
 							<Hyperlink>true</Hyperlink>
@@ -495,6 +550,10 @@
 						<UsualGroup name="ГруппаОтображаемыеДокументы" id="52">
 							<Title>
 								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Displayed documents</v8:content>
+								</v8:item>
+								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Отображаемые документы</v8:content>
 								</v8:item>
@@ -506,260 +565,428 @@
 							<Representation>None</Representation>
 							<ExtendedTooltip name="ГруппаОтображаемыеДокументыРасширеннаяПодсказка" id="53"/>
 							<ChildItems>
-								<UsualGroup name="ГруппаДокументы" id="54">
+								<UsualGroup name="ГруппаДокументы" id="134">
 									<Group>Vertical</Group>
 									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
 									<ThroughAlign>Use</ThroughAlign>
-									<ExtendedTooltip name="ГруппаДокументыРасширеннаяПодсказка" id="55"/>
+									<ExtendedTooltip name="ГруппаДокументыРасширеннаяПодсказка" id="135"/>
 									<ChildItems>
-										<UsualGroup name="ГруппаМЛ" id="56">
+										<UsualGroup name="ГруппаМЛ" id="81">
 											<Group>AlwaysHorizontal</Group>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
 											<ShowTitle>false</ShowTitle>
 											<ThroughAlign>Use</ThroughAlign>
-											<ExtendedTooltip name="ГруппаМЛРасширеннаяПодсказка" id="57"/>
+											<ExtendedTooltip name="ГруппаМЛРасширеннаяПодсказка" id="82"/>
 											<ChildItems>
-												<PictureDecoration name="ДекорацияМЛ" id="58">
+												<PictureDecoration name="ДекорацияМЛ" id="83">
 													<Title formatted="false">
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Декорация МЛ</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Decoration ML</v8:content>
 														</v8:item>
 													</Title>
 													<Picture>
 														<xr:Ref>CommonPicture.уатСостояниеТСМаршрутныйЛист</xr:Ref>
 														<xr:LoadTransparent>true</xr:LoadTransparent>
 													</Picture>
-													<ContextMenu name="ДекорацияМЛКонтекстноеМеню" id="59"/>
-													<ExtendedTooltip name="ДекорацияМЛРасширеннаяПодсказка" id="60"/>
+													<ContextMenu name="ДекорацияМЛКонтекстноеМеню" id="84"/>
+													<ExtendedTooltip name="ДекорацияМЛРасширеннаяПодсказка" id="85"/>
 												</PictureDecoration>
-												<LabelDecoration name="Декорация1" id="61">
+												<LabelDecoration name="Декорация1" id="136">
 													<Width>20</Width>
 													<Title formatted="false">
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Маршрутные листы:</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Route sheets:</v8:content>
+														</v8:item>
 													</Title>
-													<ContextMenu name="Декорация1КонтекстноеМеню" id="62"/>
-													<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="63"/>
+													<ContextMenu name="Декорация1КонтекстноеМеню" id="137"/>
+													<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="138"/>
 												</LabelDecoration>
-												<CheckBoxField name="ОтображатьМЛ" id="64">
+												<CheckBoxField name="ОтображатьМЛ" id="54">
 													<DataPath>ОтображатьМЛ</DataPath>
 													<TitleLocation>None</TitleLocation>
 													<CheckBoxType>Switcher</CheckBoxType>
-													<ContextMenu name="ОтображатьМЛКонтекстноеМеню" id="65"/>
-													<ExtendedTooltip name="ОтображатьМЛРасширеннаяПодсказка" id="66"/>
+													<ContextMenu name="ОтображатьМЛКонтекстноеМеню" id="55"/>
+													<ExtendedTooltip name="ОтображатьМЛРасширеннаяПодсказка" id="56"/>
 													<Events>
 														<Event name="OnChange">ПриИзмененииФлагаОтображаемогоДокумента</Event>
 													</Events>
 												</CheckBoxField>
 											</ChildItems>
 										</UsualGroup>
-										<UsualGroup name="ГруппаЗаявкиНаРемонт" id="67">
+										<UsualGroup name="ГруппаЗаявкиНаРемонт" id="86">
 											<Group>AlwaysHorizontal</Group>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
 											<ShowTitle>false</ShowTitle>
 											<ThroughAlign>Use</ThroughAlign>
-											<ExtendedTooltip name="ГруппаЗаявкиНаРемонтРасширеннаяПодсказка" id="68"/>
+											<ExtendedTooltip name="ГруппаЗаявкиНаРемонтРасширеннаяПодсказка" id="87"/>
 											<ChildItems>
-												<PictureDecoration name="ДекорацияЗаявкиНаРемоннт" id="69">
+												<PictureDecoration name="ДекорацияЗаявкиНаРемоннт" id="88">
 													<Title formatted="false">
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Декорация МЛ</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Decoration ML</v8:content>
 														</v8:item>
 													</Title>
 													<Picture>
 														<xr:Ref>CommonPicture.уатСостояниеТСЗаявкаНаРемонт</xr:Ref>
 														<xr:LoadTransparent>true</xr:LoadTransparent>
 													</Picture>
-													<ContextMenu name="ДекорацияЗаявкиНаРемоннтКонтекстноеМеню" id="70"/>
-													<ExtendedTooltip name="ДекорацияЗаявкиНаРемоннтРасширеннаяПодсказка" id="71"/>
+													<ContextMenu name="ДекорацияЗаявкиНаРемоннтКонтекстноеМеню" id="89"/>
+													<ExtendedTooltip name="ДекорацияЗаявкиНаРемоннтРасширеннаяПодсказка" id="90"/>
 												</PictureDecoration>
-												<LabelDecoration name="Декорация2" id="72">
+												<LabelDecoration name="Декорация2" id="139">
 													<Width>20</Width>
 													<Title formatted="false">
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Заявки на ремонт:</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Requests for repairs:</v8:content>
+														</v8:item>
 													</Title>
-													<ContextMenu name="Декорация2КонтекстноеМеню" id="73"/>
-													<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="74"/>
+													<ContextMenu name="Декорация2КонтекстноеМеню" id="140"/>
+													<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="141"/>
 												</LabelDecoration>
-												<CheckBoxField name="ОтображатьЗаявкиНаРемонт" id="75">
+												<CheckBoxField name="ОтображатьЗаявкиНаРемонт" id="57">
 													<DataPath>ОтображатьЗаявкиНаРемонт</DataPath>
 													<TitleLocation>None</TitleLocation>
 													<CheckBoxType>Switcher</CheckBoxType>
-													<ContextMenu name="ОтображатьЗаявкиНаРемонтКонтекстноеМеню" id="76"/>
-													<ExtendedTooltip name="ОтображатьЗаявкиНаРемонтРасширеннаяПодсказка" id="77"/>
+													<ContextMenu name="ОтображатьЗаявкиНаРемонтКонтекстноеМеню" id="58"/>
+													<ExtendedTooltip name="ОтображатьЗаявкиНаРемонтРасширеннаяПодсказка" id="59"/>
 													<Events>
 														<Event name="OnChange">ПриИзмененииФлагаОтображаемогоДокумента</Event>
 													</Events>
 												</CheckBoxField>
 											</ChildItems>
 										</UsualGroup>
-										<UsualGroup name="ГруппаРЛ" id="78">
+										<UsualGroup name="ГруппаРЛ" id="94">
 											<Group>AlwaysHorizontal</Group>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
 											<ShowTitle>false</ShowTitle>
 											<ThroughAlign>Use</ThroughAlign>
-											<ExtendedTooltip name="ГруппаРЛРасширеннаяПодсказка" id="79"/>
+											<ExtendedTooltip name="ГруппаРЛРасширеннаяПодсказка" id="95"/>
 											<ChildItems>
-												<PictureDecoration name="ДекорацияРЛ" id="80">
+												<PictureDecoration name="ДекорацияРЛ" id="96">
 													<Picture>
 														<xr:Ref>CommonPicture.уатСостояниеТСРемонтныеЛисты</xr:Ref>
 														<xr:LoadTransparent>true</xr:LoadTransparent>
 													</Picture>
-													<ContextMenu name="ДекорацияРЛКонтекстноеМеню" id="81"/>
-													<ExtendedTooltip name="ДекорацияРЛРасширеннаяПодсказка" id="82"/>
+													<ContextMenu name="ДекорацияРЛКонтекстноеМеню" id="97"/>
+													<ExtendedTooltip name="ДекорацияРЛРасширеннаяПодсказка" id="98"/>
 												</PictureDecoration>
-												<LabelDecoration name="Декорация3" id="83">
+												<LabelDecoration name="Декорация3" id="142">
 													<Width>20</Width>
 													<Title formatted="false">
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Ремонтные листы:</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Repair sheets:</v8:content>
+														</v8:item>
 													</Title>
-													<ContextMenu name="Декорация3КонтекстноеМеню" id="84"/>
-													<ExtendedTooltip name="Декорация3РасширеннаяПодсказка" id="85"/>
+													<ContextMenu name="Декорация3КонтекстноеМеню" id="143"/>
+													<ExtendedTooltip name="Декорация3РасширеннаяПодсказка" id="144"/>
 												</LabelDecoration>
-												<CheckBoxField name="ОтображатьРЛ" id="86">
+												<CheckBoxField name="ОтображатьРЛ" id="60">
 													<DataPath>ОтображатьРЛ</DataPath>
 													<TitleLocation>None</TitleLocation>
 													<CheckBoxType>Switcher</CheckBoxType>
-													<ContextMenu name="ОтображатьРЛКонтекстноеМеню" id="87"/>
-													<ExtendedTooltip name="ОтображатьРЛРасширеннаяПодсказка" id="88"/>
+													<ContextMenu name="ОтображатьРЛКонтекстноеМеню" id="61"/>
+													<ExtendedTooltip name="ОтображатьРЛРасширеннаяПодсказка" id="62"/>
 													<Events>
 														<Event name="OnChange">ПриИзмененииФлагаОтображаемогоДокумента</Event>
 													</Events>
 												</CheckBoxField>
 											</ChildItems>
 										</UsualGroup>
-										<UsualGroup name="ГруппаДиспозиции" id="89">
+										<UsualGroup name="ГруппаДиспозиции" id="110">
 											<Group>AlwaysHorizontal</Group>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
 											<ShowTitle>false</ShowTitle>
 											<ThroughAlign>Use</ThroughAlign>
-											<ExtendedTooltip name="ГруппаДиспозицииРасширеннаяПодсказка" id="90"/>
+											<ExtendedTooltip name="ГруппаДиспозицииРасширеннаяПодсказка" id="111"/>
 											<ChildItems>
-												<PictureDecoration name="ДекорацияДиспозиции" id="91">
+												<PictureDecoration name="ДекорацияДиспозиции" id="112">
 													<Picture>
 														<xr:Ref>CommonPicture.уатСостояниеТСДиспозиция</xr:Ref>
 														<xr:LoadTransparent>true</xr:LoadTransparent>
 													</Picture>
-													<ContextMenu name="ДекорацияДиспозицииКонтекстноеМеню" id="92"/>
-													<ExtendedTooltip name="ДекорацияДиспозицииРасширеннаяПодсказка" id="93"/>
+													<ContextMenu name="ДекорацияДиспозицииКонтекстноеМеню" id="113"/>
+													<ExtendedTooltip name="ДекорацияДиспозицииРасширеннаяПодсказка" id="114"/>
 												</PictureDecoration>
-												<LabelDecoration name="Декорация4" id="94">
+												<LabelDecoration name="Декорация4" id="145">
 													<Width>20</Width>
 													<Title formatted="false">
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Диспозиции ТС:</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Vehicle dispositions:</v8:content>
+														</v8:item>
 													</Title>
-													<ContextMenu name="Декорация4КонтекстноеМеню" id="95"/>
-													<ExtendedTooltip name="Декорация4РасширеннаяПодсказка" id="96"/>
+													<ContextMenu name="Декорация4КонтекстноеМеню" id="146"/>
+													<ExtendedTooltip name="Декорация4РасширеннаяПодсказка" id="147"/>
 												</LabelDecoration>
-												<CheckBoxField name="ОтображатьДиспозицииТС" id="97">
+												<CheckBoxField name="ОтображатьДиспозицииТС" id="66">
 													<DataPath>ОтображатьДиспозицииТС</DataPath>
 													<TitleLocation>None</TitleLocation>
 													<CheckBoxType>Switcher</CheckBoxType>
-													<ContextMenu name="ОтображатьДиспозицииТСКонтекстноеМеню" id="98"/>
-													<ExtendedTooltip name="ОтображатьДиспозицииТСРасширеннаяПодсказка" id="99"/>
+													<ContextMenu name="ОтображатьДиспозицииТСКонтекстноеМеню" id="67"/>
+													<ExtendedTooltip name="ОтображатьДиспозицииТСРасширеннаяПодсказка" id="68"/>
 													<Events>
 														<Event name="OnChange">ПриИзмененииФлагаОтображаемогоДокумента</Event>
 													</Events>
 												</CheckBoxField>
 											</ChildItems>
 										</UsualGroup>
-										<UsualGroup name="ГруппаРазнарядки" id="100">
+										<UsualGroup name="ГруппаРазнарядки" id="118">
 											<Group>AlwaysHorizontal</Group>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
 											<ShowTitle>false</ShowTitle>
 											<ThroughAlign>Use</ThroughAlign>
-											<ExtendedTooltip name="ГруппаРазнарядкиРасширеннаяПодсказка" id="101"/>
+											<ExtendedTooltip name="ГруппаРазнарядкиРасширеннаяПодсказка" id="119"/>
 											<ChildItems>
-												<PictureDecoration name="ДекорацияРазнарядки" id="102">
+												<PictureDecoration name="ДекорацияРазнарядки" id="120">
 													<Picture>
 														<xr:Ref>CommonPicture.уатСостояниеТСРазнарядкаНаВыпуск</xr:Ref>
 														<xr:LoadTransparent>true</xr:LoadTransparent>
 													</Picture>
-													<ContextMenu name="ДекорацияРазнарядкиКонтекстноеМеню" id="103"/>
-													<ExtendedTooltip name="ДекорацияРазнарядкиРасширеннаяПодсказка" id="104"/>
+													<ContextMenu name="ДекорацияРазнарядкиКонтекстноеМеню" id="121"/>
+													<ExtendedTooltip name="ДекорацияРазнарядкиРасширеннаяПодсказка" id="122"/>
 												</PictureDecoration>
-												<LabelDecoration name="Декорация5" id="105">
+												<LabelDecoration name="Декорация5" id="148">
 													<Width>20</Width>
 													<Title formatted="false">
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Разнарядки на выпуск ТС:</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Orders for the release of vehicles:</v8:content>
+														</v8:item>
 													</Title>
-													<ContextMenu name="Декорация5КонтекстноеМеню" id="106"/>
-													<ExtendedTooltip name="Декорация5РасширеннаяПодсказка" id="107"/>
+													<ContextMenu name="Декорация5КонтекстноеМеню" id="149"/>
+													<ExtendedTooltip name="Декорация5РасширеннаяПодсказка" id="150"/>
 												</LabelDecoration>
-												<CheckBoxField name="ОтображатьРазнарядки" id="108">
+												<CheckBoxField name="ОтображатьРазнарядки" id="69">
 													<DataPath>ОтображатьРазнарядки</DataPath>
 													<TitleLocation>None</TitleLocation>
 													<CheckBoxType>Switcher</CheckBoxType>
-													<ContextMenu name="ОтображатьРазнарядкиКонтекстноеМеню" id="109"/>
-													<ExtendedTooltip name="ОтображатьРазнарядкиРасширеннаяПодсказка" id="110"/>
+													<ContextMenu name="ОтображатьРазнарядкиКонтекстноеМеню" id="70"/>
+													<ExtendedTooltip name="ОтображатьРазнарядкиРасширеннаяПодсказка" id="71"/>
 													<Events>
 														<Event name="OnChange">ПриИзмененииФлагаОтображаемогоДокумента</Event>
 													</Events>
 												</CheckBoxField>
 											</ChildItems>
 										</UsualGroup>
-										<UsualGroup name="ГруппаПЛ" id="111">
+										<UsualGroup name="ГруппаПЛ" id="102">
 											<Group>AlwaysHorizontal</Group>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
 											<ShowTitle>false</ShowTitle>
 											<ThroughAlign>Use</ThroughAlign>
-											<ExtendedTooltip name="ГруппаПЛРасширеннаяПодсказка" id="112"/>
+											<ExtendedTooltip name="ГруппаПЛРасширеннаяПодсказка" id="103"/>
 											<ChildItems>
-												<PictureDecoration name="ДекорацияПЛ" id="113">
+												<PictureDecoration name="ДекорацияПЛ" id="104">
 													<Title formatted="false">
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Декорация ПЛ</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>PL decoration</v8:content>
 														</v8:item>
 													</Title>
 													<Picture>
 														<xr:Ref>CommonPicture.уатСостояниеТСПутевойЛист</xr:Ref>
 														<xr:LoadTransparent>true</xr:LoadTransparent>
 													</Picture>
-													<ContextMenu name="ДекорацияПЛКонтекстноеМеню" id="114"/>
-													<ExtendedTooltip name="ДекорацияПЛРасширеннаяПодсказка" id="115"/>
+													<ContextMenu name="ДекорацияПЛКонтекстноеМеню" id="105"/>
+													<ExtendedTooltip name="ДекорацияПЛРасширеннаяПодсказка" id="106"/>
 												</PictureDecoration>
-												<LabelDecoration name="Декорация6" id="116">
+												<LabelDecoration name="Декорация6" id="151">
 													<Width>20</Width>
 													<Title formatted="false">
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Путевые листы:</v8:content>
 														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Travel sheets:</v8:content>
+														</v8:item>
 													</Title>
-													<ContextMenu name="Декорация6КонтекстноеМеню" id="117"/>
-													<ExtendedTooltip name="Декорация6РасширеннаяПодсказка" id="118"/>
+													<ContextMenu name="Декорация6КонтекстноеМеню" id="152"/>
+													<ExtendedTooltip name="Декорация6РасширеннаяПодсказка" id="153"/>
 												</LabelDecoration>
-												<CheckBoxField name="ОтображатьПЛ" id="119">
+												<CheckBoxField name="ОтображатьПЛ" id="63">
 													<DataPath>ОтображатьПЛ</DataPath>
 													<TitleLocation>None</TitleLocation>
 													<CheckBoxType>Switcher</CheckBoxType>
-													<ContextMenu name="ОтображатьПЛКонтекстноеМеню" id="120"/>
-													<ExtendedTooltip name="ОтображатьПЛРасширеннаяПодсказка" id="121"/>
+													<ContextMenu name="ОтображатьПЛКонтекстноеМеню" id="64"/>
+													<ExtendedTooltip name="ОтображатьПЛРасширеннаяПодсказка" id="65"/>
+													<Events>
+														<Event name="OnChange">ПриИзмененииФлагаОтображаемогоДокумента</Event>
+													</Events>
+												</CheckBoxField>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаТПЛ" id="126">
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ThroughAlign>Use</ThroughAlign>
+											<ExtendedTooltip name="ГруппаТПЛРасширеннаяПодсказка" id="127"/>
+											<ChildItems>
+												<PictureDecoration name="ДекорацияТПЛ" id="128">
+													<Picture>
+														<xr:Ref>CommonPicture.уатСостояниеТСПутевойЛист</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</Picture>
+													<ContextMenu name="ДекорацияТПЛКонтекстноеМеню" id="129"/>
+													<ExtendedTooltip name="ДекорацияТПЛРасширеннаяПодсказка" id="130"/>
+												</PictureDecoration>
+												<LabelDecoration name="Декорация7" id="154">
+													<Width>20</Width>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Технологические путевые листы:</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Technological waybills:</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="Декорация7КонтекстноеМеню" id="155"/>
+													<ExtendedTooltip name="Декорация7РасширеннаяПодсказка" id="156"/>
+												</LabelDecoration>
+												<CheckBoxField name="ОтображатьТПЛ" id="75">
+													<DataPath>ОтображатьТПЛ</DataPath>
+													<DefaultItem>true</DefaultItem>
+													<TitleLocation>None</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ОтображатьТПЛКонтекстноеМеню" id="76"/>
+													<ExtendedTooltip name="ОтображатьТПЛРасширеннаяПодсказка" id="77"/>
+													<Events>
+														<Event name="OnChange">ПриИзмененииФлагаОтображаемогоДокумента</Event>
+													</Events>
+												</CheckBoxField>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаЗаказыТакси" id="223">
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ThroughAlign>Use</ThroughAlign>
+											<ExtendedTooltip name="ГруппаЗаказыТаксиРасширеннаяПодсказка" id="224"/>
+											<ChildItems>
+												<PictureDecoration name="ДекорацияЗаказыТакси" id="225">
+													<ContextMenu name="ДекорацияЗаказыТаксиКонтекстноеМеню" id="226"/>
+													<ExtendedTooltip name="ДекорацияЗаказыТаксиРасширеннаяПодсказка" id="227"/>
+												</PictureDecoration>
+												<LabelDecoration name="Декорация13" id="228">
+													<Width>20</Width>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Заказы такси:</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Taxi orders:</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="Декорация13КонтекстноеМеню" id="229"/>
+													<ExtendedTooltip name="Декорация13РасширеннаяПодсказка" id="230"/>
+												</LabelDecoration>
+												<CheckBoxField name="ОтображатьЗаказыТакси" id="231">
+													<DataPath>ОтображатьЗаказыТакси</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ОтображатьЗаказыТаксиКонтекстноеМеню" id="232"/>
+													<ExtendedTooltip name="ОтображатьЗаказыТаксиРасширеннаяПодсказка" id="233"/>
+													<Events>
+														<Event name="OnChange">ПриИзмененииФлагаОтображаемогоДокумента</Event>
+													</Events>
+												</CheckBoxField>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаАрендаТС" id="234">
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ThroughAlign>Use</ThroughAlign>
+											<ExtendedTooltip name="ГруппаАрендаТСРасширеннаяПодсказка" id="235"/>
+											<ChildItems>
+												<PictureDecoration name="ДекорацияАрендаТС" id="236">
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Декорация аренда ТС</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Decoration vehicle rental</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияАрендаТСКонтекстноеМеню" id="237"/>
+													<ExtendedTooltip name="ДекорацияАрендаТСРасширеннаяПодсказка" id="238"/>
+												</PictureDecoration>
+												<LabelDecoration name="Декорация15" id="239">
+													<Width>20</Width>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Аренда ТС:</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>Vehicle rental:</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="Декорация15КонтекстноеМеню" id="240"/>
+													<ExtendedTooltip name="Декорация15РасширеннаяПодсказка" id="241"/>
+												</LabelDecoration>
+												<CheckBoxField name="ОтображатьАрендуТС" id="242">
+													<DataPath>ОтображатьАрендуТС</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ОтображатьАрендуТСКонтекстноеМеню" id="243"/>
+													<ExtendedTooltip name="ОтображатьАрендуТСРасширеннаяПодсказка" id="244"/>
 													<Events>
 														<Event name="OnChange">ПриИзмененииФлагаОтображаемогоДокумента</Event>
 													</Events>
@@ -861,82 +1088,90 @@
 				</PlannerField>
 			</ChildItems>
 		</UsualGroup>
-		<UsualGroup name="ГруппаПодвал" id="122">
+		<UsualGroup name="ГруппаПодвал" id="157">
 			<HorizontalStretch>true</HorizontalStretch>
 			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаПодвалРасширеннаяПодсказка" id="123"/>
+			<ExtendedTooltip name="ГруппаПодвалРасширеннаяПодсказка" id="158"/>
 			<ChildItems>
-				<UsualGroup name="ГруппаКолонкаЛевая" id="124">
+				<UsualGroup name="ГруппаКолонкаЛевая" id="159">
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>WeakSeparation</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаКолонкаЛеваяРасширеннаяПодсказка" id="125"/>
+					<ExtendedTooltip name="ГруппаКолонкаЛеваяРасширеннаяПодсказка" id="160"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаСостояниеТС" id="126">
+						<UsualGroup name="ГруппаСостояниеТС" id="165">
 							<Group>AlwaysHorizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>WeakSeparation</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаСостояниеТСРасширеннаяПодсказка" id="127"/>
+							<ExtendedTooltip name="ГруппаСостояниеТСРасширеннаяПодсказка" id="166"/>
 							<ChildItems>
-								<PictureDecoration name="Декорация8" id="128">
+								<PictureDecoration name="Декорация8" id="167">
 									<Picture>
 										<xr:Ref>CommonPicture.уатПодборТС</xr:Ref>
 										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
-									<ContextMenu name="Декорация8КонтекстноеМеню" id="129"/>
-									<ExtendedTooltip name="Декорация8РасширеннаяПодсказка" id="130"/>
+									<ContextMenu name="Декорация8КонтекстноеМеню" id="168"/>
+									<ExtendedTooltip name="Декорация8РасширеннаяПодсказка" id="169"/>
 								</PictureDecoration>
-								<LabelDecoration name="Декорация9" id="131">
+								<LabelDecoration name="Декорация9" id="170">
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Состояние ТС:</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Vehicle condition:</v8:content>
+										</v8:item>
 									</Title>
-									<ContextMenu name="Декорация9КонтекстноеМеню" id="132"/>
-									<ExtendedTooltip name="Декорация9РасширеннаяПодсказка" id="133"/>
+									<ContextMenu name="Декорация9КонтекстноеМеню" id="171"/>
+									<ExtendedTooltip name="Декорация9РасширеннаяПодсказка" id="172"/>
 								</LabelDecoration>
-								<LabelDecoration name="ДекорацияСостояниеТСРасшифровка" id="134">
+								<LabelDecoration name="ДекорацияСостояниеТСРасшифровка" id="173">
 									<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
-									<ContextMenu name="ДекорацияСостояниеТСРасшифровкаКонтекстноеМеню" id="135"/>
-									<ExtendedTooltip name="ДекорацияСостояниеТСРасшифровкаРасширеннаяПодсказка" id="136"/>
+									<ContextMenu name="ДекорацияСостояниеТСРасшифровкаКонтекстноеМеню" id="174"/>
+									<ExtendedTooltip name="ДекорацияСостояниеТСРасшифровкаРасширеннаяПодсказка" id="175"/>
 								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="ГруппаДокументРегистратор" id="137">
+						<UsualGroup name="ГруппаДокументРегистратор" id="176">
 							<Group>AlwaysHorizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>WeakSeparation</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаДокументРегистраторРасширеннаяПодсказка" id="138"/>
+							<ExtendedTooltip name="ГруппаДокументРегистраторРасширеннаяПодсказка" id="177"/>
 							<ChildItems>
-								<PictureDecoration name="ДекорацияКартинкаДокументаРегистратора" id="139">
+								<PictureDecoration name="ДекорацияКартинкаДокументаРегистратора" id="178">
 									<Hyperlink>true</Hyperlink>
 									<Picture>
 										<xr:Ref>CommonPicture.уатСостояниеТСДиспозиция</xr:Ref>
 										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
-									<ContextMenu name="ДекорацияКартинкаДокументаРегистратораКонтекстноеМеню" id="140"/>
-									<ExtendedTooltip name="ДекорацияКартинкаДокументаРегистратораРасширеннаяПодсказка" id="141"/>
+									<ContextMenu name="ДекорацияКартинкаДокументаРегистратораКонтекстноеМеню" id="179"/>
+									<ExtendedTooltip name="ДекорацияКартинкаДокументаРегистратораРасширеннаяПодсказка" id="180"/>
 									<Events>
 										<Event name="Click">ДекорацияДокументРегистраторНажатие</Event>
 									</Events>
 								</PictureDecoration>
-								<LabelDecoration name="ДекорацияДокументРегистратор" id="142">
+								<LabelDecoration name="ДекорацияДокументРегистратор" id="181">
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Диспозиция ТС № ЦБМ00000001 от 16.02.2023 11:05:23</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Disposition of the vehicle No. ЦБМ00000001 dated 02/16/2023 11:05:23</v8:content>
+										</v8:item>
 									</Title>
 									<Hyperlink>true</Hyperlink>
-									<ContextMenu name="ДекорацияДокументРегистраторКонтекстноеМеню" id="143"/>
-									<ExtendedTooltip name="ДекорацияДокументРегистраторРасширеннаяПодсказка" id="144"/>
+									<ContextMenu name="ДекорацияДокументРегистраторКонтекстноеМеню" id="182"/>
+									<ExtendedTooltip name="ДекорацияДокументРегистраторРасширеннаяПодсказка" id="183"/>
 									<Events>
 										<Event name="Click">ДекорацияДокументРегистраторНажатие</Event>
 									</Events>
@@ -945,125 +1180,137 @@
 						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
-				<LabelDecoration name="Декорация14" id="145">
+				<LabelDecoration name="Декорация14" id="220">
 					<Width>20</Width>
-					<ContextMenu name="Декорация14КонтекстноеМеню" id="146"/>
-					<ExtendedTooltip name="Декорация14РасширеннаяПодсказка" id="147"/>
+					<ContextMenu name="Декорация14КонтекстноеМеню" id="221"/>
+					<ExtendedTooltip name="Декорация14РасширеннаяПодсказка" id="222"/>
 				</LabelDecoration>
-				<UsualGroup name="ГруппаКолонкаСредняя" id="148">
+				<UsualGroup name="ГруппаКолонкаСредняя" id="161">
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>WeakSeparation</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаКолонкаСредняяРасширеннаяПодсказка" id="149"/>
+					<ExtendedTooltip name="ГруппаКолонкаСредняяРасширеннаяПодсказка" id="162"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаМестоРемонтаЗагрузка" id="150">
+						<UsualGroup name="ГруппаМестоРемонтаЗагрузка" id="195">
 							<Group>AlwaysHorizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>WeakSeparation</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаМестоРемонтаЗагрузкаРасширеннаяПодсказка" id="151"/>
+							<ExtendedTooltip name="ГруппаМестоРемонтаЗагрузкаРасширеннаяПодсказка" id="196"/>
 							<ChildItems>
-								<PictureDecoration name="ДекорацияМестоРемонтаЗагрузкаКартинка" id="152">
+								<PictureDecoration name="ДекорацияМестоРемонтаЗагрузкаКартинка" id="197">
 									<Picture>
 										<xr:Ref>CommonPicture.уатЗагрузкаПоВесуОбъему</xr:Ref>
 										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
-									<ContextMenu name="ДекорацияМестоРемонтаЗагрузкаКартинкаКонтекстноеМеню" id="153"/>
-									<ExtendedTooltip name="ДекорацияМестоРемонтаЗагрузкаКартинкаРасширеннаяПодсказка" id="154"/>
+									<ContextMenu name="ДекорацияМестоРемонтаЗагрузкаКартинкаКонтекстноеМеню" id="198"/>
+									<ExtendedTooltip name="ДекорацияМестоРемонтаЗагрузкаКартинкаРасширеннаяПодсказка" id="199"/>
 								</PictureDecoration>
-								<LabelDecoration name="ДекорацияМестоРемонтаЗагрузкаЗаголовок" id="155">
+								<LabelDecoration name="ДекорацияМестоРемонтаЗагрузкаЗаголовок" id="200">
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Загрузка по весу | объему:</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Loading by weight | volume:</v8:content>
+										</v8:item>
 									</Title>
-									<ContextMenu name="ДекорацияМестоРемонтаЗагрузкаЗаголовокКонтекстноеМеню" id="156"/>
-									<ExtendedTooltip name="ДекорацияМестоРемонтаЗагрузкаЗаголовокРасширеннаяПодсказка" id="157"/>
+									<ContextMenu name="ДекорацияМестоРемонтаЗагрузкаЗаголовокКонтекстноеМеню" id="201"/>
+									<ExtendedTooltip name="ДекорацияМестоРемонтаЗагрузкаЗаголовокРасширеннаяПодсказка" id="202"/>
 								</LabelDecoration>
-								<LabelDecoration name="ДекорацияМестоРемонтаЗагрузкаРасшифровка" id="158">
+								<LabelDecoration name="ДекорацияМестоРемонтаЗагрузкаРасшифровка" id="203">
 									<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
-									<ContextMenu name="ДекорацияМестоРемонтаЗагрузкаРасшифровкаКонтекстноеМеню" id="159"/>
-									<ExtendedTooltip name="ДекорацияМестоРемонтаЗагрузкаРасшифровкаРасширеннаяПодсказка" id="160"/>
+									<ContextMenu name="ДекорацияМестоРемонтаЗагрузкаРасшифровкаКонтекстноеМеню" id="204"/>
+									<ExtendedTooltip name="ДекорацияМестоРемонтаЗагрузкаРасшифровкаРасширеннаяПодсказка" id="205"/>
 								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="ГруппаВидРемонтаМаршрут" id="161">
+						<UsualGroup name="ГруппаВидРемонтаМаршрут" id="206">
 							<Group>AlwaysHorizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>WeakSeparation</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаВидРемонтаМаршрутРасширеннаяПодсказка" id="162"/>
+							<ExtendedTooltip name="ГруппаВидРемонтаМаршрутРасширеннаяПодсказка" id="207"/>
 							<ChildItems>
-								<PictureDecoration name="ДекорацияВидРемонтаМаршрутКартинка" id="163">
+								<PictureDecoration name="ДекорацияВидРемонтаМаршрутКартинка" id="208">
 									<Picture>
 										<xr:Ref>CommonPicture.уатСостояниеТСМаршрутныйЛист</xr:Ref>
 										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
-									<ContextMenu name="ДекорацияВидРемонтаМаршрутКартинкаКонтекстноеМеню" id="164"/>
-									<ExtendedTooltip name="ДекорацияВидРемонтаМаршрутКартинкаРасширеннаяПодсказка" id="165"/>
+									<ContextMenu name="ДекорацияВидРемонтаМаршрутКартинкаКонтекстноеМеню" id="209"/>
+									<ExtendedTooltip name="ДекорацияВидРемонтаМаршрутКартинкаРасширеннаяПодсказка" id="210"/>
 								</PictureDecoration>
-								<LabelDecoration name="ДекорацияВидРемонтаМаршрутЗаголовок" id="166">
+								<LabelDecoration name="ДекорацияВидРемонтаМаршрутЗаголовок" id="211">
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Пункт отправления - прибытия:</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Departure - arrival point:</v8:content>
+										</v8:item>
 									</Title>
-									<ContextMenu name="ДекорацияВидРемонтаМаршрутЗаголовокКонтекстноеМеню" id="167"/>
-									<ExtendedTooltip name="ДекорацияВидРемонтаМаршрутЗаголовокРасширеннаяПодсказка" id="168"/>
+									<ContextMenu name="ДекорацияВидРемонтаМаршрутЗаголовокКонтекстноеМеню" id="212"/>
+									<ExtendedTooltip name="ДекорацияВидРемонтаМаршрутЗаголовокРасширеннаяПодсказка" id="213"/>
 								</LabelDecoration>
-								<LabelDecoration name="ДекорацияВидРемонтаМаршрутРасшифровка" id="169">
+								<LabelDecoration name="ДекорацияВидРемонтаМаршрутРасшифровка" id="214">
 									<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
-									<ContextMenu name="ДекорацияВидРемонтаМаршрутРасшифровкаКонтекстноеМеню" id="170"/>
-									<ExtendedTooltip name="ДекорацияВидРемонтаМаршрутРасшифровкаРасширеннаяПодсказка" id="171"/>
+									<ContextMenu name="ДекорацияВидРемонтаМаршрутРасшифровкаКонтекстноеМеню" id="215"/>
+									<ExtendedTooltip name="ДекорацияВидРемонтаМаршрутРасшифровкаРасширеннаяПодсказка" id="216"/>
 								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
-				<LabelDecoration name="Декорация12" id="172">
+				<LabelDecoration name="Декорация12" id="217">
 					<Width>20</Width>
-					<ContextMenu name="Декорация12КонтекстноеМеню" id="173"/>
-					<ExtendedTooltip name="Декорация12РасширеннаяПодсказка" id="174"/>
+					<ContextMenu name="Декорация12КонтекстноеМеню" id="218"/>
+					<ExtendedTooltip name="Декорация12РасширеннаяПодсказка" id="219"/>
 				</LabelDecoration>
-				<UsualGroup name="ГруппаКолонкаПравая" id="175">
+				<UsualGroup name="ГруппаКолонкаПравая" id="163">
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>WeakSeparation</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаКолонкаПраваяРасширеннаяПодсказка" id="176"/>
+					<ExtendedTooltip name="ГруппаКолонкаПраваяРасширеннаяПодсказка" id="164"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаПериодДействия" id="177">
+						<UsualGroup name="ГруппаПериодДействия" id="184">
 							<Group>AlwaysHorizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>WeakSeparation</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаПериодДействияРасширеннаяПодсказка" id="178"/>
+							<ExtendedTooltip name="ГруппаПериодДействияРасширеннаяПодсказка" id="185"/>
 							<ChildItems>
-								<PictureDecoration name="Декорация10" id="179">
+								<PictureDecoration name="Декорация10" id="186">
 									<Picture>
 										<xr:Ref>CommonPicture.уатПериодДействияСостояния</xr:Ref>
 										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
-									<ContextMenu name="Декорация10КонтекстноеМеню" id="180"/>
-									<ExtendedTooltip name="Декорация10РасширеннаяПодсказка" id="181"/>
+									<ContextMenu name="Декорация10КонтекстноеМеню" id="187"/>
+									<ExtendedTooltip name="Декорация10РасширеннаяПодсказка" id="188"/>
 								</PictureDecoration>
-								<LabelDecoration name="Декорация11" id="182">
+								<LabelDecoration name="Декорация11" id="189">
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Период:</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Period:</v8:content>
+										</v8:item>
 									</Title>
-									<ContextMenu name="Декорация11КонтекстноеМеню" id="183"/>
-									<ExtendedTooltip name="Декорация11РасширеннаяПодсказка" id="184"/>
+									<ContextMenu name="Декорация11КонтекстноеМеню" id="190"/>
+									<ExtendedTooltip name="Декорация11РасширеннаяПодсказка" id="191"/>
 								</LabelDecoration>
-								<LabelDecoration name="ДекорацияПериодРасшифровка" id="185">
+								<LabelDecoration name="ДекорацияПериодРасшифровка" id="192">
 									<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
-									<ContextMenu name="ДекорацияПериодРасшифровкаКонтекстноеМеню" id="186"/>
-									<ExtendedTooltip name="ДекорацияПериодРасшифровкаРасширеннаяПодсказка" id="187"/>
+									<ContextMenu name="ДекорацияПериодРасшифровкаКонтекстноеМеню" id="193"/>
+									<ExtendedTooltip name="ДекорацияПериодРасшифровкаРасширеннаяПодсказка" id="194"/>
 								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
@@ -1333,6 +1580,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Массив ТС</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>TS array</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>v8:ValueListType</v8:Type>
@@ -1343,6 +1594,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Кэш средняя скорость движения</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Cache average speed</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1477,6 +1732,7 @@
 						<v8:Type>cfg:CatalogRef.уатТС</v8:Type>
 						<v8:Type>xs:string</v8:Type>
 						<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
+						<v8:Type>cfg:CatalogRef.уатГрузовыеМеста_уэ</v8:Type>
 						<v8:StringQualifiers>
 							<v8:Length>500</v8:Length>
 							<v8:AllowedLength>Variable</v8:AllowedLength>
@@ -1689,13 +1945,13 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Служебный. Этап маршрутизации</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Service. Routing stage</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
-						<v8:Type>xs:string</v8:Type>
-						<v8:StringQualifiers>
-							<v8:Length>0</v8:Length>
-							<v8:AllowedLength>Variable</v8:AllowedLength>
-						</v8:StringQualifiers>
+						<v8:Type>cfg:CatalogRef.уатЭтапыМаршрутизации</v8:Type>
 					</Type>
 				</Column>
 				<Column name="УровеньДерева" id="3">
@@ -1722,6 +1978,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Принадлежность ТС</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Property</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -1801,6 +2061,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Тек ТС</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Tech TS</v8:content>
+				</v8:item>
 			</Title>
 			<Type/>
 		</Attribute>
@@ -1829,25 +2093,13 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Планировщик открыт</v8:content>
 				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="НастройкаРежимОтображенияМЛ" id="22">
-			<Title>
 				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Настройка режим отображения МЛ</v8:content>
+					<v8:lang>en</v8:lang>
+					<v8:content>The scheduler is open</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
-				<v8:Type>xs:decimal</v8:Type>
-				<v8:NumberQualifiers>
-					<v8:Digits>10</v8:Digits>
-					<v8:FractionDigits>0</v8:FractionDigits>
-					<v8:AllowedSign>Any</v8:AllowedSign>
-				</v8:NumberQualifiers>
+				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
 		<Attribute name="КомпоновщикНастроек" id="23">
@@ -1865,22 +2117,45 @@
 				<v8:Type>dcsset:SettingsComposer</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ОтображатьЗаявкиНаРемонт" id="24">
+		<Attribute name="ОтображатьМЛ" id="22">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Заявки на ремонт</v8:content>
+					<v8:content>Маршрутные листы</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Route sheets</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ОтображатьМЛ" id="25">
+		<Attribute name="ОтображатьЗаявкиНаРемонт" id="24">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Маршрутные листы</v8:content>
+					<v8:content>Заявки на ремонт</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Repair orders</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтображатьРЛ" id="25">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ремонтные листы</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Repair lists</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1893,38 +2168,39 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Путевые листы</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Travel sheets</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ОтображатьРазнарядки" id="27">
+		<Attribute name="ОтображатьДиспозицииТС" id="27">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Диспозиции ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Vehicle disposition</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтображатьРазнарядки" id="28">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Разнарядки на выпуск ТС</v8:content>
 				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ОтображатьРЛ" id="28">
-			<Title>
 				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Ремонтные листы</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ОтображатьДиспозицииТС" id="29">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Диспозиции ТС</v8:content>
+					<v8:lang>en</v8:lang>
+					<v8:content>Daily vehicles plans</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1937,25 +2213,39 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Настройка различные цвета статусов МЛ</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Setting up different colors for ML statuses</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ВыбранныйДокумент" id="31">
+		<Attribute name="ОтображатьТПЛ" id="31">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Выбранный документ</v8:content>
+					<v8:content>Технологические путевые листы</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Technological waybills</v8:content>
 				</v8:item>
 			</Title>
-			<Type/>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
 		</Attribute>
 		<Attribute name="ПланФакт" id="32">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>План факт</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Plan fact</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1965,6 +2255,98 @@
 					<v8:FractionDigits>0</v8:FractionDigits>
 					<v8:AllowedSign>Any</v8:AllowedSign>
 				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыбранныйДокумент" id="29">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбранный документ</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Selected document</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="ОтображатьЗаказыТакси" id="33">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заказы такси</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Taxi orders</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтображатьАрендуТС" id="34">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Аренда ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Vehicle rental</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="такИспользоватьЗаказыТакси" id="35">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Так использовать заказы такси</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>This is how to use taxi orders</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="такИспользоватьАрендуТС" id="36">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Так использовать аренду ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>This is how to use vehicle rental</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="НастройкаПредставлениеМЛ" id="37">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Представление Маршрутного листа</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Submission of the Route Sheet</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
 	</Attributes>

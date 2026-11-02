@@ -1,0 +1,925 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<ButtonGroup name="ГруппаОрганайзерОтправить" id="108">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Органайзер отправить</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Send organizer</v8:content>
+					</v8:item>
+				</Title>
+				<Representation>Compact</Representation>
+				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="109"/>
+				<ChildItems>
+					<Popup name="ПодменюОрганайзер" id="110">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Органайзер</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Organizer</v8:content>
+							</v8:item>
+						</Title>
+						<Picture>
+							<xr:Ref>CommonPicture.Напоминание</xr:Ref>
+							<xr:LoadTransparent>false</xr:LoadTransparent>
+						</Picture>
+						<Representation>Picture</Representation>
+						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="111"/>
+					</Popup>
+					<Popup name="ПодменюОтправить" id="112">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Отправить</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Send</v8:content>
+							</v8:item>
+						</Title>
+						<Picture>
+							<xr:Ref>StdPicture.SendMessage</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<Representation>Picture</Representation>
+						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="113"/>
+					</Popup>
+				</ChildItems>
+			</ButtonGroup>
+			<Popup name="ПодменюПечать" id="55">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Печать</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Print</v8:content>
+					</v8:item>
+				</Title>
+				<Picture>
+					<xr:Ref>StdPicture.Print</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ПодменюПечатьРасширеннаяПодсказка" id="56"/>
+				<ChildItems>
+					<ButtonGroup name="ПодменюПечатьВажное" id="57">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Печать (Важное)</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Print (Important)</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ПодменюПечатьВажноеРасширеннаяПодсказка" id="58"/>
+					</ButtonGroup>
+					<ButtonGroup name="ПодменюПечатьОбычное" id="59">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Печать (Обычное)</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Print (Common)</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ПодменюПечатьОбычноеРасширеннаяПодсказка" id="60"/>
+					</ButtonGroup>
+					<ButtonGroup name="ПодменюПечатьСмТакже" id="61">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Печать (См. также)</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Printing (see also)</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ПодменюПечатьСмТакжеРасширеннаяПодсказка" id="62"/>
+					</ButtonGroup>
+				</ChildItems>
+			</Popup>
+			<Popup name="ПодменюЗаполнить" id="63">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Заполнить</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Fill</v8:content>
+					</v8:item>
+				</Title>
+				<Picture>
+					<xr:Ref>CommonPicture.ЗаполнитьФорму</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<Representation>Picture</Representation>
+				<ExtendedTooltip name="ПодменюЗаполнитьРасширеннаяПодсказка" id="64"/>
+				<ChildItems>
+					<ButtonGroup name="ПодменюЗаполнитьВажное" id="65">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Подменю заполнить важное</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Fill submenu important</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ПодменюЗаполнитьВажноеРасширеннаяПодсказка" id="66"/>
+					</ButtonGroup>
+					<ButtonGroup name="ПодменюЗаполнитьОбычное" id="67">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Подменю заполнить обычное</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Fill submenu see common</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ПодменюЗаполнитьОбычноеРасширеннаяПодсказка" id="68"/>
+					</ButtonGroup>
+					<ButtonGroup name="ПодменюЗаполнитьСмТакже" id="69">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Подменю заполнить см также</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Fill submenu see also</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ПодменюЗаполнитьСмТакжеРасширеннаяПодсказка" id="70"/>
+					</ButtonGroup>
+				</ChildItems>
+			</Popup>
+			<Button name="ФормаИзменитьВыделенные" id="71">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ИзменитьВыделенные</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьВыделенныеРасширеннаяПодсказка" id="72"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа пользовательских настроек</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>User settings group</v8:content>
+				</v8:item>
+			</Title>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Vertical</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="2"/>
+		</UsualGroup>
+		<Table name="Список" id="3">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<RowSelectionMode>Cell</RowSelectionMode>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="4">
+				<ChildItems>
+					<Button name="СписокКонтекстноеМенюИзменитьВыделенные" id="73">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ИзменитьВыделенные</CommandName>
+						<ExtendedTooltip name="СписокКонтекстноеМенюИзменитьВыделенныеРасширеннаяПодсказка" id="74"/>
+					</Button>
+				</ChildItems>
+			</ContextMenu>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="8"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="10">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="11"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="12"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="13">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="14"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="15"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
+			</Events>
+			<ChildItems>
+				<PictureField name="ПрисоединенныйФайл" id="114">
+					<DataPath>Список.ПрисоединенныйФайл</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<HeaderPicture>
+						<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</HeaderPicture>
+					<ValuesPicture>
+						<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</ValuesPicture>
+					<ContextMenu name="ПрисоединенныйФайлКонтекстноеМеню" id="115"/>
+					<ExtendedTooltip name="ПрисоединенныйФайлРасширеннаяПодсказка" id="116"/>
+				</PictureField>
+				<LabelField name="Дата" id="19" DisplayImportance="VeryHigh">
+					<DataPath>Список.Дата</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ='dd.MM.yyyy HH:mm'</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>DF='dd.MM.yyyy HH:mm'</v8:content>
+						</v8:item>
+					</Format>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="21"/>
+				</LabelField>
+				<LabelField name="Номер" id="22" DisplayImportance="Low">
+					<DataPath>Список.Номер</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="24"/>
+				</LabelField>
+				<LabelField name="ВидОперации" id="75">
+					<DataPath>Список.ВидОперации</DataPath>
+					<ContextMenu name="ВидОперацииКонтекстноеМеню" id="76"/>
+					<ExtendedTooltip name="ВидОперацииРасширеннаяПодсказка" id="77"/>
+				</LabelField>
+				<LabelField name="ДатаОсмотра" id="90">
+					<DataPath>Список.ДатаОсмотра</DataPath>
+					<ContextMenu name="ДатаОсмотраКонтекстноеМеню" id="91"/>
+					<ExtendedTooltip name="ДатаОсмотраРасширеннаяПодсказка" id="92"/>
+				</LabelField>
+				<LabelField name="Организация" id="25" DisplayImportance="Low">
+					<DataPath>Список.Организация</DataPath>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="27"/>
+				</LabelField>
+				<LabelField name="ТС" id="28" DisplayImportance="High">
+					<DataPath>Список.ТС</DataPath>
+					<ContextMenu name="ТСКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ТСРасширеннаяПодсказка" id="30"/>
+				</LabelField>
+				<LabelField name="Одометр" id="93">
+					<DataPath>Список.Одометр</DataPath>
+					<ContextMenu name="ОдометрКонтекстноеМеню" id="94"/>
+					<ExtendedTooltip name="ОдометрРасширеннаяПодсказка" id="95"/>
+				</LabelField>
+				<LabelField name="ОстатокТоплива" id="96">
+					<DataPath>Список.ОстатокТоплива</DataPath>
+					<ContextMenu name="ОстатокТопливаКонтекстноеМеню" id="97"/>
+					<ExtendedTooltip name="ОстатокТопливаРасширеннаяПодсказка" id="98"/>
+				</LabelField>
+				<LabelField name="Замечания" id="105">
+					<DataPath>Список.Замечания</DataPath>
+					<ContextMenu name="ЗамечанияКонтекстноеМеню" id="106"/>
+					<ExtendedTooltip name="ЗамечанияРасширеннаяПодсказка" id="107"/>
+				</LabelField>
+				<LabelField name="СостояниеСалонаТС" id="31" DisplayImportance="High">
+					<DataPath>Список.СостояниеСалонаТС</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состояние салона</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Condition of the interior</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СостояниеСалонаТСКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="СостояниеСалонаТСРасширеннаяПодсказка" id="33"/>
+				</LabelField>
+				<LabelField name="ПримечаниеКСостояниюСалонаТС" id="49" DisplayImportance="Usual">
+					<DataPath>Список.ПримечаниеКСостояниюСалонаТС</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Примечание к состоянию салона</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Note on the condition of the interior</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПримечаниеКСостояниюСалонаТСКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="ПримечаниеКСостояниюСалонаТСРасширеннаяПодсказка" id="51"/>
+				</LabelField>
+				<LabelField name="Сдал" id="34" DisplayImportance="Usual">
+					<DataPath>Список.Сдал</DataPath>
+					<ContextMenu name="СдалКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="СдалРасширеннаяПодсказка" id="36"/>
+				</LabelField>
+				<LabelField name="Принял" id="37" DisplayImportance="Usual">
+					<DataPath>Список.Принял</DataPath>
+					<ContextMenu name="ПринялКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="ПринялРасширеннаяПодсказка" id="39"/>
+				</LabelField>
+				<LabelField name="ОсмотрПровел" id="78">
+					<DataPath>Список.ОсмотрПровел</DataPath>
+					<ContextMenu name="ОсмотрПровелКонтекстноеМеню" id="79"/>
+					<ExtendedTooltip name="ОсмотрПровелРасширеннаяПодсказка" id="80"/>
+				</LabelField>
+				<LabelField name="Прицеп1" id="99">
+					<DataPath>Список.Прицеп1</DataPath>
+					<ContextMenu name="Прицеп1КонтекстноеМеню" id="100"/>
+					<ExtendedTooltip name="Прицеп1РасширеннаяПодсказка" id="101"/>
+				</LabelField>
+				<LabelField name="Прицеп2" id="102">
+					<DataPath>Список.Прицеп2</DataPath>
+					<ContextMenu name="Прицеп2КонтекстноеМеню" id="103"/>
+					<ExtendedTooltip name="Прицеп2РасширеннаяПодсказка" id="104"/>
+				</LabelField>
+				<LabelField name="ПутевойЛист1" id="81">
+					<DataPath>Список.ПутевойЛист1</DataPath>
+					<ContextMenu name="ПутевойЛист1КонтекстноеМеню" id="82"/>
+					<ExtendedTooltip name="ПутевойЛист1РасширеннаяПодсказка" id="83"/>
+				</LabelField>
+				<LabelField name="ПутевойЛист2" id="84">
+					<DataPath>Список.ПутевойЛист2</DataPath>
+					<ContextMenu name="ПутевойЛист2КонтекстноеМеню" id="85"/>
+					<ExtendedTooltip name="ПутевойЛист2РасширеннаяПодсказка" id="86"/>
+				</LabelField>
+				<LabelField name="ПунктОсмотраТС" id="43" DisplayImportance="Low">
+					<DataPath>Список.ПунктОсмотраТС</DataPath>
+					<ContextMenu name="ПунктОсмотраТСКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="ПунктОсмотраТСРасширеннаяПодсказка" id="45"/>
+				</LabelField>
+				<LabelField name="Подразделение" id="87">
+					<DataPath>Список.Подразделение</DataPath>
+					<ContextMenu name="ПодразделениеКонтекстноеМеню" id="88"/>
+					<ExtendedTooltip name="ПодразделениеРасширеннаяПодсказка" id="89"/>
+				</LabelField>
+				<LabelField name="Ответственный" id="46" DisplayImportance="Low">
+					<DataPath>Список.Ответственный</DataPath>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="48"/>
+				</LabelField>
+				<LabelField name="Комментарий" id="52" DisplayImportance="Low">
+					<DataPath>Список.Комментарий</DataPath>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="53"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="54"/>
+				</LabelField>
+				<LabelField name="Ссылка" id="16" DisplayImportance="VeryLow">
+					<DataPath>Список.Ссылка</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="СсылкаКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="18"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<UseAlways>
+				<Field>Список.Ссылка</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	ДокументуатАктПриемаПередачиТС.Ссылка,
+	ДокументуатАктПриемаПередачиТС.ПометкаУдаления,
+	ДокументуатАктПриемаПередачиТС.Номер,
+	ДокументуатАктПриемаПередачиТС.Дата,
+	ДокументуатАктПриемаПередачиТС.Проведен,
+	ДокументуатАктПриемаПередачиТС.ВидОперации,
+	ДокументуатАктПриемаПередачиТС.Организация,
+	ДокументуатАктПриемаПередачиТС.Подразделение,
+	ДокументуатАктПриемаПередачиТС.ДатаОсмотра,
+	ДокументуатАктПриемаПередачиТС.ТС,
+	ДокументуатАктПриемаПередачиТС.Прицеп1,
+	ДокументуатАктПриемаПередачиТС.Прицеп2,
+	ДокументуатАктПриемаПередачиТС.СостояниеСалонаТС,
+	ДокументуатАктПриемаПередачиТС.СостояниеГрузовогоОтсекаПрицепа1,
+	ДокументуатАктПриемаПередачиТС.СостояниеГрузовогоОтсекаПрицепа2,
+	ДокументуатАктПриемаПередачиТС.Сдал,
+	ДокументуатАктПриемаПередачиТС.Принял,
+	ДокументуатАктПриемаПередачиТС.ОсмотрПровел,
+	ДокументуатАктПриемаПередачиТС.ПунктОсмотраТС,
+	ДокументуатАктПриемаПередачиТС.ДокументОснование,
+	ДокументуатАктПриемаПередачиТС.Ответственный,
+	ДокументуатАктПриемаПередачиТС.ПримечаниеКСостояниюСалонаТС,
+	ДокументуатАктПриемаПередачиТС.ПримечаниеКСостояниюГрузовогоОтсекаПрицепа1,
+	ДокументуатАктПриемаПередачиТС.ПримечаниеКСостояниюГрузовогоОтсекаПрицепа2,
+	ДокументуатАктПриемаПередачиТС.Комментарий,
+	ДокументуатАктПриемаПередачиТС.ПутевойЛист1,
+	ДокументуатАктПриемаПередачиТС.ПутевойЛист2,
+	ДокументуатАктПриемаПередачиТС.Одометр,
+	ДокументуатАктПриемаПередачиТС.ОстатокТоплива,
+	ДокументуатАктПриемаПередачиТС.Замечания,
+	ДокументуатАктПриемаПередачиТС.Шины,
+	ДокументуатАктПриемаПередачиТС.Агрегаты,
+	ДокументуатАктПриемаПередачиТС.КузовныеЭлементы,
+	ДокументуатАктПриемаПередачиТС.ЭлементыКомплектации,
+	ДокументуатАктПриемаПередачиТС.Неисправности,
+	ДокументуатАктПриемаПередачиТС.ОтветственныеЛица,
+	ДокументуатАктПриемаПередачиТС.ДополнительныеРеквизиты,
+	ДокументуатАктПриемаПередачиТС.МоментВремени,
+	ВЫБОР
+		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
+			ТОГДА ЛОЖЬ
+		ИНАЧЕ НаличиеФайлов.ЕстьФайлы
+	КОНЕЦ КАК ПрисоединенныйФайл
+ИЗ
+	Документ.уатАктПриемаПередачиТС КАК ДокументуатАктПриемаПередачиТС
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
+		ПО ДокументуатАктПриемаПередачиТС.Ссылка = НаличиеФайлов.ОбъектСФайлами</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Шины.МестоУстановки</dcssch:dataPath>
+					<dcssch:field>Шины.МестоУстановки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ссылка</dcssch:dataPath>
+					<dcssch:field>Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Номер</dcssch:dataPath>
+					<dcssch:field>Номер</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Агрегаты.Состояние</dcssch:dataPath>
+					<dcssch:field>Агрегаты.Состояние</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>ДополнительныеРеквизиты</dcssch:dataPath>
+					<dcssch:field>ДополнительныеРеквизиты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Подразделение</dcssch:dataPath>
+					<dcssch:field>Подразделение</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПримечаниеКСостояниюСалонаТС</dcssch:dataPath>
+					<dcssch:field>ПримечаниеКСостояниюСалонаТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Проведен</dcssch:dataPath>
+					<dcssch:field>Проведен</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Дата</dcssch:dataPath>
+					<dcssch:field>Дата</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.ХарактерПоврежденийПредыдущий</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.ХарактерПоврежденийПредыдущий</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Организация</dcssch:dataPath>
+					<dcssch:field>Организация</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Шины.СтепеньИзноса</dcssch:dataPath>
+					<dcssch:field>Шины.СтепеньИзноса</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидОперации</dcssch:dataPath>
+					<dcssch:field>ВидОперации</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОсмотрПровел</dcssch:dataPath>
+					<dcssch:field>ОсмотрПровел</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>ЭлементыКомплектации</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаОсмотра</dcssch:dataPath>
+					<dcssch:field>ДатаОсмотра</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТС</dcssch:dataPath>
+					<dcssch:field>ТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Прицеп1</dcssch:dataPath>
+					<dcssch:field>Прицеп1</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Прицеп2</dcssch:dataPath>
+					<dcssch:field>Прицеп2</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Агрегаты.Ссылка</dcssch:dataPath>
+					<dcssch:field>Агрегаты.Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СостояниеСалонаТС</dcssch:dataPath>
+					<dcssch:field>СостояниеСалонаТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СостояниеГрузовогоОтсекаПрицепа1</dcssch:dataPath>
+					<dcssch:field>СостояниеГрузовогоОтсекаПрицепа1</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>Шины</dcssch:dataPath>
+					<dcssch:field>Шины</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СостояниеГрузовогоОтсекаПрицепа2</dcssch:dataPath>
+					<dcssch:field>СостояниеГрузовогоОтсекаПрицепа2</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КузовныеЭлементы.Ссылка</dcssch:dataPath>
+					<dcssch:field>КузовныеЭлементы.Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Сдал</dcssch:dataPath>
+					<dcssch:field>Сдал</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Принял</dcssch:dataPath>
+					<dcssch:field>Принял</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>КузовныеЭлементы</dcssch:dataPath>
+					<dcssch:field>КузовныеЭлементы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Шины.ТС</dcssch:dataPath>
+					<dcssch:field>Шины.ТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПунктОсмотраТС</dcssch:dataPath>
+					<dcssch:field>ПунктОсмотраТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДокументОснование</dcssch:dataPath>
+					<dcssch:field>ДокументОснование</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.НаличиеПоврежденийПредыдущее</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.НаличиеПоврежденийПредыдущее</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.ЭлементКомплектации</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.ЭлементКомплектации</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОтветственныеЛица.НомерСтроки</dcssch:dataPath>
+					<dcssch:field>ОтветственныеЛица.НомерСтроки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ответственный</dcssch:dataPath>
+					<dcssch:field>Ответственный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПримечаниеКСостояниюГрузовогоОтсекаПрицепа1</dcssch:dataPath>
+					<dcssch:field>ПримечаниеКСостояниюГрузовогоОтсекаПрицепа1</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПримечаниеКСостояниюГрузовогоОтсекаПрицепа2</dcssch:dataPath>
+					<dcssch:field>ПримечаниеКСостояниюГрузовогоОтсекаПрицепа2</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОтветственныеЛица.Ссылка</dcssch:dataPath>
+					<dcssch:field>ОтветственныеЛица.Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПутевойЛист1</dcssch:dataPath>
+					<dcssch:field>ПутевойЛист1</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Комментарий</dcssch:dataPath>
+					<dcssch:field>Комментарий</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КузовныеЭлементы.ТС</dcssch:dataPath>
+					<dcssch:field>КузовныеЭлементы.ТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПутевойЛист2</dcssch:dataPath>
+					<dcssch:field>ПутевойЛист2</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Одометр</dcssch:dataPath>
+					<dcssch:field>Одометр</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Шины.Ссылка</dcssch:dataPath>
+					<dcssch:field>Шины.Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОстатокТоплива</dcssch:dataPath>
+					<dcssch:field>ОстатокТоплива</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Замечания</dcssch:dataPath>
+					<dcssch:field>Замечания</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Шины.НомерСтроки</dcssch:dataPath>
+					<dcssch:field>Шины.НомерСтроки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.Количество</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.Количество</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Шины.СерияНоменклатуры</dcssch:dataPath>
+					<dcssch:field>Шины.СерияНоменклатуры</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Шины.Состояние</dcssch:dataPath>
+					<dcssch:field>Шины.Состояние</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Агрегаты.НомерСтроки</dcssch:dataPath>
+					<dcssch:field>Агрегаты.НомерСтроки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОтветственныеЛица.Должность</dcssch:dataPath>
+					<dcssch:field>ОтветственныеЛица.Должность</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Агрегаты.ТС</dcssch:dataPath>
+					<dcssch:field>Агрегаты.ТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Агрегаты.СерияНоменклатуры</dcssch:dataPath>
+					<dcssch:field>Агрегаты.СерияНоменклатуры</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>Агрегаты</dcssch:dataPath>
+					<dcssch:field>Агрегаты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.Состояние</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.Состояние</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КузовныеЭлементы.НомерСтроки</dcssch:dataPath>
+					<dcssch:field>КузовныеЭлементы.НомерСтроки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КузовныеЭлементы.КузовнойЭлемент</dcssch:dataPath>
+					<dcssch:field>КузовныеЭлементы.КузовнойЭлемент</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.НаличиеПовреждений</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.НаличиеПовреждений</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КузовныеЭлементы.Состояние</dcssch:dataPath>
+					<dcssch:field>КузовныеЭлементы.Состояние</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КузовныеЭлементы.НаличиеПовреждений</dcssch:dataPath>
+					<dcssch:field>КузовныеЭлементы.НаличиеПовреждений</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.КоличествоПредыдущее</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.КоличествоПредыдущее</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КузовныеЭлементы.ХарактерПовреждений</dcssch:dataPath>
+					<dcssch:field>КузовныеЭлементы.ХарактерПовреждений</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.Ссылка</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.НомерСтроки</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.НомерСтроки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.ТС</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.ТС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.ХарактерПовреждений</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.ХарактерПовреждений</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЭлементыКомплектации.СостояниеПредыдущее</dcssch:dataPath>
+					<dcssch:field>ЭлементыКомплектации.СостояниеПредыдущее</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Неисправности.Ссылка</dcssch:dataPath>
+					<dcssch:field>Неисправности.Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Неисправности.НомерСтроки</dcssch:dataPath>
+					<dcssch:field>Неисправности.НомерСтроки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Неисправности.ВидНеисправности</dcssch:dataPath>
+					<dcssch:field>Неисправности.ВидНеисправности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Неисправности.ОписаниеНеисправности</dcssch:dataPath>
+					<dcssch:field>Неисправности.ОписаниеНеисправности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Неисправности.ДокументОбнаружения</dcssch:dataPath>
+					<dcssch:field>Неисправности.ДокументОбнаружения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>Неисправности</dcssch:dataPath>
+					<dcssch:field>Неисправности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОтветственныеЛица.ФизическоеЛицо</dcssch:dataPath>
+					<dcssch:field>ОтветственныеЛица.ФизическоеЛицо</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>ОтветственныеЛица</dcssch:dataPath>
+					<dcssch:field>ОтветственныеЛица</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДополнительныеРеквизиты.Ссылка</dcssch:dataPath>
+					<dcssch:field>ДополнительныеРеквизиты.Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДополнительныеРеквизиты.НомерСтроки</dcssch:dataPath>
+					<dcssch:field>ДополнительныеРеквизиты.НомерСтроки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДополнительныеРеквизиты.Значение</dcssch:dataPath>
+					<dcssch:field>ДополнительныеРеквизиты.Значение</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДополнительныеРеквизиты.Свойство</dcssch:dataPath>
+					<dcssch:field>ДополнительныеРеквизиты.Свойство</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДополнительныеРеквизиты.ТекстоваяСтрока</dcssch:dataPath>
+					<dcssch:field>ДополнительныеРеквизиты.ТекстоваяСтрока</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МоментВремени</dcssch:dataPath>
+					<dcssch:field>МоментВремени</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрисоединенныйФайл</dcssch:dataPath>
+					<dcssch:field>ПрисоединенныйФайл</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Присоединенный файл</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<MainTable>Document.уатАктПриемаПередачиТС</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ПараметрыПодключаемыхКоманд" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Параметры подключаемых команды</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Plug-in settings commands</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="ДопПараметрыОткрытие" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные параметры, используемые для инициализации подсистемы УАТ при открытии формы в объединенных решениях</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Additional parameters used to initialize the subsystem FMS when the form is opened in the joint solutions</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="ПравоРедактированияДокумента" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Право редактирования документа</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Right to edit document</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ИзменитьВыделенные" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить выделенные</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Change selected items</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить выделенные объекты</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Change selected objects</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ИзменитьВыделенные</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

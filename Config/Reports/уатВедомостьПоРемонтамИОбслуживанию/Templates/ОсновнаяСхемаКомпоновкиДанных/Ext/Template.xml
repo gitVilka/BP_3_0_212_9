@@ -95,6 +95,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Стоимость (регл) материалов</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Cost (reg) of materials</v8:content>
+				</v8:item>
 			</title>
 			<appearance>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
@@ -110,6 +114,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Стоимость (регл) работ</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Cost (reg) of works</v8:content>
 				</v8:item>
 			</title>
 			<appearance>
@@ -127,6 +135,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Стоимость (упр) материалов</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Cost (management) of materials</v8:content>
+				</v8:item>
 			</title>
 			<appearance>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
@@ -142,6 +154,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Стоимость (упр) работ</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Cost (management) of works</v8:content>
 				</v8:item>
 			</title>
 			<appearance>
@@ -251,6 +267,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма НДС работ</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>VAT amount for works</v8:content>
+				</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -260,6 +280,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сумма НДС материалов</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>VAT amount for materials</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -271,6 +295,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Стоимость с НДС (регл) работ</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Cost with VAT (regulation) of works</v8:content>
+				</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -280,6 +308,20 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Стоимость с НДС (регл) материалов</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Cost with VAT (regulation) of materials</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВалютаРегл</dataPath>
+			<field>ВалютаРегл</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Валюта (регл.)</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -314,7 +356,12 @@
     СУММА(Стоимости.СтоимостьУпрРабот) КАК СтоимостьУпрРабот,
     СУММА(Стоимости.СуммаНДСРабот) КАК СуммаНДСРабот,
     СУММА(Стоимости.СтоимостьРаботСНДС) КАК СтоимостьРаботСНДС,
-    уатРемонтныйЛист.СтрокаИсполнителейДляОтчета КАК УчастникиРемонта
+    уатРемонтныйЛист.СтрокаИсполнителейДляОтчета КАК УчастникиРемонта,
+	ВЫБОР
+		КОГДА &amp;МногострановойУчет И уатРемонтныйЛист.Организация.ВалютаРегламентированногоУчета &lt;&gt; ЗНАЧЕНИЕ(Справочник.Валюты.ПустаяСсылка)
+			ТОГДА уатРемонтныйЛист.Организация.ВалютаРегламентированногоУчета
+		ИНАЧЕ &amp;ВалютаРеглУчета
+	КОНЕЦ КАК ВалютаРегл
 {ВЫБРАТЬ
     Регистратор.*,
     Период,
@@ -502,6 +549,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>v8:StandardPeriod</v8:Type>
@@ -560,6 +611,35 @@
 		<expression>&amp;ПериодОтчета.ДатаОкончания</expression>
 		<availableAsField>false</availableAsField>
 	</parameter>
+	<parameter>
+		<name>ВалютаРеглУчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Валюта регл учета</v8:content>
+			</v8:item>
+		</title>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+		<expression>Константы.ВалютаРегламентированногоУчета.Получить()</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>МногострановойУчет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Многострановой учет</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+		<expression>уатОбщегоНазначенияТиповые.ИспользуетсяМногострановойУчет()</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
 	<settingsVariant>
 		<dcsset:name>Ведомость по ремонтам и обслуживанию</dcsset:name>
 		<dcsset:presentation xsi:type="v8:LocalStringType">
@@ -592,6 +672,10 @@
 								<v8:lang>ru</v8:lang>
 								<v8:content>Стоимость без НДС (регл)</v8:content>
 							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Price without VAT (reg.)</v8:content>
+							</v8:item>
 						</dcsset:lwsTitle>
 					</dcsset:item>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -600,6 +684,10 @@
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Стоимость без НДС (упр)</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Price without VAT (excl.)</v8:content>
 							</v8:item>
 						</dcsset:lwsTitle>
 					</dcsset:item>
@@ -611,6 +699,10 @@
 								<v8:lang>ru</v8:lang>
 								<v8:content>Стоимость (регл)</v8:content>
 							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Cost (reg)</v8:content>
+							</v8:item>
 						</dcsset:lwsTitle>
 					</dcsset:item>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -620,6 +712,10 @@
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Сумма НДС</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>VAT amount</v8:content>
 							</v8:item>
 						</dcsset:lwsTitle>
 					</dcsset:item>
@@ -643,6 +739,10 @@
 								<v8:lang>ru</v8:lang>
 								<v8:content>Стоимость без НДС (регл)</v8:content>
 							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Price without VAT (reg.)</v8:content>
+							</v8:item>
 						</dcsset:lwsTitle>
 					</dcsset:item>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -651,6 +751,10 @@
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Стоимость без НДС (упр)</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Price without VAT (excl.)</v8:content>
 							</v8:item>
 						</dcsset:lwsTitle>
 					</dcsset:item>
@@ -662,6 +766,10 @@
 								<v8:lang>ru</v8:lang>
 								<v8:content>Стоимость (регл)</v8:content>
 							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Cost (reg)</v8:content>
+							</v8:item>
 						</dcsset:lwsTitle>
 					</dcsset:item>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -671,6 +779,10 @@
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Сумма НДС</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>VAT amount</v8:content>
 							</v8:item>
 						</dcsset:lwsTitle>
 					</dcsset:item>

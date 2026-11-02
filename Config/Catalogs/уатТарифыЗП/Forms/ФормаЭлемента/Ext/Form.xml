@@ -7,6 +7,7 @@
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -21,7 +22,6 @@
 			<ExtendedTooltip name="ГруппаШапкаExtendedTooltip" id="71"/>
 			<ChildItems>
 				<UsualGroup name="ГруппаКолонкаЛевая" id="59">
-					<Width>57</Width>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
@@ -44,11 +44,19 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа вид начисления</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Accrual type group</v8:content>
+								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа вид начисления</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Accrual type group</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Group>AlwaysHorizontal</Group>
@@ -59,17 +67,9 @@
 							<ChildItems>
 								<InputField name="ВидНачисления" id="11">
 									<DataPath>Объект.ВидНачисления</DataPath>
-									<ToolTip>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Способ расчета, указанный в виде начисления или удержания, влияет на расчет зарплаты по тарифу.
-Для значения применения "Премии" и "Удержания" используются только виды начислений/удержаний со способом расчета "Фиксированной суммой".</v8:content>
-										</v8:item>
-									</ToolTip>
+									<TitleLocation>Left</TitleLocation>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
-									<Width>25</Width>
-									<HorizontalStretch>false</HorizontalStretch>
 									<DropListButton>true</DropListButton>
 									<ChoiceButton>false</ChoiceButton>
 									<ListChoiceMode>true</ListChoiceMode>
@@ -154,7 +154,7 @@
 							<ContextMenu name="РодительКонтекстноеМеню" id="4"/>
 							<ExtendedTooltip name="РодительExtendedTooltip" id="80"/>
 						</InputField>
-						<InputField name="Применение" id="272">
+						<InputField name="Применение" id="284">
 							<DataPath>Применение</DataPath>
 							<ListChoiceMode>true</ListChoiceMode>
 							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
@@ -165,6 +165,14 @@
 									<xr:Value xsi:type="FormChoiceListDesTimeValue">
 										<Presentation/>
 										<Value xsi:type="xs:string">Путевые листы</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xs:string">Маршрутные листы</Value>
 									</xr:Value>
 								</xr:Item>
 								<xr:Item>
@@ -192,8 +200,8 @@
 									</xr:Value>
 								</xr:Item>
 							</ChoiceList>
-							<ContextMenu name="ПрименениеКонтекстноеМеню" id="273"/>
-							<ExtendedTooltip name="ПрименениеРасширеннаяПодсказка" id="274"/>
+							<ContextMenu name="ПрименениеКонтекстноеМеню" id="285"/>
+							<ExtendedTooltip name="ПрименениеРасширеннаяПодсказка" id="286"/>
 							<Events>
 								<Event name="OnChange">ПрименениеПриИзменении</Event>
 							</Events>
@@ -244,6 +252,9 @@
 							<ExtendedTooltip name="ПараметрВыработкиExtendedTooltip" id="81"/>
 							<Events>
 								<Event name="OnChange">ПараметрВыработкиПриИзменении</Event>
+								<Event name="AutoComplete">ПараметрВыработкиАвтоПодбор</Event>
+								<Event name="StartChoice">ПараметрВыработкиНачалоВыбора</Event>
+								<Event name="TextEditEnd">ПараметрВыработкиОкончаниеВводаТекста</Event>
 							</Events>
 						</InputField>
 						<UsualGroup name="ГруппаТариф" id="61">
@@ -288,6 +299,127 @@
 								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
+						<RadioButtonField name="ИсточникВыручкиМЛ" id="272">
+							<DataPath>Объект.ИсточникВыручки</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Источник выручки</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Source of revenue</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<RadioButtonType>Tumbler</RadioButtonType>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Заказ на ТС</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Order for trucking</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">0</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Маршрутный лист</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Route sheet</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">1</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="ИсточникВыручкиМЛКонтекстноеМеню" id="273"/>
+							<ExtendedTooltip name="ИсточникВыручкиМЛРасширеннаяПодсказка" id="274"/>
+						</RadioButtonField>
+						<CheckBoxField name="ПострочныйРасчетПоЗаказамНаТС" id="281">
+							<DataPath>ПострочныйРасчетПоЗаказамНаТС</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<TitleLocation>Right</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Если построчный расчет установлен, то при расчете зарплаты будут использованы значения реквизитов Заказов на ТС (Пункты отправления и назначения, Контрагент, Направление и Вид перевозки и т.д.).
+Если построчный расчет не установлен, то при расчете зарплаты будут использованы данные Маршрутного листа и частично данные Заказов.
+Изменить настройку можно в справочнике Параметры выработки (Построчный расчет по заказам на ТС).
+</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<CheckBoxType>Switcher</CheckBoxType>
+							<ContextMenu name="ПострочныйРасчетПоЗаказамНаТСКонтекстноеМеню" id="282"/>
+							<ExtendedTooltip name="ПострочныйРасчетПоЗаказамНаТСРасширеннаяПодсказка" id="283"/>
+						</CheckBoxField>
+						<CheckBoxField name="РасчетОтСуммыБезНДС" id="287">
+							<DataPath>Объект.РасчетОтСуммыБезНДС</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Line-by-line calculation by task</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Right</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Lines calculation of Waybill job or Output of SD</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<CheckBoxType>Switcher</CheckBoxType>
+							<ContextMenu name="РасчетОтСуммыБезНДСКонтекстноеМеню" id="288"/>
+							<ExtendedTooltip name="РасчетОтСуммыБезНДСРасширеннаяПодсказка" id="289"/>
+							<Events>
+								<Event name="OnChange">РасчетПоСтрокамПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<CheckBoxField name="РасчетБезУчетаСкидки" id="290">
+							<DataPath>Объект.РасчетБезУчетаСкидки</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Line-by-line calculation by task</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Right</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Lines calculation of Waybill job or Output of SD</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<CheckBoxType>Switcher</CheckBoxType>
+							<ContextMenu name="РасчетБезУчетаСкидкиКонтекстноеМеню" id="291"/>
+							<ExtendedTooltip name="РасчетБезУчетаСкидкиРасширеннаяПодсказка" id="292"/>
+							<Events>
+								<Event name="OnChange">РасчетПоСтрокамПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
 						<CheckBoxField name="РасчетПоСтрокам" id="19">
 							<DataPath>Объект.РасчетПоСтрокам</DataPath>
 							<Title>
@@ -332,11 +464,19 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа подсказка расчет</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group hint calculation</v8:content>
+								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа подсказка расчет</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group hint calculation</v8:content>
 								</v8:item>
 							</ToolTip>
 							<HorizontalStretch>true</HorizontalStretch>
@@ -353,6 +493,10 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Картинка подсказка расчет</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Picture hint calculation</v8:content>
+										</v8:item>
 									</Title>
 									<Picture>
 										<xr:Ref>CommonPicture.уатИнформация16</xr:Ref>
@@ -368,11 +512,19 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа подсказка расчет2</v8:content>
 										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Group hint calculation 2</v8:content>
+										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа подсказка расчет2</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Group hint calculation 2</v8:content>
 										</v8:item>
 									</ToolTip>
 									<Group>Vertical</Group>
@@ -391,6 +543,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Тариф применяется одновременно с другими тарифами с параметром выработки "Время в работе" при расчете зарплаты в выходные и праздничные дни.</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>This tariff is applied simultaneously with other tariffs with the "Time in Work" output parameter when calculating wages on weekends and holidays.</v8:content>
+												</v8:item>
 											</Title>
 											<GroupVerticalAlign>Center</GroupVerticalAlign>
 											<ContextMenu name="тПодсказкаРасчетПраздникиКонтекстноеМеню" id="267"/>
@@ -404,6 +560,10 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>При расчете зарплаты в выходные и праздничные дни тариф применяется ко всем базовым начислениям за все дни работы по Путевому листу.</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>When calculating wages on weekends and holidays, the rate is applied to all basic accruals for all days of work according to the Waybill.</v8:content>
 												</v8:item>
 											</Title>
 											<GroupVerticalAlign>Center</GroupVerticalAlign>
@@ -518,6 +678,7 @@
 									</Title>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
+									<ChoiceFoldersAndItems>FoldersAndItems</ChoiceFoldersAndItems>
 									<ContextMenu name="ОбластиДействияЗначениеОбластиДействияКонтекстноеМеню" id="140"/>
 									<ExtendedTooltip name="ОбластиДействияЗначениеОбластиДействияРасширеннаяПодсказка" id="141"/>
 									<Events>
@@ -560,6 +721,10 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Список фильтров, ограничивающий действие данного тарифа. В качестве ограничений могут выступать ТС, модели ТС, маршруты, контрагенты и т.п. Если список не заполнен, то тариф действует без ограничений.</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>A list of filters that limit the validity of this tariff. Restrictions may include vehicles, vehicle models, routes, contractors, etc. If the list is empty, the tariff applies without restrictions.</v8:content>
 												</v8:item>
 											</Title>
 											<GroupVerticalAlign>Center</GroupVerticalAlign>
@@ -681,6 +846,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Список организаций, для которых действует данный тариф. Если список не заполнен, то тариф действует для всех организаций.</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>List of organizations for which this rate applies. If the list is empty, the rate applies to all organizations.</v8:content>
+												</v8:item>
 											</Title>
 											<GroupVerticalAlign>Center</GroupVerticalAlign>
 											<ContextMenu name="тПодсказкаОргКонтекстноеМеню" id="215"/>
@@ -714,11 +883,19 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа страница таблица расчета левая</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group page calculation table left</v8:content>
+								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа страница таблица расчета левая</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group page calculation table left</v8:content>
 								</v8:item>
 							</ToolTip>
 							<VerticalStretch>true</VerticalStretch>
@@ -870,6 +1047,10 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Картинка подсказка</v8:content>
 												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Picture hint</v8:content>
+												</v8:item>
 											</Title>
 											<Picture>
 												<xr:Ref>CommonPicture.уатИнформация16</xr:Ref>
@@ -894,6 +1075,10 @@
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Для данного тарифа значения группировок рассчитываются по данным текущей строки (включая спец. работы), а не документа в целом.</v8:content>
+														</v8:item>
+														<v8:item>
+															<v8:lang>en</v8:lang>
+															<v8:content>For this tariff, the grouping values ​​are calculated based on the data of the current line (including special work), and not the document as a whole.</v8:content>
 														</v8:item>
 													</Title>
 													<ContextMenu name="тПодсказкаКонтекстноеМеню" id="261"/>
@@ -1194,6 +1379,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Вид начисления предыдущее значение</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Accrual type previous value</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>cfg:ChartOfCalculationTypesRef.уатОсновныеНачисления</v8:Type>
@@ -1204,6 +1393,10 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Валюта упр</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Currency of the management</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1229,11 +1422,30 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="Применение" id="7">
+		<Attribute name="ПострочныйРасчетПоЗаказамНаТС" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Построчный расчет по заказам на ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Line-by-line calculation for orders on vehicles</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Применение" id="8">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Применение</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Application</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1242,6 +1454,21 @@
 					<v8:Length>100</v8:Length>
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВариантПоставкиТакси" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вариант поставки такси</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Taxi delivery option</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
 		<ConditionalAppearance>
@@ -1272,10 +1499,18 @@
 					</dcsset:item>
 				</dcsset:selection>
 				<dcsset:filter>
-					<dcsset:item xsi:type="dcsset:FilterItemComparison">
-						<dcsset:left xsi:type="dcscor:Field">Объект.ОбластиДействия.ВидОбластиДействия</dcsset:left>
-						<dcsset:comparisonType>Equal</dcsset:comparisonType>
-						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатВидыОбластейДействияТарифовТС.Тягач</dcsset:right>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбластиДействия.ВидОбластиДействия</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатВидыОбластейДействияТарифовТС.Тягач</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ВариантПоставкиТакси</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+						</dcsset:item>
 					</dcsset:item>
 				</dcsset:filter>
 				<dcsset:appearance>
@@ -1301,10 +1536,18 @@
 					</dcsset:item>
 				</dcsset:selection>
 				<dcsset:filter>
-					<dcsset:item xsi:type="dcsset:FilterItemComparison">
-						<dcsset:left xsi:type="dcscor:Field">Объект.ОбластиДействия.ВидОбластиДействия</dcsset:left>
-						<dcsset:comparisonType>Equal</dcsset:comparisonType>
-						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатВидыОбластейДействияТарифовТС.МодельТягача</dcsset:right>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ВариантПоставкиТакси</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбластиДействия.ВидОбластиДействия</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатВидыОбластейДействияТарифовТС.МодельТягача</dcsset:right>
+						</dcsset:item>
 					</dcsset:item>
 				</dcsset:filter>
 				<dcsset:appearance>
@@ -1314,6 +1557,10 @@
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Модель ТС (тягача) / прицепа</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Vehicle model</v8:content>
 							</v8:item>
 						</dcscor:value>
 					</dcscor:item>
@@ -1326,10 +1573,18 @@
 					</dcsset:item>
 				</dcsset:selection>
 				<dcsset:filter>
-					<dcsset:item xsi:type="dcsset:FilterItemComparison">
-						<dcsset:left xsi:type="dcscor:Field">Объект.ОбластиДействия.ВидОбластиДействия</dcsset:left>
-						<dcsset:comparisonType>Equal</dcsset:comparisonType>
-						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатВидыОбластейДействияТарифовТС.ТипТягача</dcsset:right>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбластиДействия.ВидОбластиДействия</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатВидыОбластейДействияТарифовТС.ТипТягача</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ВариантПоставкиТакси</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+						</dcsset:item>
 					</dcsset:item>
 				</dcsset:filter>
 				<dcsset:appearance>
@@ -1373,6 +1628,117 @@
 					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
 						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбластиДействияВидОбластиДействия</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбластиДействия.ВидОбластиДействия</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатВидыОбластейДействияТарифовТС.Тягач</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ВариантПоставкиТакси</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>ТС</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Vehicle</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбластиДействияВидОбластиДействия</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ВариантПоставкиТакси</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбластиДействия.ВидОбластиДействия</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатВидыОбластейДействияТарифовТС.МодельТягача</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Модель ТС</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Vehicle model</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбластиДействияВидОбластиДействия</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбластиДействия.ВидОбластиДействия</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.уатВидыОбластейДействияТарифовТС.ТипТягача</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ВариантПоставкиТакси</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Тип ТС</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Vehicle type</v8:content>
+							</v8:item>
+						</dcscor:value>
 					</dcscor:item>
 				</dcsset:appearance>
 			</dcsset:item>

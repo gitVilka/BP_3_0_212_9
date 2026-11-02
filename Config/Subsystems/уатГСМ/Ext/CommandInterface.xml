@@ -51,11 +51,6 @@
 				<xr:Common>false</xr:Common>
 			</Visibility>
 		</Command>
-		<Command name="Catalog.уатВнешниеСистемы.StandardCommand.OpenList">
-			<Visibility>
-				<xr:Common>false</xr:Common>
-			</Visibility>
-		</Command>
 		<Command name="Document.уатВводОстатковГСМ.StandardCommand.OpenList">
 			<Visibility>
 				<xr:Common>true</xr:Common>
@@ -213,16 +208,13 @@
 		<Command name="Document.уатИнвентаризацияГСМвТС.StandardCommand.OpenList">
 			<CommandGroup>NavigationPanelOrdinary</CommandGroup>
 		</Command>
-		<Command name="Catalog.уатВнешниеСистемы.StandardCommand.OpenList">
-			<CommandGroup>NavigationPanelOrdinary</CommandGroup>
-		</Command>
-		<Command name="InformationRegister.уатИсторияИзмененийСтатусаБлокировкиТопливныхКарт.StandardCommand.OpenList">
-			<CommandGroup>NavigationPanelOrdinary</CommandGroup>
-		</Command>
 		<Command name="InformationRegister.уатИсторияПеремещенияТопливныхКарт.StandardCommand.OpenList">
 			<CommandGroup>NavigationPanelOrdinary</CommandGroup>
 		</Command>
 		<Command name="InformationRegister.уатИсторияУстановкиЛимитовТопливныхКарт.StandardCommand.OpenList">
+			<CommandGroup>NavigationPanelOrdinary</CommandGroup>
+		</Command>
+		<Command name="InformationRegister.уатИсторияИзмененияСтатусаБлокировкиТопливныхКарт.StandardCommand.OpenList">
 			<CommandGroup>NavigationPanelOrdinary</CommandGroup>
 		</Command>
 		<Command name="AccumulationRegister.уатРасшифровкаРасходаГСМнаТС.StandardCommand.OpenList">
@@ -237,6 +229,21 @@
 		<Command name="InformationRegister.уатНормыРасходаГСМ.StandardCommand.OpenList">
 			<CommandGroup>NavigationPanelSeeAlso</CommandGroup>
 		</Command>
+		<Command name="CommonCommand.ДополнительныеОбработкиУатГСМ">
+			<CommandGroup>ActionsPanelTools</CommandGroup>
+		</Command>
+		<Command name="CommonCommand.уатНастройкиОбменаПЦ">
+			<CommandGroup>ActionsPanelTools</CommandGroup>
+		</Command>
+		<Command name="DataProcessor.уатИзменениеНормРасходаТоплива.StandardCommand.Open">
+			<CommandGroup>ActionsPanelTools</CommandGroup>
+		</Command>
+		<Command name="Constant.уатИспользоватьАвтоматическуюЗагрузкуОтчетовПЦ.StandardCommand.Open">
+			<CommandGroup>ActionsPanelTools</CommandGroup>
+		</Command>
+		<Command name="DataProcessor.уатУстановитьЦенуЗаправкиГСМ.StandardCommand.Open">
+			<CommandGroup>ActionsPanelTools</CommandGroup>
+		</Command>
 	</CommandsOrder>
 	<SubsystemsOrder>
 		<Subsystem>Subsystem.уатГСМ.Subsystem.Справочники</Subsystem>
@@ -245,5 +252,6 @@
 		<Group>NavigationPanelImportant</Group>
 		<Group>NavigationPanelOrdinary</Group>
 		<Group>NavigationPanelSeeAlso</Group>
+		<Group>ActionsPanelTools</Group>
 	</GroupsOrder>
 </CommandInterface>

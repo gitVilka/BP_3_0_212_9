@@ -8,21 +8,29 @@
 	<RepostOnWrite>true</RepostOnWrite>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<ButtonGroup name="ГруппаОрганайзерОтправить" id="161">
+			<ButtonGroup name="ГруппаОрганайзерОтправить" id="184">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Органайзер отправить</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Send organizer</v8:content>
+					</v8:item>
 				</Title>
 				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="162"/>
+				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="185"/>
 				<ChildItems>
-					<Popup name="ПодменюОрганайзер" id="163">
+					<Popup name="ПодменюОрганайзер" id="186">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Органайзер</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Organizer</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -30,13 +38,17 @@
 							<xr:LoadTransparent>false</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="164"/>
+						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="187"/>
 					</Popup>
-					<Popup name="ПодменюОтправить" id="165">
+					<Popup name="ПодменюОтправить" id="188">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Отправить</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Send</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -44,7 +56,7 @@
 							<xr:LoadTransparent>true</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="166"/>
+						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="189"/>
 					</Popup>
 				</ChildItems>
 			</ButtonGroup>
@@ -165,14 +177,86 @@
 					</ButtonGroup>
 				</ChildItems>
 			</Popup>
+			<Popup name="ПодменюСоздатьНаОсновании" id="156">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Создать на основании</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Create on the basis</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Подменю создать на основании</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Submenu create on basis</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ToolTipRepresentation>None</ToolTipRepresentation>
+				<Picture>
+					<xr:Ref>CommonPicture.уатПодменюВводаНаОсновании</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<Representation>Picture</Representation>
+				<ExtendedTooltip name="ПодменюСоздатьНаОснованииРасширеннаяПодсказка" id="157"/>
+				<ChildItems>
+					<Button name="ФормаДокументуатСписаниеТоваровСоздатьНаОсновании" id="160">
+						<Type>CommandBarButton</Type>
+						<CommandName>Document.уатСписаниеТоваров.StandardCommand.CreateBasedOn</CommandName>
+						<DataPath>Объект.Ref</DataPath>
+						<ExtendedTooltip name="ФормаДокументуатСписаниеТоваровСоздатьНаОснованииРасширеннаяПодсказка" id="161"/>
+					</Button>
+					<Button name="ФормаДокументуатОприходованиеТоваровСоздатьНаОсновании" id="158">
+						<Type>CommandBarButton</Type>
+						<CommandName>Document.уатОприходованиеТоваров.StandardCommand.CreateBasedOn</CommandName>
+						<DataPath>Объект.Ref</DataPath>
+						<ExtendedTooltip name="ФормаДокументуатОприходованиеТоваровСоздатьНаОснованииРасширеннаяПодсказка" id="159"/>
+					</Button>
+					<Button name="ФормаСоздатьНаОснованииВнутреннееПеремещениеИзвлечение" id="166">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СоздатьНаОснованииВнутреннееПеремещениеИзвлечение</CommandName>
+						<ExtendedTooltip name="ФормаСоздатьНаОснованииВнутреннееПеремещениеИзвлечениеРасширеннаяПодсказка" id="167"/>
+					</Button>
+					<Button name="ФормаСоздатьНаОснованииВнутреннееПеремещениеРазмещение" id="168">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СоздатьНаОснованииВнутреннееПеремещениеРазмещение</CommandName>
+						<ExtendedTooltip name="ФормаСоздатьНаОснованииВнутреннееПеремещениеРазмещениеРасширеннаяПодсказка" id="169"/>
+					</Button>
+					<Button name="ФормаПакетноеСписание" id="172">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ПакетноеСписание</CommandName>
+						<ExtendedTooltip name="ФормаПакетноеСписаниеРасширеннаяПодсказка" id="173"/>
+					</Button>
+					<Button name="ФормаБизнесПроцессЗаданиеСоздатьНаОсновании" id="164">
+						<Type>CommandBarButton</Type>
+						<CommandName>BusinessProcess.Задание.StandardCommand.CreateBasedOn</CommandName>
+						<DataPath>Объект.Ref</DataPath>
+						<ExtendedTooltip name="ФормаБизнесПроцессЗаданиеСоздатьНаОснованииРасширеннаяПодсказка" id="165"/>
+					</Button>
+					<Button name="ФормаОбщаяКомандаСозданиеСвязанныхОбъектов" id="170">
+						<Type>CommandBarButton</Type>
+						<CommandName>CommonCommand.СозданиеСвязанныхОбъектов</CommandName>
+						<DataPath>Объект.Ref</DataPath>
+						<ExtendedTooltip name="ФормаОбщаяКомандаСозданиеСвязанныхОбъектовРасширеннаяПодсказка" id="171"/>
+					</Button>
+				</ChildItems>
+			</Popup>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="AfterWrite">ПослеЗаписи</Event>
 		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
 		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="ExternalEvent">ВнешнееСобытие</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -249,6 +333,9 @@
 							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="42"/>
 							<ExtendedTooltip name="ОрганизацияExtendedTooltip" id="91"/>
+							<Events>
+								<Event name="OnChange">ОрганизацияПриИзменении</Event>
+							</Events>
 						</InputField>
 						<InputField name="Подразделение" id="7">
 							<DataPath>Объект.Подразделение</DataPath>
@@ -369,6 +456,11 @@
 										<CommandName>Form.Command.ТоварыПодбор</CommandName>
 										<ExtendedTooltip name="ТоварыТоварыПодборExtendedTooltip" id="103"/>
 									</Button>
+									<Button name="ТоварыДобавитьПоШтрихкоду" id="182">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ДобавитьПоШтрихкоду</CommandName>
+										<ExtendedTooltip name="ТоварыДобавитьПоШтрихкодуРасширеннаяПодсказка" id="183"/>
+									</Button>
 								</ChildItems>
 							</AutoCommandBar>
 							<ExtendedTooltip name="ТоварыExtendedTooltip" id="104"/>
@@ -413,6 +505,13 @@
 									<Events>
 										<Event name="OnChange">ТоварыНоменклатураПриИзменении</Event>
 									</Events>
+								</InputField>
+								<InputField name="ТоварыЯчейка" id="153">
+									<DataPath>Объект.Товары.Ячейка</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="ТоварыЯчейкаКонтекстноеМеню" id="154"/>
+									<ExtendedTooltip name="ТоварыЯчейкаРасширеннаяПодсказка" id="155"/>
 								</InputField>
 								<InputField name="ТоварыЕдиницаИзмерения" id="24">
 									<DataPath>Объект.Товары.ЕдиницаИзмерения</DataPath>
@@ -516,32 +615,30 @@
 						</Table>
 					</ChildItems>
 				</Page>
-				<Page name="СтраницаДополнительно" id="153">
+				<Page name="СтраницаДополнительно" id="174">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Дополнительно</v8:content>
 						</v8:item>
-					</Title>
-					<ToolTip>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дополнительно</v8:content>
+							<v8:lang>en</v8:lang>
+							<v8:content>Additionally</v8:content>
 						</v8:item>
-					</ToolTip>
+					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаДополнительноРасширеннаяПодсказка" id="154"/>
+					<ExtendedTooltip name="СтраницаДополнительноРасширеннаяПодсказка" id="175"/>
 					<ChildItems>
-						<InputField name="Отпустил" id="155">
+						<InputField name="Отпустил" id="176">
 							<DataPath>Объект.Отпустил</DataPath>
-							<ContextMenu name="ОтпустилКонтекстноеМеню" id="156"/>
-							<ExtendedTooltip name="ОтпустилРасширеннаяПодсказка" id="157"/>
+							<ContextMenu name="ОтпустилКонтекстноеМеню" id="177"/>
+							<ExtendedTooltip name="ОтпустилРасширеннаяПодсказка" id="178"/>
 						</InputField>
-						<InputField name="Получил" id="158">
+						<InputField name="Получил" id="179">
 							<DataPath>Объект.Получил</DataPath>
-							<ContextMenu name="ПолучилКонтекстноеМеню" id="159"/>
-							<ExtendedTooltip name="ПолучилРасширеннаяПодсказка" id="160"/>
+							<ContextMenu name="ПолучилКонтекстноеМеню" id="180"/>
+							<ExtendedTooltip name="ПолучилРасширеннаяПодсказка" id="181"/>
 						</InputField>
 					</ChildItems>
 				</Page>
@@ -753,6 +850,55 @@
 			</Title>
 			<Type/>
 		</Attribute>
+		<Attribute name="флАдресноеХранение" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фл адресное хранение</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fl address storage</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоддерживаемыеТипыПодключаемогоОборудования" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Поддерживаемые типы подключаемого оборудования</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Supported peripheral types</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьПодключаемоеОборудование" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать подключаемое оборудование</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Use connected equipment</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ТоварыПодбор" id="1">
@@ -884,6 +1030,103 @@
 			<Action>ПерезаполнитьУчетныеКоличестваИСуммы</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
+		<Command name="СоздатьНаОснованииВнутреннееПеремещениеИзвлечение" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Внутреннее перемещение (Извлечение из ячейки)</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Internal movement (Removal from the cell)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать на основании Внутреннее перемещение (Извлечение из ячейки)</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Create based on Internal Move (Cell Extraction)</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьНаОснованииВнутреннееПеремещениеИзвлечение</Action>
+		</Command>
+		<Command name="СоздатьНаОснованииВнутреннееПеремещениеРазмещение" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Внутреннее перемещение (Размещение в ячейке)</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Internal Movement (Cell Placement)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать на основании Внутреннее перемещение (Размещение в ячейке)</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Create based on Internal Movement (Cell Placement)</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьНаОснованииВнутреннееПеремещениеРазмещение</Action>
+		</Command>
+		<Command name="ПакетноеСписание" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пакетное списание</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Batch write-off</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пакетное списание</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Batch write-off</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПакетноеСписание</Action>
+		</Command>
+		<Command name="ДобавитьПоШтрихкоду" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить по штрихкоду</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Add by barcode</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить по штрихкоду</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Add by barcode</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.уатНовыйПоШтрихкоду</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ПоискПоШтрихкоду</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
 	</Commands>
 	<CommandInterface>
 		<NavigationPanel>
@@ -900,6 +1143,55 @@
 			<Item>
 				<Command>0:2baf6d7a-12ed-4f22-ad96-92bb31b747ff</Command>
 				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>Document.уатВнутреннееПеремещение.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.СозданиеСвязанныхОбъектов</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>1</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>BusinessProcess.Задание.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>2</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>Document.уатОприходованиеТоваров.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>3</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>Document.уатСписаниеТоваров.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>4</Index>
 				<DefaultVisible>false</DefaultVisible>
 				<Visible>
 					<xr:Common>false</xr:Common>

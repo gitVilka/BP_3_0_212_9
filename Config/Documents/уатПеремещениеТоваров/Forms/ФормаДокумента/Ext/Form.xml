@@ -8,21 +8,29 @@
 	<RepostOnWrite>true</RepostOnWrite>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<ButtonGroup name="ГруппаОрганайзерОтправить" id="120">
+			<ButtonGroup name="ГруппаОрганайзерОтправить" id="211">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Органайзер отправить</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Send organizer</v8:content>
+					</v8:item>
 				</Title>
 				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="121"/>
+				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="212"/>
 				<ChildItems>
-					<Popup name="ПодменюОрганайзер" id="122">
+					<Popup name="ПодменюОрганайзер" id="213">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Органайзер</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Organizer</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -30,13 +38,17 @@
 							<xr:LoadTransparent>false</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="123"/>
+						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="214"/>
 					</Popup>
-					<Popup name="ПодменюОтправить" id="124">
+					<Popup name="ПодменюОтправить" id="215">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Отправить</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Send</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -44,7 +56,7 @@
 							<xr:LoadTransparent>true</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="125"/>
+						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="216"/>
 					</Popup>
 				</ChildItems>
 			</ButtonGroup>
@@ -174,9 +186,157 @@
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="ExternalEvent">ВнешнееСобытие</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаСогласование" id="194">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа согласование</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group approval</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа согласование</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group approval</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>false</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаСогласованиеРасширеннаяПодсказка" id="195"/>
+			<ChildItems>
+				<CheckBoxField name="ТребуетСогласования" id="196">
+					<DataPath>Объект.ТребуетСогласования</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ТребуетСогласованияКонтекстноеМеню" id="197"/>
+					<ExtendedTooltip name="ТребуетСогласованияРасширеннаяПодсказка" id="198"/>
+					<Events>
+						<Event name="OnChange">ТребуетСогласованияПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<Pages name="ГруппаНадписьСогласован" id="199">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа надпись согласован</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group  inscription agreed</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа надпись согласован</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group  inscription agreed</v8:content>
+						</v8:item>
+					</ToolTip>
+					<PagesRepresentation>None</PagesRepresentation>
+					<ExtendedTooltip name="ГруппаНадписьСогласованРасширеннаяПодсказка" id="200"/>
+					<ChildItems>
+						<Page name="ГруппаНадписьСогласованПустая" id="201">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа надпись согласован пустая</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group  inscription agreed empty</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа надпись согласован пустая</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group  inscription agreed empty</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаНадписьСогласованПустаяРасширеннаяПодсказка" id="202"/>
+							<ChildItems>
+								<LabelDecoration name="ДекорацияПустая2" id="203">
+									<ContextMenu name="ДекорацияПустая2КонтекстноеМеню" id="204"/>
+									<ExtendedTooltip name="ДекорацияПустая2РасширеннаяПодсказка" id="205"/>
+								</LabelDecoration>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаНадписьСогласованНадпись" id="206">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа надпись согласован надпись</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group  inscription agreed inscription</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа надпись согласован надпись</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group  inscription agreed inscription</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="ГруппаНадписьСогласованНадписьРасширеннаяПодсказка" id="207"/>
+							<ChildItems>
+								<LabelDecoration name="НадписьСогласован" id="208">
+									<VerticalStretch>false</VerticalStretch>
+									<Font height="10" kind="AutoFont"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>На согласовании</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>On approval</v8:content>
+										</v8:item>
+									</Title>
+									<Hyperlink>true</Hyperlink>
+									<ContextMenu name="НадписьСогласованКонтекстноеМеню" id="209"/>
+									<ExtendedTooltip name="НадписьСогласованРасширеннаяПодсказка" id="210"/>
+									<Events>
+										<Event name="Click">НадписьСогласованНажатие</Event>
+									</Events>
+								</LabelDecoration>
+							</ChildItems>
+						</Page>
+					</ChildItems>
+				</Pages>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаШапка" id="34">
 			<Group>Horizontal</Group>
 			<Behavior>Usual</Behavior>
@@ -231,6 +391,9 @@
 							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="СкладОтправительКонтекстноеМеню" id="18"/>
 							<ExtendedTooltip name="СкладОтправительExtendedTooltip" id="60"/>
+							<Events>
+								<Event name="OnChange">СкладОтправительПриИзменении</Event>
+							</Events>
 						</InputField>
 					</ChildItems>
 				</UsualGroup>
@@ -247,6 +410,9 @@
 							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="6"/>
 							<ExtendedTooltip name="ОрганизацияExtendedTooltip" id="59"/>
+							<Events>
+								<Event name="OnChange">ОрганизацияПриИзменении</Event>
+							</Events>
 						</InputField>
 						<InputField name="СкладПолучатель" id="19">
 							<DataPath>Объект.СкладПолучатель</DataPath>
@@ -254,6 +420,9 @@
 							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="СкладПолучательКонтекстноеМеню" id="20"/>
 							<ExtendedTooltip name="СкладПолучательExtendedTooltip" id="68"/>
+							<Events>
+								<Event name="OnChange">СкладПолучательПриИзменении</Event>
+							</Events>
 						</InputField>
 					</ChildItems>
 				</UsualGroup>
@@ -284,7 +453,7 @@
 							<v8:content>Materials</v8:content>
 						</v8:item>
 					</ToolTip>
-					<Group>Vertical</Group>
+					<Group>AlwaysHorizontal</Group>
 					<TitleDataPath>Объект.Товары.RowsCount</TitleDataPath>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаТоварыExtendedTooltip" id="70"/>
@@ -310,6 +479,11 @@
 										<Representation>PictureAndText</Representation>
 										<CommandName>Form.Command.ТоварыПодбор</CommandName>
 										<ExtendedTooltip name="ТоварыТоварыПодборExtendedTooltip" id="71"/>
+									</Button>
+									<Button name="ТоварыДобавитьПоШтрихкоду" id="192">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ДобавитьПоШтрихкоду</CommandName>
+										<ExtendedTooltip name="ТоварыДобавитьПоШтрихкодуРасширеннаяПодсказка" id="193"/>
 									</Button>
 								</ChildItems>
 							</AutoCommandBar>
@@ -338,6 +512,10 @@
 								<ContextMenu name="ТоварыУправлениеПоискомКонтекстноеМеню" id="89"/>
 								<ExtendedTooltip name="ТоварыУправлениеПоискомРасширеннаяПодсказка" id="90"/>
 							</SearchControlAddition>
+							<Events>
+								<Event name="OnEditEnd">ТоварыПриОкончанииРедактирования</Event>
+								<Event name="OnActivateRow">ТоварыПриАктивизацииСтроки</Event>
+							</Events>
 							<ChildItems>
 								<LabelField name="ТоварыНомерСтроки" id="26">
 									<DataPath>Объект.Товары.LineNumber</DataPath>
@@ -359,8 +537,19 @@
 								</InputField>
 								<InputField name="ТоварыЕдиницаИзмерения" id="30">
 									<DataPath>Объект.Товары.ЕдиницаИзмерения</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Ед.</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Unit</v8:content>
+										</v8:item>
+									</Title>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
+									<Width>7</Width>
 									<ChooseType>false</ChooseType>
 									<ContextMenu name="ТоварыЕдиницаИзмеренияКонтекстноеМеню" id="31"/>
 									<ExtendedTooltip name="ТоварыЕдиницаИзмеренияExtendedTooltip" id="75"/>
@@ -372,11 +561,266 @@
 									<DataPath>Объект.Товары.Количество</DataPath>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
+									<Width>9</Width>
 									<ContextMenu name="ТоварыКоличествоКонтекстноеМеню" id="33"/>
 									<ExtendedTooltip name="ТоварыКоличествоExtendedTooltip" id="76"/>
 								</InputField>
+								<InputField name="ТоварыЯчейкаОтправитель" id="114">
+									<DataPath>Объект.Товары.ЯчейкаОтправитель</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<MarkRequiredComplete>true</MarkRequiredComplete>
+									<AutoEditMode>true</AutoEditMode>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<ContextMenu name="ТоварыЯчейкаОтправительКонтекстноеМеню" id="115"/>
+									<ExtendedTooltip name="ТоварыЯчейкаОтправительРасширеннаяПодсказка" id="116"/>
+								</InputField>
+								<InputField name="ТоварыЯчейкаПолучатель" id="117">
+									<DataPath>Объект.Товары.ЯчейкаПолучатель</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<MarkRequiredComplete>true</MarkRequiredComplete>
+									<AutoEditMode>true</AutoEditMode>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<ContextMenu name="ТоварыЯчейкаПолучательКонтекстноеМеню" id="118"/>
+									<ExtendedTooltip name="ТоварыЯчейкаПолучательРасширеннаяПодсказка" id="119"/>
+								</InputField>
 							</ChildItems>
 						</Table>
+						<UsualGroup name="ГруппаОстаткиВЯчейках" id="120">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Остатки в ячейках</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Storage bin balance</v8:content>
+								</v8:item>
+							</Title>
+							<Width>40</Width>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаОстаткиВЯчейкахРасширеннаяПодсказка" id="121"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаОстаткиВЯчейкахОтправительКомПанель" id="122">
+									<Height>1</Height>
+									<HorizontalStretch>true</HorizontalStretch>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаОстаткиВЯчейкахОтправительКомПанельРасширеннаяПодсказка" id="123"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияОстаткиОтправитель" id="124">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<Height>1</Height>
+											<HorizontalStretch>true</HorizontalStretch>
+											<TextColor>style:ЦветРазделаПанелиФункций</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Остатки на складе-отправителе:</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Remaining stock at the sending warehouse:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияОстаткиОтправительКонтекстноеМеню" id="125"/>
+											<ExtendedTooltip name="ДекорацияОстаткиОтправительРасширеннаяПодсказка" id="126"/>
+										</LabelDecoration>
+										<Button name="ОбновитьОстаткиВЯчейкахОтправитель" id="127">
+											<Type>UsualButton</Type>
+											<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+											<CommandName>Form.Command.ОбновитьОстаткиВЯчейкахОтправитель</CommandName>
+											<ExtendedTooltip name="ОбновитьОстаткиВЯчейкахОтправительРасширеннаяПодсказка" id="128"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+								<Table name="ТоварыВЯчейкахОтправитель" id="129">
+									<CommandBarLocation>None</CommandBarLocation>
+									<HeightInTableRows>3</HeightInTableRows>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<VerticalScrollBar>DontUse</VerticalScrollBar>
+									<EnableStartDrag>true</EnableStartDrag>
+									<DataPath>ТоварыВЯчейкахОтправитель</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Остатки в ячейках</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Storage bin balance</v8:content>
+										</v8:item>
+									</Title>
+									<SearchStringLocation>None</SearchStringLocation>
+									<ViewStatusLocation>None</ViewStatusLocation>
+									<SearchControlLocation>None</SearchControlLocation>
+									<AutoRefresh>false</AutoRefresh>
+									<AutoRefreshPeriod>60</AutoRefreshPeriod>
+									<Period>
+										<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+										<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+										<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+									</Period>
+									<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+									<RestoreCurrentRow>false</RestoreCurrentRow>
+									<TopLevelParent xsi:nil="true"/>
+									<ShowRoot>true</ShowRoot>
+									<AllowRootChoice>false</AllowRootChoice>
+									<UpdateOnDataChange>Auto</UpdateOnDataChange>
+									<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+									<ContextMenu name="ТоварыВЯчейкахОтправительКонтекстноеМеню" id="130"/>
+									<AutoCommandBar name="ТоварыВЯчейкахОтправительКоманднаяПанель" id="131"/>
+									<ExtendedTooltip name="ТоварыВЯчейкахОтправительРасширеннаяПодсказка" id="132"/>
+									<SearchStringAddition name="ТоварыВЯчейкахОтправительСтрокаПоиска" id="133">
+										<AdditionSource>
+											<Item>ТоварыВЯчейкахОтправитель</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ТоварыВЯчейкахОтправительСтрокаПоискаКонтекстноеМеню" id="134"/>
+										<ExtendedTooltip name="ТоварыВЯчейкахОтправительСтрокаПоискаРасширеннаяПодсказка" id="135"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ТоварыВЯчейкахОтправительСостояниеПросмотра" id="136">
+										<AdditionSource>
+											<Item>ТоварыВЯчейкахОтправитель</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ТоварыВЯчейкахОтправительСостояниеПросмотраКонтекстноеМеню" id="137"/>
+										<ExtendedTooltip name="ТоварыВЯчейкахОтправительСостояниеПросмотраРасширеннаяПодсказка" id="138"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ТоварыВЯчейкахОтправительУправлениеПоиском" id="139">
+										<AdditionSource>
+											<Item>ТоварыВЯчейкахОтправитель</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ТоварыВЯчейкахОтправительУправлениеПоискомКонтекстноеМеню" id="140"/>
+										<ExtendedTooltip name="ТоварыВЯчейкахОтправительУправлениеПоискомРасширеннаяПодсказка" id="141"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="Selection">ТоварыВЯчейкахОтправительВыбор</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ТоварыВЯчейкахОтправительЯчейка" id="177">
+											<DataPath>ТоварыВЯчейкахОтправитель.Ячейка</DataPath>
+											<ContextMenu name="ТоварыВЯчейкахОтправительЯчейкаКонтекстноеМеню" id="178"/>
+											<ExtendedTooltip name="ТоварыВЯчейкахОтправительЯчейкаРасширеннаяПодсказка" id="179"/>
+										</LabelField>
+										<LabelField name="ТоварыВЯчейкахОтправительКоличество" id="174">
+											<DataPath>ТоварыВЯчейкахОтправитель.Количество</DataPath>
+											<Width>9</Width>
+											<ContextMenu name="ТоварыВЯчейкахОтправительКоличествоКонтекстноеМеню" id="175"/>
+											<ExtendedTooltip name="ТоварыВЯчейкахОтправительКоличествоРасширеннаяПодсказка" id="176"/>
+										</LabelField>
+									</ChildItems>
+								</Table>
+								<UsualGroup name="ГруппаОстаткиВЯчейкахПолучательКомПанель" id="148">
+									<Height>1</Height>
+									<HorizontalStretch>true</HorizontalStretch>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаОстаткиВЯчейкахПолучательКомПанельРасширеннаяПодсказка" id="149"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияОстаткиПолучатель" id="150">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<Height>1</Height>
+											<HorizontalStretch>true</HorizontalStretch>
+											<TextColor>style:ЦветРазделаПанелиФункций</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Остатки на складе-получателе:</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>en</v8:lang>
+													<v8:content>Remaining stock at the receiving warehouse:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияОстаткиПолучательКонтекстноеМеню" id="151"/>
+											<ExtendedTooltip name="ДекорацияОстаткиПолучательРасширеннаяПодсказка" id="152"/>
+										</LabelDecoration>
+										<Button name="ОбновитьОстаткиВЯчейкахПолучатель" id="153">
+											<Type>UsualButton</Type>
+											<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+											<CommandName>Form.Command.ОбновитьОстаткиВЯчейкахПолучатель</CommandName>
+											<ExtendedTooltip name="ОбновитьОстаткиВЯчейкахПолучательРасширеннаяПодсказка" id="154"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+								<Table name="ТоварыВЯчейкахПолучатель" id="155">
+									<CommandBarLocation>None</CommandBarLocation>
+									<HeightInTableRows>3</HeightInTableRows>
+									<RowSelectionMode>Cell</RowSelectionMode>
+									<VerticalScrollBar>DontUse</VerticalScrollBar>
+									<EnableStartDrag>true</EnableStartDrag>
+									<DataPath>ТоварыВЯчейкахПолучатель</DataPath>
+									<SearchStringLocation>None</SearchStringLocation>
+									<ViewStatusLocation>None</ViewStatusLocation>
+									<SearchControlLocation>None</SearchControlLocation>
+									<AutoRefresh>false</AutoRefresh>
+									<AutoRefreshPeriod>60</AutoRefreshPeriod>
+									<Period>
+										<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+										<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+										<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+									</Period>
+									<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+									<RestoreCurrentRow>false</RestoreCurrentRow>
+									<TopLevelParent xsi:nil="true"/>
+									<ShowRoot>true</ShowRoot>
+									<AllowRootChoice>false</AllowRootChoice>
+									<UpdateOnDataChange>Auto</UpdateOnDataChange>
+									<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+									<ContextMenu name="ТоварыВЯчейкахПолучательКонтекстноеМеню" id="156"/>
+									<AutoCommandBar name="ТоварыВЯчейкахПолучательКоманднаяПанель" id="157"/>
+									<ExtendedTooltip name="ТоварыВЯчейкахПолучательРасширеннаяПодсказка" id="158"/>
+									<SearchStringAddition name="ТоварыВЯчейкахПолучательСтрокаПоиска" id="159">
+										<AdditionSource>
+											<Item>ТоварыВЯчейкахПолучатель</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ТоварыВЯчейкахПолучательСтрокаПоискаКонтекстноеМеню" id="160"/>
+										<ExtendedTooltip name="ТоварыВЯчейкахПолучательСтрокаПоискаРасширеннаяПодсказка" id="161"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ТоварыВЯчейкахПолучательСостояниеПросмотра" id="162">
+										<AdditionSource>
+											<Item>ТоварыВЯчейкахПолучатель</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ТоварыВЯчейкахПолучательСостояниеПросмотраКонтекстноеМеню" id="163"/>
+										<ExtendedTooltip name="ТоварыВЯчейкахПолучательСостояниеПросмотраРасширеннаяПодсказка" id="164"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ТоварыВЯчейкахПолучательУправлениеПоиском" id="165">
+										<AdditionSource>
+											<Item>ТоварыВЯчейкахПолучатель</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ТоварыВЯчейкахПолучательУправлениеПоискомКонтекстноеМеню" id="166"/>
+										<ExtendedTooltip name="ТоварыВЯчейкахПолучательУправлениеПоискомРасширеннаяПодсказка" id="167"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="Selection">ТоварыВЯчейкахПолучательВыбор</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ТоварыВЯчейкахПолучательЯчейка" id="183">
+											<DataPath>ТоварыВЯчейкахПолучатель.Ячейка</DataPath>
+											<ContextMenu name="ТоварыВЯчейкахПолучательЯчейкаКонтекстноеМеню" id="184"/>
+											<ExtendedTooltip name="ТоварыВЯчейкахПолучательЯчейкаРасширеннаяПодсказка" id="185"/>
+										</LabelField>
+										<LabelField name="ТоварыВЯчейкахПолучательКоличество" id="180">
+											<DataPath>ТоварыВЯчейкахПолучатель.Количество</DataPath>
+											<Width>9</Width>
+											<ContextMenu name="ТоварыВЯчейкахПолучательКоличествоКонтекстноеМеню" id="181"/>
+											<ExtendedTooltip name="ТоварыВЯчейкахПолучательКоличествоРасширеннаяПодсказка" id="182"/>
+										</LabelField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
 					</ChildItems>
 				</Page>
 				<Page name="СтраницаДополнительно" id="51">
@@ -406,21 +850,25 @@
 							<ContextMenu name="ДокументОснованиеКонтекстноеМеню" id="112"/>
 							<ExtendedTooltip name="ДокументОснованиеРасширеннаяПодсказка" id="113"/>
 						</InputField>
-						<InputField name="Отпустил" id="114">
+						<InputField name="Отпустил" id="186">
 							<DataPath>Объект.Отпустил</DataPath>
-							<ContextMenu name="ОтпустилКонтекстноеМеню" id="115"/>
-							<ExtendedTooltip name="ОтпустилРасширеннаяПодсказка" id="116"/>
+							<ContextMenu name="ОтпустилКонтекстноеМеню" id="187"/>
+							<ExtendedTooltip name="ОтпустилРасширеннаяПодсказка" id="188"/>
 						</InputField>
-						<InputField name="Получил" id="117">
+						<InputField name="Получил" id="189">
 							<DataPath>Объект.Получил</DataPath>
-							<ContextMenu name="ПолучилКонтекстноеМеню" id="118"/>
-							<ExtendedTooltip name="ПолучилРасширеннаяПодсказка" id="119"/>
+							<ContextMenu name="ПолучилКонтекстноеМеню" id="190"/>
+							<ExtendedTooltip name="ПолучилРасширеннаяПодсказка" id="191"/>
 						</InputField>
 						<UsualGroup name="ГруппаУчетПервичныхДокументов" id="109">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Состояние оригинала</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Original state</v8:content>
 								</v8:item>
 							</Title>
 							<Group>AlwaysHorizontal</Group>
@@ -519,6 +967,162 @@
 			</Title>
 			<Type/>
 		</Attribute>
+		<Attribute name="флАдресноеХранение" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фл адресное хранение</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fl address storage</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТоварыВЯчейкахПолучатель" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Товары в ячейках получатель</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Goods in recipient cells</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<UseAlways>
+				<Field>~ТоварыВЯчейкахПолучатель.Номенклатура</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	РегистрНакопленияуатТоварыВЯчейкахОстатки.Ячейка,
+	РегистрНакопленияуатТоварыВЯчейкахОстатки.КоличествоОстаток КАК Количество
+ИЗ
+	РегистрНакопления.уатТоварыВЯчейках.Остатки(&amp;Период, Склад = &amp;Склад И Номенклатура = &amp;Номенклатура) КАК РегистрНакопленияуатТоварыВЯчейкахОстатки</QueryText>
+				<MainTable>AccumulationRegister.уатТоварыВЯчейках.Balance</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ТоварыВЯчейкахОтправитель" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Товары в ячейках отправитель</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Goods in cells sender</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<UseAlways>
+				<Field>~ТоварыВЯчейкахОтправитель.Номенклатура</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	РегистрНакопленияуатТоварыВЯчейкахОстатки.Ячейка,
+	РегистрНакопленияуатТоварыВЯчейкахОстатки.КоличествоОстаток КАК Количество
+ИЗ
+	РегистрНакопления.уатТоварыВЯчейках.Остатки(&amp;Период, Склад = &amp;Склад И Номенклатура = &amp;Номенклатура) КАК РегистрНакопленияуатТоварыВЯчейкахОстатки</QueryText>
+				<MainTable>AccumulationRegister.уатТоварыВЯчейках.Balance</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ПоддерживаемыеТипыПодключаемогоОборудования" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Поддерживаемые типы подключаемого оборудования</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Supported peripheral types</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьПодключаемоеОборудование" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать подключаемое оборудование</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Use connected equipment</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИмяДокументаСогласование" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Имя документа согласование</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Document name: approval</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ТоварыПодбор" id="1">
@@ -547,6 +1151,91 @@
 				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ТоварыПодбор</Action>
+			<ModifiesSavedData>true</ModifiesSavedData>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбновитьОстаткиВЯчейкахОтправитель" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить остатки в ячейках отправитель</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Update balances in sender cells</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить остатки в ячейках (склад-отправитель)</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Update balances in cells (sending warehouse)</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОбновитьОстаткиВЯчейкахОтправитель</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="ОбновитьОстаткиВЯчейкахПолучатель" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить остатки в ячейках получатель</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Update balances in recipient cells</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить остатки в ячейках (склад-получатель)</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Update balances in cells (receiving warehouse)</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОбновитьОстаткиВЯчейкахПолучатель</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="ДобавитьПоШтрихкоду" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить по штрихкоду</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Add by barcode</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить по штрихкоду</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Add by barcode</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.уатНовыйПоШтрихкоду</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ПоискПоШтрихкоду</Action>
 			<ModifiesSavedData>true</ModifiesSavedData>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>

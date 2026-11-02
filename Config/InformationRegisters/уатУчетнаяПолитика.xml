@@ -38,6 +38,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Учетная политика</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Accounting policy</v8:content>
+				</v8:item>
 			</Synonym>
 			<Comment/>
 			<UseStandardCommands>true</UseStandardCommands>
@@ -152,6 +156,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Действует с</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Valid from</v8:content>
+						</v8:item>
 					</xr:Synonym>
 					<xr:Comment/>
 					<xr:FullTextSearch>Use</xr:FullTextSearch>
@@ -187,6 +195,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Способ оценки МПЗ</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Method of assessing the inventory</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment/>
 					<Type>
@@ -199,6 +211,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Определяет порядок и расчет стоимости списания партий материалов на складах и ГСМ в ТС</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Determines the procedure and calculation of the cost of writing off batches of materials in warehouses and fuel and lubricants in the vehicle</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -231,6 +247,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Учет остатков партий по организациям</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Accounting for the balance of batches by organizations</v8:content>
+						</v8:item>
 					</Synonym>
 					<Comment/>
 					<Type>
@@ -244,6 +264,11 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Если установлен, то остатки партий материалов будут храниться в разрезе организаций документов-партий. Принадлежность материалов организациям можно увидеть в отчетах "Остатки материалов (по организациям)" и "Ведомость движения материалов (по организациям).
 Переход на учет остатков по организациям см. в справке.</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>If enabled, material batch balances will be stored by organization of batch documents. Materials assigned to organizations can be viewed in the "Material Balances (by Organization)" and "Material Flow Statement (by Organization)" reports.
+For information on switching to accounting for balances by organization, see the help.</v8:content>
 						</v8:item>
 					</ToolTip>
 					<MarkNegatives>false</MarkNegatives>
@@ -268,6 +293,58 @@
 					<DataHistory>Use</DataHistory>
 				</Properties>
 			</Resource>
+			<Resource uuid="4886bd46-2fb5-4e50-b848-5a6f697026c0">
+				<Properties>
+					<Name>СтрогийУчетНеисправностей</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Strict recording of faults</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Строгий учет неисправностей ТС</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+					<PasswordMode>false</PasswordMode>
+					<Format/>
+					<EditFormat/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Includes the ability to maintain a "Types of Malfunctions" directory, indicate the order of detection and resolution in the "Accident", "Vehicle Acceptance Certificate", "Repair Request" and "Repair Sheet" documents, link photos of malfunctions, and maintain a history of the status of malfunction resolution.</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Включает возможность ведения сквозного учета неисправностей по Видам неисправностей, указания их по мере выявления и устранения в документах "ДТП", "Акт приема-передачи ТС", "Заявка на ремонт" и "Ремонтный лист", привязки к неисправностям фотографий, веде</v8:content>
+						</v8:item>
+					</ToolTip>
+					<MarkNegatives>false</MarkNegatives>
+					<Mask/>
+					<MultiLine>false</MultiLine>
+					<ExtendedEdit>false</ExtendedEdit>
+					<MinValue xsi:nil="true"/>
+					<MaxValue xsi:nil="true"/>
+					<FillFromFillingValue>false</FillFromFillingValue>
+					<FillValue xsi:nil="true"/>
+					<FillChecking>DontCheck</FillChecking>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<ChoiceParameterLinks/>
+					<ChoiceParameters/>
+					<QuickChoice>Auto</QuickChoice>
+					<CreateOnInput>Auto</CreateOnInput>
+					<ChoiceForm/>
+					<LinkByType/>
+					<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+					<Indexing>DontIndex</Indexing>
+					<FullTextSearch>Use</FullTextSearch>
+					<DataHistory>Use</DataHistory>
+				</Properties>
+			</Resource>
 			<Dimension uuid="c4961270-3a30-4da7-a06c-9e0d6e0a4e3f">
 				<Properties>
 					<Name>Организация</Name>
@@ -275,6 +352,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Организация</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Organization</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

@@ -5,21 +5,29 @@
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<ButtonGroup name="ГруппаОрганайзерОтправить" id="292">
+			<ButtonGroup name="ГруппаОрганайзерОтправить" id="294">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Органайзер отправить</v8:content>
 					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Send organizer</v8:content>
+					</v8:item>
 				</Title>
 				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="293"/>
+				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="295"/>
 				<ChildItems>
-					<Popup name="ПодменюОрганайзер" id="294">
+					<Popup name="ПодменюОрганайзер" id="296">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Органайзер</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Organizer</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -27,13 +35,17 @@
 							<xr:LoadTransparent>false</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="295"/>
+						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="297"/>
 					</Popup>
-					<Popup name="ПодменюОтправить" id="296">
+					<Popup name="ПодменюОтправить" id="298">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
 								<v8:content>Отправить</v8:content>
+							</v8:item>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>Send</v8:content>
 							</v8:item>
 						</Title>
 						<Picture>
@@ -41,7 +53,7 @@
 							<xr:LoadTransparent>true</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="297"/>
+						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="299"/>
 					</Popup>
 				</ChildItems>
 			</ButtonGroup>
@@ -90,6 +102,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>у</v8:content>
 								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>at</v8:content>
+								</v8:item>
 							</Title>
 							<ContextMenu name="ДекорацияКонтекстноеМеню" id="172"/>
 							<ExtendedTooltip name="ДекорацияРасширеннаяПодсказка" id="173"/>
@@ -113,6 +129,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Маршрут не действует!</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>The route is not valid!</v8:content>
+						</v8:item>
 					</Title>
 					<GroupVerticalAlign>Center</GroupVerticalAlign>
 					<ContextMenu name="СтатусНадписьКонтекстноеМеню" id="164"/>
@@ -125,6 +145,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Декорация</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Decoration</v8:content>
 						</v8:item>
 					</Title>
 					<GroupVerticalAlign>Center</GroupVerticalAlign>
@@ -201,6 +225,10 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Действует</v8:content>
 											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Valid</v8:content>
+											</v8:item>
 										</Presentation>
 										<Value xsi:type="xr:DesignTimeRef">Enum.уатСтатусыДействия.EnumValue.Действует</Value>
 									</xr:Value>
@@ -213,6 +241,10 @@
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Не действует</v8:content>
+											</v8:item>
+											<v8:item>
+												<v8:lang>en</v8:lang>
+												<v8:content>Not valid</v8:content>
 											</v8:item>
 										</Presentation>
 										<Value xsi:type="xr:DesignTimeRef">Enum.уатСтатусыДействия.EnumValue.НеДействует</Value>
@@ -549,6 +581,21 @@
 										<Event name="OnChange">ПредставлениеМаршрутаПриИзменении</Event>
 									</Events>
 								</RadioButtonField>
+								<Button name="ОптимальноеПерестроениеМаршрута" id="292">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ОптимальноеПерестроениеМаршрута</CommandName>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Оптимизация</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Optimal rebuilding of the orders</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="ОптимальноеПерестроениеМаршрутаРасширеннаяПодсказка" id="293"/>
+								</Button>
 								<CommandBar name="Группа4" id="107">
 									<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="108"/>
 									<ChildItems>
@@ -714,7 +761,7 @@
 									</Events>
 								</InputField>
 								<InputField name="ЭтапыОперация" id="177">
-									<DataPath>Объект.Этапы.ТипТочиМаршрута</DataPath>
+									<DataPath>Объект.Этапы.ТипТочкиМаршрута</DataPath>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ЭтапыОперацияКонтекстноеМеню" id="178"/>
@@ -728,6 +775,10 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Действует для всех</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Valid for everyone</v8:content>
 										</v8:item>
 									</InputHint>
 									<ContextMenu name="ПунктыСледованияКонтрагентКонтекстноеМеню" id="211"/>
@@ -760,11 +811,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Транспортные средства</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Vehicles</v8:content>
+						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница ТС</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Vehicle page</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
@@ -827,11 +886,19 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Расписание рейсов</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Flight schedule</v8:content>
+						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Расписание рейсов</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Flight schedule</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
@@ -1134,6 +1201,10 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Расписание рейсов</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Flight schedule</v8:content>
+				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>v8:ValueTable</v8:Type>
@@ -1145,13 +1216,13 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Рейс</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Trip</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
-						<v8:Type>xs:string</v8:Type>
-						<v8:StringQualifiers>
-							<v8:Length>0</v8:Length>
-							<v8:AllowedLength>Variable</v8:AllowedLength>
-						</v8:StringQualifiers>
+						<v8:Type>cfg:CatalogRef.уатРейсыМаршрутов</v8:Type>
 					</Type>
 				</Column>
 				<Column name="Выход" id="2">
@@ -1160,13 +1231,13 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Выход</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Exit</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
-						<v8:Type>xs:string</v8:Type>
-						<v8:StringQualifiers>
-							<v8:Length>0</v8:Length>
-							<v8:AllowedLength>Variable</v8:AllowedLength>
-						</v8:StringQualifiers>
+						<v8:Type>cfg:CatalogRef.уатВыходыМаршрутов</v8:Type>
 					</Type>
 				</Column>
 				<Column name="ДействуетС" id="3">
@@ -1174,6 +1245,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Действует с</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Valid from</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -1189,6 +1264,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Действует по</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Valid until</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:dateTime</v8:Type>
@@ -1203,6 +1282,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Пн</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Mo</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:boolean</v8:Type>
@@ -1213,6 +1296,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Вт</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Tue</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -1225,6 +1312,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Ср</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>We</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:boolean</v8:Type>
@@ -1235,6 +1326,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Чт</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Th</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -1247,6 +1342,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Пт</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Fr</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:boolean</v8:Type>
@@ -1257,6 +1356,10 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Сб</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Sa</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -1269,6 +1372,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Вс</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Su</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:boolean</v8:Type>
@@ -1280,6 +1387,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Дней до отправления</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Days before receipt</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:decimal</v8:Type>
@@ -1289,12 +1400,19 @@
 							<v8:AllowedSign>Any</v8:AllowedSign>
 						</v8:NumberQualifiers>
 					</Type>
+					<FunctionalOptions>
+						<Item>FunctionalOption.уатИспользоватьОбъектыКОРП</Item>
+					</FunctionalOptions>
 				</Column>
 				<Column name="ДнейВПути" id="13">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Дней в пути</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Travel days</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -1312,16 +1430,27 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>FTL</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>FTL</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:boolean</v8:Type>
 					</Type>
+					<FunctionalOptions>
+						<Item>FunctionalOption.уатИспользоватьОбъектыКОРП</Item>
+					</FunctionalOptions>
 				</Column>
 				<Column name="ВремяОтправления" id="15">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Время отправления</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Departure time</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -1337,6 +1466,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Время прибытия</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Time of arrival</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:dateTime</v8:Type>
@@ -1351,6 +1484,10 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Пункт</v8:content>
 						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Paragraph</v8:content>
+						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>cfg:CatalogRef.уатПунктыНазначения</v8:Type>
@@ -1364,7 +1501,35 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Только действующие сейчас</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Only those currently active</v8:content>
+				</v8:item>
 			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресХранилищаДО" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес хранилища длительной операции</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Address storage duration. operation</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="флRarusVRP" id="9">
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
@@ -1436,11 +1601,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Обновить</v8:content>
 				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Refresh</v8:content>
+				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Обновить расписание рейсов</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Update flight schedule</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -1451,11 +1624,44 @@
 			<Representation>Picture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
+		<Command name="ОптимальноеПерестроениеМаршрута" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оптимальное перестроение маршрута</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Optimal rebuilding of the orders</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оптимальное перестроение маршрута</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Optimal rebuilding of the orders</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.уатОптимизацияМаршрута</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОптимальноеПерестроениеМаршрута</Action>
+			<FunctionalOptions>
+				<Item>FunctionalOption.уатИспользоватьОбъектыКОРП</Item>
+			</FunctionalOptions>
+			<Representation>TextPicture</Representation>
+			<ModifiesSavedData>true</ModifiesSavedData>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
 	</Commands>
 	<CommandInterface>
 		<NavigationPanel>
 			<Item>
-				<Command>0</Command>
+				<Command>InformationRegister.уатРасписаниеРейсов.StandardCommand.OpenByValue.Маршрут</Command>
 				<Type>Auto</Type>
 				<DefaultVisible>false</DefaultVisible>
 				<Visible>

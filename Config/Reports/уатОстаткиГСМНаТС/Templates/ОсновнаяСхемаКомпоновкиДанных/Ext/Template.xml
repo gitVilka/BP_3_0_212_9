@@ -164,6 +164,16 @@
 				<dcscom:dimension>true</dcscom:dimension>
 			</role>
 		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВалютаРегл</dataPath>
+			<field>ВалютаРегл</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Валюта (регл.)</v8:content>
+				</v8:item>
+			</title>
+		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
     уатОстаткиГСМнаТСОстатки.ТС КАК ТС,
@@ -191,7 +201,12 @@
             КОНЕЦ
     КОНЕЦ КАК Точность,
     "ГСМ" КАК ВидГСМ,
-    уатНоменклатураГСМ.ГруппаГСМ КАК ГруппаГСМ
+    уатНоменклатураГСМ.ГруппаГСМ КАК ГруппаГСМ,
+	ВЫБОР
+		КОГДА &amp;МногострановойУчет И уатОстаткиГСМнаТСОстатки.Организация.ВалютаРегламентированногоУчета &lt;&gt; ЗНАЧЕНИЕ(Справочник.Валюты.ПустаяСсылка)
+			ТОГДА уатОстаткиГСМнаТСОстатки.Организация.ВалютаРегламентированногоУчета
+		ИНАЧЕ &amp;ВалютаРеглУчета
+	КОНЕЦ КАК ВалютаРегл
 ИЗ
     РегистрНакопления.уатОстаткиГСМнаТС.Остатки(
             ,
@@ -231,7 +246,12 @@
             КОНЕЦ
     КОНЕЦ,
     "Тех. жидкости",
-    уатНоменклатураГСМ.ГруппаГСМ
+    уатНоменклатураГСМ.ГруппаГСМ,
+	ВЫБОР
+		КОГДА &amp;МногострановойУчет И уатОстаткиТЖнаТСОстатки.Организация.ВалютаРегламентированногоУчета &lt;&gt; ЗНАЧЕНИЕ(Справочник.Валюты.ПустаяСсылка)
+			ТОГДА уатОстаткиТЖнаТСОстатки.Организация.ВалютаРегламентированногоУчета
+		ИНАЧЕ &amp;ВалютаРеглУчета
+	КОНЕЦ
 ИЗ
     РегистрНакопления.уатОстаткиТЖнаТС.Остатки(
             ,
@@ -274,6 +294,10 @@
 				<v8:lang>ru</v8:lang>
 				<v8:content>На начало дня</v8:content>
 			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>On day beginning</v8:content>
+			</v8:item>
 		</title>
 		<valueType>
 			<v8:Type>xs:dateTime</v8:Type>
@@ -304,6 +328,35 @@
 		<value xsi:type="xs:boolean">false</value>
 		<useRestriction>false</useRestriction>
 		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ВалютаРеглУчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Валюта регл учета</v8:content>
+			</v8:item>
+		</title>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+		<expression>Константы.ВалютаРегламентированногоУчета.Получить()</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>МногострановойУчет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Многострановой учет</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+		<expression>уатОбщегоНазначенияТиповые.ИспользуетсяМногострановойУчет()</expression>
+		<availableAsField>false</availableAsField>
 	</parameter>
 	<settingsVariant>
 		<dcsset:name>Остатки ГСМ на ТС</dcsset:name>

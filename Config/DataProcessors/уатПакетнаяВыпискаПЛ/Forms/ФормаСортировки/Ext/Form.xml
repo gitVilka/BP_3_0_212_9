@@ -28,12 +28,6 @@
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаОКРасширеннаяПодсказка" id="17"/>
 			</Button>
-			<Button name="ФормаЗакрыть" id="18">
-				<Type>CommandBarButton</Type>
-				<Representation>PictureAndText</Representation>
-				<CommandName>Form.StandardCommand.Close</CommandName>
-				<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="19"/>
-			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -102,6 +96,7 @@
 								<ExtendedTooltip name="ОтборЗаказовНастройкиПорядокУдалитьРасширеннаяПодсказка" id="27"/>
 							</Button>
 							<ButtonGroup name="ОтборЗаказовНастройкиПорядокГруппаПереместить" id="36">
+								<Representation>Compact</Representation>
 								<ExtendedTooltip name="ОтборЗаказовНастройкиПорядокГруппаПереместитьРасширеннаяПодсказка" id="37"/>
 								<ChildItems>
 									<Button name="ОтборЗаказовНастройкиПорядокПереместитьВверх" id="28">
@@ -118,18 +113,44 @@
 									</Button>
 								</ChildItems>
 							</ButtonGroup>
-							<Button name="ОтборЗаказовНастройкиПорядокУстановитьФлажки" id="32">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Item.ОтборЗаказовНастройкиПорядок.StandardCommand.CheckAll</CommandName>
-								<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="ОтборЗаказовНастройкиПорядокУстановитьФлажкиРасширеннаяПодсказка" id="33"/>
-							</Button>
-							<Button name="ОтборЗаказовНастройкиПорядокСнятьФлажки" id="34">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Item.ОтборЗаказовНастройкиПорядок.StandardCommand.UncheckAll</CommandName>
-								<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="ОтборЗаказовНастройкиПорядокСнятьФлажкиРасширеннаяПодсказка" id="35"/>
-							</Button>
+							<ButtonGroup name="ОтборЗаказовНастройкиПорядокФлажки" id="38">
+								<Title>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Отбор заказов настройки порядок флажки</v8:content>
+									</v8:item>
+									<v8:item>
+										<v8:lang>en</v8:lang>
+										<v8:content>Selecting orders, settings, order, flags</v8:content>
+									</v8:item>
+								</Title>
+								<ToolTip>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Отбор заказов настройки порядок флажки</v8:content>
+									</v8:item>
+									<v8:item>
+										<v8:lang>en</v8:lang>
+										<v8:content>Selecting orders, settings, order, flags</v8:content>
+									</v8:item>
+								</ToolTip>
+								<Representation>Compact</Representation>
+								<ExtendedTooltip name="ОтборЗаказовНастройкиПорядокФлажкиРасширеннаяПодсказка" id="39"/>
+								<ChildItems>
+									<Button name="ОтборЗаказовНастройкиПорядокУстановитьФлажки" id="32">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.ОтборЗаказовНастройкиПорядок.StandardCommand.CheckAll</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="ОтборЗаказовНастройкиПорядокУстановитьФлажкиРасширеннаяПодсказка" id="33"/>
+									</Button>
+									<Button name="ОтборЗаказовНастройкиПорядокСнятьФлажки" id="34">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.ОтборЗаказовНастройкиПорядок.StandardCommand.UncheckAll</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="ОтборЗаказовНастройкиПорядокСнятьФлажкиРасширеннаяПодсказка" id="35"/>
+									</Button>
+								</ChildItems>
+							</ButtonGroup>
 						</ChildItems>
 					</AutoCommandBar>
 					<ExtendedTooltip name="ОтборЗаказовНастройкиПорядокРасширеннаяПодсказка" id="6"/>

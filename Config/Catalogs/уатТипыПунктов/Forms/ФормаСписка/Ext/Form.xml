@@ -2,8 +2,100 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Popup name="ГруппаСоздать" id="28">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Создать</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Create</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Создать</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Create</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="ГруппаСоздатьРасширеннаяПодсказка" id="29"/>
+				<ChildItems>
+					<Button name="ФормаЗаполнитьИзМакета" id="32">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ЗаполнитьИзМакета</CommandName>
+						<ExtendedTooltip name="ФормаЗаполнитьИзМакетаРасширеннаяПодсказка" id="33"/>
+					</Button>
+					<Button name="Создать" id="30">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.Список.StandardCommand.Create</CommandName>
+						<ExtendedTooltip name="СоздатьРасширеннаяПодсказка" id="31"/>
+					</Button>
+				</ChildItems>
+			</Popup>
+			<ButtonGroup name="КомандыФормы" id="48">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Команды формы</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Form commands</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Команды формы</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Form commands</v8:content>
+					</v8:item>
+				</ToolTip>
+				<CommandSource>Item.Список</CommandSource>
+				<ExtendedTooltip name="КомандыФормыРасширеннаяПодсказка" id="49"/>
+			</ButtonGroup>
+			<Button name="ФормаОбработкауатЭлектронныеКартыОткрытьКартуИзСправочников" id="36">
+				<Type>CommandBarButton</Type>
+				<CommandName>DataProcessor.уатЭлектронныеКарты.Command.ОткрытьКарту</CommandName>
+				<DataPath>Items.Список.CurrentData.Ref</DataPath>
+				<ExtendedTooltip name="ФормаОбработкауатЭлектронныеКартыОткрытьКартуИзСправочниковРасширеннаяПодсказка" id="37"/>
+			</Button>
+			<SearchStringAddition name="Дополнение1" id="38">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="Дополнение1КонтекстноеМеню" id="39"/>
+				<ExtendedTooltip name="Дополнение1РасширеннаяПодсказка" id="40"/>
+			</SearchStringAddition>
+			<SearchControlAddition name="Дополнение2" id="41">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="Дополнение2КонтекстноеМеню" id="42"/>
+				<ExtendedTooltip name="Дополнение2РасширеннаяПодсказка" id="43"/>
+			</SearchControlAddition>
+			<Button name="Справка" id="44">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InCommandBar</LocationInCommandBar>
+				<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="45"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
+		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
@@ -87,6 +179,21 @@
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="18"/>
 				</LabelField>
+				<CheckBoxField name="Служебный" id="50">
+					<DataPath>Список.Служебный</DataPath>
+					<ContextMenu name="СлужебныйКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="СлужебныйРасширеннаяПодсказка" id="52"/>
+				</CheckBoxField>
+				<LabelField name="СтоянкаПР" id="22">
+					<DataPath>Список.СтоянкаПР</DataPath>
+					<ContextMenu name="СтоянкаПРКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="СтоянкаПРРасширеннаяПодсказка" id="24"/>
+				</LabelField>
+				<LabelField name="СтоянкаДоп" id="25">
+					<DataPath>Список.СтоянкаДоп</DataPath>
+					<ContextMenu name="СтоянкаДопКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="СтоянкаДопРасширеннаяПодсказка" id="27"/>
+				</LabelField>
 				<LabelField name="Ссылка" id="19">
 					<DataPath>Список.Ref</DataPath>
 					<UserVisible>
@@ -143,4 +250,29 @@
 			<Type/>
 		</Attribute>
 	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьИзМакета" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить из макета</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Fill from the layout</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подбор типа ТС из классификатора типов ТС</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Selecting a vehicle type from the vehicle type classifier</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьИзМакета</Action>
+		</Command>
+	</Commands>
 </Form>

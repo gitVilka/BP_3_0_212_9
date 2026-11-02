@@ -364,6 +364,38 @@
 			<dataPath>ЧислитсяВБазеГИБДД</dataPath>
 			<field>ЧислитсяВБазеГИБДД</field>
 		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КБК</dataPath>
+			<field>КБК</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>КБК</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>KBK</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КодПоОКТМО</dataPath>
+			<field>КодПоОКТМО</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПутевойЛист</dataPath>
+			<field>ПутевойЛист</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Путевой лист</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Waybill</v8:content>
+				</v8:item>
+			</title>
+		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
 	уатШтраф.Ссылка КАК Ссылка,
@@ -393,7 +425,10 @@
 	уатШтраф.ХарактерНарушения КАК ХарактерНарушения,
 	уатШтраф.ЧислитсяВБазеГИБДД КАК ЧислитсяВБазеГИБДД,
 	уатШтраф.СпособОплатыШтрафа КАК СпособОплатыШтрафа,
-	1 КАК КоличествоШтрафов
+	1 КАК КоличествоШтрафов,
+	уатШтраф.КодБК КАК КодБК,
+	уатШтраф.КодПоОКТМО КАК КодПоОКТМО,
+	уатШтраф.ДокументОснование КАК ПутевойЛист
 ПОМЕСТИТЬ ВТ_ЛинейныйШтрафы
 ИЗ
 	Документ.уатШтраф КАК уатШтраф
@@ -493,7 +528,10 @@
 	ВТ_МестонахожденияСрез.Организация КАК Организация,
 	ВТ_МестонахожденияСрез.Подразделение КАК Подразделение,
 	ВТ_МестонахожденияСрез.Колонна КАК Колонна,
-	ВТ_ЛинейныйШтрафы.КоличествоШтрафов КАК КоличествоШтрафов
+	ВТ_ЛинейныйШтрафы.КоличествоШтрафов КАК КоличествоШтрафов,
+	ВТ_ЛинейныйШтрафы.КодБК КАК КодБК,
+	ВТ_ЛинейныйШтрафы.КодПоОКТМО КАК КодПоОКТМО,
+	ВТ_ЛинейныйШтрафы.ПутевойЛист КАК ПутевойЛист
 ПОМЕСТИТЬ ВТ_Линейный_Местонахождение
 ИЗ
 	ВТ_ЛинейныйШтрафы КАК ВТ_ЛинейныйШтрафы
@@ -508,6 +546,7 @@
 	ВТ_Линейный_Местонахождение.Дата КАК Дата,
 	ВТ_Линейный_Местонахождение.ОрганизацияДокумент КАК ОрганизацияДокумент,
 	ВТ_Линейный_Местонахождение.Ответственный КАК Ответственный,
+	ВТ_Линейный_Местонахождение.ПутевойЛист КАК ПутевойЛист,
 	ВТ_Линейный_Местонахождение.Комментарий КАК Комментарий,
 	ВТ_Линейный_Местонахождение.ПодразделениеДокумент КАК ПодразделениеДокумент,
 	ВТ_Линейный_Местонахождение.КолоннаДокумент КАК КолоннаДокумент,
@@ -535,11 +574,14 @@
 	ВТ_Линейный_Местонахождение.Подразделение КАК Подразделение,
 	ВТ_Линейный_Местонахождение.Колонна КАК Колонна,
 	ВТ_Линейный_Местонахождение.Водитель.ДатаУвольнения КАК ДатаУвольнения,
-	ВТ_Линейный_Местонахождение.Водитель.ДатаУвольнения = ДАТАВРЕМЯ(1, 1, 1) КАК СтатусРаботает,
+	ВТ_Линейный_Местонахождение.Водитель.ДатаУвольнения = ДАТАВРЕМЯ(1,1,1) КАК СтатусРаботает,
 	ВТ_Линейный_Местонахождение.КоличествоШтрафов КАК КоличествоШтрафов,
-	ВТ_Линейный_Местонахождение.Водитель.Подразделение КАК ПодразделениеСотрудника
+	ВТ_Линейный_Местонахождение.Водитель.Подразделение КАК ПодразделениеСотрудника,
+	ВТ_Линейный_Местонахождение.КодБК КАК КБК,
+	ВТ_Линейный_Местонахождение.КодПоОКТМО КАК КодПоОКТМО
 ИЗ
-	ВТ_Линейный_Местонахождение КАК ВТ_Линейный_Местонахождение</query>
+	ВТ_Линейный_Местонахождение КАК ВТ_Линейный_Местонахождение
+</query>
 	</dataSet>
 	<calculatedField>
 		<dataPath>СуммаКОплате</dataPath>
@@ -556,20 +598,20 @@
 		</title>
 	</calculatedField>
 	<totalField>
-		<dataPath>СуммаКОплате</dataPath>
-		<expression>Сумма(СуммаКОплате)</expression>
-	</totalField>
-	<totalField>
 		<dataPath>СуммаШтрафа</dataPath>
 		<expression>Сумма(СуммаШтрафа)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаОплаты</dataPath>
+		<expression>Сумма(СуммаОплаты)</expression>
 	</totalField>
 	<totalField>
 		<dataPath>КоличествоШтрафов</dataPath>
 		<expression>Сумма(КоличествоШтрафов)</expression>
 	</totalField>
 	<totalField>
-		<dataPath>СуммаОплаты</dataPath>
-		<expression>Сумма(СуммаОплаты)</expression>
+		<dataPath>СуммаКОплате</dataPath>
+		<expression>Сумма(СуммаКОплате)</expression>
 	</totalField>
 	<parameter>
 		<name>ПериодОтчета</name>
@@ -577,6 +619,10 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Период</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Period</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -902,6 +948,13 @@
 									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
 								</dcsset:item>
 								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>ПутевойЛист</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
 									<dcsset:field>ЧислитсяВБазеГИБДД</dcsset:field>
 									<dcsset:groupType>Items</dcsset:groupType>
 									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
@@ -910,6 +963,20 @@
 								</dcsset:item>
 								<dcsset:item xsi:type="dcsset:GroupItemField">
 									<dcsset:field>СтатусРаботает</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>КБК</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>КодПоОКТМО</dcsset:field>
 									<dcsset:groupType>Items</dcsset:groupType>
 									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
 									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
