@@ -4,13 +4,20 @@
 	<setForAttributesByDefault>true</setForAttributesByDefault>
 	<independentRightsOfChildObjects>false</independentRightsOfChildObjects>
 	<object>
-		<name>InformationRegister.НаличиеФайлов</name>
+		<name>CommonAttribute.НаименованиеЯзык1</name>
 		<right>
-			<name>Read</name>
+			<name>View</name>
 			<value>true</value>
 		</right>
 		<right>
-			<name>View</name>
+			<name>Edit</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>SessionParameter.ОбластьДанныхИспользование</name>
+		<right>
+			<name>Get</name>
 			<value>true</value>
 		</right>
 	</object>
@@ -22,18 +29,18 @@
 		</right>
 	</object>
 	<object>
-		<name>Constant.ИспользоватьПочтовыйКлиент</name>
+		<name>SessionParameter.СчетчикПроблемВеденияУчета</name>
 		<right>
-			<name>Read</name>
+			<name>Get</name>
 			<value>true</value>
 		</right>
 		<right>
-			<name>View</name>
+			<name>Set</name>
 			<value>true</value>
 		</right>
 	</object>
 	<object>
-		<name>Constant.ИспользоватьШаблоныСообщений</name>
+		<name>Constant.ИспользоватьПочтовыйКлиент</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
@@ -122,13 +129,6 @@
 		</right>
 	</object>
 	<object>
-		<name>CommonForm.СохранениеПоФорматуВыгрузки</name>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>Constant.ИспользоватьЭлектронныеПодписи</name>
 		<right>
 			<name>Read</name>
@@ -161,33 +161,6 @@
 		</right>
 		<right>
 			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
-		<name>Configuration.УправлениеАвтотранспортомПроф</name>
-		<right>
-			<name>MainWindowModeNormal</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>MainWindowModeWorkplace</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>MainWindowModeEmbeddedWorkplace</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>MainWindowModeFullscreenWorkplace</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>MainWindowModeKiosk</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>AnalyticsSystemClient</name>
 			<value>true</value>
 		</right>
 	</object>
@@ -258,36 +231,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Catalog.Пользователи</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>Update</name>
-			<value>true</value>
-			<restrictionByCondition>
-				<condition>#Если &amp;ОграничениеДоступаНаУровнеЗаписейУниверсально #Тогда
-#ДляОбъекта("")
-#Иначе
-ГДЕ Ссылка = &amp;ТекущийПользователь
-#КонецЕсли</condition>
-			</restrictionByCondition>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>Edit</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>InputByString</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>CommonAttribute.ОтредактированныеПредопределенныеРеквизиты</name>
 		<right>
 			<name>View</name>
@@ -299,11 +242,7 @@
 		</right>
 	</object>
 	<object>
-		<name>InformationRegister.ЗаявленияНаВыпускСертификата</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
+		<name>CommonForm.РегиональныеНастройки</name>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -348,6 +287,13 @@
 	</object>
 	<object>
 		<name>CommonForm.ПанельОтчетов</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>CommonForm.АутентификацияВСервисе</name>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -482,7 +428,13 @@
 				<condition>#Если &amp;ОграничениеДоступаНаУровнеЗаписейУниверсально #Тогда
 #ДляОбъекта("")
 #Иначе
-ГДЕ ИСТИНА
+#ПоЗначениямРасширенный("Справочник.ПодписантыСервисаМобильнойПодписи", "", "",
+"ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ПодписантыСервисаМобильнойПодписи.Пользователи КАК Т1
+ПО Т1.Ссылка = Т.Ссылка",
+"",
+"Условие", "Т.Добавил = &amp;ТекущийПользователь","ИЛИ",
+"Условие", "Т1.Пользователь = &amp;ТекущийПользователь", "",
+"","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","")
 #КонецЕсли</condition>
 			</restrictionByCondition>
 		</right>
@@ -497,6 +449,17 @@
 	</object>
 	<object>
 		<name>Catalog.ВариантыОтчетов.Command.Открыть</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Constant.ТекстИнформированияПользователяОНедоступностиФайлаВАрхиве</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -518,6 +481,24 @@
 		<right>
 			<name>Read</name>
 			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.СервисМобильнойПодписиСтатусы</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+			<restrictionByCondition>
+				<condition>#Если &amp;ОграничениеДоступаНаУровнеЗаписейУниверсально #Тогда
+#ДляРегистра("ИдентификаторыОбъектовМетаданных.РегистрСведенийСервисМобильнойПодписиСтатусы", "Отправитель", "", "", "", "")
+#Иначе
+ГДЕ Отправитель = &amp;ТекущийПользователь
+#КонецЕсли</condition>
+			</restrictionByCondition>
 		</right>
 		<right>
 			<name>View</name>
@@ -558,6 +539,17 @@
 		</right>
 	</object>
 	<object>
+		<name>Constant.ИспользоватьСинхронизациюДанныхВМоделиСервиса</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>CommonForm.ЭлектроннаяПодпись</name>
 		<right>
 			<name>View</name>
@@ -565,9 +557,55 @@
 		</right>
 	</object>
 	<object>
+		<name>InformationRegister.ИспользованиеПоставляемыхДополнительныхОтчетовИОбработокВОбластяхДанных</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Catalog.НастройкиОтправкиВГосключ</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+			<restrictionByCondition>
+				<condition>#Если &amp;ОграничениеДоступаНаУровнеЗаписейУниверсально #Тогда
+#ДляОбъекта("")
+#Иначе
+#ПоЗначениямРасширенный("Справочник.НастройкиОтправкиВГосключ", "", "",
+"ЛЕВОЕ СОЕДИНЕНИЕ Справочник.НастройкиОтправкиВГосключ.Пользователи КАК Т1
+ПО Т1.Ссылка = Т.Ссылка",
+"",
+"Условие", "Т.Ответственный = &amp;ТекущийПользователь","ИЛИ",
+"Условие", "Т1.Пользователь = &amp;ТекущийПользователь", "",
+"","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","", "","","")
+#КонецЕсли</condition>
+			</restrictionByCondition>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InputByString</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>CommonForm.РедактированиеДокументаOfficeOpen</name>
 		<right>
 			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>CommonAttribute.НаименованиеЯзык2</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Edit</name>
 			<value>true</value>
 		</right>
 	</object>
@@ -586,7 +624,11 @@
 		</right>
 	</object>
 	<object>
-		<name>CommonForm.УстановкаВнешнейКомпонентыНевозможна</name>
+		<name>Constant.ЗаголовокСистемы</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -607,13 +649,6 @@
 		</right>
 	</object>
 	<object>
-		<name>SessionParameter.ТекущийПользователь</name>
-		<right>
-			<name>Get</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>CommonForm.ВыборУзловПлановОбмена</name>
 		<right>
 			<name>View</name>
@@ -622,21 +657,6 @@
 	</object>
 	<object>
 		<name>Catalog.ПредопределенныеВариантыОтчетовРасширений</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>InputByString</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
-		<name>Catalog.ВидыКонтактнойИнформации</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
@@ -673,14 +693,18 @@
 		</right>
 	</object>
 	<object>
-		<name>CommonForm.ПредупреждениеБезопасности</name>
+		<name>InformationRegister.НаличиеФайлов</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
 		<right>
 			<name>View</name>
 			<value>true</value>
 		</right>
 	</object>
 	<object>
-		<name>CommonForm.ПечатьДокументов</name>
+		<name>CommonForm.ПредупреждениеБезопасности</name>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -723,7 +747,7 @@
 		</right>
 	</object>
 	<object>
-		<name>Catalog.СтраныМира</name>
+		<name>Catalog.ОбщиеВнешниеКомпоненты</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
@@ -945,11 +969,7 @@
 		</right>
 	</object>
 	<object>
-		<name>DataProcessor.ЗаявлениеНаВыпускНовогоКвалифицированногоСертификата</name>
-		<right>
-			<name>Use</name>
-			<value>true</value>
-		</right>
+		<name>CommonForm.ВводНаРазныхЯзыках</name>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -1028,6 +1048,21 @@
 		</right>
 	</object>
 	<object>
+		<name>Catalog.СтраныМира</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InputByString</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Constant.ОсновнойЯзык</name>
 		<right>
 			<name>Read</name>
@@ -1042,6 +1077,17 @@
 		<name>DataProcessor.ВводКонтактнойИнформации</name>
 		<right>
 			<name>Use</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Constant.ИспользоватьДополнительныйЯзык1</name>
+		<right>
+			<name>Read</name>
 			<value>true</value>
 		</right>
 		<right>
@@ -1202,17 +1248,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Constant.ИспользоватьАнкетирование</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>DataProcessor.СдвигГраницыИтогов</name>
 		<right>
 			<name>Use</name>
@@ -1271,7 +1306,29 @@
 		</right>
 	</object>
 	<object>
+		<name>Constant.ПриоритетОбновленияВОбластяхДанных</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>CommonForm.ПраваДоступа</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Constant.ИспользоватьДополнительныйЯзык2</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -1318,6 +1375,21 @@
 		</right>
 	</object>
 	<object>
+		<name>Catalog.ВидыКонтактнойИнформации</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InputByString</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Constant.СоздаватьЭлектронныеПодписиНаСервере</name>
 		<right>
 			<name>Read</name>
@@ -1358,6 +1430,21 @@
 		</right>
 	</object>
 	<object>
+		<name>Catalog.ГруппыПользователей</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InputByString</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>InformationRegister.КлассификаторыМЧД</name>
 		<right>
 			<name>Read</name>
@@ -1369,28 +1456,9 @@
 		</right>
 	</object>
 	<object>
-		<name>Constant.ИспользоватьКомандуЗаметки</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
+		<name>Catalog.ПодписантыСервисаМобильнойПодписи.Command.ПодписантыСервисаМобильнойПодписи</name>
 		<right>
 			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
-		<name>Catalog.СертификатыКлючейЭлектроннойПодписиИШифрования</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>InputByString</name>
 			<value>true</value>
 		</right>
 	</object>
@@ -1418,28 +1486,6 @@
 	</object>
 	<object>
 		<name>CommonForm.Склонения</name>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
-		<name>Constant.СтатусОбновленияКонфигурации</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
-		<name>Constant.ИспользоватьОтправкуSMSВШаблонахСообщений</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -1476,6 +1522,17 @@
 	</object>
 	<object>
 		<name>Constant.ИспользоватьКомандуНапоминаний</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.ПользовательскиеМакетыПечати</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
@@ -1551,7 +1608,29 @@
 		</right>
 	</object>
 	<object>
+		<name>CommonAttribute.КомментарийЯзык1</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>CommonForm.ВыборДаты</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Constant.СтатусОбновленияКонфигурации</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -1612,6 +1691,24 @@
 		</right>
 	</object>
 	<object>
+		<name>Constant.ДополнительныйЯзык2</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>CommonForm.ПечатьДокументов</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>CommonForm.ВыборТиповПользователей</name>
 		<right>
 			<name>View</name>
@@ -1620,6 +1717,17 @@
 	</object>
 	<object>
 		<name>InformationRegister.НастройкиКомандПечати</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Constant.СервисПереводаТекста</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
@@ -1703,17 +1811,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Constant.ИспользоватьЭлектроннуюПочтуВШаблонахСообщений</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>CommonForm.ВспомогательнаяФормаНастроекОтчета</name>
 		<right>
 			<name>View</name>
@@ -1743,29 +1840,7 @@
 		</right>
 	</object>
 	<object>
-		<name>InformationRegister.ПользовательскиеМакетыПечати</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>Constant.ГлавныйУзел</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
-		<name>Constant.ЗаголовокСистемы</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
@@ -1794,35 +1869,9 @@
 		</right>
 	</object>
 	<object>
-		<name>Catalog.ГруппыПользователей</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>InputByString</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>Constant.ИспользуютсяПрофилиБезопасности</name>
 		<right>
 			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
-		<name>Report.СертификатыЭлектроннойПодписи</name>
-		<right>
-			<name>Use</name>
 			<value>true</value>
 		</right>
 		<right>
@@ -1996,6 +2045,13 @@
 		</right>
 	</object>
 	<object>
+		<name>CommonForm.УстановкаВнешнейКомпонентыНевозможна</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Constant.ИспользоватьГруппыПользователей</name>
 		<right>
 			<name>Read</name>
@@ -2019,6 +2075,17 @@
 	</object>
 	<object>
 		<name>Constant.НастройкаПодчиненногоУзлаРИБЗавершена</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.КвартирыОфисыПомещения</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
@@ -2206,6 +2273,36 @@
 		</right>
 	</object>
 	<object>
+		<name>Catalog.Пользователи</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+			<restrictionByCondition>
+				<condition>#Если &amp;ОграничениеДоступаНаУровнеЗаписейУниверсально #Тогда
+#ДляОбъекта("")
+#Иначе
+ГДЕ Ссылка = &amp;ТекущийПользователь
+#КонецЕсли</condition>
+			</restrictionByCondition>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InputByString</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Constant.ИспользоватьНапоминанияПользователя</name>
 		<right>
 			<name>Read</name>
@@ -2250,7 +2347,22 @@
 		</right>
 	</object>
 	<object>
-		<name>Constant.ИспользоватьЗаметки</name>
+		<name>Catalog.ЯзыкиПечатныхФорм</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InputByString</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Constant.ИспользоватьСервисПереводаТекста</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
@@ -2410,6 +2522,13 @@
 		</right>
 	</object>
 	<object>
+		<name>SessionParameter.ТекущийПользователь</name>
+		<right>
+			<name>Get</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Constant.КоличествоПотоковОбновленияИнформационнойБазы</name>
 		<right>
 			<name>Read</name>
@@ -2490,6 +2609,17 @@
 		</right>
 	</object>
 	<object>
+		<name>CommonAttribute.КомментарийЯзык2</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>SessionParameter.ДатаОбновленияПовторноИспользуемыхЗначенийМРО</name>
 		<right>
 			<name>Get</name>
@@ -2545,6 +2675,33 @@
 		</right>
 	</object>
 	<object>
+		<name>Configuration.БухгалтерияПредприятия</name>
+		<right>
+			<name>MainWindowModeNormal</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeWorkplace</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeEmbeddedWorkplace</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeFullscreenWorkplace</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeKiosk</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>AnalyticsSystemClient</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>SessionParameter.ТекущийВнешнийПользователь</name>
 		<right>
 			<name>Get</name>
@@ -2555,6 +2712,17 @@
 		<name>DataProcessor.ГрупповоеИзменениеРеквизитов</name>
 		<right>
 			<name>Use</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Constant.ДополнительныйЯзык1</name>
+		<right>
+			<name>Read</name>
 			<value>true</value>
 		</right>
 		<right>
@@ -2736,6 +2904,17 @@
 		</right>
 	</object>
 	<object>
+		<name>Constant.ПорядокОбрабатываемыхДанных</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Constant.ДетализироватьОбновлениеИБВЖурналеРегистрации</name>
 		<right>
 			<name>Read</name>
@@ -2827,6 +3006,13 @@
 		<name>CommonForm.ВыборПутиКАрхивуФайловТомов</name>
 		<right>
 			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>SessionParameter.ОбластьДанныхЗначение</name>
+		<right>
+			<name>Get</name>
 			<value>true</value>
 		</right>
 	</object>

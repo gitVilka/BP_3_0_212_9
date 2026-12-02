@@ -5,12 +5,9 @@
 			<v8:lang>ru</v8:lang>
 			<v8:content>Распознавание документов</v8:content>
 		</v8:item>
-		<v8:item>
-			<v8:lang>en</v8:lang>
-			<v8:content>Recognize documents</v8:content>
-		</v8:item>
 	</Title>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
 	<AutoTitle>false</AutoTitle>
 	<AutoURL>false</AutoURL>
 	<Group>Vertical</Group>
@@ -20,6 +17,7 @@
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnLoadDataFromSettingsAtServer">ПриЗагрузкеДанныхИзНастроекНаСервере</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -30,19 +28,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Баннер</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Banner</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Баннер</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Banner</v8:content>
 				</v8:item>
 			</ToolTip>
 			<VerticalStretch>false</VerticalStretch>
@@ -58,10 +48,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Баннер с фоном</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Banner with background</v8:content>
-						</v8:item>
 					</Title>
 					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
 					<Group>AlwaysHorizontal</Group>
@@ -76,19 +62,11 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа баннер ожидание</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Group banner wait</v8:content>
-								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа баннер ожидание</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Group banner wait</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Width>24</Width>
@@ -108,15 +86,11 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Картинка ожидание</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Waiting picture</v8:content>
-										</v8:item>
 									</Title>
 									<GroupVerticalAlign>Center</GroupVerticalAlign>
 									<Picture>
-										<xr:Ref>CommonPicture.ДлительнаяОперация48</xr:Ref>
-										<xr:LoadTransparent>true</xr:LoadTransparent>
+										<xr:Ref>CommonPicture.ДлительнаяОперация48БП</xr:Ref>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
 									</Picture>
 									<FileDragMode>AsFile</FileDragMode>
 									<ContextMenu name="КартинкаОжиданиеКонтекстноеМеню" id="538"/>
@@ -127,10 +101,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Пожалуйста, подождите...</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Please wait...</v8:content>
 										</v8:item>
 									</Title>
 									<ContextMenu name="НадписьОжиданиеКонтекстноеМеню" id="541"/>
@@ -143,10 +113,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа текст баннера</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Group banner text</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Group>AlwaysHorizontal</Group>
@@ -196,19 +162,11 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа кнопки баннера</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Group banner buttons</v8:content>
-								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа кнопки баннера</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Group banner buttons</v8:content>
 								</v8:item>
 							</ToolTip>
 							<VerticalStretch>true</VerticalStretch>
@@ -226,19 +184,11 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Х</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>X</v8:content>
-										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Скрыть баннер</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Hide banner</v8:content>
 										</v8:item>
 									</ToolTip>
 									<GroupHorizontalAlign>Right</GroupHorizontalAlign>
@@ -261,19 +211,11 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа кнопки переключение баннера</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Banner Toggle Button Group</v8:content>
-										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа кнопки переключение баннера</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Banner Toggle Button Group</v8:content>
 										</v8:item>
 									</ToolTip>
 									<GroupVerticalAlign>Bottom</GroupVerticalAlign>
@@ -292,23 +234,19 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Картинка предыдущий баннер</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Picture previous banner</v8:content>
-												</v8:item>
 											</Title>
 											<ToolTip>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Предыдущий баннер</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Previous banner</v8:content>
-												</v8:item>
 											</ToolTip>
 											<GroupVerticalAlign>Bottom</GroupVerticalAlign>
 											<Hyperlink>true</Hyperlink>
+											<Picture>
+												<xr:Ref>CommonPicture.ПредыдущийБаннер</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
 											<FileDragMode>AsFile</FileDragMode>
 											<ContextMenu name="КартинкаПредыдущийБаннерКонтекстноеМеню" id="562"/>
 											<ExtendedTooltip name="КартинкаПредыдущийБаннерРасширеннаяПодсказка" id="563"/>
@@ -323,23 +261,19 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Картинка следующий баннер</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Picture next banner</v8:content>
-												</v8:item>
 											</Title>
 											<ToolTip>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Следующий баннер</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Next banner</v8:content>
-												</v8:item>
 											</ToolTip>
 											<GroupVerticalAlign>Bottom</GroupVerticalAlign>
 											<Hyperlink>true</Hyperlink>
+											<Picture>
+												<xr:Ref>CommonPicture.СледующийБаннер</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
 											<FileDragMode>AsFile</FileDragMode>
 											<ContextMenu name="КартинкаСледующийБаннерКонтекстноеМеню" id="565"/>
 											<ExtendedTooltip name="КартинкаСледующийБаннерРасширеннаяПодсказка" id="566"/>
@@ -361,10 +295,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа дерево верх</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Group tree top</v8:content>
-				</v8:item>
 			</Title>
 			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
@@ -377,10 +307,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа список лево</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Group list left</v8:content>
 						</v8:item>
 					</Title>
 					<Width>29</Width>
@@ -396,19 +322,11 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа биллинг</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Group billing</v8:content>
-								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа биллинг</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Group billing</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Group>AlwaysHorizontal</Group>
@@ -423,14 +341,10 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Биллинг</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Billing</v8:content>
-										</v8:item>
 									</Title>
 									<Picture>
 										<xr:Ref>CommonPicture.ДлительнаяОперация16</xr:Ref>
-										<xr:LoadTransparent>true</xr:LoadTransparent>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
 									</Picture>
 									<ContextMenu name="БиллингКонтекстноеМеню" id="393"/>
 									<ExtendedTooltip name="БиллингРасширеннаяПодсказка" id="394"/>
@@ -449,10 +363,6 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Группа восстановление цвета фона</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Group restore background color</v8:content>
-												</v8:item>
 											</Title>
 											<Width>43</Width>
 											<HorizontalStretch>false</HorizontalStretch>
@@ -469,19 +379,11 @@
 															<v8:lang>ru</v8:lang>
 															<v8:content>Группа состояния биллинга</v8:content>
 														</v8:item>
-														<v8:item>
-															<v8:lang>en</v8:lang>
-															<v8:content>Group billing states</v8:content>
-														</v8:item>
 													</Title>
 													<ToolTip>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Группа состояния биллинга</v8:content>
-														</v8:item>
-														<v8:item>
-															<v8:lang>en</v8:lang>
-															<v8:content>Group billing states</v8:content>
 														</v8:item>
 													</ToolTip>
 													<Group>HorizontalIfPossible</Group>
@@ -496,10 +398,6 @@
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница проверка статуса подключения</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page connection status check</v8:content>
-																</v8:item>
 															</Title>
 															<Group>AlwaysHorizontal</Group>
 															<Behavior>Usual</Behavior>
@@ -513,14 +411,10 @@
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Картинка страница проверка статуса подключения</v8:content>
 																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Picture page connection status check</v8:content>
-																		</v8:item>
 																	</Title>
 																	<Picture>
-																		<xr:Ref>CommonPicture.ДлительнаяОперация48</xr:Ref>
-																		<xr:LoadTransparent>true</xr:LoadTransparent>
+																		<xr:Ref>CommonPicture.ДлительнаяОперация48БП</xr:Ref>
+																		<xr:LoadTransparent>false</xr:LoadTransparent>
 																	</Picture>
 																	<ContextMenu name="КартинкаСтраницаПроверкаСтатусаПодключенияКонтекстноеМеню" id="418"/>
 																	<ExtendedTooltip name="КартинкаСтраницаПроверкаСтатусаПодключенияРасширеннаяПодсказка" id="419"/>
@@ -532,11 +426,6 @@
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Пожалуйста подождите...
 Выполняется обновление статуса подключения к сервису распознавания.</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Please wait...
-Updating the recognition service connection status.</v8:content>
 																		</v8:item>
 																	</Title>
 																	<ContextMenu name="ТекстСтраницаПроверкаСтатусаПодключенияКонтекстноеМеню" id="415"/>
@@ -551,10 +440,6 @@ Updating the recognition service connection status.</v8:content>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница ошибка</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page error</v8:content>
-																</v8:item>
 															</Title>
 															<Group>AlwaysHorizontal</Group>
 															<Behavior>Usual</Behavior>
@@ -568,14 +453,10 @@ Updating the recognition service connection status.</v8:content>
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Картинка страница ошибка</v8:content>
 																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Picture page error</v8:content>
-																		</v8:item>
 																	</Title>
 																	<Picture>
 																		<xr:Ref>CommonPicture.Предупреждение32</xr:Ref>
-																		<xr:LoadTransparent>true</xr:LoadTransparent>
+																		<xr:LoadTransparent>false</xr:LoadTransparent>
 																	</Picture>
 																	<ContextMenu name="КартинкаСтраницаОшибкаКонтекстноеМеню" id="426"/>
 																	<ExtendedTooltip name="КартинкаСтраницаОшибкаРасширеннаяПодсказка" id="427"/>
@@ -587,11 +468,6 @@ Updating the recognition service connection status.</v8:content>
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Не удалось получить ответ сервиса.
 Автоматически попробуем проверить подключение спустя некоторое время.</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Cannot get a server response.
-We will automatically try to check the connection after some time.</v8:content>
 																		</v8:item>
 																	</Title>
 																	<ContextMenu name="ТекстСтраницаОшибкаКонтекстноеМеню" id="423"/>
@@ -606,10 +482,6 @@ We will automatically try to check the connection after some time.</v8:content>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница не авторизован</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page not authorized</v8:content>
-																</v8:item>
 															</Title>
 															<Group>Vertical</Group>
 															<Behavior>Usual</Behavior>
@@ -623,10 +495,6 @@ We will automatically try to check the connection after some time.</v8:content>
 																		<v8:item>
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>&lt;link #Перейти&gt;Начать использовать&lt;/&gt; сервис распознавания документов.</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Start usingthe document recognition service.</v8:content>
 																		</v8:item>
 																	</Title>
 																	<ContextMenu name="ТекстСтраницаНеАвторизованКонтекстноеМеню" id="429"/>
@@ -644,10 +512,6 @@ We will automatically try to check the connection after some time.</v8:content>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница не активирован</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page not activated</v8:content>
-																</v8:item>
 															</Title>
 															<Group>Vertical</Group>
 															<Behavior>Usual</Behavior>
@@ -660,10 +524,6 @@ We will automatically try to check the connection after some time.</v8:content>
 																		<v8:item>
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Ожидание активации описание</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Waiting for activation details</v8:content>
 																		</v8:item>
 																	</Title>
 																	<Width>43</Width>
@@ -680,11 +540,11 @@ We will automatically try to check the connection after some time.</v8:content>
 																					<v8:lang>ru</v8:lang>
 																					<v8:content>Картинка ожидание активации</v8:content>
 																				</v8:item>
-																				<v8:item>
-																					<v8:lang>en</v8:lang>
-																					<v8:content>Picture waiting for activation</v8:content>
-																				</v8:item>
 																			</Title>
+																			<Picture>
+																				<xr:Ref>CommonPicture.ВыполненоНужноПодождать</xr:Ref>
+																				<xr:LoadTransparent>false</xr:LoadTransparent>
+																			</Picture>
 																			<ContextMenu name="КартинкаОжиданиеАктивацииКонтекстноеМеню" id="439"/>
 																			<ExtendedTooltip name="КартинкаОжиданиеАктивацииРасширеннаяПодсказка" id="440"/>
 																		</PictureDecoration>
@@ -693,10 +553,6 @@ We will automatically try to check the connection after some time.</v8:content>
 																				<v8:item>
 																					<v8:lang>ru</v8:lang>
 																					<v8:content>Ожидание активации адрес эл почты</v8:content>
-																				</v8:item>
-																				<v8:item>
-																					<v8:lang>en</v8:lang>
-																					<v8:content>Waiting for activation email address</v8:content>
 																				</v8:item>
 																			</Title>
 																			<Width>43</Width>
@@ -715,10 +571,6 @@ We will automatically try to check the connection after some time.</v8:content>
 																							<v8:lang>ru</v8:lang>
 																							<v8:content>Заявка на подключение сервиса распознавания документов отправлена и будет обработана в ближайшее время.</v8:content>
 																						</v8:item>
-																						<v8:item>
-																							<v8:lang>en</v8:lang>
-																							<v8:content>The request to activate the document recognition service has been sent and will be processed soon.</v8:content>
-																						</v8:item>
 																					</Title>
 																					<ContextMenu name="ТекстОжиданиеАктивацииКонтекстноеМеню" id="442"/>
 																					<ExtendedTooltip name="ТекстОжиданиеАктивацииРасширеннаяПодсказка" id="443"/>
@@ -729,10 +581,6 @@ We will automatically try to check the connection after some time.</v8:content>
 																						<v8:item>
 																							<v8:lang>ru</v8:lang>
 																							<v8:content>Укажите свой e-mail и мы уведомим вас по факту подключения</v8:content>
-																						</v8:item>
-																						<v8:item>
-																							<v8:lang>en</v8:lang>
-																							<v8:content>Specify your email address and we will send you an activation notification</v8:content>
 																						</v8:item>
 																					</Title>
 																					<TitleLocation>Top</TitleLocation>
@@ -749,19 +597,11 @@ We will automatically try to check the connection after some time.</v8:content>
 																							<v8:lang>ru</v8:lang>
 																							<v8:content>Группа панель адрес эл почты</v8:content>
 																						</v8:item>
-																						<v8:item>
-																							<v8:lang>en</v8:lang>
-																							<v8:content>Group Panel Email Address</v8:content>
-																						</v8:item>
 																					</Title>
 																					<ToolTip>
 																						<v8:item>
 																							<v8:lang>ru</v8:lang>
 																							<v8:content>Группа панель адрес эл почты</v8:content>
-																						</v8:item>
-																						<v8:item>
-																							<v8:lang>en</v8:lang>
-																							<v8:content>Group Panel Email Address</v8:content>
 																						</v8:item>
 																					</ToolTip>
 																					<Group>HorizontalIfPossible</Group>
@@ -779,10 +619,6 @@ We will automatically try to check the connection after some time.</v8:content>
 																									<v8:lang>ru</v8:lang>
 																									<v8:content>Неверный e-mail</v8:content>
 																								</v8:item>
-																								<v8:item>
-																									<v8:lang>en</v8:lang>
-																									<v8:content>Incorrect email</v8:content>
-																								</v8:item>
 																							</Title>
 																							<ContextMenu name="ТекстНеверныйАдресЭлПочтыКонтекстноеМеню" id="513"/>
 																							<ExtendedTooltip name="ТекстНеверныйАдресЭлПочтыРасширеннаяПодсказка" id="514"/>
@@ -797,10 +633,6 @@ We will automatically try to check the connection after some time.</v8:content>
 																								<v8:item>
 																									<v8:lang>ru</v8:lang>
 																									<v8:content>Ожидание активации панель</v8:content>
-																								</v8:item>
-																								<v8:item>
-																									<v8:lang>en</v8:lang>
-																									<v8:content>Waiting for activation panel</v8:content>
 																								</v8:item>
 																							</Title>
 																							<HorizontalStretch>false</HorizontalStretch>
@@ -831,10 +663,6 @@ We will automatically try to check the connection after some time.</v8:content>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница пилотный режим</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page pilot mode</v8:content>
-																</v8:item>
 															</Title>
 															<Group>AlwaysHorizontal</Group>
 															<Behavior>Usual</Behavior>
@@ -848,14 +676,10 @@ We will automatically try to check the connection after some time.</v8:content>
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Картинка страница пилотный режим</v8:content>
 																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Picture page pilot mode</v8:content>
-																		</v8:item>
 																	</Title>
 																	<Picture>
 																		<xr:Ref>CommonPicture.Предупреждение32</xr:Ref>
-																		<xr:LoadTransparent>true</xr:LoadTransparent>
+																		<xr:LoadTransparent>false</xr:LoadTransparent>
 																	</Picture>
 																	<ContextMenu name="КартинкаСтраницаПилотныйРежимКонтекстноеМеню" id="502"/>
 																	<ExtendedTooltip name="КартинкаСтраницаПилотныйРежимРасширеннаяПодсказка" id="503"/>
@@ -867,12 +691,6 @@ We will automatically try to check the connection after some time.</v8:content>
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Сервис предоставляется в пилотном режиме.
 Условия использования сервиса могут быть изменены.
-</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>The service is provided in pilot mode.
-The terms of use of the service can be changed.
 </v8:content>
 																		</v8:item>
 																	</Title>
@@ -891,10 +709,6 @@ The terms of use of the service can be changed.
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница пилотный режим дата окончания</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page pilot mode end date</v8:content>
-																</v8:item>
 															</Title>
 															<Group>AlwaysHorizontal</Group>
 															<Behavior>Usual</Behavior>
@@ -908,14 +722,10 @@ The terms of use of the service can be changed.
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Картинка страница пилотный режим дата окончания</v8:content>
 																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Picture page pilot mode end date</v8:content>
-																		</v8:item>
 																	</Title>
 																	<Picture>
 																		<xr:Ref>CommonPicture.Предупреждение32</xr:Ref>
-																		<xr:LoadTransparent>true</xr:LoadTransparent>
+																		<xr:LoadTransparent>false</xr:LoadTransparent>
 																	</Picture>
 																	<ContextMenu name="КартинкаСтраницаПилотныйРежимДатаОкончанияКонтекстноеМеню" id="505"/>
 																	<ExtendedTooltip name="КартинкаСтраницаПилотныйРежимДатаОкончанияРасширеннаяПодсказка" id="506"/>
@@ -929,10 +739,6 @@ The terms of use of the service can be changed.
 Условия использования сервиса могут быть изменены.
 
 После окончания пилотного периода сервис начнет работать на коммерческой основе.</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>The service is provided in pilot mode until [ДатаОкончанияПрописью] The terms of use of the service can be changed.  The service will start operating on a commercial basis after the end of the pilot period.</v8:content>
 																		</v8:item>
 																	</Title>
 																	<ContextMenu name="ТекстСтраницаПилотныйРежимДатаОкончанияКонтекстноеМеню" id="461"/>
@@ -950,10 +756,6 @@ The terms of use of the service can be changed.
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница пилотный режим дата окончания наступила</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page pilot mode reached the end date</v8:content>
-																</v8:item>
 															</Title>
 															<Group>AlwaysHorizontal</Group>
 															<Behavior>Usual</Behavior>
@@ -967,14 +769,10 @@ The terms of use of the service can be changed.
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Картинка страница пилотный режим дата окончания наступила</v8:content>
 																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Picture page pilot mode reached the end date</v8:content>
-																		</v8:item>
 																	</Title>
 																	<Picture>
 																		<xr:Ref>CommonPicture.Предупреждение32</xr:Ref>
-																		<xr:LoadTransparent>true</xr:LoadTransparent>
+																		<xr:LoadTransparent>false</xr:LoadTransparent>
 																	</Picture>
 																	<ContextMenu name="КартинкаСтраницаПилотныйРежимДатаОкончанияНаступилаКонтекстноеМеню" id="508"/>
 																	<ExtendedTooltip name="КартинкаСтраницаПилотныйРежимДатаОкончанияНаступилаРасширеннаяПодсказка" id="509"/>
@@ -987,10 +785,6 @@ The terms of use of the service can be changed.
 																			<v8:content>Сервис предоставлялся в пилотном режиме до &lt;b&gt;[ДатаОкончанияПрописью]&lt;/&gt;
 
 Для продолжения работы, &lt;link #Перейти&gt;войдите с помощью учётной записи 1С:ИТС&lt;/&gt;</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>The service is provided in pilot mode until [ДатаОкончанияПрописью]  To continue, log in using your 1C:ITS account</v8:content>
 																		</v8:item>
 																	</Title>
 																	<ContextMenu name="ТекстСтраницаПилотныйРежимДатаОкончанияНаступилаКонтекстноеМеню" id="466"/>
@@ -1008,10 +802,6 @@ The terms of use of the service can be changed.
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница баланс нулевой</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page zero balance</v8:content>
-																</v8:item>
 															</Title>
 															<Group>Vertical</Group>
 															<Behavior>Usual</Behavior>
@@ -1025,10 +815,6 @@ The terms of use of the service can be changed.
 																		<v8:item>
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Доступно по тарифу: &lt;b&gt;[БалансПрописью]&lt;/&gt;</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Available by the service plan: [БалансПрописью]</v8:content>
 																		</v8:item>
 																	</Title>
 																	<ContextMenu name="ТекстСтраницаБалансНулевойКонтекстноеМеню" id="476"/>
@@ -1053,10 +839,6 @@ The terms of use of the service can be changed.
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница баланс положительный</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page positive balance</v8:content>
-																</v8:item>
 															</Title>
 															<Group>Vertical</Group>
 															<Behavior>Usual</Behavior>
@@ -1070,10 +852,6 @@ The terms of use of the service can be changed.
 																		<v8:item>
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Доступно по тарифу: &lt;b&gt;[БалансПрописью]&lt;/&gt;</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Available by the service plan: [БалансПрописью]</v8:content>
 																		</v8:item>
 																	</Title>
 																	<ContextMenu name="ТекстСтраницаБалансПоложительныйКонтекстноеМеню" id="471"/>
@@ -1093,10 +871,6 @@ The terms of use of the service can be changed.
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница баланс положительный дата окончания</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page positive balance end date</v8:content>
-																</v8:item>
 															</Title>
 															<Group>Vertical</Group>
 															<Behavior>Usual</Behavior>
@@ -1110,10 +884,6 @@ The terms of use of the service can be changed.
 																		<v8:item>
 																			<v8:lang>ru</v8:lang>
 																			<v8:content>Доступно по тарифу: &lt;b&gt;[БалансПрописью]&lt;/&gt; до [ДатаОкончанияПрописью]</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>Available by the service plan: [БалансПрописью] until [ДатаОкончанияПрописью]</v8:content>
 																		</v8:item>
 																	</Title>
 																	<ContextMenu name="ТекстСтраницаБалансПоложительныйДатаОкончанияКонтекстноеМеню" id="481"/>
@@ -1133,10 +903,6 @@ The terms of use of the service can be changed.
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница баланс отрицательный</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page negative balance</v8:content>
-																</v8:item>
 															</Title>
 															<Group>Vertical</Group>
 															<Behavior>Usual</Behavior>
@@ -1153,10 +919,6 @@ The terms of use of the service can be changed.
 Предоставлен кредит: &lt;b&gt;[КредитПрописью]&lt;/&gt; до &lt;b&gt;[ДатаОкончанияПрописью]&lt;/&gt;
 Из них использовано: &lt;b&gt;[ИспользованоПрописью]&lt;/&gt;.
 Пожалуйста, пополните баланс.</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>The paid pages are over. You have been granted credit: [КредитПрописью] until [ДатаОкончанияПрописью] You have used: [ИспользованоПрописью]. Please top up your balance.</v8:content>
 																		</v8:item>
 																	</Title>
 																	<ContextMenu name="ТекстСтраницаБалансОтрицательныйКонтекстноеМеню" id="490"/>
@@ -1176,19 +938,11 @@ The terms of use of the service can be changed.
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница сервис отключен</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page the service is disabled</v8:content>
-																</v8:item>
 															</Title>
 															<ToolTip>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Страница сервис отключен</v8:content>
-																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Page the service is disabled</v8:content>
 																</v8:item>
 															</ToolTip>
 															<Group>Vertical</Group>
@@ -1206,10 +960,6 @@ The terms of use of the service can be changed.
 Долг: &lt;b&gt;[ИспользованоПрописью]&lt;/&gt;.
 Сервис отключен.
 Пожалуйста, пополните баланс.</v8:content>
-																		</v8:item>
-																		<v8:item>
-																			<v8:lang>en</v8:lang>
-																			<v8:content>The paid pages are over. Debt: [ИспользованоПрописью]. The service is disabled. Please top up your balance.</v8:content>
 																		</v8:item>
 																	</Title>
 																	<ContextMenu name="ТекстСтраницаСервисОтключенКонтекстноеМеню" id="497"/>
@@ -1237,19 +987,11 @@ The terms of use of the service can be changed.
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа показать баннер</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Group show banner</v8:content>
-								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа показать баннер</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Group show banner</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Group>HorizontalIfPossible</Group>
@@ -1264,14 +1006,10 @@ The terms of use of the service can be changed.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Картинка</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Picture</v8:content>
-										</v8:item>
 									</Title>
 									<Picture>
 										<xr:Ref>CommonPicture.Пустая</xr:Ref>
-										<xr:LoadTransparent>true</xr:LoadTransparent>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
 									</Picture>
 									<ContextMenu name="КартинкаПоказатьБаннерКонтекстноеМеню" id="576"/>
 									<ExtendedTooltip name="КартинкаПоказатьБаннерРасширеннаяПодсказка" id="577"/>
@@ -1281,10 +1019,6 @@ The terms of use of the service can be changed.
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Показать баннер</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Show banner</v8:content>
 										</v8:item>
 									</Title>
 									<Hyperlink>true</Hyperlink>
@@ -1311,10 +1045,6 @@ The terms of use of the service can be changed.
 												<v8:lang>ru</v8:lang>
 												<v8:content>Загружено</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Uploaded</v8:content>
-											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">0</Value>
 									</xr:Value>
@@ -1328,10 +1058,6 @@ The terms of use of the service can be changed.
 												<v8:lang>ru</v8:lang>
 												<v8:content>Контрагент</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Counterparty</v8:content>
-											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">1</Value>
 									</xr:Value>
@@ -1344,10 +1070,6 @@ The terms of use of the service can be changed.
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Организация</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Organization</v8:content>
 											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:decimal">2</Value>
@@ -1366,10 +1088,6 @@ The terms of use of the service can be changed.
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа варианты отбора</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Group filter options</v8:content>
-								</v8:item>
 							</Title>
 							<Group>AlwaysHorizontal</Group>
 							<Behavior>Usual</Behavior>
@@ -1382,10 +1100,6 @@ The terms of use of the service can be changed.
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа отбор период</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Group filter period</v8:content>
 										</v8:item>
 									</Title>
 									<Width>15</Width>
@@ -1457,10 +1171,6 @@ The terms of use of the service can be changed.
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа отбор контрагент</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Group filter counterparty</v8:content>
 										</v8:item>
 									</Title>
 									<Group>HorizontalIfPossible</Group>
@@ -1552,10 +1262,6 @@ The terms of use of the service can be changed.
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группа отбор организация</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Group selection organization</v8:content>
 										</v8:item>
 									</Title>
 									<Group>HorizontalIfPossible</Group>
@@ -1651,10 +1357,6 @@ The terms of use of the service can be changed.
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа список центр</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Group list center</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
@@ -1667,10 +1369,6 @@ The terms of use of the service can be changed.
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа пользовательских настроек</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>User settings group</v8:content>
 								</v8:item>
 							</Title>
 							<VerticalStretch>false</VerticalStretch>
@@ -1704,10 +1402,6 @@ The terms of use of the service can be changed.
 									<v8:lang>ru</v8:lang>
 									<v8:content>Верхняя командная панель</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Top command bar</v8:content>
-								</v8:item>
 							</Title>
 							<Group>AlwaysHorizontal</Group>
 							<Behavior>Usual</Behavior>
@@ -1737,10 +1431,6 @@ The terms of use of the service can be changed.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Кнопка обновления</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Update button</v8:content>
-										</v8:item>
 									</Title>
 									<Group>HorizontalIfPossible</Group>
 									<Behavior>Usual</Behavior>
@@ -1761,19 +1451,11 @@ The terms of use of the service can be changed.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Кнопки дополнительных панелей</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Additional panel buttons</v8:content>
-										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Кнопки управления отображением миниатюр и созданных документов</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Buttons to control the display of thumbnails and created documents</v8:content>
 										</v8:item>
 									</ToolTip>
 									<HorizontalStretch>false</HorizontalStretch>
@@ -1816,19 +1498,11 @@ The terms of use of the service can be changed.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Дополнительные свойства</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Additional properties</v8:content>
-										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Дополнительные свойства командной панели, такие как поиск</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Additional command bar properties such as search</v8:content>
 										</v8:item>
 									</ToolTip>
 									<CommandSource>Item.Список</CommandSource>
@@ -1839,10 +1513,6 @@ The terms of use of the service can be changed.
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Группа настройки</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Settings group</v8:content>
 												</v8:item>
 											</Title>
 											<ExtendedTooltip name="ГруппаНастройкиРасширеннаяПодсказка" id="381"/>
@@ -1889,10 +1559,6 @@ The terms of use of the service can be changed.
 												<v8:lang>ru</v8:lang>
 												<v8:content>Список контекстное меню группа основные</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>List context menu group main</v8:content>
-											</v8:item>
 										</Title>
 										<ExtendedTooltip name="СписокКонтекстноеМенюГруппаОсновныеРасширеннаяПодсказка" id="203"/>
 										<ChildItems>
@@ -1908,10 +1574,6 @@ The terms of use of the service can be changed.
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Список контекстное меню группа поиск</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>List context menu group search</v8:content>
 											</v8:item>
 										</Title>
 										<ExtendedTooltip name="СписокКонтекстноеМенюГруппаПоискРасширеннаяПодсказка" id="205"/>
@@ -1938,10 +1600,6 @@ The terms of use of the service can be changed.
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Список контекстное меню группа обработка</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>List context menu group processing</v8:content>
 											</v8:item>
 										</Title>
 										<ExtendedTooltip name="СписокКонтекстноеМенюГруппаОбработкаРасширеннаяПодсказка" id="366"/>
@@ -1984,10 +1642,6 @@ The terms of use of the service can be changed.
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Отбор</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Selection</v8:content>
 											</v8:item>
 										</Title>
 										<ExtendedTooltip name="ГруппаСтатистикаРасширеннаяПодсказка" id="321"/>
@@ -2075,10 +1729,6 @@ The terms of use of the service can be changed.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Статус распознавания</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Recognition status</v8:content>
-										</v8:item>
 									</ToolTip>
 									<CellHyperlink>true</CellHyperlink>
 									<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
@@ -2099,20 +1749,12 @@ The terms of use of the service can be changed.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Направление документа</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Document direction</v8:content>
-										</v8:item>
 									</Title>
 									<TitleLocation>None</TitleLocation>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Направление: входящий/исходящий</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Direction: incoming/outgoing</v8:content>
 										</v8:item>
 									</ToolTip>
 									<AutoMaxWidth>false</AutoMaxWidth>
@@ -2132,10 +1774,6 @@ The terms of use of the service can be changed.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Наличие дублей документов</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Document duplicates</v8:content>
-										</v8:item>
 									</ToolTip>
 									<AutoMaxWidth>false</AutoMaxWidth>
 									<HorizontalStretch>false</HorizontalStretch>
@@ -2153,10 +1791,6 @@ The terms of use of the service can be changed.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Состояние прикрепление сканов документов</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Status of document scan attachment</v8:content>
-										</v8:item>
 									</ToolTip>
 									<CellHyperlink>true</CellHyperlink>
 									<ShowInHeader>false</ShowInHeader>
@@ -2164,7 +1798,7 @@ The terms of use of the service can be changed.
 									<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
 									<ValuesPicture>
 										<xr:Ref>CommonPicture.СостояниеСвязанногоДокументаРаспознаванияДокументов</xr:Ref>
-										<xr:LoadTransparent>true</xr:LoadTransparent>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
 									</ValuesPicture>
 									<ContextMenu name="СтатусСвязанногоДокументаКонтекстноеМеню" id="385"/>
 									<ExtendedTooltip name="СтатусСвязанногоДокументаРасширеннаяПодсказка" id="386"/>
@@ -2176,10 +1810,6 @@ The terms of use of the service can be changed.
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Загружено</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Uploaded</v8:content>
 										</v8:item>
 									</Title>
 									<Width>9</Width>
@@ -2195,10 +1825,6 @@ The terms of use of the service can be changed.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Форма</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Form</v8:content>
-										</v8:item>
 									</Title>
 									<ContextMenu name="ТипДокументаКонтекстноеМеню" id="23"/>
 									<ExtendedTooltip name="ТипДокументаРасширеннаяПодсказка" id="24"/>
@@ -2209,10 +1835,6 @@ The terms of use of the service can be changed.
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Имя файла / Наименование документа</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>File name / Document name</v8:content>
 										</v8:item>
 									</Title>
 									<ContextMenu name="НаименованиеКонтекстноеМеню" id="70"/>
@@ -2225,10 +1847,6 @@ The terms of use of the service can be changed.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Автор / Источник</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Author / Source</v8:content>
-										</v8:item>
 									</Title>
 									<ContextMenu name="ИсточникКонтекстноеМеню" id="337"/>
 									<ExtendedTooltip name="ИсточникРасширеннаяПодсказка" id="338"/>
@@ -2239,10 +1857,6 @@ The terms of use of the service can be changed.
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Организация</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Organization</v8:content>
 										</v8:item>
 									</Title>
 									<ContextMenu name="ОрганизацияКонтекстноеМеню" id="268"/>
@@ -2255,10 +1869,6 @@ The terms of use of the service can be changed.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Контрагент</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Counterparty</v8:content>
-										</v8:item>
 									</Title>
 									<ContextMenu name="КонтрагентКонтекстноеМеню" id="265"/>
 									<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="266"/>
@@ -2269,10 +1879,6 @@ The terms of use of the service can be changed.
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Номер распознанного документа</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Recognized document number</v8:content>
 										</v8:item>
 									</Title>
 									<ContextMenu name="НомерКонтекстноеМеню" id="73"/>
@@ -2287,10 +1893,6 @@ The terms of use of the service can be changed.
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Ссылка</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Link</v8:content>
 										</v8:item>
 									</Title>
 									<ContextMenu name="СсылкаКонтекстноеМеню" id="340"/>
@@ -2307,10 +1909,6 @@ The terms of use of the service can be changed.
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группа дерево право</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Group tree right</v8:content>
-						</v8:item>
 					</Title>
 					<Width>35</Width>
 					<Group>HorizontalIfPossible</Group>
@@ -2325,19 +1923,11 @@ The terms of use of the service can be changed.
 									<v8:lang>ru</v8:lang>
 									<v8:content>Страницы дерева</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Tree pages</v8:content>
-								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Страницы дерева</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Tree pages</v8:content>
 								</v8:item>
 							</ToolTip>
 							<PagesRepresentation>None</PagesRepresentation>
@@ -2348,10 +1938,6 @@ The terms of use of the service can be changed.
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Страница пустая</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>The page is empty</v8:content>
 										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
@@ -2364,14 +1950,10 @@ The terms of use of the service can be changed.
 													<v8:lang>ru</v8:lang>
 													<v8:content>Декорация длительная операция</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Decoration is a long-term operation</v8:content>
-												</v8:item>
 											</Title>
 											<Picture>
-												<xr:Ref>CommonPicture.ДлительнаяОперация48</xr:Ref>
-												<xr:LoadTransparent>true</xr:LoadTransparent>
+												<xr:Ref>CommonPicture.ДлительнаяОперация48БП</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
 											</Picture>
 											<ContextMenu name="ДекорацияДлительнаяОперацияКонтекстноеМеню" id="527"/>
 											<ExtendedTooltip name="ДекорацияДлительнаяОперацияРасширеннаяПодсказка" id="528"/>
@@ -2383,10 +1965,6 @@ The terms of use of the service can be changed.
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Страница дерева</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Tree page</v8:content>
 										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
@@ -2460,10 +2038,6 @@ The terms of use of the service can be changed.
 															<v8:lang>ru</v8:lang>
 															<v8:content>Созданные документы и присоединенные файлы</v8:content>
 														</v8:item>
-														<v8:item>
-															<v8:lang>en</v8:lang>
-															<v8:content>Created documents and attached files</v8:content>
-														</v8:item>
 													</Title>
 													<EditMode>EnterOnInput</EditMode>
 													<AutoEditMode>true</AutoEditMode>
@@ -2486,10 +2060,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа миниатюры</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Group thumbnails</v8:content>
-				</v8:item>
 			</Title>
 			<Height>10</Height>
 			<HorizontalStretch>true</HorizontalStretch>
@@ -2506,90 +2076,10 @@ The terms of use of the service can be changed.
 							<v8:lang>ru</v8:lang>
 							<v8:content>Данные обрабатываются...</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Data is being processed...</v8:content>
-						</v8:item>
 					</Title>
 					<ContextMenu name="ДекорацияНетИзображенийКонтекстноеМеню" id="192"/>
 					<ExtendedTooltip name="ДекорацияНетИзображенийРасширеннаяПодсказка" id="193"/>
 				</LabelDecoration>
-			</ChildItems>
-		</UsualGroup>
-		<UsualGroup name="ГруппаОписание" id="580">
-			<Title>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Group tariff</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа тариф</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Group tariff</v8:content>
-				</v8:item>
-			</ToolTip>
-			<HorizontalStretch>true</HorizontalStretch>
-			<Group>Horizontal</Group>
-			<Behavior>Usual</Behavior>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<BackColor>#FFF4CD</BackColor>
-			<ThroughAlign>Use</ThroughAlign>
-			<ExtendedTooltip name="ГруппаОписаниеРасширеннаяПодсказка" id="581"/>
-			<ChildItems>
-				<PictureDecoration name="ДекорацияИнформацияИзображение" id="582">
-					<Title formatted="false">
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Decoration информация1</v8:content>
-						</v8:item>
-					</Title>
-					<PictureSize>AutoSize</PictureSize>
-					<Picture>
-						<xr:Ref>CommonPicture.уатИнформация16</xr:Ref>
-						<xr:LoadTransparent>true</xr:LoadTransparent>
-					</Picture>
-					<FileDragMode>AsFile</FileDragMode>
-					<ContextMenu name="ДекорацияИнформацияИзображениеКонтекстноеМеню" id="583"/>
-					<ExtendedTooltip name="ДекорацияИнформацияИзображениеРасширеннаяПодсказка" id="584"/>
-				</PictureDecoration>
-				<UsualGroup name="ГруппаОписаниеТекст" id="585">
-					<Group>Vertical</Group>
-					<VerticalSpacing>None</VerticalSpacing>
-					<Behavior>Usual</Behavior>
-					<Representation>None</Representation>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаОписаниеТекстРасширеннаяПодсказка" id="586"/>
-					<ChildItems>
-						<LabelDecoration name="ДекорацияИнформация" id="587">
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<HorizontalStretch>true</HorizontalStretch>
-							<Title formatted="false">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Сервис позволяет распознавать печатные формы и создавать документы в программе:
-1) Реализация услуг по печатным формам: Акт об оказании услуг, Счет-фактура, УПД
-2) Поступление материалов и услуг по печатным формам: Акт о получении услуг, Счет-фактура, УПД,  Заказ-наряд
-3) Счет на оплату покупателю по одноименной печатной форме
-4) Счет на оплату поставщика по одноименной печатной форме
-5) Авансовый отчет: Кассовый чек 
-</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Tariff is indicate on tab "Groups"</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ДекорацияИнформацияКонтекстноеМеню" id="588"/>
-							<ExtendedTooltip name="ДекорацияИнформацияРасширеннаяПодсказка" id="589"/>
-						</LabelDecoration>
-					</ChildItems>
-				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
@@ -2786,6 +2276,7 @@ The terms of use of the service can be changed.
 				И РаспознанныйДокумент.Организация &lt;&gt; ЗНАЧЕНИЕ(Справочник.Организации.ПустаяСсылка)
 				И РаспознанныйДокумент.Статус &lt;&gt; ЗНАЧЕНИЕ(Перечисление.СтатусыСозданныхДокументовРаспознаваниеДокументов.Ошибка)
 				И НЕ РаспознанныйДокумент.ПометкаУдаления
+				И РаспознанныйДокумент.ТипДокумента &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ТипыДокументовРаспознаваниеДокументов.СтраницаБыстрогоРаспознавания)
 			
 			СГРУППИРОВАТЬ ПО
 				РаспознанныйДокумент.НомерДокумента,
@@ -2802,7 +2293,8 @@ The terms of use of the service can be changed.
 				И ДокументРаспознанныйДокумент.Организация = ДублиДокументов.Организация
 				И ДокументРаспознанныйДокумент.СуммаДокумента = ДублиДокументов.СуммаДокумента
 	ГДЕ
-		ДокументРаспознанныйДокумент.Статус &lt;&gt; ЗНАЧЕНИЕ(Перечисление.СтатусыСозданныхДокументовРаспознаваниеДокументов.ПустаяСсылка)) КАК Т</QueryText>
+		ДокументРаспознанныйДокумент.Статус &lt;&gt; ЗНАЧЕНИЕ(Перечисление.СтатусыСозданныхДокументовРаспознаваниеДокументов.ПустаяСсылка)
+		И ДокументРаспознанныйДокумент.ТипДокумента &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ТипыДокументовРаспознаваниеДокументов.СтраницаБыстрогоРаспознавания)) КАК Т</QueryText>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Наименование</dcssch:dataPath>
 					<dcssch:field>Наименование</dcssch:field>
@@ -3028,10 +2520,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Адрес результата распознавания</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Recognition result address</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -3047,10 +2535,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Общие настройки</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>General settings</v8:content>
-				</v8:item>
 			</Title>
 			<Type/>
 		</Attribute>
@@ -3060,10 +2544,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Данные деревьев</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Tree data</v8:content>
-				</v8:item>
 			</Title>
 			<Type/>
 		</Attribute>
@@ -3072,10 +2552,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Дерево документы и файлы</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Tree documents and files</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3088,10 +2564,6 @@ The terms of use of the service can be changed.
 							<v8:lang>ru</v8:lang>
 							<v8:content>Ссылка</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Link</v8:content>
-						</v8:item>
 					</Title>
 					<Type>
 						<v8:TypeSet>cfg:AnyIBRef</v8:TypeSet>
@@ -3102,10 +2574,6 @@ The terms of use of the service can be changed.
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Наименование</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Name</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -3124,10 +2592,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Реквизиты миниатюр</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Thumbnail attributes</v8:content>
-				</v8:item>
 			</Title>
 			<Type/>
 		</Attribute>
@@ -3136,10 +2600,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Добавлено реквизитов</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Attributes added</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3157,10 +2617,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показывать миниатюры</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Show thumbnails</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -3172,10 +2628,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отбор период дерево</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Filter period tree</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>v8:ValueTree</v8:Type>
@@ -3186,10 +2638,6 @@ The terms of use of the service can be changed.
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>День</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Day</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -3204,10 +2652,6 @@ The terms of use of the service can be changed.
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Вложенность</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Nesting</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -3226,10 +2670,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отбор контрагент</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Selection of counterparties</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3275,10 +2715,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Вариант отбора</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Filter option</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:decimal</v8:Type>
@@ -3295,10 +2731,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показывать созданные документы 1С</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Show created 1C documents</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -3309,10 +2741,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отбор организация</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Selection organization</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3358,10 +2786,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Идентификатор фильтра по статусам</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Status filter ID</v8:content>
-				</v8:item>
 			</Title>
 			<Type/>
 		</Attribute>
@@ -3370,10 +2794,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Текущая дата</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Current date</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3389,10 +2809,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Текущий контрагент</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Current counterparty</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:TypeSet>cfg:DefinedType.КонтрагентБРД</v8:TypeSet>
@@ -3404,10 +2820,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Текущая организация</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Current organization</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:TypeSet>cfg:DefinedType.ОрганизацияБРД</v8:TypeSet>
@@ -3418,10 +2830,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Текущая дата период</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Current date period</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3438,10 +2846,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Баланс представление</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Balance presentation</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>v8ui:FormattedString</v8:Type>
@@ -3453,10 +2857,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Данные для прикрепления файла</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Data to attach a file</v8:content>
-				</v8:item>
 			</Title>
 			<Type/>
 		</Attribute>
@@ -3465,10 +2865,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Баланс заголовок</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Balance title</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3485,10 +2881,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Адрес эл почты</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Email address</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -3504,10 +2896,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Открыть форму блокировки сервиса</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Open service block form</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -3518,10 +2906,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Выполнять загрузку документов</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Import documents</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3534,10 +2918,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Не выполнять обновление</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Do not update</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -3549,10 +2929,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Карусель баннеров</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Banner carousel</v8:content>
-				</v8:item>
 			</Title>
 			<Type/>
 		</Attribute>
@@ -3561,10 +2937,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Текст баннера</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Banner text</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3576,10 +2948,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Картинка баннера</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Banner image</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3596,10 +2964,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Подключение тестового периода доступно</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Trial period activation is available</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -3610,10 +2974,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Поправка к универсальному времени</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Offset to UTC</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -3631,10 +2991,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Чеков зарегистрировано</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Checks registered</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:decimal</v8:Type>
@@ -3650,6 +3006,81 @@ The terms of use of the service can be changed.
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
+		<Attribute name="ОтборПоСтатусуВОбработке" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор по статусу "В обработке"</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>ОтборПоСтатусуВОбработке</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ОтборПоСтатусуНовые" id="41">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор по статусу "Новый"</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>ОтборПоСтатусуНовые</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ОтборПоСтатусуСОшибкой" id="42">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор по статусу "Ошибка"</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>ОтборПоСтатусуСОшибкой</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ОтборПоСтатусуОбработан" id="43">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор по статусу "Обработан"</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>ОтборПоСтатусуОбработан</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ОтборПоСтатусуУдаленные" id="44">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор по статусу "Удаленные"</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>ОтборПоСтатусуУдаленные</Field>
+			</Save>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПроверитьЗаданияИЗагрузить" id="3">
@@ -3658,19 +3089,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Проверить задания и загрузить</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Check jobs and import</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Проверить задания и загрузить</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Check jobs and import</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3686,10 +3109,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Добавить файлы</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Add files</v8:content>
-				</v8:item>
 			</Title>
 			<Picture>
 				<xr:Ref>StdPicture.CreateListItem</xr:Ref>
@@ -3704,19 +3123,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сохранить файл</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Save file</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сохранить файл</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Save file</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3732,19 +3143,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Распознанные</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Recognized</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Разпознанные без ошибок документы, ожидающие обработку</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Documents recognized without errors and awaiting processing</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3760,19 +3163,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>С ошибкой</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Error</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Файлы с ошибкой</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Files with an error</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3788,19 +3183,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>В обработке</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>In processing</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Файлы в обработке на сервере</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Files are being processed on the server</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3816,19 +3203,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Обработанные</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Processed</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Обработанные документы</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Processed documents</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3844,19 +3223,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Миниатюры</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Thumbnails</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показать миниатюры файлов</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Show file thumbnails</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3873,19 +3244,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Созданные документы</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Created documents</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показать панель с документами, созданными из распознанных</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Show a panel with the documents created from the recognized ones</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3902,19 +3265,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показать идентификатор документа</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Show document ID</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показать идентификатор документа</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Show document ID</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ПоказатьИдентификаторДокумента</Action>
@@ -3925,19 +3280,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>В обработанные</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>To processed ones</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Установить статус "Обработано"</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Set status "Processed"</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3952,19 +3299,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пометить на удаление / Снять пометку</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Mark for deletion / Unmark</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пометить на удаление</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Mark for deletion</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -3980,19 +3319,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Удаленные</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Deleted</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Фильтр статус удаленные</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Filter status deleted</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ФильтрСтатусУдаленные</Action>
@@ -4004,19 +3335,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Прикрепить изображение к найденному документу</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Attach an image to the found document</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Прикрепить изображение к найденному документу</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Attach an image to the found document</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -4031,19 +3354,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Ввод комплектов</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Enter kits</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Ввод комплектов документов</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Enter document kits</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ВводКомплектовДокументов</Action>
@@ -4054,24 +3369,16 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Перейти на сайт</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Go to the website</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Перейти сайт</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Go to website</v8:content>
-				</v8:item>
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.СайтРаспознаванияДокументов</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
 			</Picture>
 			<Action>ПерейтиСайт</Action>
 		</Command>
@@ -4081,19 +3388,11 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Групповая обработка</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Bulk processing</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Групповая обработка документов</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Bulk processing of documents</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ГрупповаяОбработкаДокументов</Action>
@@ -4104,21 +3403,17 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Перейти в Личный кабинет</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Go to Personal account</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Перейти личный кабинет</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Go to your personal account</v8:content>
-				</v8:item>
 			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.Сотрудники</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
 			<Action>ПерейтиЛичныйКабинет</Action>
 			<Representation>TextPicture</Representation>
 		</Command>
@@ -4128,10 +3423,6 @@ The terms of use of the service can be changed.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Подписаться</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Subscribe</v8:content>
-				</v8:item>
 			</Title>
 			<Action>СохранитьАдресЭлПочты</Action>
 		</Command>
@@ -4140,10 +3431,6 @@ The terms of use of the service can be changed.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Получить бесплатно 250 страниц</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Receive 250 pages for free</v8:content>
 				</v8:item>
 			</Title>
 			<Action>ПодключитьТестовыйПериод</Action>

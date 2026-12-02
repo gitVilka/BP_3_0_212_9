@@ -13,10 +13,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Записать</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Save</v8:content>
-					</v8:item>
 				</Title>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="75"/>
@@ -29,12 +25,20 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Отчет Права пользователя</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>User rights report</v8:content>
-					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ФормаОтчетПраваПользователяРасширеннаяПодсказка" id="143"/>
+			</Button>
+			<Button name="ФормаОтчетПраваРолейПользователя" id="178">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ФормаОтчетПраваРолейПользователя</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Отчет Права ролей (пользователя)</v8:content>
+					</v8:item>
+				</Title>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОтчетПраваРолейПользователяРасширеннаяПодсказка" id="179"/>
 			</Button>
 			<Button name="ПоказыватьНеиспользуемыеВидыДоступа" id="110">
 				<Type>CommandBarButton</Type>
@@ -43,10 +47,6 @@
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Показывать неиспользуемые виды доступа</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Show unused access kinds</v8:content>
 					</v8:item>
 				</Title>
 				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
@@ -59,10 +59,6 @@
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Отчет по правам доступа (старый)</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Access rights report (the old one)</v8:content>
 					</v8:item>
 				</Title>
 				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
@@ -77,6 +73,55 @@
 		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="НекорректныйСоставРолейПользователяИБ" id="170">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Некорректный состав ролей пользователя ИБ</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<VerticalAlign>Center</VerticalAlign>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="НекорректныйСоставРолейПользователяИБРасширеннаяПодсказка" id="171"/>
+			<ChildItems>
+				<PictureDecoration name="НекорректныйСоставРолейПользователяИБКартинка" id="172">
+					<SkipOnInput>false</SkipOnInput>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Некорректный состав ролей пользователя ИБ (картинка)</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>StdPicture.DialogExclamation</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<FileDragMode>AsFile</FileDragMode>
+					<ContextMenu name="НекорректныйСоставРолейПользователяИБКартинкаКонтекстноеМеню" id="173"/>
+					<ExtendedTooltip name="НекорректныйСоставРолейПользователяИБКартинкаРасширеннаяПодсказка" id="174"/>
+				</PictureDecoration>
+				<LabelDecoration name="НекорректныйСоставРолейПользователяИБНадпись" id="175">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<SkipOnInput>false</SkipOnInput>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Роли пользователя информационной базы отличаются от настроенных.</v8:content>
+						</v8:item>
+					</Title>
+					<VerticalAlign>Center</VerticalAlign>
+					<ContextMenu name="НекорректныйСоставРолейПользователяИБНадписьКонтекстноеМеню" id="176"/>
+					<ExtendedTooltip name="НекорректныйСоставРолейПользователяИБНадписьРасширеннаяПодсказка" id="177"/>
+					<Events>
+						<Event name="URLProcessing">НекорректныйСоставРолейПользователяИБНадписьОбработкаНавигационнойСсылки</Event>
+					</Events>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
 		<LabelDecoration name="НедостаточноПравНаПросмотр" id="73">
 			<Visible>false</Visible>
 			<AutoMaxWidth>false</AutoMaxWidth>
@@ -84,10 +129,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Недостаточно прав на просмотр</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Insufficient access rights.</v8:content>
 				</v8:item>
 			</Title>
 			<ContextMenu name="НедостаточноПравНаПросмотрКонтекстноеМеню" id="74"/>
@@ -101,10 +142,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Права (роли) служебного пользователя не настраиваются интерактивно.</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Rights (roles) of utility users cannot be changed interactively.</v8:content>
-				</v8:item>
 			</Title>
 			<ContextMenu name="ПраваСлужебногоПользователяКонтекстноеМеню" id="157"/>
 			<ExtendedTooltip name="ПраваСлужебногоПользователяРасширеннаяПодсказка" id="158"/>
@@ -114,10 +151,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Права и ограничения</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Access rights and restrictions</v8:content>
 				</v8:item>
 			</Title>
 			<Height>12</Height>
@@ -133,10 +166,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Профили</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Profiles</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<Representation>None</Representation>
@@ -148,10 +177,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Заголовок профили</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Title profiles</v8:content>
 								</v8:item>
 							</Title>
 							<Group>AlwaysHorizontal</Group>
@@ -165,10 +190,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Профили:</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Profiles:</v8:content>
-										</v8:item>
 									</Title>
 									<ContextMenu name="НадписьПрофилиКонтекстноеМеню" id="147"/>
 									<ExtendedTooltip name="НадписьПрофилиРасширеннаяПодсказка" id="148"/>
@@ -178,10 +199,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Команды профили</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Commands profiles</v8:content>
 										</v8:item>
 									</Title>
 									<HorizontalLocation>Right</HorizontalLocation>
@@ -196,10 +213,6 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Поиск</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Search</v8:content>
 												</v8:item>
 											</Title>
 											<ContextMenu name="ПрофилиСтрокаПоискКонтекстноеМеню" id="152"/>
@@ -225,10 +238,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Профили</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Profiles</v8:content>
 								</v8:item>
 							</Title>
 							<CommandSet>
@@ -287,10 +296,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Пометка</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Checkbox</v8:content>
-										</v8:item>
 									</Title>
 									<TitleLocation>None</TitleLocation>
 									<EditMode>Directly</EditMode>
@@ -308,10 +313,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Профиль</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Profile</v8:content>
-										</v8:item>
 									</Title>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
@@ -327,10 +328,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Доступ</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Access</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
@@ -361,10 +358,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Ограничения доступа</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Access restrictions</v8:content>
 								</v8:item>
 							</Title>
 							<CommandSet>
@@ -440,19 +433,11 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Вид доступа</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Access kind</v8:content>
-										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Вид доступа изменяется только в профиле</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>The access kind can be changed only in the profile.</v8:content>
 										</v8:item>
 									</ToolTip>
 									<Width>17</Width>
@@ -468,19 +453,11 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Значения доступа</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Access values</v8:content>
-										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Способ определения разрешенных значений доступа</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>The method used to determine allowed access values.</v8:content>
 										</v8:item>
 									</ToolTip>
 									<Width>23</Width>
@@ -502,10 +479,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Значения доступа по виду доступа</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Access values for access kinds</v8:content>
-								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
 							<Behavior>Usual</Behavior>
@@ -521,10 +494,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>В данный момент не используется, т.к. эта возможность отключена в приложении.</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>This feature is disabled.</v8:content>
 										</v8:item>
 									</Title>
 									<ContextMenu name="ТекстВидДоступаНеИспользуетсяКонтекстноеМеню" id="108"/>
@@ -545,10 +514,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Значения доступа</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Access values</v8:content>
 										</v8:item>
 									</Title>
 									<CommandSet>
@@ -571,10 +536,6 @@
 														<v8:lang>ru</v8:lang>
 														<v8:content>Подобрать</v8:content>
 													</v8:item>
-													<v8:item>
-														<v8:lang>en</v8:lang>
-														<v8:content>Pick</v8:content>
-													</v8:item>
 												</Title>
 												<ExtendedTooltip name="ЗначенияДоступаПодобратьЗначенияДоступаРасширеннаяПодсказка" id="160"/>
 											</Button>
@@ -595,10 +556,6 @@
 														<v8:lang>ru</v8:lang>
 														<v8:content>Значения доступа стандартные команды</v8:content>
 													</v8:item>
-													<v8:item>
-														<v8:lang>en</v8:lang>
-														<v8:content>Access value standard commands</v8:content>
-													</v8:item>
 												</Title>
 												<CommandSource>Item.ЗначенияДоступа</CommandSource>
 												<ExtendedTooltip name="ЗначенияДоступаСтандартныеКомандыРасширеннаяПодсказка" id="162"/>
@@ -612,10 +569,6 @@
 													<v8:item>
 														<v8:lang>ru</v8:lang>
 														<v8:content>Поиск</v8:content>
-													</v8:item>
-													<v8:item>
-														<v8:lang>en</v8:lang>
-														<v8:content>Search</v8:content>
 													</v8:item>
 												</Title>
 												<ContextMenu name="ЗначенияДоступаПоискКонтекстноеМеню" id="164"/>
@@ -662,10 +615,6 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>N</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>N</v8:content>
-												</v8:item>
 											</Title>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
@@ -679,10 +628,6 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Значение доступа</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Access value</v8:content>
 												</v8:item>
 											</Title>
 											<EditMode>EnterOnInput</EditMode>
@@ -704,20 +649,12 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Включая нижестоящие</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Include subordinate items</v8:content>
-												</v8:item>
 											</Title>
 											<TitleLocation>None</TitleLocation>
 											<ToolTip>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Включая нижестоящие (с иерархией)</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Include subordinate items</v8:content>
 												</v8:item>
 											</ToolTip>
 											<HeaderPicture>
@@ -743,10 +680,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Профили</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Profiles</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>v8:ValueTable</v8:Type>
@@ -758,10 +691,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Пометка</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Checkbox</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -778,10 +707,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Профиль</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Profile</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -804,10 +729,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Виды доступа</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Access kinds</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -837,10 +758,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Вид доступа</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Access kind</v8:content>
-						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:string</v8:Type>
@@ -855,10 +772,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Значения доступа</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Access values</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -876,10 +789,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Значения доступа</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Access values</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -904,10 +813,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Значение доступа</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Access value</v8:content>
-						</v8:item>
 					</Title>
 					<Type>
 						<v8:TypeSet>cfg:DefinedType.ЗначениеДоступа</v8:TypeSet>
@@ -918,10 +823,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Номер строки по виду</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Line number for access kind</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -938,10 +839,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Включая нижестоящие</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Include subordinate items</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -1011,6 +908,22 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
+		<Attribute name="ПрочитанныеРоли" id="11">
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Роль" id="1">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>150</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="Записать" id="1">
@@ -1019,19 +932,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Записать</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Save</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Записать</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Save the changes.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -1048,10 +953,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отчет по правам доступа (старый)</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Access rights report (the old one)</v8:content>
-				</v8:item>
 			</Title>
 			<Picture>
 				<xr:Ref>StdPicture.Report</xr:Ref>
@@ -1067,19 +968,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показывать неиспользуемые виды доступа</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Show unused access kinds</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Показывать неиспользуемые виды доступа</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Show unused access kinds</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ПоказыватьНеиспользуемыеВидыДоступа</Action>
@@ -1090,10 +983,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отчет Права пользователя</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>User rights report</v8:content>
 				</v8:item>
 			</Title>
 			<Picture>
@@ -1109,22 +998,28 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Подобрать</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Pick</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Подобрать</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Pick</v8:content>
-				</v8:item>
 			</ToolTip>
 			<Action>ПодобратьЗначенияДоступа</Action>
+		</Command>
+		<Command name="ФормаОтчетПраваРолейПользователя" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отчет Права ролей (пользователя)</v8:content>
+				</v8:item>
+			</Title>
+			<Picture>
+				<xr:Ref>StdPicture.Report</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ФормаОтчетПраваРолейПользователя</Action>
+			<Representation>TextPicture</Representation>
 		</Command>
 	</Commands>
 	<Parameters>

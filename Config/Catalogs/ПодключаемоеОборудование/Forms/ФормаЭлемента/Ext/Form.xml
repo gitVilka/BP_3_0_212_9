@@ -50,6 +50,34 @@
 				<CommandName>Form.Command.ОперацииСОборудованием</CommandName>
 				<ExtendedTooltip name="ФормаОперацииСОборудованиемРасширеннаяПодсказка" id="220"/>
 			</Button>
+			<Popup name="ДополнительноПИОТ" id="714">
+				<Visible>false</Visible>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content> ТС ПИоТ</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Дополнительно ПИОТ</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="ДополнительноПИОТРасширеннаяПодсказка" id="715"/>
+				<ChildItems>
+					<Button name="ФормаСобытияЭксплуатацииТСПИоТ" id="716">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СобытияЭксплуатацииТСПИоТ</CommandName>
+						<ExtendedTooltip name="ФормаСобытияЭксплуатацииТСПИоТРасширеннаяПодсказка" id="717"/>
+					</Button>
+					<Button name="ФормаАутентификацияПользователяТСПИоТ" id="718">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.АутентификацияПользователяТСПИоТ</CommandName>
+						<ExtendedTooltip name="ФормаАутентификацияПользователяТСПИоТРасширеннаяПодсказка" id="719"/>
+					</Button>
+				</ChildItems>
+			</Popup>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -161,6 +189,12 @@
 							<Events>
 								<Event name="ChoiceProcessing">ДрайверОборудованияОбработкаВыбора</Event>
 							</Events>
+						</InputField>
+						<InputField name="ШаблонДисплеяПокупателя" id="469">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ШаблонДисплеяПокупателяКонтекстноеМеню" id="470"/>
+							<ExtendedTooltip name="ШаблонДисплеяПокупателяРасширеннаяПодсказка" id="471"/>
 						</InputField>
 						<InputField name="Организация" id="76">
 							<DataPath>Объект.Организация</DataPath>
@@ -574,6 +608,78 @@
 						</Table>
 					</ChildItems>
 				</Page>
+				<Page name="ГруппаКонтактнаяИнформация" id="248">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Контактная информация технической поддержки</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа контактная информация</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаКонтактнаяИнформацияРасширеннаяПодсказка" id="249"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаКонтактыТехподдержки" id="334">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа контакты техподдержки</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа контакты техподдержки</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаКонтактыТехподдержкиРасширеннаяПодсказка" id="260"/>
+							<ChildItems>
+								<InputField name="АдресТехподдержки" id="250">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Адрес</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="АдресТехподдержкиКонтекстноеМеню" id="251"/>
+									<ExtendedTooltip name="АдресТехподдержкиРасширеннаяПодсказка" id="252"/>
+								</InputField>
+								<InputField name="ТелефонТехподдержки" id="253">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Телефон</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ТелефонТехподдержкиКонтекстноеМеню" id="254"/>
+									<ExtendedTooltip name="ТелефонТехподдержкиРасширеннаяПодсказка" id="335"/>
+								</InputField>
+								<InputField name="ЭлектроннаяПочтаТехподдержки" id="336">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>E-mail</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ЭлектроннаяПочтаТехподдержкиКонтекстноеМеню" id="257"/>
+									<ExtendedTooltip name="ЭлектроннаяПочтаТехподдержкиРасширеннаяПодсказка" id="337"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
 			</ChildItems>
 		</Pages>
 	</ChildItems>
@@ -727,22 +833,7 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="ТСПИоТ" id="14">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>ТС ПИоТ</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
-		<Attribute name="СостояниеЗапросаАрхиваЛогаДрайвера" id="15">
+		<Attribute name="СостояниеЗапросаАрхиваЛогаДрайвера" id="14">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -750,6 +841,28 @@
 				</v8:item>
 			</Title>
 			<Type/>
+		</Attribute>
+		<Attribute name="ТСПИоТ" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ТС ПИоТ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ТСПИоТ</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="НовыйДрайверПриИзменении" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Новый драйвер при изменении</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ДрайверыОборудования</v8:Type>
+			</Type>
 		</Attribute>
 	</Attributes>
 	<Commands>
@@ -962,17 +1075,35 @@
 			</Title>
 			<Action>ПодключитьТСПИоТ</Action>
 		</Command>
+		<Command name="СобытияЭксплуатацииТСПИоТ" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>События эксплуатации</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>События эксплуатации ТСПИо Т</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СобытияЭксплуатацииТСПИоТ</Action>
+		</Command>
+		<Command name="АутентификацияПользователяТСПИоТ" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Аутентификации пользователя</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Аутентификация пользователя ТСПИо Т</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>АутентификацияПользователяТСПИоТ</Action>
+		</Command>
 	</Commands>
-	<CommandInterface>
-		<NavigationPanel>
-			<Item>
-				<Command>0</Command>
-				<Type>Auto</Type>
-				<DefaultVisible>false</DefaultVisible>
-				<Visible>
-					<xr:Common>false</xr:Common>
-				</Visible>
-			</Item>
-		</NavigationPanel>
-	</CommandInterface>
 </Form>

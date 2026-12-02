@@ -135,6 +135,35 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаДемоРежим" id="852">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа демо режим</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>HorizontalIfPossible</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаДемоРежимРасширеннаяПодсказка" id="853"/>
+			<ChildItems>
+				<LabelDecoration name="НадписьДемоРежима" id="854">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="true">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>&lt;font Almarai, Arial, sans-serif&gt;&lt;fontsize 10&gt;&lt;color #333333&gt;&lt;b&gt;Включён демонстрационный режим. &lt;/&gt;&lt;/&gt;&lt;/&gt;&lt;/&gt;&lt;font Almarai, Arial, sans-serif&gt;&lt;fontsize 10&gt;&lt;color #333333&gt;Обмен документами осуществляется с тестовым контуром.&lt;/&gt;&lt;/&gt;&lt;/&gt;
+</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НадписьДемоРежимаКонтекстноеМеню" id="855"/>
+					<ExtendedTooltip name="НадписьДемоРежимаРасширеннаяПодсказка" id="856"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаДанные" id="461">
 			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
@@ -2122,6 +2151,52 @@
 																			<ContextMenu name="ДекорацияПравоТитулОформлениеДополнительныеПоляКонтекстноеМеню" id="700"/>
 																			<ExtendedTooltip name="ДекорацияПравоТитулОформлениеДополнительныеПоляРасширеннаяПодсказка" id="701"/>
 																		</LabelDecoration>
+																	</ChildItems>
+																</UsualGroup>
+																<UsualGroup name="ГруппаРеквизитаЗаполнитьТитулОформлениеОписаниеГИС" id="857">
+																	<Title>
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Группа реквизита заполнить титул оформление описание ГИС</v8:content>
+																		</v8:item>
+																	</Title>
+																	<ToolTip>
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Водители</v8:content>
+																		</v8:item>
+																	</ToolTip>
+																	<Width>18</Width>
+																	<Group>AlwaysHorizontal</Group>
+																	<Behavior>Usual</Behavior>
+																	<Representation>None</Representation>
+																	<United>false</United>
+																	<ShowTitle>false</ShowTitle>
+																	<ExtendedTooltip name="ГруппаРеквизитаЗаполнитьТитулОформлениеОписаниеГИСРасширеннаяПодсказка" id="858"/>
+																	<ChildItems>
+																		<LabelDecoration name="ЗаголовокТитулОформлениеОписаниеГИС" id="859">
+																			<TextColor>style:ButtonTextColor</TextColor>
+																			<Font ref="style:NormalTextFont" height="9" kind="StyleItem"/>
+																			<Title formatted="false">
+																				<v8:item>
+																					<v8:lang>ru</v8:lang>
+																					<v8:content>Учет в ГИС:</v8:content>
+																				</v8:item>
+																			</Title>
+																			<ContextMenu name="ЗаголовокТитулОформлениеОписаниеГИСКонтекстноеМеню" id="860"/>
+																			<ExtendedTooltip name="ЗаголовокТитулОформлениеОписаниеГИСРасширеннаяПодсказка" id="861"/>
+																		</LabelDecoration>
+																		<Button name="ЗаполнитьТитулОформлениеОписаниеГИС" id="862">
+																			<Type>Hyperlink</Type>
+																			<CommandName>Form.Command.ЗаполнитьТитулОформлениеОписаниеГИС</CommandName>
+																			<Title>
+																				<v8:item>
+																					<v8:lang>ru</v8:lang>
+																					<v8:content>Заполнить</v8:content>
+																				</v8:item>
+																			</Title>
+																			<ExtendedTooltip name="ЗаполнитьТитулОформлениеОписаниеГИСРасширеннаяПодсказка" id="863"/>
+																		</Button>
 																	</ChildItems>
 																</UsualGroup>
 															</ChildItems>
@@ -5252,6 +5327,15 @@
 				</v8:item>
 			</Title>
 			<Action>ДокументыОснования</Action>
+		</Command>
+		<Command name="ЗаполнитьТитулОформлениеОписаниеГИС" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить титул оформление описание ГИС</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ЗаполнитьТитулОформлениеОписаниеГИС</Action>
 		</Command>
 	</Commands>
 </Form>

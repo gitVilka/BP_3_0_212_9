@@ -5,7 +5,9 @@
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
 		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="BeforeWrite">ПередЗаписью</Event>
@@ -13,14 +15,12 @@
 	</Events>
 	<ChildItems>
 		<LabelDecoration name="ДекорацияБылиОтправки" id="79">
+			<Visible>false</Visible>
+			<AutoMaxWidth>false</AutoMaxWidth>
 			<Title formatted="false">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Была отправка в сервис 1С:Мобильная подпись</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Sent to 1C:Mobile Signature</v8:content>
 				</v8:item>
 			</Title>
 			<BackColor>style:ToolTipBackColor</BackColor>
@@ -33,10 +33,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Страницы</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Pages</v8:content>
-				</v8:item>
 			</Title>
 			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="69"/>
 			<ChildItems>
@@ -46,27 +42,13 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Данные подписанта</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Signer data</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаОсновноеРасширеннаяПодсказка" id="71"/>
 					<ChildItems>
-						<RadioButtonField name="ВидПодписанта" id="65">
-							<DataPath>ВидПодписанта</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Вид подписанта</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Signer kind</v8:content>
-								</v8:item>
-							</Title>
+						<RadioButtonField name="ВидПодписанта" id="104">
+							<DataPath>Объект.ВидПодписанта</DataPath>
 							<TitleLocation>None</TitleLocation>
 							<RadioButtonType>Auto</RadioButtonType>
 							<ChoiceList>
@@ -77,14 +59,10 @@
 										<Presentation>
 											<v8:item>
 												<v8:lang>ru</v8:lang>
-												<v8:content>Юридическое лицо</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Legal entity</v8:content>
+												<v8:content>Руководитель организации</v8:content>
 											</v8:item>
 										</Presentation>
-										<Value xsi:type="xs:string">ЮридическоеЛицо</Value>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыПодписантовМобильногоСервиса.EnumValue.РуководительЮЛ</Value>
 									</xr:Value>
 								</xr:Item>
 								<xr:Item>
@@ -96,30 +74,93 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Индивидуальный предприниматель</v8:content>
 											</v8:item>
+										</Presentation>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыПодписантовМобильногоСервиса.EnumValue.ИндивидуальныйПредприниматель</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
 											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Individual entrepreneur</v8:content>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Физическое лицо</v8:content>
 											</v8:item>
 										</Presentation>
-										<Value xsi:type="xs:string">ИндивидуальныйПредприниматель</Value>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыПодписантовМобильногоСервиса.EnumValue.ФизическоеЛицо</Value>
 									</xr:Value>
 								</xr:Item>
 							</ChoiceList>
-							<ContextMenu name="ВидПодписантаКонтекстноеМеню" id="66"/>
-							<ExtendedTooltip name="ВидПодписантаРасширеннаяПодсказка" id="67"/>
+							<ContextMenu name="ВидПодписантаКонтекстноеМеню" id="105"/>
+							<ExtendedTooltip name="ВидПодписантаРасширеннаяПодсказка" id="106"/>
 							<Events>
 								<Event name="OnChange">ВидПодписантаПриИзменении</Event>
 							</Events>
 						</RadioButtonField>
+						<UsualGroup name="ГруппаСервис" id="90">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сервис</v8:content>
+								</v8:item>
+							</Title>
+							<Group>HorizontalIfPossible</Group>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаСервисРасширеннаяПодсказка" id="91"/>
+							<ChildItems>
+								<CheckBoxField name="МояПодпись" id="84">
+									<DataPath>Объект.МояПодпись</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<ContextMenu name="МояПодписьКонтекстноеМеню" id="85"/>
+									<ExtendedTooltip name="МояПодписьРасширеннаяПодсказка" id="86"/>
+									<Events>
+										<Event name="OnChange">СервисМобильнойПодписиПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<UsualGroup name="ГруппаГосключ" id="107">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Госключ</v8:content>
+										</v8:item>
+									</Title>
+									<Group>HorizontalIfPossible</Group>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаГосключРасширеннаяПодсказка" id="108"/>
+									<ChildItems>
+										<CheckBoxField name="ГосключУКЭП" id="98">
+											<DataPath>Объект.ГосключУКЭП</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<ContextMenu name="ГосключУКЭПКонтекстноеМеню" id="99"/>
+											<ExtendedTooltip name="ГосключУКЭПРасширеннаяПодсказка" id="100"/>
+											<Events>
+												<Event name="OnChange">УКЭППриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+										<CheckBoxField name="ГосключУНЭП" id="95">
+											<DataPath>Объект.ГосключУНЭП</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<ContextMenu name="ГосключУНЭПКонтекстноеМеню" id="96"/>
+											<ExtendedTooltip name="ГосключУНЭПРасширеннаяПодсказка" id="97"/>
+											<Events>
+												<Event name="OnChange">УНЭППриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
 						<UsualGroup name="ГруппаФизЛицо" id="31">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группа физ. лицо</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Group of individuals</v8:content>
 								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
@@ -134,10 +175,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Номер телефона</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Phone number</v8:content>
 										</v8:item>
 									</Title>
 									<MarkRequiredComplete>true</MarkRequiredComplete>
@@ -156,10 +193,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>ИНН физ. лица</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Individual's TIN</v8:content>
-										</v8:item>
 									</Title>
 									<EditMode>EnterOnInput</EditMode>
 									<MarkRequiredComplete>true</MarkRequiredComplete>
@@ -170,6 +203,16 @@
 									<AutoMarkIncomplete>true</AutoMarkIncomplete>
 									<ContextMenu name="ИННФЛКонтекстноеМеню" id="8"/>
 									<ExtendedTooltip name="ИННФЛРасширеннаяПодсказка" id="9"/>
+								</InputField>
+								<InputField name="СНИЛС" id="92">
+									<DataPath>Объект.СНИЛС</DataPath>
+									<MarkRequiredComplete>true</MarkRequiredComplete>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>15</MaxWidth>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<ContextMenu name="СНИЛСКонтекстноеМеню" id="93"/>
+									<ExtendedTooltip name="СНИЛСРасширеннаяПодсказка" id="94"/>
 								</InputField>
 								<InputField name="Фамилия" id="16">
 									<DataPath>Объект.Фамилия</DataPath>
@@ -203,13 +246,10 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Организация</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Company</v8:content>
-								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
 							<Representation>WeakSeparation</Representation>
+							<United>false</United>
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="ГруппаОрганизацияРасширеннаяПодсказка" id="36"/>
 							<ChildItems>
@@ -219,13 +259,10 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>ИНН</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>TIN</v8:content>
-										</v8:item>
 									</Title>
-									<Group>HorizontalIfPossible</Group>
+									<Group>Vertical</Group>
 									<Representation>WeakSeparation</Representation>
+									<United>false</United>
 									<ShowTitle>false</ShowTitle>
 									<ExtendedTooltip name="ГруппаИННРасширеннаяПодсказка" id="83"/>
 									<ChildItems>
@@ -235,10 +272,6 @@
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>ИНН организации</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Company TIN</v8:content>
 												</v8:item>
 											</Title>
 											<EditMode>EnterOnInput</EditMode>
@@ -250,14 +283,26 @@
 											<AutoMarkIncomplete>true</AutoMarkIncomplete>
 											<ContextMenu name="ИННКонтекстноеМеню" id="5"/>
 											<ExtendedTooltip name="ИННРасширеннаяПодсказка" id="6"/>
+											<Events>
+												<Event name="OnChange">ИННПриИзменении</Event>
+											</Events>
 										</InputField>
 										<InputField name="ОГРН" id="74">
 											<DataPath>Объект.ОГРН</DataPath>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
 											<AutoMaxWidth>false</AutoMaxWidth>
 											<MaxWidth>15</MaxWidth>
 											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
 											<ContextMenu name="ОГРНКонтекстноеМеню" id="75"/>
 											<ExtendedTooltip name="ОГРНРасширеннаяПодсказка" id="76"/>
+										</InputField>
+										<InputField name="НомерЗаписиОбАккредитации" id="101">
+											<DataPath>Объект.НомерЗаписиОбАккредитации</DataPath>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="НомерЗаписиОбАккредитацииКонтекстноеМеню" id="102"/>
+											<ExtendedTooltip name="НомерЗаписиОбАккредитацииРасширеннаяПодсказка" id="103"/>
 										</InputField>
 									</ChildItems>
 								</UsualGroup>
@@ -284,10 +329,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Дополнительно</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>More</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -307,10 +348,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Используют</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Used by</v8:content>
 								</v8:item>
 							</Title>
 							<RowFilter xsi:nil="true"/>
@@ -341,6 +378,9 @@
 								<ContextMenu name="ПользователиУправлениеПоискомКонтекстноеМеню" id="54"/>
 								<ExtendedTooltip name="ПользователиУправлениеПоискомРасширеннаяПодсказка" id="55"/>
 							</SearchControlAddition>
+							<Events>
+								<Event name="BeforeAddRow">ПользователиПередНачаломДобавления</Event>
+							</Events>
 							<ChildItems>
 								<InputField name="ПользователиПользователь" id="59">
 									<DataPath>Объект.Пользователи.Пользователь</DataPath>
@@ -387,10 +427,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Представление</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Presentation</v8:content>
-				</v8:item>
 			</Title>
 			<EditMode>EnterOnInput</EditMode>
 			<AutoEditMode>true</AutoEditMode>
@@ -416,10 +452,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Номер телефона</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Phone number</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -435,29 +467,43 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ВидПодписанта" id="4">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Вид подписанта</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Signer kind</v8:content>
-				</v8:item>
-			</Title>
+		<Attribute name="ЕстьОтправленныеДокументыВСервис" id="5">
 			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
+				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ЕстьОтправленныеДокументы" id="5">
+		<Attribute name="ИспользоватьГосключ" id="4">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьСервисМобильнойПодписи" id="6">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЕстьОтправленныеДокументыВГосуслуги" id="7">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЕстьПраваНаПросмотр" id="8">
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
 	</Attributes>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
 </Form>

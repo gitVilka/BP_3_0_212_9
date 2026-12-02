@@ -32,6 +32,7 @@
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
 	</Events>
 	<ChildItems>
 		<UsualGroup name="ГруппаЗаголовок" id="7">
@@ -71,11 +72,50 @@
 							<v8:content>Загрузка машиночитаемой доверенности из распределенного реестра ФНС</v8:content>
 						</v8:item>
 					</Title>
+					<GroupVerticalAlign>Center</GroupVerticalAlign>
 					<ContextMenu name="ДекорацияОписаниеЗагрузкиКонтекстноеМеню" id="2"/>
 					<ExtendedTooltip name="ДекорацияОписаниеЗагрузкиРасширеннаяПодсказка" id="3"/>
 				</LabelDecoration>
 			</ChildItems>
 		</UsualGroup>
+		<RadioButtonField name="ВариантЗагрузки" id="22">
+			<DataPath>ВариантЗагрузки</DataPath>
+			<RadioButtonType>Auto</RadioButtonType>
+			<ColumnsCount>1</ColumnsCount>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>по ИНН доверителя</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">0</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>по номеру доверенности в реестре нотариальных действий</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">1</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="ВариантЗагрузкиКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="ВариантЗагрузкиРасширеннаяПодсказка" id="24"/>
+			<Events>
+				<Event name="OnChange">ВариантЗагрузкиПриИзменении</Event>
+			</Events>
+		</RadioButtonField>
 		<InputField name="ИННДоверителя" id="9">
 			<DataPath>ИННДоверителя</DataPath>
 			<Title>
@@ -98,6 +138,33 @@
 				<Event name="StartChoice">ИННДоверителяНачалоВыбора</Event>
 				<Event name="ChoiceProcessing">ИННДоверителяОбработкаВыбора</Event>
 			</Events>
+		</InputField>
+		<InputField name="РегистрационныйНомерРНД" id="25">
+			<DataPath>РегистрационныйНомерРНД</DataPath>
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер в РНД</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Регистрационный номер нотариально удостоверенной доверенности 
+в Реестре нотариальных действий Федеральной нотариальной палаты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<InputHint>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>99/99999-н/99-9999-999-99999</v8:content>
+				</v8:item>
+			</InputHint>
+			<ContextMenu name="РегистрационныйНомерРНДКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="РегистрационныйНомерРНДРасширеннаяПодсказка" id="27"/>
 		</InputField>
 		<InputField name="ИННПредставителя" id="19">
 			<DataPath>ИННПредставителя</DataPath>
@@ -202,6 +269,38 @@
 				<v8:Type>v8:ValueListType</v8:Type>
 			</Type>
 			<Settings xsi:type="v8:TypeDescription"/>
+		</Attribute>
+		<Attribute name="ВариантЗагрузки" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вариант загрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="РегистрационныйНомерРНД" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Регистрационный номер в реестре нотариальных действий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>28</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
 		</Attribute>
 	</Attributes>
 	<Commands>

@@ -18,10 +18,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Панель основная</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Main panel</v8:content>
-				</v8:item>
 			</Title>
 			<PagesRepresentation>None</PagesRepresentation>
 			<ExtendedTooltip name="ПанельОсновнаяРасширеннаяПодсказка" id="2"/>
@@ -31,10 +27,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница начало</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Start page</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
@@ -47,10 +39,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Начало</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Start</v8:content>
-								</v8:item>
 							</Title>
 							<Group>HorizontalIfPossible</Group>
 							<Behavior>Usual</Behavior>
@@ -59,11 +47,9 @@
 							<ExtendedTooltip name="ГруппаНачалоРасширеннаяПодсказка" id="166"/>
 							<ChildItems>
 								<PictureDecoration name="Декорация14" id="179">
-									<Width>6</Width>
-									<Height>2</Height>
 									<Picture>
-										<xr:Ref>CommonPicture.Предупреждение32</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:Ref>StdPicture.DialogInformation</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
 									<FileDragMode>AsFile</FileDragMode>
 									<ContextMenu name="Декорация14КонтекстноеМеню" id="180"/>
@@ -75,10 +61,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Регистрация данных</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Data registration</v8:content>
-										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
 									<Behavior>Usual</Behavior>
@@ -86,30 +68,6 @@
 									<ShowTitle>false</ShowTitle>
 									<ExtendedTooltip name="ГруппаРегистрацияДанныхРасширеннаяПодсказка" id="229"/>
 									<ChildItems>
-										<LabelDecoration name="Декорация15" id="182">
-											<Width>50</Width>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<Title formatted="false">
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Выгрузка данных может занять длительное время в случаях:
- - медленного канала связи;
- - большого объема данных в этом приложении.
-
-Если операция будет отменена, можно выполнить ее позднее из формы списка настроенных синхронизаций данных.</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>The data export can take a long time in the following cases:
- - Slow connection
- - Big data volume
-
-If you cancel the operation, you can run it again from the list of configured data synchronizations.</v8:content>
-												</v8:item>
-											</Title>
-											<ContextMenu name="Декорация15КонтекстноеМеню" id="183"/>
-											<ExtendedTooltip name="Декорация15РасширеннаяПодсказка" id="184"/>
-										</LabelDecoration>
 										<RadioButtonField name="РежимВыгрузкиДанных" id="233">
 											<DataPath>РежимВыгрузкиДанных</DataPath>
 											<Title>
@@ -117,11 +75,9 @@ If you cancel the operation, you can run it again from the list of configured da
 													<v8:lang>ru</v8:lang>
 													<v8:content>Состав выгружаемых данных</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Data to export</v8:content>
-												</v8:item>
 											</Title>
+											<TitleLocation>None</TitleLocation>
+											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 											<RadioButtonType>Auto</RadioButtonType>
 											<ColumnsCount>1</ColumnsCount>
 											<ChoiceList>
@@ -132,16 +88,41 @@ If you cancel the operation, you can run it again from the list of configured da
 														<Presentation>
 															<v8:item>
 																<v8:lang>ru</v8:lang>
-																<v8:content>Выгрузить все данные (начальная выгрузка данных)</v8:content>
-															</v8:item>
-															<v8:item>
-																<v8:lang>en</v8:lang>
-																<v8:content>Export all data (initial data export)</v8:content>
+																<v8:content>Выгрузить все данные</v8:content>
 															</v8:item>
 														</Presentation>
 														<Value xsi:type="xs:string">НачальнаяВыгрузка</Value>
 													</xr:Value>
 												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="РежимВыгрузкиДанныхКонтекстноеМеню" id="234"/>
+											<ExtendedTooltip name="РежимВыгрузкиДанныхРасширеннаяПодсказка" id="235">
+												<Title formatted="false">
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Рекомендуется выбирать в случаях, когда присутствует большая вероятность дублирования информации. При этом необходимо учитывать, что полная выгрузка данных с последующей загрузкой может происходить длительное время.
+Выгрузку всех данных можно выполнить позже, из формы списка настроенных синхронизаций данных.</v8:content>
+													</v8:item>
+												</Title>
+											</ExtendedTooltip>
+										</RadioButtonField>
+										<LabelDecoration name="Декорация4" id="281">
+											<ContextMenu name="Декорация4КонтекстноеМеню" id="282"/>
+											<ExtendedTooltip name="Декорация4РасширеннаяПодсказка" id="283"/>
+										</LabelDecoration>
+										<RadioButtonField name="РежимВыгрузкиДанных1" id="278">
+											<DataPath>РежимВыгрузкиДанных</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Состав выгружаемых данных</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>None</TitleLocation>
+											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+											<RadioButtonType>Auto</RadioButtonType>
+											<ColumnsCount>1</ColumnsCount>
+											<ChoiceList>
 												<xr:Item>
 													<xr:Presentation/>
 													<xr:CheckState>0</xr:CheckState>
@@ -149,19 +130,22 @@ If you cancel the operation, you can run it again from the list of configured da
 														<Presentation>
 															<v8:item>
 																<v8:lang>ru</v8:lang>
-																<v8:content>Выгрузить только зарегистрированные к обмену данные</v8:content>
-															</v8:item>
-															<v8:item>
-																<v8:lang>en</v8:lang>
-																<v8:content>Export only data registered for exchange</v8:content>
+																<v8:content>Выгрузить только зарегистрированные данные</v8:content>
 															</v8:item>
 														</Presentation>
 														<Value xsi:type="xs:string">ОбычнаяВыгрузка</Value>
 													</xr:Value>
 												</xr:Item>
 											</ChoiceList>
-											<ContextMenu name="РежимВыгрузкиДанныхКонтекстноеМеню" id="234"/>
-											<ExtendedTooltip name="РежимВыгрузкиДанныхРасширеннаяПодсказка" id="235"/>
+											<ContextMenu name="РежимВыгрузкиДанных1КонтекстноеМеню" id="279"/>
+											<ExtendedTooltip name="РежимВыгрузкиДанных1РасширеннаяПодсказка" id="280">
+												<Title formatted="false">
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Рекомендуется выбирать в сценариях, когда планируется точечно синхронизировать данные, с малой вероятностью привнесения дублей.</v8:content>
+													</v8:item>
+												</Title>
+											</ExtendedTooltip>
 										</RadioButtonField>
 									</ChildItems>
 								</UsualGroup>
@@ -175,10 +159,6 @@ If you cancel the operation, you can run it again from the list of configured da
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница настройки подключения</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Connection settings page</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -189,10 +169,6 @@ If you cancel the operation, you can run it again from the list of configured da
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Ошибка проверки подключения</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Connection check error</v8:content>
 								</v8:item>
 							</Title>
 							<Group>AlwaysHorizontal</Group>
@@ -218,10 +194,6 @@ If you cancel the operation, you can run it again from the list of configured da
 											<v8:lang>ru</v8:lang>
 											<v8:content>Сообщение проверка подключения</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Connection check message</v8:content>
-										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
 									<Behavior>Usual</Behavior>
@@ -236,11 +208,6 @@ If you cancel the operation, you can run it again from the list of configured da
 													<v8:content>При проверке параметров подключения возникла ошибка.
 Выгрузка данных не выполнена.</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Error checking connection parameters.
-Data export is canceled.</v8:content>
-												</v8:item>
 											</Title>
 											<ContextMenu name="Декорация22КонтекстноеМеню" id="256"/>
 											<ExtendedTooltip name="Декорация22РасширеннаяПодсказка" id="257"/>
@@ -251,10 +218,6 @@ Data export is canceled.</v8:content>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Сообщение об ошибке</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Error message</v8:content>
 												</v8:item>
 											</Title>
 											<TitleLocation>None</TitleLocation>
@@ -271,10 +234,6 @@ Data export is canceled.</v8:content>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Настройки подключения</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Connection settings</v8:content>
-												</v8:item>
 											</Title>
 											<ExtendedTooltip name="НастройкиПодключенияРасширеннаяПодсказка" id="262"/>
 										</Button>
@@ -290,10 +249,6 @@ Data export is canceled.</v8:content>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница запрос пароля</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Password request page</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -304,10 +259,6 @@ Data export is canceled.</v8:content>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Запроса пароля</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Password request</v8:content>
 								</v8:item>
 							</Title>
 							<Group>AlwaysHorizontal</Group>
@@ -329,10 +280,6 @@ Data export is canceled.</v8:content>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Пароль</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Password</v8:content>
-										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
 									<Behavior>Usual</Behavior>
@@ -346,10 +293,6 @@ Data export is canceled.</v8:content>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Введите пароль для доступа к "%1" через Интернет</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Enter password for online access to "%1".</v8:content>
-												</v8:item>
 											</Title>
 											<ContextMenu name="ДекорацияНадписьПарольКонтекстноеМеню" id="104"/>
 											<ExtendedTooltip name="ДекорацияНадписьПарольРасширеннаяПодсказка" id="105"/>
@@ -360,10 +303,6 @@ Data export is canceled.</v8:content>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Пароль</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Password</v8:content>
 												</v8:item>
 											</Title>
 											<MarkRequiredComplete>true</MarkRequiredComplete>
@@ -387,10 +326,6 @@ Data export is canceled.</v8:content>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница проверка подключения</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Connection check page</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -401,10 +336,6 @@ Data export is canceled.</v8:content>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Проверка подключения</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Connection check</v8:content>
 								</v8:item>
 							</Title>
 							<Group>AlwaysHorizontal</Group>
@@ -433,11 +364,6 @@ Data export is canceled.</v8:content>
 											<v8:content>Выполняется проверка параметров подключения.
 Пожалуйста, подождите...</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Checking connection parameters.
-Please wait…</v8:content>
-										</v8:item>
 									</Title>
 									<ContextMenu name="Декорация13КонтекстноеМеню" id="155"/>
 									<ExtendedTooltip name="Декорация13РасширеннаяПодсказка" id="156"/>
@@ -452,10 +378,6 @@ Please wait…</v8:content>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница регистрация изменений</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Register changes page</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -466,10 +388,6 @@ Please wait…</v8:content>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Регистрация изменений</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Register changes</v8:content>
 								</v8:item>
 							</Title>
 							<Group>AlwaysHorizontal</Group>
@@ -498,11 +416,6 @@ Please wait…</v8:content>
 											<v8:content>Выполняется регистрация данных для выгрузки.
 Пожалуйста, подождите...</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Registering data for export.
-Please wait...</v8:content>
-										</v8:item>
 									</Title>
 									<ContextMenu name="Декорация2КонтекстноеМеню" id="81"/>
 									<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="82"/>
@@ -517,10 +430,6 @@ Please wait...</v8:content>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница выгрузка данных без прогресса</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Data export without progress page</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -531,10 +440,6 @@ Please wait...</v8:content>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Выгрузка данных без прогресса</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Data export without progress</v8:content>
 								</v8:item>
 							</Title>
 							<Group>AlwaysHorizontal</Group>
@@ -563,11 +468,6 @@ Please wait...</v8:content>
 											<v8:content>Выполняется выгрузка данных для "%1".
 Пожалуйста, подождите...</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Exporting data for "%1".
-Please wait…</v8:content>
-										</v8:item>
 									</Title>
 									<ContextMenu name="ДекорацияНадписьВыгрузкаДанныхБезПрогрессаКонтекстноеМеню" id="89"/>
 									<ExtendedTooltip name="ДекорацияНадписьВыгрузкаДанныхБезПрогрессаРасширеннаяПодсказка" id="90"/>
@@ -582,10 +482,6 @@ Please wait…</v8:content>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница выгрузка данных прогресс</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Data export progress page</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -596,10 +492,6 @@ Please wait…</v8:content>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Выгрузка данных прогресс</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Data export progress</v8:content>
 								</v8:item>
 							</Title>
 							<Group>AlwaysHorizontal</Group>
@@ -615,10 +507,6 @@ Please wait…</v8:content>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Процент выполнения</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Progress percentage</v8:content>
-										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
 									<Behavior>Usual</Behavior>
@@ -633,10 +521,6 @@ Please wait…</v8:content>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Выгрузка данных для "%1"</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Export data for "%1"</v8:content>
-												</v8:item>
 											</Title>
 											<ContextMenu name="ДекорацияНадписьВыгрузкаДанныхПрогрессКонтекстноеМеню" id="129"/>
 											<ExtendedTooltip name="ДекорацияНадписьВыгрузкаДанныхПрогрессРасширеннаяПодсказка" id="130"/>
@@ -647,10 +531,6 @@ Please wait…</v8:content>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Процент выполнения</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Progress percentage</v8:content>
 												</v8:item>
 											</Title>
 											<TitleLocation>None</TitleLocation>
@@ -670,10 +550,6 @@ Please wait…</v8:content>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница окончание</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Completion page</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -685,10 +561,6 @@ Please wait…</v8:content>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Панель состояние завершения</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Completion state panel</v8:content>
-								</v8:item>
 							</Title>
 							<PagesRepresentation>None</PagesRepresentation>
 							<ExtendedTooltip name="ПанельСостояниеЗавершенияРасширеннаяПодсказка" id="158"/>
@@ -698,10 +570,6 @@ Please wait…</v8:content>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Страница завершение успех</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Completion success page</v8:content>
 										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
@@ -713,10 +581,6 @@ Please wait…</v8:content>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Завершение успех</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Completion success</v8:content>
 												</v8:item>
 											</Title>
 											<Group>AlwaysHorizontal</Group>
@@ -746,12 +610,6 @@ Please wait…</v8:content>
 
 Теперь можно перейти в приложение "%1" и выполнить сопоставление и загрузку полученных данных.</v8:content>
 														</v8:item>
-														<v8:item>
-															<v8:lang>en</v8:lang>
-															<v8:content>The export is completed.
-
-Now you can open "%1" to map and import the exported data.</v8:content>
-														</v8:item>
 													</Title>
 													<ContextMenu name="ДекорацияНадписьВыгрузкаЗавершенаКонтекстноеМеню" id="97"/>
 													<ExtendedTooltip name="ДекорацияНадписьВыгрузкаЗавершенаРасширеннаяПодсказка" id="98"/>
@@ -766,10 +624,6 @@ Now you can open "%1" to map and import the exported data.</v8:content>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Страница завершение ошибка проверка подключения</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Completion connection check error page</v8:content>
-										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
 									<ScrollOnCompress>false</ScrollOnCompress>
@@ -780,10 +634,6 @@ Now you can open "%1" to map and import the exported data.</v8:content>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Завершение ошибка проверка подключения</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Completion connection check error</v8:content>
 												</v8:item>
 											</Title>
 											<Group>AlwaysHorizontal</Group>
@@ -809,10 +659,6 @@ Now you can open "%1" to map and import the exported data.</v8:content>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Сообщение проверка подключения</v8:content>
 														</v8:item>
-														<v8:item>
-															<v8:lang>en</v8:lang>
-															<v8:content>Connection check message</v8:content>
-														</v8:item>
 													</Title>
 													<Group>Vertical</Group>
 													<Behavior>Usual</Behavior>
@@ -827,11 +673,6 @@ Now you can open "%1" to map and import the exported data.</v8:content>
 																	<v8:content>При проверке параметров подключения возникла ошибка.
 Выгрузка данных не выполнена.</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Error checking connection parameters.
-Data export is canceled.</v8:content>
-																</v8:item>
 															</Title>
 															<ContextMenu name="Декорация16КонтекстноеМеню" id="273"/>
 															<ExtendedTooltip name="Декорация16РасширеннаяПодсказка" id="274"/>
@@ -842,10 +683,6 @@ Data export is canceled.</v8:content>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Сообщение об ошибке</v8:content>
-																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Error message</v8:content>
 																</v8:item>
 															</Title>
 															<TitleLocation>None</TitleLocation>
@@ -866,10 +703,6 @@ Data export is canceled.</v8:content>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Страница завершение ошибка регистрация изменений</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Completion change registration error page</v8:content>
-										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
 									<ScrollOnCompress>false</ScrollOnCompress>
@@ -880,10 +713,6 @@ Data export is canceled.</v8:content>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Завершение ошибка регистрация изменений</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Completion change registration error</v8:content>
 												</v8:item>
 											</Title>
 											<Group>AlwaysHorizontal</Group>
@@ -909,10 +738,6 @@ Data export is canceled.</v8:content>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Сообщение регистрация изменений</v8:content>
 														</v8:item>
-														<v8:item>
-															<v8:lang>en</v8:lang>
-															<v8:content>Change registration message</v8:content>
-														</v8:item>
 													</Title>
 													<Group>Vertical</Group>
 													<Behavior>Usual</Behavior>
@@ -927,11 +752,6 @@ Data export is canceled.</v8:content>
 																	<v8:content>При регистрации данных произошла ошибка.
 Выгрузка данных не выполнена.</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>An error occurred when registering data.
-Data export is canceled.</v8:content>
-																</v8:item>
 															</Title>
 															<ContextMenu name="Декорация18КонтекстноеМеню" id="210"/>
 															<ExtendedTooltip name="Декорация18РасширеннаяПодсказка" id="211"/>
@@ -942,10 +762,6 @@ Data export is canceled.</v8:content>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Сообщение об ошибке</v8:content>
-																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Error message</v8:content>
 																</v8:item>
 															</Title>
 															<TitleLocation>None</TitleLocation>
@@ -966,10 +782,6 @@ Data export is canceled.</v8:content>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Страница завершение ошибка выгрузка данных</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Completion data export error page</v8:content>
-										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
 									<ScrollOnCompress>false</ScrollOnCompress>
@@ -980,10 +792,6 @@ Data export is canceled.</v8:content>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Завершение ошибка выгрузка данных</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Completion error data export</v8:content>
 												</v8:item>
 											</Title>
 											<Group>AlwaysHorizontal</Group>
@@ -1009,10 +817,6 @@ Data export is canceled.</v8:content>
 															<v8:lang>ru</v8:lang>
 															<v8:content>Сообщение выгрузка данных</v8:content>
 														</v8:item>
-														<v8:item>
-															<v8:lang>en</v8:lang>
-															<v8:content>Data export message</v8:content>
-														</v8:item>
 													</Title>
 													<Group>Vertical</Group>
 													<Behavior>Usual</Behavior>
@@ -1026,10 +830,6 @@ Data export is canceled.</v8:content>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Выгрузка данных не выполнена.</v8:content>
 																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Data export is canceled.</v8:content>
-																</v8:item>
 															</Title>
 															<ContextMenu name="Декорация20КонтекстноеМеню" id="223"/>
 															<ExtendedTooltip name="Декорация20РасширеннаяПодсказка" id="224"/>
@@ -1040,10 +840,6 @@ Data export is canceled.</v8:content>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Сообщение об ошибке</v8:content>
-																</v8:item>
-																<v8:item>
-																	<v8:lang>en</v8:lang>
-																	<v8:content>Error message</v8:content>
 																</v8:item>
 															</Title>
 															<TitleLocation>None</TitleLocation>
@@ -1071,10 +867,6 @@ Data export is canceled.</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Панель навигации</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Navigation panel</v8:content>
-				</v8:item>
 			</Title>
 			<GroupVerticalAlign>Bottom</GroupVerticalAlign>
 			<PagesRepresentation>None</PagesRepresentation>
@@ -1086,10 +878,6 @@ Data export is canceled.</v8:content>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница навигация начало</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Navigation start page</v8:content>
-						</v8:item>
 					</Title>
 					<Group>AlwaysHorizontal</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -1100,10 +888,6 @@ Data export is canceled.</v8:content>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Командная панель навигация начало справа</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Command bar navigation start right</v8:content>
 								</v8:item>
 							</Title>
 							<HorizontalLocation>Right</HorizontalLocation>
@@ -1118,10 +902,6 @@ Data export is canceled.</v8:content>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Далее &gt;</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Next &gt;</v8:content>
-										</v8:item>
 									</Title>
 									<ButtonImportance>Main</ButtonImportance>
 									<ExtendedTooltip name="КомандаДалееРасширеннаяПодсказка" id="118"/>
@@ -1133,10 +913,6 @@ Data export is canceled.</v8:content>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Отмена</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Cancel</v8:content>
 										</v8:item>
 									</Title>
 									<ExtendedTooltip name="КомандаОтмена1РасширеннаяПодсказка" id="120"/>
@@ -1151,10 +927,6 @@ Data export is canceled.</v8:content>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница навигация продолжение</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Page navigation continue</v8:content>
-						</v8:item>
 					</Title>
 					<Group>AlwaysHorizontal</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -1165,10 +937,6 @@ Data export is canceled.</v8:content>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Командная панель навигация продолжение слева</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Command bar navigation continue left</v8:content>
 								</v8:item>
 							</Title>
 							<ExtendedTooltip name="КоманднаяПанельНавигацияПродолжениеСлеваРасширеннаяПодсказка" id="170"/>
@@ -1181,10 +949,6 @@ Data export is canceled.</v8:content>
 											<v8:lang>ru</v8:lang>
 											<v8:content>&lt; Назад</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>&lt; Back</v8:content>
-										</v8:item>
 									</Title>
 									<ExtendedTooltip name="КомандаНазадРасширеннаяПодсказка" id="178"/>
 								</Button>
@@ -1195,10 +959,6 @@ Data export is canceled.</v8:content>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Командная панель навигация продолжение справа</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Command bar navigation continue right</v8:content>
 								</v8:item>
 							</Title>
 							<HorizontalLocation>Right</HorizontalLocation>
@@ -1212,10 +972,6 @@ Data export is canceled.</v8:content>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Далее &gt;</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Next &gt;</v8:content>
-										</v8:item>
 									</Title>
 									<ExtendedTooltip name="КомандаДалее1РасширеннаяПодсказка" id="174"/>
 								</Button>
@@ -1226,10 +982,6 @@ Data export is canceled.</v8:content>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Отмена</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Cancel</v8:content>
 										</v8:item>
 									</Title>
 									<ExtendedTooltip name="КомандаОтмена2РасширеннаяПодсказка" id="176"/>
@@ -1244,10 +996,6 @@ Data export is canceled.</v8:content>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница навигация ожидание</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Navigation waiting page</v8:content>
-						</v8:item>
 					</Title>
 					<Group>AlwaysHorizontal</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -1258,10 +1006,6 @@ Data export is canceled.</v8:content>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Командная панель навигация ожидание справа</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Command bar navigation wait right</v8:content>
 								</v8:item>
 							</Title>
 							<HorizontalLocation>Right</HorizontalLocation>
@@ -1274,10 +1018,6 @@ Data export is canceled.</v8:content>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Отмена</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Cancel</v8:content>
 										</v8:item>
 									</Title>
 									<ExtendedTooltip name="КомандаОтменаРасширеннаяПодсказка" id="16"/>
@@ -1292,10 +1032,6 @@ Data export is canceled.</v8:content>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Страница навигация окончание</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Navigation completion page</v8:content>
-						</v8:item>
 					</Title>
 					<Group>AlwaysHorizontal</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -1306,10 +1042,6 @@ Data export is canceled.</v8:content>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Командная панель навигация окончание справа</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Command bar navigation end right</v8:content>
 								</v8:item>
 							</Title>
 							<HorizontalLocation>Right</HorizontalLocation>
@@ -1322,10 +1054,6 @@ Data export is canceled.</v8:content>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Готово</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Finish</v8:content>
 										</v8:item>
 									</Title>
 									<ExtendedTooltip name="КомандаГотовоРасширеннаяПодсказка" id="20"/>
@@ -1449,10 +1177,6 @@ Data export is canceled.</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пароль</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Password</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -1467,10 +1191,6 @@ Data export is canceled.</v8:content>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Процент выполнения</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Progress percentage</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1524,10 +1244,6 @@ Data export is canceled.</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сообщение об ошибке</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Error message</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -1554,10 +1270,6 @@ Data export is canceled.</v8:content>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Состав выгружаемых данных</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Data to export</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1609,11 +1321,7 @@ Data export is canceled.</v8:content>
 		</Attribute>
 		<Attribute name="КонечнаяТочка" id="18">
 			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
+				<v8:TypeSet>cfg:DefinedType.КонечнаяТочкаОбменаСообщениями</v8:TypeSet>
 			</Type>
 		</Attribute>
 		<Attribute name="ИдентификаторТранспорта" id="22">
@@ -1639,19 +1347,11 @@ Data export is canceled.</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Готово</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Finish</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Команда готово</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Done command</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>КомандаГотово</Action>
@@ -1662,19 +1362,11 @@ Data export is canceled.</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отмена</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Cancel</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Команда отмена</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Cancel command</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>КомандаОтмена</Action>
@@ -1685,19 +1377,11 @@ Data export is canceled.</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Далее &gt;</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Next &gt;</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Команда далее</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Next command</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>КомандаДалее</Action>
@@ -1708,19 +1392,11 @@ Data export is canceled.</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>&lt; Назад</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>&lt; Back</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Команда назад</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Back command</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>КомандаНазад</Action>
@@ -1731,19 +1407,11 @@ Data export is canceled.</v8:content>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Настройки подключения</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Connection settings</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Настройки подключения</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Connection settings</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>НастройкиПодключения</Action>

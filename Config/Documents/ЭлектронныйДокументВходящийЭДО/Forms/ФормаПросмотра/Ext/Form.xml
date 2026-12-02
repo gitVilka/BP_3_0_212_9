@@ -150,6 +150,11 @@
 											<CommandName>Form.Command.ОтправитьВАрхив</CommandName>
 											<ExtendedTooltip name="ОтправитьВАрхивРасширеннаяПодсказка" id="590"/>
 										</Button>
+										<Button name="КнопкаСоздатьДокументПоЧерновику" id="850">
+											<Type>CommandBarButton</Type>
+											<CommandName>Form.Command.СоздатьДокументПоЧерновику</CommandName>
+											<ExtendedTooltip name="КнопкаСоздатьДокументПоЧерновикуРасширеннаяПодсказка" id="851"/>
+										</Button>
 										<ButtonGroup name="ГруппаКомандАннулирование" id="575">
 											<Title>
 												<v8:item>
@@ -2305,8 +2310,8 @@
 						</v8:item>
 					</Title>
 					<Type>
-						<v8:Type>cfg:CatalogRef.Пользователи</v8:Type>
 						<v8:Type>xs:string</v8:Type>
+						<v8:Type>cfg:CatalogRef.Пользователи</v8:Type>
 						<v8:StringQualifiers>
 							<v8:Length>0</v8:Length>
 							<v8:AllowedLength>Variable</v8:AllowedLength>
@@ -4274,6 +4279,20 @@
 				</v8:item>
 			</Title>
 			<Action>ОтправитьСообщение</Action>
+		</Command>
+		<Command name="СоздатьДокументПоЧерновику" id="73">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать документ</v8:content>
+				</v8:item>
+			</Title>
+			<Picture>
+				<xr:Ref>StdPicture.Document</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СоздатьДокументПоЧерновику</Action>
+			<Representation>TextPicture</Representation>
 		</Command>
 	</Commands>
 	<Parameters>

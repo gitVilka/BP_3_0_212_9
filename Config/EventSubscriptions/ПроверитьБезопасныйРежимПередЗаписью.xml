@@ -8,21 +8,19 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Проверить безопасный режим перед записью</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Before you start writing, check if the safe mode is on.</v8:content>
-				</v8:item>
 			</Synonym>
 			<Comment>// АПК:1371 проверка применима для всех объектов метаданных, в т.ч. удаляемых</Comment>
 			<Source>
 				<v8:Type>cfg:ConstantValueManager.МаксимальныйРазмерФайла</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.СоздаватьЭлектронныеПодписиНаСервере</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ИспользоватьСинхронизациюДанныхВМоделиСервиса</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.НеИспользоватьРазделениеПоОбластямДанных</v8:Type>
 				<v8:Type>cfg:CatalogObject.ХранилищеДвоичныхДанных</v8:Type>
 				<v8:Type>cfg:CatalogObject.ГруппыИсполнителейЗадач</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ПользовательСтандартногоИнтерфейсаOData</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.СписокЗапрещенныхРасширений</v8:Type>
 				<v8:Type>cfg:CatalogObject.ВерсииФайлов</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ИспользованиеКаталогаДополнительныхОтчетовИОбработокВМоделиСервиса</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьСинхронизациюДанных</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ХранитьИсториюРассылкиОтчетов</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьГруппыВнешнихПользователей</v8:Type>
@@ -31,6 +29,7 @@
 				<v8:Type>cfg:ConstantValueManager.КаталогСообщенийОбменаДаннымиДляLinux</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.СоздаватьПодкаталогиСИменамиВладельцев</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИзменятьЗаданияЗаднимЧислом</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ЗаголовокСистемы</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.УдалитьНастройкиВходаПользователей</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ОтложенноеОбновлениеЗавершеноУспешно</v8:Type>
 				<v8:Type>cfg:CatalogObject.УчетныеЗаписиЭлектроннойПочты</v8:Type>
@@ -40,9 +39,10 @@
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьСинхронизациюДанныхВЛокальномРежиме</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.НастройкиПодчиненногоУзлаРИБ</v8:Type>
 				<v8:Type>cfg:CatalogObject.РассылкиОтчетов</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ДополнительныйЯзык2</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьДатыЗапретаИзменения</v8:Type>
+				<v8:Type>cfg:CatalogObject.ПоставляемыеДополнительныеОтчетыИОбработки</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.СостояниеОтправкиСерверныхОповещений</v8:Type>
-				<v8:Type>cfg:ConstantValueManager.ПараметрыАдминистрированияИБ</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИзвлекатьТекстыФайловНаСервере</v8:Type>
 				<v8:Type>cfg:CatalogObject.ПрофилиГруппДоступа</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ДобавлятьМеткиВремениАвтоматически</v8:Type>
@@ -53,27 +53,35 @@
 				<v8:Type>cfg:CatalogObject.ИдентификаторыОбъектовРасширений</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ОграничиватьДоступНаУровнеЗаписей</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ПараметрыБлокировкиРаботыСВнешнимиРесурсами</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.СтатусОбновленияКонфигурации</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.УдалитьЛогинДоступаКСервисуMorpher</v8:Type>
-				<v8:Type>cfg:ConstantValueManager.ЗаголовокСистемы</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.СтандартныеПодсистемыВАвтономномРежиме</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.СведенияОБлокируемыхОбъектах</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ДанныеДляОтложенногоОбновления</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ПроверятьЭлектронныеПодписиНаСервере</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ОграничиватьДоступНаУровнеЗаписейУниверсально</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ПутьКТомуБезУчетаРегиональныхНастроек</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.РазрешитьВыполнениеДООРегламентнымиЗаданиямиВМоделиСервиса</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ДанныеДляИзмененияМультиязычныхРеквизитов</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.КаталогВременныхФайловДляWindows</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.НастройкиРегистрацииСобытийДоступаКДанным</v8:Type>
+				<v8:Type>cfg:CatalogObject.Пользователи</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ИспользоватьПрофилиБезопасностиДляДОО</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ХранитьФайлыВТомахНаДиске</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьШифрование</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.СообщениеОбменаДаннымиИзГлавногоУзла</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ДоставлятьСерверныеОповещенияБезСистемыВзаимодействия</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ПоследнееОбновлениеДоступа</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.АдресДляВосстановленияПароляУчетнойЗаписи</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.АдресПубликацииИнформационнойБазыВЛокальнойСети</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ИспользоватьСинхронизациюДанныхВМоделиСервисаСПриложениемВИнтернете</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.СписокРасширенийФайловOpenDocumentОбластиДанных</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ПараметрыРезервногоКопирования</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.РегистрироватьПоказателиСерверныхОповещений</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьАльтернативныйСерверДляЗагрузкиКурсовВалют</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьВнешнихПользователей</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ПараметрыАдминистрированияИБ</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ИспользоватьАвтономнуюРаботуВМоделиСервиса</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ПервоеОбновлениеДоступаЗавершилось</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.МаксимальныйРазмерФайлаОбластиДанных</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользуютсяПрофилиБезопасности</v8:Type>
@@ -94,16 +102,18 @@
 				<v8:Type>cfg:ConstantValueManager.СписокРасширенийФайловOpenDocument</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.РежимОчисткиФайлов</v8:Type>
 				<v8:Type>cfg:CatalogObject.ВнешниеКомпоненты</v8:Type>
-				<v8:Type>cfg:CatalogObject.Пользователи</v8:Type>
 				<v8:Type>cfg:CatalogObject.ДополнительныеОтчетыИОбработки</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьРазделениеПоОбластямДанных</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ИспользоватьСинхронизациюДанныхВМоделиСервисаСЛокальнойПрограммой</v8:Type>
 				<v8:Type>cfg:CatalogObject.СертификатыКлючейЭлектроннойПодписиИШифрования</v8:Type>
 				<v8:Type>cfg:CatalogObject.ПредопределенныеВариантыОтчетов</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ВерсияДатЗапретаИзменения</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьГруппыПользователей</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ИспользоватьДополнительныйЯзык1</v8:Type>
 				<v8:Type>cfg:CatalogObject.ВнешниеПользователи</v8:Type>
-				<v8:Type>cfg:ConstantValueManager.СтатусОбновленияКонфигурации</v8:Type>
 				<v8:Type>cfg:CatalogObject.ГруппыДоступа</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ПрефиксПоследнегоАвтономногоРабочегоМеста</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ИспользоватьДополнительныйЯзык2</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.СписокРасширенийТекстовыхФайлов</v8:Type>
 				<v8:Type>cfg:CatalogObject.ВерсииРасширений</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИдентификаторИнформационнойБазы</v8:Type>
@@ -111,12 +121,14 @@
 				<v8:Type>cfg:ConstantValueManager.УсовершенствоватьПодписиСДаты</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.СписокЗапрещенныхРасширенийОбластиДанных</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ЗапрещатьЗагрузкуФайловПоРасширению</v8:Type>
+				<v8:Type>cfg:CatalogObject.ГруппыПользователей</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.РазрешенныеНеаккредитованныеУЦ</v8:Type>
+				<v8:Type>cfg:CatalogObject.ОбщиеВнешниеКомпоненты</v8:Type>
 				<v8:Type>cfg:CatalogObject.КлючиДоступа</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ЗапретитьОтображениеНебезопасногоСодержимогоВПисьмах</v8:Type>
 				<v8:Type>cfg:CatalogObject.ИдентификаторыОбъектовМетаданных</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ДополнительныйЯзык1</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ПорядокОбрабатываемыхДанных</v8:Type>
-				<v8:Type>cfg:CatalogObject.ГруппыПользователей</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.КаталогВременныхФайловДляLinux</v8:Type>
 				<v8:Type>cfg:CatalogObject.ПрограммыЭлектроннойПодписиИШифрования</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьДатыЗапретаЗагрузки</v8:Type>
@@ -126,6 +138,7 @@
 				<v8:Type>cfg:ConstantValueManager.ЗагрузитьСообщениеОбменаДанными</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.АвтоматическиНастраиватьРазрешенияВПрофиляхБезопасности</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.УсовершенствоватьПодписиАвтоматически</v8:Type>
+				<v8:Type>cfg:ConstantValueManager.ЗарегистрированыИзмененияДанных</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.НастройкаПроксиСервера</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьУдалениеПомеченныхОбъектов</v8:Type>
 				<v8:Type>cfg:ConstantValueManager.ИспользоватьСервисDSS</v8:Type>

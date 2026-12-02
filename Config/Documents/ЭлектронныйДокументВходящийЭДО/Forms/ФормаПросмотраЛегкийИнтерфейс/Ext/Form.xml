@@ -164,6 +164,11 @@
 							<TextColor>style:FormTextColor</TextColor>
 							<ExtendedTooltip name="КнопкаОтправитьПовторноРасширеннаяПодсказка" id="576"/>
 						</Button>
+						<Button name="КнопкаСоздатьДокументПоЧерновику" id="990">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Command.СоздатьДокументПоЧерновику</CommandName>
+							<ExtendedTooltip name="КнопкаСоздатьДокументПоЧерновикуРасширеннаяПодсказка" id="991"/>
+						</Button>
 						<ButtonGroup name="ГруппаКомандыАннулирование" id="602">
 							<ExtendedTooltip name="ГруппаКомандыАннулированиеРасширеннаяПодсказка" id="603"/>
 							<ChildItems>
@@ -3466,9 +3471,6 @@
 							<v8:AllowedLength>Variable</v8:AllowedLength>
 						</v8:StringQualifiers>
 					</Type>
-					<FunctionalOptions>
-						<Item>FunctionalOption.ИспользоватьКонтрольОтраженияВУчетеЭДО</Item>
-					</FunctionalOptions>
 				</Column>
 			</Columns>
 		</Attribute>
@@ -4952,6 +4954,20 @@
 				</v8:item>
 			</Title>
 			<Action>ОтправитьСообщение</Action>
+		</Command>
+		<Command name="СоздатьДокументПоЧерновику" id="73">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать документ</v8:content>
+				</v8:item>
+			</Title>
+			<Picture>
+				<xr:Ref>StdPicture.Document</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СоздатьДокументПоЧерновику</Action>
+			<Representation>TextPicture</Representation>
 		</Command>
 	</Commands>
 	<CommandInterface>

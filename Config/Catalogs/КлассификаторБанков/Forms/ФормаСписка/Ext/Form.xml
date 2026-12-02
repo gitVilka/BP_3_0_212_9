@@ -23,10 +23,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа пользовательских настроек</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>User settings group</v8:content>
-				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
@@ -39,10 +35,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Командная панель</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Command bar</v8:content>
 				</v8:item>
 			</Title>
 			<HorizontalStretch>true</HorizontalStretch>
@@ -57,12 +49,8 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Загрузить классификатор...</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Import classifier…</v8:content>
-						</v8:item>
 					</Title>
-					<ExtendedTooltip name="ФормаЗагрузитьКлассификаторРасширеннаяПодсказка" id="17"/>
+					<ExtendedTooltip name="ФормаЗагрузитьКлассификаторExtendedTooltip" id="17"/>
 				</Button>
 			</ChildItems>
 		</CommandBar>
@@ -82,10 +70,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Список</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>List</v8:content>
-				</v8:item>
 			</Title>
 			<AutoRefresh>true</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
@@ -104,7 +88,7 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="18"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="18"/>
 			<SearchStringAddition name="СписокSearchString" id="31">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -129,6 +113,9 @@
 				<ContextMenu name="СписокSearchControlContextMenu" id="38"/>
 				<ExtendedTooltip name="СписокSearchControlExtendedTooltip" id="39"/>
 			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeAddRow">СписокПередНачаломДобавления</Event>
+			</Events>
 			<ChildItems>
 				<InputField name="Наименование" id="4">
 					<DataPath>Список.Description</DataPath>
@@ -138,16 +125,12 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Наименование банка</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Bank name</v8:content>
-						</v8:item>
 					</Title>
 					<Width>40</Width>
 					<Wrap>false</Wrap>
 					<BorderColor>style:BorderColor</BorderColor>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="19"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="19"/>
 				</InputField>
 				<InputField name="Код" id="6">
 					<DataPath>Список.Code</DataPath>
@@ -156,34 +139,38 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>БИК</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Bank code</v8:content>
-						</v8:item>
 					</Title>
 					<Wrap>false</Wrap>
 					<BorderColor>style:BorderColor</BorderColor>
 					<ContextMenu name="КодКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="20"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="20"/>
 				</InputField>
 				<InputField name="КоррСчет" id="10">
 					<DataPath>Список.КоррСчет</DataPath>
 					<Wrap>false</Wrap>
 					<ContextMenu name="КоррСчетКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="КоррСчетРасширеннаяПодсказка" id="21"/>
+					<ExtendedTooltip name="КоррСчетExtendedTooltip" id="21"/>
 				</InputField>
 				<InputField name="Город" id="14">
 					<DataPath>Список.Город</DataPath>
 					<Width>20</Width>
 					<Wrap>false</Wrap>
 					<ContextMenu name="ГородКонтекстноеМеню" id="15"/>
-					<ExtendedTooltip name="ГородРасширеннаяПодсказка" id="22"/>
+					<ExtendedTooltip name="ГородExtendedTooltip" id="22"/>
 				</InputField>
+				<LabelField name="БИКРКЦ" id="40">
+					<DataPath>Список.БИКРКЦ</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="БИКРКЦКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="БИКРКЦРасширеннаяПодсказка" id="42"/>
+				</LabelField>
 				<InputField name="Адрес" id="12">
 					<DataPath>Список.Адрес</DataPath>
 					<Wrap>false</Wrap>
 					<ContextMenu name="АдресКонтекстноеМеню" id="13"/>
-					<ExtendedTooltip name="АдресРасширеннаяПодсказка" id="23"/>
+					<ExtendedTooltip name="АдресExtendedTooltip" id="23"/>
 				</InputField>
 				<LabelField name="Ссылка" id="24">
 					<DataPath>Список.Ref</DataPath>
@@ -238,21 +225,13 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Загрузить классификатор...</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Import classifier…</v8:content>
+					<v8:content>Загрузить классификатор</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Загрузить классификатор</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Import classifier</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ЗагрузитьКлассификатор</Action>

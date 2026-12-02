@@ -1,5 +1,5 @@
 ﻿///////////////////////////////////////////////////////////////////////////////////////////////////////
-// Copyright (c) 2024, ООО 1С-Софт
+// Copyright (c) 2025, ООО 1С-Софт
 // Все права защищены. Эта программа и сопроводительные материалы предоставляются 
 // в соответствии с условиями лицензии Attribution 4.0 International (CC BY 4.0)
 // Текст лицензии доступен по ссылке:
@@ -23,21 +23,16 @@
 		ИзменилосьРазделение = ПараметрыБлокировки.РазделениеВключено <> РазделениеВключено;
 		
 		Если РазделениеВключено Тогда
-			Элементы.ИнформационнаяБазаПеремещена.Заголовок = НСтр("ru = 'Приложение перемещено';
-																	|en = 'Moved application'");
-			Элементы.ЭтоКопияИнформационнойБазы.Заголовок = НСтр("ru = 'Это копия приложения';
-																|en = 'Application copy'");
-			Заголовок = НСтр("ru = 'Приложение было перемещено или восстановлено из резервной копии';
-							|en = 'Moved or restored application'");
+			Элементы.ИнформационнаяБазаПеремещена.Заголовок = НСтр("ru = 'Приложение перемещено'");
+			Элементы.ЭтоКопияИнформационнойБазы.Заголовок = НСтр("ru = 'Это копия приложения'");
+			Заголовок = НСтр("ru = 'Приложение было перемещено или восстановлено из резервной копии'");
 		КонецЕсли;
 		
 		Если Не РазделениеВключено И Не ИзменилосьРазделение Тогда
 			
 			УточнениеМасштабируемыйКластер = ?(ОбщегоНазначения.ИнформационнаяБазаФайловая(), "",
 				НСтр("ru = '• При работе в масштабируемом кластере для предотвращения ложных срабатываний из-за смены компьютеров, выступающих
-				           |  в роли рабочих серверов, отключите проверку имени компьютера, нажмите <b>Еще - Проверять имя сервера.</b>';
-				           |en = '• For scalable clusters, to prevent false starts due to change of computers acting as production servers
-				           |, disable the computer name check by clicking <b>More > Check server name.</b>'"));
+				           |  в роли рабочих серверов, отключите проверку имени компьютера, нажмите <b>Еще - Проверять имя сервера.</b>'"));
 			
 			НадписьПредупреждение = СтроковыеФункцииКлиентСервер.ПодставитьПараметрыВСтроку(
 				НСтр("ru = 'Работа со всеми внешними ресурсами (синхронизация данных, отправка почты и т.п.), выполняемая по расписанию,
@@ -49,18 +44,6 @@
 				           |
 				           |• Если информационная база будет использоваться для ведения учета, нажмите <b>Информационная база перемещена</b>.
 				           |• Если это копия информационной базы, нажмите <b>Это копия информационной базы</b>.
-				           |%3
-				           |
-				           |%4';
-				           |en = 'Scheduled online activities such as data synchronization and emailing are disabled
-				           |to prevent conflicts with the main infobase.
-				           |
-				           |%1
-				           |
-				           |<a href = ""%2"">Technical information</a>
-				           |
-				           | • If you are going to use the infobase for accounting, select <b>Moved infobase</b>.
-				           | • If this is an infobase copy, select <b>Infobase copy</b>.
 				           |%3
 				           |
 				           |%4'"),
@@ -78,15 +61,6 @@
 				           |• Если информационная база будет использоваться для ведения учета, нажмите <b>Информационная база перемещена</b>.
 				           |• Если это копия информационной базы, нажмите <b>Это копия информационной базы</b>.
 				           |
-				           |%1';
-				           |en = 'Scheduled online activities such as data synchronization and emailing are disabled
-				           |to prevent conflicts with the web application.
-				           |
-				           |<b>This infobase was imported from the web application</b>.
-				           |
-				           | • If you are going to use the infobase for accounting, select <b>Moved infobase</b>.
-				           | • If this is an infobase copy, select <b>Infobase copy</b>.
-				           |
 				           |%1'"),
 				ТекстСнятияБлокировки);
 		ИначеЕсли РазделениеВключено И Не ИзменилосьРазделение Тогда
@@ -99,15 +73,6 @@
 				           |• Если приложение будет использоваться для ведения учета, нажмите <b>Приложение перемещено</b>.
 				           |• Если это копия приложения, нажмите <b>Это копия приложения</b>.
 				           |
-				           |%1';
-				           |en = 'Scheduled online activities such as data synchronization and emailing are disabled
-				           |to prevent conflicts with the web application.
-				           |
-				           |<b>The application was moved.</b>
-				           |
-				           | • If you are going to use the application for accounting, select <b>Moved application</b>.
-				           | • If this is an application copy, select <b>Application copy</b>.
-				           |
 				           |%1'"),
 				ТекстСнятияБлокировки);
 		Иначе // Если РазделениеВключено И ИзменилосьРазделение
@@ -119,15 +84,6 @@
 				           |
 				           |• Если приложение будет использоваться для ведения учета, нажмите <b>Приложение перемещено</b>.
 				           |• Если это копия приложения, нажмите <b>Это копия приложения</b>.
-				           |
-				           |%1';
-				           |en = 'Scheduled online activities such as data synchronization and emailing are disabled
-				           |to prevent conflicts with the local version.
-				           |
-				           |The application was imported from the local version.
-				           |
-				           | • If you are going to use the application for accounting, select <b>Moved application</b>.
-				           | • If this is an application copy, select <b>Application copy</b>.
 				           |
 				           |%1'"),
 				ТекстСнятияБлокировки);
@@ -146,8 +102,7 @@
 		Элементы.ГруппаПараметрыФормы.ТекущаяСтраница = Элементы.ГруппаПараметрыБлокировки;
 		Элементы.НадписьПредупреждение.Видимость = Ложь;
 		Элементы.ЗаписатьИЗакрыть.КнопкаПоУмолчанию = Истина;
-		Заголовок = НСтр("ru = 'Параметры блокировки работы с внешними ресурсами';
-						|en = 'Lock settings of external resources'");
+		Заголовок = НСтр("ru = 'Параметры блокировки работы с внешними ресурсами'");
 	КонецЕсли;
 	
 КонецПроцедуры

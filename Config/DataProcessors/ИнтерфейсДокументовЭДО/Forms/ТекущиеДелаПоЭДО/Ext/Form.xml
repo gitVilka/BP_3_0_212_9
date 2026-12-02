@@ -1064,7 +1064,7 @@
 											</CommandSet>
 											<SearchStringLocation>PullFromTop</SearchStringLocation>
 											<RefreshRequest>PullFromTop</RefreshRequest>
-											<AutoRefresh>true</AutoRefresh>
+											<AutoRefresh>false</AutoRefresh>
 											<AutoRefreshPeriod>60</AutoRefreshPeriod>
 											<Period>
 												<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
@@ -3386,7 +3386,12 @@
 	И НЕ СостоянияЭД.СсылкаНаОбъект ССЫЛКА Справочник.НастройкиЭДО
 	И НЕ СостоянияЭД.СсылкаНаОбъект ССЫЛКА Справочник.УдалитьСоглашенияОбИспользованииЭД
 	И НЕ ТИПЗНАЧЕНИЯ(СостоянияЭД.СсылкаНаОбъект) В (&amp;ТипыДоговорСКонтрагентомЭДО)
-	И СостоянияЭД.Вид &lt;&gt; ""</QueryText>
+	И СостоянияЭД.Вид &lt;&gt; ""
+	И СостоянияЭД.Организация В
+		(ВЫБРАТЬ РАЗЛИЧНЫЕ
+			УчетныеЗаписиЭДО.Организация
+		ИЗ
+			РегистрСведений.УчетныеЗаписиЭДО КАК УчетныеЗаписиЭДО)</QueryText>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Документ</dcssch:dataPath>
 					<dcssch:field>Документ</dcssch:field>

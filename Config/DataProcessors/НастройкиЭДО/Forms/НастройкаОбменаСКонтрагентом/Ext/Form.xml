@@ -1456,8 +1456,7 @@
 															<DataPath>ИдентификаторПолучателя</DataPath>
 															<AutoMaxWidth>false</AutoMaxWidth>
 															<MaxWidth>38</MaxWidth>
-															<OpenButton>false</OpenButton>
-															<ListChoiceMode>true</ListChoiceMode>
+															<ChoiceButton>true</ChoiceButton>
 															<InputHint>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
@@ -1468,6 +1467,7 @@
 															<ExtendedTooltip name="ИдентификаторПолучателяРасширеннаяПодсказка" id="443"/>
 															<Events>
 																<Event name="OnChange">ИдентификаторПолучателяПриИзменении</Event>
+																<Event name="StartChoice">ИдентификаторПолучателяНачалоВыбора</Event>
 																<Event name="TextEditEnd">ИдентификаторПолучателяОкончаниеВводаТекста</Event>
 															</Events>
 														</InputField>
@@ -1524,7 +1524,7 @@
 																	<v8:content>Группа статус приглашения</v8:content>
 																</v8:item>
 															</Title>
-															<Group>HorizontalIfPossible</Group>
+															<Group>AlwaysHorizontal</Group>
 															<Behavior>Usual</Behavior>
 															<Representation>None</Representation>
 															<ShowTitle>false</ShowTitle>
@@ -3136,6 +3136,39 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Предупреждать о ручной установке формата</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтправительФизЛицо" id="89">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправитель физ лицо</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПолучательФизЛицо" id="90">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Получатель физ лицо</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СоздаватьАвтоматическоеПриглашение" id="83">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создавать автоматическое приглашение</v8:content>
 				</v8:item>
 			</Title>
 			<Type>

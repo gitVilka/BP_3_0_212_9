@@ -17,10 +17,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Перенести</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Move</v8:content>
-					</v8:item>
 				</Title>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаВыполнитьПереносРасширеннаяПодсказка" id="60"/>
@@ -32,10 +28,6 @@
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Отмена</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Cancel</v8:content>
 					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="62"/>
@@ -54,10 +46,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Перенести файлы</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Move files</v8:content>
-				</v8:item>
 			</Title>
 			<TitleLocation>Top</TitleLocation>
 			<RadioButtonType>RadioButtons</RadioButtonType>
@@ -72,10 +60,6 @@
 								<v8:lang>ru</v8:lang>
 								<v8:content>Между томами</v8:content>
 							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>Between volumes</v8:content>
-							</v8:item>
 						</Presentation>
 						<Value xsi:type="xs:string">ПеренестиМеждуТомами</Value>
 					</xr:Value>
@@ -87,11 +71,7 @@
 						<Presentation>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
-								<v8:content>Из информационной базы в тома</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>From infobase to volumes</v8:content>
+								<v8:content>Из базы данных в тома</v8:content>
 							</v8:item>
 						</Presentation>
 						<Value xsi:type="xs:string">ПеренестиВТома</Value>
@@ -104,11 +84,7 @@
 						<Presentation>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
-								<v8:content>Из томов в информационную базу</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>From volumes to infobase</v8:content>
+								<v8:content>Из томов в базу данных</v8:content>
 							</v8:item>
 						</Presentation>
 						<Value xsi:type="xs:string">ПеренестиВБазу</Value>
@@ -127,10 +103,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Настройки</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Settings</v8:content>
-				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
@@ -142,10 +114,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки приемника</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Destination settings</v8:content>
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
@@ -162,10 +130,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>В указанный том:</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>To volume:</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>Right</TitleLocation>
 							<ContextMenu name="ПереноситьВТомКонтекстноеМеню" id="9"/>
@@ -178,14 +142,24 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Том хранения приемник</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Storage volume destination</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>None</TitleLocation>
 							<Width>35</Width>
 							<AutoMaxWidth>false</AutoMaxWidth>
+							<ChoiceParameters>
+								<app:item name="Отбор.СпособХраненияФайлов">
+									<app:value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.СпособыХраненияФайлов.EnumValue.ВСетевыхКаталогах</Value>
+									</app:value>
+								</app:item>
+								<app:item name="Отбор.ВидТомаХраненияФайлов">
+									<app:value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыХраненияФайлов.EnumValue.ОперационноеХранение</Value>
+									</app:value>
+								</app:item>
+							</ChoiceParameters>
 							<ContextMenu name="ТомХраненияПриемникКонтекстноеМеню" id="12"/>
 							<ExtendedTooltip name="ТомХраненияПриемникРасширеннаяПодсказка" id="13"/>
 							<Events>
@@ -199,10 +173,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки источника</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Source settings</v8:content>
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
@@ -219,10 +189,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Из указанного тома:</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>From volume:</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>Right</TitleLocation>
 							<ContextMenu name="ПереноситьИзТомаКонтекстноеМеню" id="17"/>
@@ -235,14 +201,24 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Том хранения источник</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Storage volume source</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>None</TitleLocation>
 							<Width>35</Width>
 							<AutoMaxWidth>false</AutoMaxWidth>
+							<ChoiceParameters>
+								<app:item name="Отбор.СпособХраненияФайлов">
+									<app:value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.СпособыХраненияФайлов.EnumValue.ВСетевыхКаталогах</Value>
+									</app:value>
+								</app:item>
+								<app:item name="Отбор.ВидТомаХраненияФайлов">
+									<app:value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыХраненияФайлов.EnumValue.ОперационноеХранение</Value>
+									</app:value>
+								</app:item>
+							</ChoiceParameters>
 							<ContextMenu name="ТомХраненияИсточникКонтекстноеМеню" id="20"/>
 							<ExtendedTooltip name="ТомХраненияИсточникРасширеннаяПодсказка" id="21"/>
 							<Events>
@@ -256,10 +232,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки владельца</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Owner settings</v8:content>
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
@@ -276,10 +248,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Файлы указанного владельца:</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Files attached to:</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>Right</TitleLocation>
 							<ContextMenu name="ПереноситьФайлыВладельцаКонтекстноеМеню" id="25"/>
@@ -291,10 +259,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Владелец файлов</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>File location</v8:content>
 								</v8:item>
 							</Title>
 							<TitleLocation>None</TitleLocation>
@@ -315,10 +279,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки даты создания</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Creation date settings</v8:content>
-						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
@@ -334,10 +294,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Созданные:</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Created:</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>Right</TitleLocation>
 							<ContextMenu name="ПереноситьПоДатеСозданияКонтекстноеМеню" id="33"/>
@@ -348,10 +304,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Настройки уточнения даты</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Date details</v8:content>
 								</v8:item>
 							</Title>
 							<Group>AlwaysHorizontal</Group>
@@ -366,10 +318,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Уточнение даты создания</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Before or after</v8:content>
 										</v8:item>
 									</Title>
 									<TitleLocation>None</TitleLocation>
@@ -406,10 +354,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Дата создания</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Date created</v8:content>
-										</v8:item>
 									</Title>
 									<TitleLocation>None</TitleLocation>
 									<ContextMenu name="ДатаСозданияКонтекстноеМеню" id="41"/>
@@ -424,10 +368,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки расширений</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Extension settings</v8:content>
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
@@ -444,10 +384,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>С указанным расширением:</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>With extension:</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>Right</TitleLocation>
 							<ContextMenu name="ПереноситьПоРасширениюКонтекстноеМеню" id="46"/>
@@ -459,10 +395,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Расширения файлов</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>File extensions</v8:content>
 								</v8:item>
 							</Title>
 							<TitleLocation>None</TitleLocation>
@@ -484,10 +416,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки дополнительных правил</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Additional rule settings</v8:content>
-						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
@@ -502,10 +430,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>По дополнительным условиям:</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Additional filter:</v8:content>
 								</v8:item>
 							</Title>
 							<TitleLocation>Right</TitleLocation>
@@ -539,10 +463,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Действие</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Action</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -558,10 +478,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Переносить в том</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Move to volume</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -572,10 +488,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Том хранения приемник</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Storage volume destination</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -588,10 +500,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Переносить из тома</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Move from volume</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -602,10 +510,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Том хранения источник</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Storage volume source</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -618,10 +522,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Переносить файлы владельца</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Move owner files</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -632,10 +532,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Владелец файлов</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>File location</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -652,10 +548,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Переносить по дате создания</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Move by creation date</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -666,10 +558,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Дата создания</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Date created</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -684,10 +572,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Уточнение даты создания</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Before or after</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -704,10 +588,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Переносить по расширению</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Move by extension</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -718,10 +598,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Расширения файлов</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>File extensions</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -737,10 +613,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Переносить по условию</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Move by condition</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -785,19 +657,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Перенести</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Move</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Выполнить перенос файлов</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Move the files.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ВыполнитьПеренос</Action>

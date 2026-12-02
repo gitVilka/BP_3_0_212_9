@@ -1,0 +1,278 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Рекомендовать 1С:БизнесСтарт</v8:content>
+		</v8:item>
+	</Title>
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<Group>Vertical</Group>
+	<CommandBarLocation>None</CommandBarLocation>
+	<ShowCommandBar>false</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГлавнаяГруппа" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Главная группа</v8:content>
+				</v8:item>
+			</Title>
+			<VerticalStretch>false</VerticalStretch>
+			<GroupVerticalAlign>Top</GroupVerticalAlign>
+			<Group>Vertical</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГлавнаяГруппаРасширеннаяПодсказка" id="4"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаДекорацияТекст" id="22">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Декорация и текст (группа)</v8:content>
+						</v8:item>
+					</Title>
+					<Group>AlwaysHorizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаДекорацияТекстРасширеннаяПодсказка" id="23"/>
+					<ChildItems>
+						<PictureDecoration name="ДекорацияКот" id="16">
+							<Width>21</Width>
+							<Height>10</Height>
+							<HorizontalStretch>false</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Декорация кот</v8:content>
+								</v8:item>
+							</Title>
+							<GroupVerticalAlign>Top</GroupVerticalAlign>
+							<PictureSize>Proportionally</PictureSize>
+							<ImageScale>49</ImageScale>
+							<Picture>
+								<xr:Ref>CommonPicture.КотСердечко</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</Picture>
+							<ContextMenu name="ДекорацияКотКонтекстноеМеню" id="17"/>
+							<ExtendedTooltip name="ДекорацияКотРасширеннаяПодсказка" id="18"/>
+						</PictureDecoration>
+						<UsualGroup name="ГруппаРекомендация" id="5">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Рекомендация (группа)</v8:content>
+								</v8:item>
+							</Title>
+							<GroupVerticalAlign>Top</GroupVerticalAlign>
+							<Group>Vertical</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаРекомендацияРасширеннаяПодсказка" id="6"/>
+							<ChildItems>
+								<LabelDecoration name="ДекорацияПредложитьРекомендовать" id="19">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Поделитесь рекомендацией со своими друзьями — это поможет им узнать о сервисе, а нам будет очень приятно.</v8:content>
+										</v8:item>
+									</Title>
+									<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+									<ContextMenu name="ДекорацияПредложитьРекомендоватьКонтекстноеМеню" id="20"/>
+									<ExtendedTooltip name="ДекорацияПредложитьРекомендоватьРасширеннаяПодсказка" id="21"/>
+								</LabelDecoration>
+								<InputField name="ПолеТекстСообщения" id="9">
+									<DataPath>ТекстСообщения</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<Width>40</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>40</MaxWidth>
+									<Height>5</Height>
+									<VerticalStretch>false</VerticalStretch>
+									<MultiLine>true</MultiLine>
+									<TypeDomainEnabled>false</TypeDomainEnabled>
+									<SpellCheckingOnTextInput>DontUse</SpellCheckingOnTextInput>
+									<ContextMenu name="ПолеТекстСообщенияКонтекстноеМеню" id="10"/>
+									<ExtendedTooltip name="ПолеТекстСообщенияРасширеннаяПодсказка" id="11"/>
+								</InputField>
+								<Button name="КнопкаСкопироватьТекст" id="12">
+									<Type>UsualButton</Type>
+									<DefaultButton>true</DefaultButton>
+									<CommandName>Form.Command.СкопироватьТекст</CommandName>
+									<ButtonImportance>Main</ButtonImportance>
+									<ExtendedTooltip name="СкопироватьТекстРасширеннаяПодсказка" id="13"/>
+								</Button>
+								<UsualGroup name="ГруппаПоделиться" id="24">
+									<Visible>false</Visible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Поделиться</v8:content>
+										</v8:item>
+									</Title>
+									<HorizontalStretch>true</HorizontalStretch>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<Group>AlwaysHorizontal</Group>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаПоделитьсяРасширеннаяПодсказка" id="25"/>
+									<ChildItems>
+										<Button name="КнопкаМах" id="34">
+											<Type>UsualButton</Type>
+											<Representation>Picture</Representation>
+											<Width>4</Width>
+											<Height>2</Height>
+											<CommandName>Form.Command.Мах</CommandName>
+											<Picture>
+												<xr:Ref>CommonPicture.Макс</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ExtendedTooltip name="КнопкаМахРасширеннаяПодсказка" id="35"/>
+										</Button>
+										<Button name="КнопкаВацап" id="26">
+											<Type>UsualButton</Type>
+											<Representation>Picture</Representation>
+											<Width>4</Width>
+											<Height>2</Height>
+											<CommandName>Form.Command.Вацап</CommandName>
+											<Picture>
+												<xr:Ref>CommonPicture.Вотсап</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>WhatsApp</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="КнопкаВацапРасширеннаяПодсказка" id="27"/>
+										</Button>
+										<Button name="КнопкаТелеграм" id="30">
+											<Type>UsualButton</Type>
+											<Representation>Picture</Representation>
+											<Width>4</Width>
+											<Height>2</Height>
+											<CommandName>Form.Command.Телеграм</CommandName>
+											<Picture>
+												<xr:Ref>CommonPicture.Телеграм</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Telegram</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="ТелеграмРасширеннаяПодсказка" id="31"/>
+										</Button>
+										<Button name="КнопкаПоделитьсяПрочие" id="32">
+											<Type>UsualButton</Type>
+											<Representation>Picture</Representation>
+											<Width>4</Width>
+											<Height>2</Height>
+											<CommandName>Form.Command.ПоделитьсяПрочие</CommandName>
+											<Picture>
+												<xr:Ref>CommonPicture.Многоточие24</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Прочие</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="ПоделитьсяПрочиеРасширеннаяПодсказка" id="33"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ОкноРекомендации</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ТекстСообщения" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ТекстСообщения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СкопироватьТекст" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скопировать текст сообщения</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СкопироватьТекст</Action>
+			<CurrentRowUse>Use</CurrentRowUse>
+		</Command>
+		<Command name="Вацап" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>WhatsApp</v8:content>
+				</v8:item>
+			</Title>
+			<Action>Вацап</Action>
+			<CurrentRowUse>Use</CurrentRowUse>
+		</Command>
+		<Command name="Телеграм" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Telegram</v8:content>
+				</v8:item>
+			</Title>
+			<Action>Телеграм</Action>
+			<CurrentRowUse>Use</CurrentRowUse>
+		</Command>
+		<Command name="ПоделитьсяПрочие" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прочие</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПоделитьсяПрочие</Action>
+			<CurrentRowUse>Use</CurrentRowUse>
+		</Command>
+		<Command name="Мах" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Мах</v8:content>
+				</v8:item>
+			</Title>
+			<Action>Мах</Action>
+		</Command>
+	</Commands>
+</Form>

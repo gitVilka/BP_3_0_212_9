@@ -1,0 +1,1183 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0">
+	<import namespace="http://www.1c.ru/SSL/Exchange/Message"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.Организации" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.ФизическиеЛица" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.ПодразделенияОрганизаций" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.Сотрудники" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.Контрагенты" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.РегистрацииВНалоговомОргане" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.СтраныМира" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.ВидыДокументовФизическихЛиц" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.ВидыНалоговыхОрганов" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.НалоговыеОрганы" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.ОрганыПФР" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.ВидыОтправляемыхДокументов" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.МашиночитаемыеДоверенности" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.МашиночитаемыеДоверенностиФСС" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.МашиночитаемыеДоверенностиЦБ" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.МашиночитаемыеДоверенностиРаспределенныйРеестр" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.МашиночитаемыеДоверенностиПрисоединенныеФайлы" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.ХранилищеДвоичныхДанных" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.ОтправкиФСС" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.ОтправкиРПН" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="СправочникСсылка.МашиночитаемыеДоверенностиФНС" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="ДокументСсылка.УведомлениеОПредоставленииПолномочийПредставителю" base="d2p1:Ref"/>
+	<valueType name="ВариантыБухгалтерскойОтчетности" base="xs:string"/>
+	<valueType name="ВидыДокументовВЖурнале" base="xs:string"/>
+	<valueType name="ВозможностьПередоверияМЧД" base="xs:string"/>
+	<valueType name="ОбъектыНалогообложенияПоУСН" base="xs:string"/>
+	<valueType name="ПолФизическогоЛица" base="xs:string"/>
+	<valueType name="СистемыНалогообложения" base="xs:string"/>
+	<valueType name="СостояниеСдачиОтчетности" base="xs:string"/>
+	<valueType name="СтатусыИзвлеченияТекстаФайлов" base="xs:string"/>
+	<valueType name="СтатусыМЧД" base="xs:string"/>
+	<valueType name="СтатусыМашиночитаемойДоверенностиКО" base="xs:string"/>
+	<valueType name="СтатусыОтправки" base="xs:string"/>
+	<valueType name="СтатусыТранзакцииСРеестромМЧД" base="xs:string"/>
+	<valueType name="СтраницыЖурналаОтчетность" base="xs:string"/>
+	<valueType name="СубъектыДоверенностиНалогоплательщика" base="xs:string"/>
+	<valueType name="ТехническиеСтатусыМЧД" base="xs:string"/>
+	<valueType name="ТипыКонтактнойИнформации" base="xs:string"/>
+	<valueType name="ТипыКонтролирующихОрганов" base="xs:string"/>
+	<valueType name="ТипыОтправляемыхДокументов" base="xs:string"/>
+	<valueType name="ТипыТранзакцийСРеестромМЧД" base="xs:string"/>
+	<valueType name="ТипыУчастниковМЧД" base="xs:string"/>
+	<valueType name="ТипыХраненияФайлов" base="xs:string"/>
+	<valueType name="ЮридическоеФизическоеЛицо" base="xs:string"/>
+	<objectType name="Значение.Контрагенты.Организации.Строка">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Контрагенты" type="d3p1:КлючевыеСвойстваКонтрагенты" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организации" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property name="Строка" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Значение.Контрагенты.Организации.ФизическиеЛица">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Контрагенты" type="d3p1:КлючевыеСвойстваКонтрагенты" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организации" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ФизическиеЛица" type="d3p1:КлючевыеСвойстваФизическиеЛица" lowerBound="0"/>
+	</objectType>
+	<objectType name="Значение.Контрагенты.Организации.ФизическиеЛица.Строка">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Контрагенты" type="d3p1:КлючевыеСвойстваКонтрагенты" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организации" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ФизическиеЛица" type="d3p1:КлючевыеСвойстваФизическиеЛица" lowerBound="0"/>
+		<property name="Строка" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Значение.Контрагенты.ФизическиеЛица.Строка">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Контрагенты" type="d3p1:КлючевыеСвойстваКонтрагенты" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ФизическиеЛица" type="d3p1:КлючевыеСвойстваФизическиеЛица" lowerBound="0"/>
+		<property name="Строка" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Значение.МашиночитаемыеДоверенности.МашиночитаемыеДоверенностиРаспределенныйРеестр.МашиночитаемыеДоверенностиФНС.МашиночитаемыеДоверенностиФСС.МашиночитаемыеДоверенностиЦБ.УведомлениеОПредоставленииПолномочийПредставителю.Строка">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="МашиночитаемыеДоверенности" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенности" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="МашиночитаемыеДоверенностиРаспределенныйРеестр" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиРаспределенныйРеестр" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="МашиночитаемыеДоверенностиФНС" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиФНС" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="МашиночитаемыеДоверенностиФСС" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиФСС" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="МашиночитаемыеДоверенностиЦБ" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиЦБ" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="УведомлениеОПредоставленииПолномочийПредставителю" type="d3p1:КлючевыеСвойстваУведомлениеОПредоставленииПолномочийПредставителю" lowerBound="0"/>
+		<property name="Строка" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Значение.МашиночитаемыеДоверенности.МашиночитаемыеДоверенностиРаспределенныйРеестр.МашиночитаемыеДоверенностиФСС.МашиночитаемыеДоверенностиЦБ">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="МашиночитаемыеДоверенности" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенности" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="МашиночитаемыеДоверенностиРаспределенныйРеестр" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиРаспределенныйРеестр" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="МашиночитаемыеДоверенностиФСС" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиФСС" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="МашиночитаемыеДоверенностиЦБ" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиЦБ" lowerBound="0"/>
+	</objectType>
+	<objectType name="Значение.Организации.Строка">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организации" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property name="Строка" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваОрганизации" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.Организации" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваФизическиеЛица" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.ФизическиеЛица" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваПодразделенияОрганизаций" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.ПодразделенияОрганизаций" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваСотрудники" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.Сотрудники" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваКонтрагенты" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.Контрагенты" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваРегистрацииВНалоговомОргане" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.РегистрацииВНалоговомОргане" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваСтраныМира" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.СтраныМира" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+		<property name="ИмяПредопределенныхДанных" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваВидыДокументовФизическихЛиц" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.ВидыДокументовФизическихЛиц" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+		<property name="ИмяПредопределенныхДанных" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваВидыНалоговыхОрганов" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.ВидыНалоговыхОрганов" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваНалоговыеОрганы" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.НалоговыеОрганы" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваОрганыПФР" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.ОрганыПФР" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваВидыОтправляемыхДокументов" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.ВидыОтправляемыхДокументов" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+		<property name="ИмяПредопределенныхДанных" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваМашиночитаемыеДоверенности" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.МашиночитаемыеДоверенности" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваМашиночитаемыеДоверенностиФСС" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.МашиночитаемыеДоверенностиФСС" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваМашиночитаемыеДоверенностиЦБ" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.МашиночитаемыеДоверенностиЦБ" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваМашиночитаемыеДоверенностиРаспределенныйРеестр" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.МашиночитаемыеДоверенностиРаспределенныйРеестр" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваМашиночитаемыеДоверенностиПрисоединенныеФайлы" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.МашиночитаемыеДоверенностиПрисоединенныеФайлы" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваХранилищеДвоичныхДанных" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.ХранилищеДвоичныхДанных" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваОтправкиФСС" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.ОтправкиФСС" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваОтправкиРПН" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.ОтправкиРПН" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваМашиночитаемыеДоверенностиФНС" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:СправочникСсылка.МашиночитаемыеДоверенностиФНС" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваУведомлениеОПредоставленииПолномочийПредставителю" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:ДокументСсылка.УведомлениеОПредоставленииПолномочийПредставителю" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.Организации.КонтактнаяИнформация">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.Организации.КонтактнаяИнформация.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.Организации.КонтактнаяИнформация.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Тип" type="d3p1:ТипыКонтактнойИнформации" lowerBound="0"/>
+		<property name="Вид" type="xs:string" lowerBound="0"/>
+		<property name="Представление" type="xs:string" lowerBound="0"/>
+		<property name="Значение" type="xs:string" lowerBound="0"/>
+		<property name="ЗначенияПолей" type="xs:string" lowerBound="0"/>
+		<property name="Страна" type="xs:string" lowerBound="0"/>
+		<property name="Регион" type="xs:string" lowerBound="0"/>
+		<property name="Город" type="xs:string" lowerBound="0"/>
+		<property name="АдресЭП" type="xs:string" lowerBound="0"/>
+		<property name="ДоменноеИмяСервера" type="xs:string" lowerBound="0"/>
+		<property name="НомерТелефона" type="xs:string" lowerBound="0"/>
+		<property name="НомерТелефонаБезКодов" type="xs:string" lowerBound="0"/>
+		<property name="ДействуетС" type="xs:dateTime" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.Организации.НаправленияСдачиОтчетности">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.Организации.НаправленияСдачиОтчетности.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.Организации.НаправленияСдачиОтчетности.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ТипКонтролирующегоОргана" type="d3p1:ТипыКонтролирующихОрганов" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.Организации.НастройкиСистемыНалогообложения">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.Организации.НастройкиСистемыНалогообложения.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.Организации.НастройкиСистемыНалогообложения.Строка" open="true" sequenced="true">
+		<property name="Период" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СистемаНалогообложения" type="d3p1:СистемыНалогообложения" lowerBound="0"/>
+		<property name="ПлательщикЕНВД" type="xs:boolean" lowerBound="0"/>
+		<property name="ПрименяетсяУСНПатент" type="xs:boolean" lowerBound="0"/>
+		<property name="ПлательщикТорговогоСбора" type="xs:boolean" lowerBound="0"/>
+		<property name="ПрименяетсяНалогНаПрофессиональныйДоход" type="xs:boolean" lowerBound="0"/>
+		<property name="ПрименяетсяАУСН" type="xs:boolean" lowerBound="0"/>
+		<property name="ПлательщикЕНП" type="xs:boolean" lowerBound="0"/>
+		<property name="ПрименяетсяУСН" type="xs:boolean" lowerBound="0"/>
+		<property name="ПрименяетсяУСНДоходы" type="xs:boolean" lowerBound="0"/>
+		<property name="ПрименяетсяУСНДоходыМинусРасходы" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ОбъектНалогообложенияУСН" type="d3p1:ОбъектыНалогообложенияПоУСН" lowerBound="0"/>
+		<property name="ПлательщикНалогаНаПрибыль" type="xs:boolean" lowerBound="0"/>
+		<property name="ПлательщикНДФЛ" type="xs:boolean" lowerBound="0"/>
+		<property name="ПлательщикНДС" type="xs:boolean" lowerBound="0"/>
+		<property name="ДатаПереходаНаУСН" type="xs:dateTime" lowerBound="0"/>
+		<property name="НекоммерческаяОрганизация" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ВариантыБухгалтерскойОтчетности" type="d3p1:ВариантыБухгалтерскойОтчетности" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.Организации.НастройкиКалендаряОтчетности">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.Организации.НастройкиКалендаряОтчетности.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.Организации.НастройкиКалендаряОтчетности.Строка" open="true" sequenced="true">
+		<property name="Период" type="xs:dateTime" lowerBound="0"/>
+		<property name="ПрибыльЕжемесячно" type="xs:boolean" lowerBound="0"/>
+		<property name="АкцизыИное" type="xs:boolean" lowerBound="0"/>
+		<property name="АкцизыЛьготныйСрок" type="xs:boolean" lowerBound="0"/>
+		<property name="АкцизыНефть" type="xs:boolean" lowerBound="0"/>
+		<property name="АкцизыАлкоголь" type="xs:boolean" lowerBound="0"/>
+		<property name="АкцизыТабак" type="xs:boolean" lowerBound="0"/>
+		<property name="Имущество" type="xs:boolean" lowerBound="0"/>
+		<property name="ЗемельныеУчастки" type="xs:boolean" lowerBound="0"/>
+		<property name="Транспорт" type="xs:boolean" lowerBound="0"/>
+		<property name="ТаможенныйСоюз" type="xs:boolean" lowerBound="0"/>
+		<property name="ИностранныеКонтрагенты" type="xs:boolean" lowerBound="0"/>
+		<property name="Сотрудники" type="xs:boolean" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.Организации" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваОрганизации"/>
+		<property name="НаименованиеСокращенное" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеПолное" type="xs:string" lowerBound="0"/>
+		<property name="ИНН" type="xs:string" lowerBound="0"/>
+		<property name="КПП" type="xs:string" lowerBound="0"/>
+		<property name="ОГРН" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ЮридическоеФизическоеЛицо" type="d3p1:ЮридическоеФизическоеЛицо" lowerBound="0"/>
+		<property name="ОбособленноеПодразделение" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ГоловнаяОрганизация" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ИндивидуальныйПредприниматель" type="d3p1:КлючевыеСвойстваФизическиеЛица" lowerBound="0"/>
+		<property name="ИностраннаяОрганизация" type="xs:boolean" lowerBound="0"/>
+		<property name="НаименованиеИнострОрганизации" type="xs:string" lowerBound="0"/>
+		<property name="КодВСтранеРегистрации" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СтранаРегистрации" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СтранаПостоянногоМестонахождения" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="НекоммерческаяОрганизация" type="xs:boolean" lowerBound="0"/>
+		<property name="ДатаРегистрации" type="xs:dateTime" lowerBound="0"/>
+		<property name="НаименованиеРегистрирующегоОргана" type="xs:string" lowerBound="0"/>
+		<property name="ДатаЗакрытия" type="xs:dateTime" lowerBound="0"/>
+		<property name="СвидетельствоСерияНомер" type="xs:string" lowerBound="0"/>
+		<property name="СвидетельствоДатаВыдачи" type="xs:dateTime" lowerBound="0"/>
+		<property name="СвидетельствоНаименованиеОргана" type="xs:string" lowerBound="0"/>
+		<property name="СвидетельствоКодОргана" type="xs:string" lowerBound="0"/>
+		<property name="КодНалоговогоОргана" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеНалоговогоОргана" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="РегистрацияВНалоговомОргане" type="d3p1:КлючевыеСвойстваРегистрацииВНалоговомОргане" lowerBound="0"/>
+		<property name="КрупнейшийНалогоплательщик" type="xs:boolean" lowerBound="0"/>
+		<property name="КрупнейшийНалогоплательщикКПП" type="xs:string" lowerBound="0"/>
+		<property name="КрупнейшийНалогоплательщикНаименованиеНалоговогоОргана" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КрупнейшийНалогоплательщикРегистрацияВНалоговомОргане" type="d3p1:КлючевыеСвойстваРегистрацииВНалоговомОргане" lowerBound="0"/>
+		<property name="КодОКВЭД" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеОКВЭД" type="xs:string" lowerBound="0"/>
+		<property name="КодОКВЭД2" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеОКВЭД2" type="xs:string" lowerBound="0"/>
+		<property name="КодПоОКПО" type="xs:string" lowerBound="0"/>
+		<property name="КодОКОПФ" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеОКОПФ" type="xs:string" lowerBound="0"/>
+		<property name="КодОКФС" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеОКФС" type="xs:string" lowerBound="0"/>
+		<property name="КодОКОНХ" type="xs:string" lowerBound="0"/>
+		<property name="КодОрганаФСГС" type="xs:string" lowerBound="0"/>
+		<property name="КодОсновногоВидаДеятельностиНФО" type="xs:string" lowerBound="0"/>
+		<property name="КодИныхВидовДеятельностиНФО" type="xs:string" lowerBound="0"/>
+		<property name="КодОрганаПФР" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеТерриториальногоОрганаПФР" type="xs:string" lowerBound="0"/>
+		<property name="РегистрационныйНомерПФР" type="xs:string" lowerBound="0"/>
+		<property name="ИПРегистрационныйНомерПФР" type="xs:string" lowerBound="0"/>
+		<property name="РегистрационныйНомерСФР" type="xs:string" lowerBound="0"/>
+		<property name="РегистрационныйНомерСФРЗаСебя" type="xs:string" lowerBound="0"/>
+		<property name="РегистрационныйНомерТФОМС" type="xs:string" lowerBound="0"/>
+		<property name="ИПРегистрационныйНомерТФОМС" type="xs:string" lowerBound="0"/>
+		<property name="РегистрационныйНомерФСС" type="xs:string" lowerBound="0"/>
+		<property name="ДополнительныйКодФСС" type="xs:string" lowerBound="0"/>
+		<property name="КодПодчиненностиФСС" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеТерриториальногоОрганаФСС" type="xs:string" lowerBound="0"/>
+		<property name="ИПРегистрационныйНомерФСС" type="xs:string" lowerBound="0"/>
+		<property name="ИПКодПодчиненностиФСС" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Руководитель" type="d3p1:КлючевыеСвойстваФизическиеЛица" lowerBound="0"/>
+		<property name="ДолжностьРуководителя" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ГлавныйБухгалтер" type="d3p1:КлючевыеСвойстваФизическиеЛица" lowerBound="0"/>
+		<property name="ДолжностьГлавногоБухгалтера" type="xs:string" lowerBound="0"/>
+		<property name="БанковскийСчетНомер" type="xs:string" lowerBound="0"/>
+		<property name="БанковскийСчетБИКБанка" type="xs:string" lowerBound="0"/>
+		<property name="БанковскийСчетКоррСчетБанка" type="xs:string" lowerBound="0"/>
+		<property name="БанковскийСчетНаименованиеБанка" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КонтактнаяИнформация" type="d3p1:Справочник.Организации.КонтактнаяИнформация" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="НаправленияСдачиОтчетности" type="d3p1:Справочник.Организации.НаправленияСдачиОтчетности" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="НастройкиСистемыНалогообложения" type="d3p1:Справочник.Организации.НастройкиСистемыНалогообложения" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="НастройкиКалендаряОтчетности" type="d3p1:Справочник.Организации.НастройкиКалендаряОтчетности" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.ФизическиеЛица.КонтактнаяИнформация">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.ФизическиеЛица.КонтактнаяИнформация.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.ФизическиеЛица.КонтактнаяИнформация.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Тип" type="d3p1:ТипыКонтактнойИнформации" lowerBound="0"/>
+		<property name="Вид" type="xs:string" lowerBound="0"/>
+		<property name="Представление" type="xs:string" lowerBound="0"/>
+		<property name="Значение" type="xs:string" lowerBound="0"/>
+		<property name="ЗначенияПолей" type="xs:string" lowerBound="0"/>
+		<property name="Страна" type="xs:string" lowerBound="0"/>
+		<property name="Регион" type="xs:string" lowerBound="0"/>
+		<property name="Город" type="xs:string" lowerBound="0"/>
+		<property name="АдресЭП" type="xs:string" lowerBound="0"/>
+		<property name="ДоменноеИмяСервера" type="xs:string" lowerBound="0"/>
+		<property name="НомерТелефона" type="xs:string" lowerBound="0"/>
+		<property name="НомерТелефонаБезКодов" type="xs:string" lowerBound="0"/>
+		<property name="ДействуетС" type="xs:dateTime" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.ФизическиеЛица" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваФизическиеЛица"/>
+		<property name="Фамилия" type="xs:string" lowerBound="0"/>
+		<property name="Имя" type="xs:string" lowerBound="0"/>
+		<property name="Отчество" type="xs:string" lowerBound="0"/>
+		<property name="ФИО" type="xs:string" lowerBound="0"/>
+		<property name="ДатаРождения" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Пол" type="d3p1:ПолФизическогоЛица" lowerBound="0"/>
+		<property name="ИНН" type="xs:string" lowerBound="0"/>
+		<property name="СтраховойНомерПФР" type="xs:string" lowerBound="0"/>
+		<property name="МестоРождения" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Гражданство" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="Должность" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ВидДокумента" type="d3p1:КлючевыеСвойстваВидыДокументовФизическихЛиц" lowerBound="0"/>
+		<property name="Серия" type="xs:string" lowerBound="0"/>
+		<property name="Номер" type="xs:string" lowerBound="0"/>
+		<property name="ДатаВыдачи" type="xs:dateTime" lowerBound="0"/>
+		<property name="КемВыдан" type="xs:string" lowerBound="0"/>
+		<property name="КодПодразделения" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КонтактнаяИнформация" type="d3p1:Справочник.ФизическиеЛица.КонтактнаяИнформация" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.ПодразделенияОрганизаций" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваПодразделенияОрганизаций"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Владелец" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property name="КодПоОКПО" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.Сотрудники" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваСотрудники"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ФизическоеЛицо" type="d3p1:КлючевыеСвойстваФизическиеЛица" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ГоловнаяОрганизация" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.Контрагенты" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваКонтрагенты"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="ИНН" type="xs:string" lowerBound="0"/>
+		<property name="КПП" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.РегистрацииВНалоговомОргане" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваРегистрацииВНалоговомОргане"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Владелец" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="КодПоОКТМО" type="xs:string" lowerBound="0"/>
+		<property name="КодПоОКАТО" type="xs:string" lowerBound="0"/>
+		<property name="КПП" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеИФНС" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеОбособленногоПодразделения" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.СтраныМира" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваСтраныМира"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="НаименованиеПолное" type="xs:string" lowerBound="0"/>
+		<property name="КодАльфа2" type="xs:string" lowerBound="0"/>
+		<property name="КодАльфа3" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.ВидыДокументовФизическихЛиц" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваВидыДокументовФизическихЛиц"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.ВидыНалоговыхОрганов" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваВидыНалоговыхОрганов"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.НалоговыеОрганы.Сертификаты">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.НалоговыеОрганы.Сертификаты.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.НалоговыеОрганы.Сертификаты.Строка" open="true" sequenced="true">
+		<property name="Сертификат" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.НалоговыеОрганы" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваНалоговыеОрганы"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Родитель" type="d3p1:КлючевыеСвойстваНалоговыеОрганы" lowerBound="0"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Вид" type="d3p1:КлючевыеСвойстваВидыНалоговыхОрганов" lowerBound="0"/>
+		<property name="ПолноеНаименование" type="xs:string" lowerBound="0"/>
+		<property name="УчетНалогоплательщиков" type="xs:boolean" lowerBound="0"/>
+		<property name="ПриемНалоговойОтчетности" type="xs:boolean" lowerBound="0"/>
+		<property name="ИНН" type="xs:string" lowerBound="0"/>
+		<property name="КПП" type="xs:string" lowerBound="0"/>
+		<property name="Адрес" type="xs:string" lowerBound="0"/>
+		<property name="Телефон" type="xs:string" lowerBound="0"/>
+		<property name="АдресЭлектроннойПочты" type="xs:string" lowerBound="0"/>
+		<property name="АдресСайта" type="xs:string" lowerBound="0"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0"/>
+		<property name="АдресЭлектроннойПочтыДляЦелейДокументооборотаСНалогоплательщиками" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Сертификаты" type="d3p1:Справочник.НалоговыеОрганы.Сертификаты" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.ОрганыПФР.Сертификаты">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.ОрганыПФР.Сертификаты.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.ОрганыПФР.Сертификаты.Строка" open="true" sequenced="true">
+		<property name="Сертификат" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.ОрганыПФР.СертификатыЭДОК">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.ОрганыПФР.СертификатыЭДОК.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.ОрганыПФР.СертификатыЭДОК.Строка" open="true" sequenced="true">
+		<property name="Сертификат" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.ОрганыПФР.СертификатыЕЦП">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.ОрганыПФР.СертификатыЕЦП.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.ОрганыПФР.СертификатыЕЦП.Строка" open="true" sequenced="true">
+		<property name="Сертификат" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.ОрганыПФР" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваОрганыПФР"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="ПринимаетМакетыПенсионныхДел" type="xs:boolean" lowerBound="0"/>
+		<property name="ПринимаетЗаявленияОНазначенииИДоставкеПенсии" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Сертификаты" type="d3p1:Справочник.ОрганыПФР.Сертификаты" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СертификатыЭДОК" type="d3p1:Справочник.ОрганыПФР.СертификатыЭДОК" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СертификатыЕЦП" type="d3p1:Справочник.ОрганыПФР.СертификатыЕЦП" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.ВидыОтправляемыхДокументов" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваВидыОтправляемыхДокументов"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Родитель" type="d3p1:КлючевыеСвойстваВидыОтправляемыхДокументов" lowerBound="0"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="ЭтоГруппа" type="xs:boolean" lowerBound="0"/>
+		<property name="Описание" type="xs:string" lowerBound="0"/>
+		<property name="Источник" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ТипПолучателя" type="d3p1:ТипыКонтролирующихОрганов" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ТипДокумента" type="d3p1:ТипыОтправляемыхДокументов" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенности.Доверители">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенности.Доверители.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенности.Доверители.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Доверитель" type="d3p1:Значение.Контрагенты.Организации.ФизическиеЛица" lowerBound="0"/>
+		<property name="ДоверительРеквизиты" type="xs:string" lowerBound="0"/>
+		<property name="Идентификатор" type="xs:string" lowerBound="0"/>
+		<property name="ИдентификаторРодителя" type="xs:string" lowerBound="0"/>
+		<property name="ЭтоФизЛицо" type="xs:boolean" lowerBound="0"/>
+		<property name="СовместныеПолномочия" type="xs:boolean" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенности.Представители">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенности.Представители.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенности.Представители.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Представитель" type="d3p1:Значение.Контрагенты.Организации.ФизическиеЛица" lowerBound="0"/>
+		<property name="ПредставительРеквизиты" type="xs:string" lowerBound="0"/>
+		<property name="Идентификатор" type="xs:string" lowerBound="0"/>
+		<property name="ИдентификаторРодителя" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенности.Полномочия">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенности.Полномочия.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенности.Полномочия.Строка" open="true" sequenced="true">
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="ИдентификаторПолномочия" type="xs:string" lowerBound="0"/>
+		<property name="Мнемокод" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенности.Ограничения">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенности.Ограничения.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенности.Ограничения.Строка" open="true" sequenced="true">
+		<property name="ИдентификаторПолномочия" type="xs:string" lowerBound="0"/>
+		<property name="Код" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеЗначения" type="xs:string" lowerBound="0"/>
+		<property name="КодЗначения" type="xs:string" lowerBound="0"/>
+		<property name="ТекстовоеЗначение" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенности.НалоговыеОрганыДействия">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенности.НалоговыеОрганыДействия.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенности.НалоговыеОрганыДействия.Строка" open="true" sequenced="true">
+		<property name="КодНалоговогоОргана" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.МашиночитаемыеДоверенности" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенности"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ФайлДоверенности" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиПрисоединенныеФайлы" lowerBound="0"/>
+		<property name="НомерДоверенности" type="xs:string" lowerBound="0"/>
+		<property name="ДатаВыдачи" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОкончания" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДляНалоговыхОрганов" type="xs:boolean" lowerBound="0"/>
+		<property name="РегистрироватьВРеестре" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ВозможностьПередоверия" type="d3p1:ВозможностьПередоверияМЧД" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="РодительскаяДоверенность" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенности" lowerBound="0"/>
+		<property name="РодительскаяДоверенностьНомер" type="xs:string" lowerBound="0"/>
+		<property name="ВерсияФормата" type="xs:string" lowerBound="0"/>
+		<property name="КодНалоговогоОрганаПредставления" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Статус" type="d3p1:СтатусыМЧД" lowerBound="0"/>
+		<property name="ПолномочияВТекстовомВиде" type="xs:boolean" lowerBound="0"/>
+		<property name="СовместныеПолномочия" type="xs:boolean" lowerBound="0"/>
+		<property name="ПолномочияУтрачиваютсяПриПередоверии" type="xs:boolean" lowerBound="0"/>
+		<property name="ТекстПолномочий" type="xs:string" lowerBound="0"/>
+		<property name="Верна" type="xs:boolean" lowerBound="0"/>
+		<property name="СтатусВернаУстановленВручную" type="xs:boolean" lowerBound="0"/>
+		<property name="ИныеСведения" type="xs:string" lowerBound="0"/>
+		<property name="ДатаПроверки" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОтмены" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ФайлЗаявленияНаОтмену" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиПрисоединенныеФайлы" lowerBound="0"/>
+		<property name="Нотариальная" type="xs:boolean" lowerBound="0"/>
+		<property name="РеквизитыНотариальнойДоверенности" type="xs:string" lowerBound="0"/>
+		<property name="НомерВРеестреНотариальныхДействий" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Доверители" type="d3p1:Справочник.МашиночитаемыеДоверенности.Доверители" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Представители" type="d3p1:Справочник.МашиночитаемыеДоверенности.Представители" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Полномочия" type="d3p1:Справочник.МашиночитаемыеДоверенности.Полномочия" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ограничения" type="d3p1:Справочник.МашиночитаемыеДоверенности.Ограничения" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="НалоговыеОрганыДействия" type="d3p1:Справочник.МашиночитаемыеДоверенности.НалоговыеОрганыДействия" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиФСС.ПолномочияПредставителя">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиФСС.ПолномочияПредставителя.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиФСС.ПолномочияПредставителя.Строка" open="true" sequenced="true">
+		<property name="КодПолномочия" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеПолномочия" type="xs:string" lowerBound="0"/>
+		<property name="ПризнакПередоверия" type="xs:boolean" lowerBound="0"/>
+		<property name="ДатаНачала" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОкончания" type="xs:dateTime" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиФСС.ФИО">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиФСС.ФИО.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиФСС.ФИО.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Владелец" type="d3p1:СубъектыДоверенностиНалогоплательщика" lowerBound="0"/>
+		<property name="Фамилия" type="xs:string" lowerBound="0"/>
+		<property name="Имя" type="xs:string" lowerBound="0"/>
+		<property name="Отчество" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиФСС.УдостоверенияЛичности">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиФСС.УдостоверенияЛичности.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиФСС.УдостоверенияЛичности.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Владелец" type="d3p1:СубъектыДоверенностиНалогоплательщика" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ВидДок" type="d3p1:КлючевыеСвойстваВидыДокументовФизическихЛиц" lowerBound="0"/>
+		<property name="СерДок" type="xs:string" lowerBound="0"/>
+		<property name="НомДок" type="xs:string" lowerBound="0"/>
+		<property name="ДатаДок" type="xs:dateTime" lowerBound="0"/>
+		<property name="ВыдДок" type="xs:string" lowerBound="0"/>
+		<property name="КодВыдДок" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.МашиночитаемыеДоверенностиФСС" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиФСС"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="НомерДоверенности" type="xs:string" lowerBound="0"/>
+		<property name="ДатаВыдачи" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОкончания" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Доверитель" type="d3p1:Значение.Организации.Строка" lowerBound="0"/>
+		<property name="Доверитель_СтраховательФизлицо" type="xs:boolean" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ИностраннаяОрганизация" type="xs:boolean" lowerBound="0"/>
+		<property name="ДоверительЮЛ_НаимОрг" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_КПП" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_Адр" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_АдрXML" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_ДобровольноЗастрахованный" type="xs:boolean" lowerBound="0"/>
+		<property name="ДоверительФЛ_РегистрационныйНомерФСС" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_КодПодчиненностиФСС" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_ДатаРождения" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ЛицоБезДовФЛ" type="d3p1:Значение.Контрагенты.ФизическиеЛица.Строка" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_ДатаРождения" type="xs:dateTime" lowerBound="0"/>
+		<property name="Доверитель_ПодписаноНотариусом" type="xs:boolean" lowerBound="0"/>
+		<property name="Доверитель_ОснованиеСоставленияНотариусом" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Представитель" type="d3p1:Значение.Контрагенты.Организации.ФизическиеЛица.Строка" lowerBound="0"/>
+		<property name="Представитель_Физлицо" type="xs:boolean" lowerBound="0"/>
+		<property name="ПредставительЮЛ_ИностраннаяОрганизация" type="xs:boolean" lowerBound="0"/>
+		<property name="ПредставительЮЛ_НаимОрг" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_КПП" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_Адр" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_АдрXML" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_ДатаРождения" type="xs:dateTime" lowerBound="0"/>
+		<property name="ПредставительФЛ_Должность" type="xs:string" lowerBound="0"/>
+		<property name="Представитель_ИдентификаторСертификата" type="xs:string" lowerBound="0"/>
+		<property name="Представитель_Сертификат" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="РодительскаяДоверенность" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиФСС" lowerBound="0"/>
+		<property name="НомерРодительскойДоверенности" type="xs:string" lowerBound="0"/>
+		<property name="ИННДоверителяРодительскойДоверенности" type="xs:string" lowerBound="0"/>
+		<property name="Примечание" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Статус" type="d3p1:СтатусыМашиночитаемойДоверенностиКО" lowerBound="0"/>
+		<property name="ДатаОтправки" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОтправкиЗаявленияНаОтзыв" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОбновленияСтатуса" type="xs:dateTime" lowerBound="0"/>
+		<property name="ИдентификаторТранзакции" type="xs:string" lowerBound="0"/>
+		<property name="СтатусОшибки" type="xs:decimal" lowerBound="0"/>
+		<property name="ТекстОшибки" type="xs:string" lowerBound="0"/>
+		<property name="КодОшибки" type="xs:string" lowerBound="0"/>
+		<property name="ИмяФайлаВыгрузки" type="xs:string" lowerBound="0"/>
+		<property name="ФайлВырузки" type="xs:string" lowerBound="0"/>
+		<property name="ЭлектроннаяПодпись" type="xs:string" lowerBound="0"/>
+		<property name="ИмяФайлаЗаявленияНаОтзыв" type="xs:string" lowerBound="0"/>
+		<property name="ФайлЗаявленияНаОтзыв" type="xs:string" lowerBound="0"/>
+		<property name="ЭлектроннаяПодписьЗаявленияНаОтзыв" type="xs:string" lowerBound="0"/>
+		<property name="ОтпечатокСертификата" type="xs:string" lowerBound="0"/>
+		<property name="ПубличныйКлюч" type="xs:string" lowerBound="0"/>
+		<property name="Образ" type="xs:string" lowerBound="0"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0"/>
+		<property name="РежимыИспользования" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ПолномочияПредставителя" type="d3p1:Справочник.МашиночитаемыеДоверенностиФСС.ПолномочияПредставителя" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ФИО" type="d3p1:Справочник.МашиночитаемыеДоверенностиФСС.ФИО" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="УдостоверенияЛичности" type="d3p1:Справочник.МашиночитаемыеДоверенностиФСС.УдостоверенияЛичности" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиЦБ.ПолномочияПредставителя">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиЦБ.ПолномочияПредставителя.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиЦБ.ПолномочияПредставителя.Строка" open="true" sequenced="true">
+		<property name="ПризнакПолныеПолномочия" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак01" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак02" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак03" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак04" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак05" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак06" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак07" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак08" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак09" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак10" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак11" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак12" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак13" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак14" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак15" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак16" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак17" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак18" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак19" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак20" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак21" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак22" type="xs:boolean" lowerBound="0"/>
+		<property name="ОКАТО" type="xs:string" lowerBound="0"/>
+		<property name="КПП" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиЦБ.ФИО">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиЦБ.ФИО.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиЦБ.ФИО.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Владелец" type="d3p1:СубъектыДоверенностиНалогоплательщика" lowerBound="0"/>
+		<property name="Фамилия" type="xs:string" lowerBound="0"/>
+		<property name="Имя" type="xs:string" lowerBound="0"/>
+		<property name="Отчество" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиЦБ.УдостоверенияЛичности">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиЦБ.УдостоверенияЛичности.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиЦБ.УдостоверенияЛичности.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Владелец" type="d3p1:СубъектыДоверенностиНалогоплательщика" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ВидДок" type="d3p1:КлючевыеСвойстваВидыДокументовФизическихЛиц" lowerBound="0"/>
+		<property name="СерДок" type="xs:string" lowerBound="0"/>
+		<property name="НомДок" type="xs:string" lowerBound="0"/>
+		<property name="ДатаДок" type="xs:dateTime" lowerBound="0"/>
+		<property name="ВыдДок" type="xs:string" lowerBound="0"/>
+		<property name="КодВыдДок" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.МашиночитаемыеДоверенностиЦБ" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиЦБ"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="НомерДоверенности" type="xs:string" lowerBound="0"/>
+		<property name="ДатаВыдачи" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОкончания" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property name="СведенияОбИнформационнойСистеме" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Доверитель" type="d3p1:Значение.Организации.Строка" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ИностраннаяОрганизация" type="xs:boolean" lowerBound="0"/>
+		<property name="ДоверительЮЛ_НаимОрг" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ДоверительЮЛ_СтрРег" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="ДоверительЮЛ_НаимРегОрг" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_РегНомер" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_АдрРус" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_АдрXML" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_АдрЛат" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ДоверительФЛ_Гражданство" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ЛицоБезДовФЛ" type="d3p1:Значение.Контрагенты.ФизическиеЛица.Строка" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ЛицоБезДовФЛ_Гражданство" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_Должность" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Представитель" type="d3p1:Значение.Контрагенты.Организации.ФизическиеЛица.Строка" lowerBound="0"/>
+		<property name="ПредставительФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ПредставительФЛ_Гражданство" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="ПредставительФЛ_Должность" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="РодительскаяДоверенность" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиЦБ" lowerBound="0"/>
+		<property name="НомерРодительскойДоверенности" type="xs:string" lowerBound="0"/>
+		<property name="ИННДоверителяРодительскойДоверенности" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Статус" type="d3p1:СтатусыМашиночитаемойДоверенностиКО" lowerBound="0"/>
+		<property name="ДатаОтправки" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОтправкиЗаявленияНаОтзыв" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОбновленияСтатуса" type="xs:dateTime" lowerBound="0"/>
+		<property name="ИдентификаторТранзакции" type="xs:string" lowerBound="0"/>
+		<property name="СтатусОшибки" type="xs:decimal" lowerBound="0"/>
+		<property name="ТекстОшибки" type="xs:string" lowerBound="0"/>
+		<property name="КодОшибки" type="xs:string" lowerBound="0"/>
+		<property name="ИмяФайлаВыгрузки" type="xs:string" lowerBound="0"/>
+		<property name="ФайлВырузки" type="xs:string" lowerBound="0"/>
+		<property name="ЭлектроннаяПодпись" type="xs:string" lowerBound="0"/>
+		<property name="ИмяФайлаЗаявленияНаОтзыв" type="xs:string" lowerBound="0"/>
+		<property name="ФайлЗаявленияНаОтзыв" type="xs:string" lowerBound="0"/>
+		<property name="ЭлектроннаяПодписьЗаявленияНаОтзыв" type="xs:string" lowerBound="0"/>
+		<property name="ОтпечатокСертификата" type="xs:string" lowerBound="0"/>
+		<property name="ПубличныйКлюч" type="xs:string" lowerBound="0"/>
+		<property name="Образ" type="xs:string" lowerBound="0"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ПолномочияПредставителя" type="d3p1:Справочник.МашиночитаемыеДоверенностиЦБ.ПолномочияПредставителя" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ФИО" type="d3p1:Справочник.МашиночитаемыеДоверенностиЦБ.ФИО" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="УдостоверенияЛичности" type="d3p1:Справочник.МашиночитаемыеДоверенностиЦБ.УдостоверенияЛичности" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.НалоговыеОрганыДействия">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.НалоговыеОрганыДействия.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.НалоговыеОрганыДействия.Строка" open="true" sequenced="true">
+		<property name="КодНалоговогоОргана" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ПолномочияПредставителя">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ПолномочияПредставителя.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ПолномочияПредставителя.Строка" open="true" sequenced="true">
+		<property name="ПризнакПолныеПолномочия" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак01" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак02" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак03" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак04" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак05" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак06" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак07" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак08" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак09" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак10" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак11" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак12" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак13" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак14" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак15" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак16" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак17" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак18" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак19" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак20" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак21" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак22" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак23" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак24" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак25" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак26" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак27" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак28" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак29" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак30" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак31" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак32" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак33" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак34" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак35" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак36" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак37" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак38" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак39" type="xs:boolean" lowerBound="0"/>
+		<property name="Признак40" type="xs:boolean" lowerBound="0"/>
+		<property name="ОКАТО" type="xs:string" lowerBound="0"/>
+		<property name="КПП" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ФИО">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ФИО.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ФИО.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Владелец" type="d3p1:СубъектыДоверенностиНалогоплательщика" lowerBound="0"/>
+		<property name="Фамилия" type="xs:string" lowerBound="0"/>
+		<property name="Имя" type="xs:string" lowerBound="0"/>
+		<property name="Отчество" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.УдостоверенияЛичности">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.УдостоверенияЛичности.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.УдостоверенияЛичности.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Владелец" type="d3p1:СубъектыДоверенностиНалогоплательщика" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ВидДок" type="d3p1:КлючевыеСвойстваВидыДокументовФизическихЛиц" lowerBound="0"/>
+		<property name="СерДок" type="xs:string" lowerBound="0"/>
+		<property name="НомДок" type="xs:string" lowerBound="0"/>
+		<property name="ДатаДок" type="xs:dateTime" lowerBound="0"/>
+		<property name="ВыдДок" type="xs:string" lowerBound="0"/>
+		<property name="КодВыдДок" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ЛицаБезДовФЛ">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ЛицаБезДовФЛ.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ЛицаБезДовФЛ.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ЛицоБезДовФЛ" type="d3p1:Значение.Контрагенты.ФизическиеЛица.Строка" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ЛицоБезДовФЛ_Гражданство" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_Должность" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_ДатаРождения" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ЛицоБезДовФЛ_ВидДок" type="d3p1:КлючевыеСвойстваВидыДокументовФизическихЛиц" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_СерДок" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_НомДок" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_ДатаДок" type="xs:dateTime" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_ВыдДок" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_КодВыдДок" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.Представители">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.Представители.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.Представители.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Представитель" type="d3p1:Значение.Контрагенты.Организации.ФизическиеЛица.Строка" lowerBound="0"/>
+		<property name="ПредставительЮЛ_НаимОрг" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_КПП" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_Фамилия" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_Имя" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_Отчество" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ПредставительФЛ_Гражданство" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="ПредставительФЛ_ДатаРождения" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ПредставительФЛ_ВидДок" type="d3p1:КлючевыеСвойстваВидыДокументовФизическихЛиц" lowerBound="0"/>
+		<property name="ПредставительФЛ_СерДок" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_НомДок" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_ДатаДок" type="xs:dateTime" lowerBound="0"/>
+		<property name="ПредставительФЛ_ВыдДок" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_КодВыдДок" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Статус" type="d3p1:СтатусыМашиночитаемойДоверенностиКО" lowerBound="0"/>
+		<property name="ПредставительЯвляетсяСотрудником" type="xs:boolean" lowerBound="0"/>
+		<property name="Идентификатор" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.РодительскиеДоверенности">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.РодительскиеДоверенности.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.РодительскиеДоверенности.Строка" open="true" sequenced="true">
+		<property name="ЭтоКорневаяДоверенность" type="xs:boolean" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ИностраннаяОрганизация" type="xs:boolean" lowerBound="0"/>
+		<property name="ДоверительЮЛ_НаимОрг" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_КПП" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_Фамилия" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_Имя" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_Отчество" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ДоверительФЛ_Гражданство" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="ДоверительФЛ_ДатаРождения" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ДоверительФЛ_ВидДок" type="d3p1:КлючевыеСвойстваВидыДокументовФизическихЛиц" lowerBound="0"/>
+		<property name="ДоверительФЛ_СерДок" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_НомДок" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_ДатаДок" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДоверительФЛ_ВыдДок" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_КодВыдДок" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ПредставителиОтзыва">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Строка" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ПредставителиОтзыва.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ПредставителиОтзыва.Строка" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Представитель" type="d3p1:Значение.Контрагенты.Организации.ФизическиеЛица.Строка" lowerBound="0"/>
+		<property name="ПредставительЮЛ_НаимОрг" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_КПП" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_Фамилия" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_Имя" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_Отчество" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ПредставительФЛ_Гражданство" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="ПредставительФЛ_ДатаРождения" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ПредставительФЛ_ВидДок" type="d3p1:КлючевыеСвойстваВидыДокументовФизическихЛиц" lowerBound="0"/>
+		<property name="ПредставительФЛ_СерДок" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_НомДок" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_ДатаДок" type="xs:dateTime" lowerBound="0"/>
+		<property name="ПредставительФЛ_ВыдДок" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_КодВыдДок" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Статус" type="d3p1:СтатусыМашиночитаемойДоверенностиКО" lowerBound="0"/>
+		<property name="ПредставительЯвляетсяСотрудником" type="xs:boolean" lowerBound="0"/>
+		<property name="Идентификатор" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиРаспределенныйРеестр"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Владелец" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="НомерДоверенности" type="xs:string" lowerBound="0"/>
+		<property name="ДатаВыдачи" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОкончания" type="xs:dateTime" lowerBound="0"/>
+		<property name="СрокДействия" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property name="КодНалоговогоОрганаПредставления" type="xs:string" lowerBound="0"/>
+		<property name="СведенияОбИнформационнойСистеме" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Доверитель" type="d3p1:Значение.Организации.Строка" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ИностраннаяОрганизация" type="xs:boolean" lowerBound="0"/>
+		<property name="ДоверительЮЛ_НаимОрг" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_КПП" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ДоверительЮЛ_СтрРег" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="ДоверительЮЛ_НаимРегОрг" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_РегНомер" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_КодНПРег" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_АдрРус" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_АдрXML" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительЮЛ_АдрЛат" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ДоверительФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ДоверительФЛ_Гражданство" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ДоверительФЛ_Пол" type="d3p1:ПолФизическогоЛица" lowerBound="0"/>
+		<property name="ДоверительФЛ_ДатаРождения" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДоверительФЛ_МестоРожд" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ЛицоБезДовЮЛ" type="d3p1:Значение.Контрагенты.Организации.Строка" lowerBound="0"/>
+		<property name="ЛицоБезДовЮЛ_НаимОрг" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовЮЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовЮЛ_КПП" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовЮЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ЛицоБезДовФЛ" type="d3p1:Значение.Контрагенты.ФизическиеЛица.Строка" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ЛицоБезДовФЛ_Гражданство" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_ДатаРождения" type="xs:dateTime" lowerBound="0"/>
+		<property name="ЛицоБезДовФЛ_Должность" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Представитель" type="d3p1:Значение.Контрагенты.Организации.ФизическиеЛица.Строка" lowerBound="0"/>
+		<property name="ПредставительЮЛ_НаимОрг" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_КПП" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительЮЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="ПредставительФЛ_СНИЛС" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ПредставительФЛ_Гражданство" type="d3p1:КлючевыеСвойстваСтраныМира" lowerBound="0"/>
+		<property name="ПредставительФЛ_ДатаРождения" type="xs:dateTime" lowerBound="0"/>
+		<property name="ПредставительЯвляетсяСотрудником" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="РодительскаяДоверенность" type="d3p1:Значение.МашиночитаемыеДоверенности.МашиночитаемыеДоверенностиРаспределенныйРеестр.МашиночитаемыеДоверенностиФНС.МашиночитаемыеДоверенностиФСС.МашиночитаемыеДоверенностиЦБ.УведомлениеОПредоставленииПолномочийПредставителю.Строка" lowerBound="0"/>
+		<property name="НомерРодительскойДоверенности" type="xs:string" lowerBound="0"/>
+		<property name="ИННДоверителяРодительскойДоверенности" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Статус" type="d3p1:СтатусыМашиночитаемойДоверенностиКО" lowerBound="0"/>
+		<property name="ДатаОтправки" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОтправкиЗаявленияНаОтзыв" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОбновленияСтатуса" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаРегистрации" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаИзмененияСтатуса" type="xs:dateTime" lowerBound="0"/>
+		<property name="ИдентификаторТранзакции" type="xs:string" lowerBound="0"/>
+		<property name="СтатусОшибки" type="xs:decimal" lowerBound="0"/>
+		<property name="ТекстОшибки" type="xs:string" lowerBound="0"/>
+		<property name="КодОшибки" type="xs:string" lowerBound="0"/>
+		<property name="ИмяФайлаВыгрузки" type="xs:string" lowerBound="0"/>
+		<property name="ФайлВырузки" type="xs:string" lowerBound="0"/>
+		<property name="ЭлектроннаяПодпись" type="xs:string" lowerBound="0"/>
+		<property name="ИмяФайлаЗаявленияНаОтзыв" type="xs:string" lowerBound="0"/>
+		<property name="ФайлЗаявленияНаОтзыв" type="xs:string" lowerBound="0"/>
+		<property name="ЭлектроннаяПодписьЗаявленияНаОтзыв" type="xs:string" lowerBound="0"/>
+		<property name="ОтпечатокСертификата" type="xs:string" lowerBound="0"/>
+		<property name="ПубличныйКлюч" type="xs:string" lowerBound="0"/>
+		<property name="Образ" type="xs:string" lowerBound="0"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0"/>
+		<property name="ПричинаОтзыва" type="xs:string" lowerBound="0"/>
+		<property name="ДатаОтзыва" type="xs:dateTime" lowerBound="0"/>
+		<property name="УникальныйИдентификаторДоверенностиОтзыва" type="xs:string" lowerBound="0"/>
+		<property name="ДолжностьРуководителяДоверителяОтзыва" type="xs:string" lowerBound="0"/>
+		<property name="ДатаРожденияДоверителяОтзыва" type="xs:dateTime" lowerBound="0"/>
+		<property name="ТелефонПодписантаОтзыва" type="xs:string" lowerBound="0"/>
+		<property name="ПередовериеВозможно" type="xs:boolean" lowerBound="0"/>
+		<property name="НомерКорневойДоверенности" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КорневаяДоверенность" type="d3p1:Значение.МашиночитаемыеДоверенности.МашиночитаемыеДоверенностиРаспределенныйРеестр.МашиночитаемыеДоверенностиФНС.МашиночитаемыеДоверенностиФСС.МашиночитаемыеДоверенностиЦБ.УведомлениеОПредоставленииПолномочийПредставителю.Строка" lowerBound="0"/>
+		<property name="РежимыИспользования" type="xs:string" lowerBound="0"/>
+		<property name="КоличествоПредставителей" type="xs:decimal" lowerBound="0"/>
+		<property name="ВерсияФормата" type="xs:string" lowerBound="0"/>
+		<property name="РегистрационныйНомерДоверенности" type="xs:string" lowerBound="0"/>
+		<property name="ПредставителиПредставление" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="НалоговыеОрганыДействия" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.НалоговыеОрганыДействия" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ПолномочияПредставителя" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ПолномочияПредставителя" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ФИО" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ФИО" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="УдостоверенияЛичности" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.УдостоверенияЛичности" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ЛицаБезДовФЛ" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ЛицаБезДовФЛ" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Представители" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.Представители" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="РодительскиеДоверенности" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.РодительскиеДоверенности" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ПредставителиОтзыва" type="d3p1:Справочник.МашиночитаемыеДоверенностиРаспределенныйРеестр.ПредставителиОтзыва" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.МашиночитаемыеДоверенностиПрисоединенныеФайлы" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиПрисоединенныеФайлы"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ВладелецФайла" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенности" lowerBound="0"/>
+		<property name="ДатаЗаема" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаМодификацииУниверсальная" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаСоздания" type="xs:dateTime" lowerBound="0"/>
+		<property name="Зашифрован" type="xs:boolean" lowerBound="0"/>
+		<property name="ИндексКартинки" type="xs:decimal" lowerBound="0"/>
+		<property name="Описание" type="xs:string" lowerBound="0"/>
+		<property name="ПодписанЭП" type="xs:boolean" lowerBound="0"/>
+		<property name="Размер" type="xs:decimal" lowerBound="0"/>
+		<property name="Расширение" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СтатусИзвлеченияТекста" type="d3p1:СтатусыИзвлеченияТекстаФайлов" lowerBound="0"/>
+		<property name="ТекстХранилище" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ТипХраненияФайла" type="d3p1:ТипыХраненияФайлов" lowerBound="0"/>
+		<property name="ФайлХранилище" type="xs:string" lowerBound="0"/>
+		<property name="ХранитьВерсии" type="xs:boolean" lowerBound="0"/>
+		<property name="Служебный" type="xs:boolean" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.ХранилищеДвоичныхДанных" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваХранилищеДвоичныхДанных"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="Размер" type="xs:decimal" lowerBound="0"/>
+		<property name="Хеш" type="xs:string" lowerBound="0"/>
+		<property name="ДвоичныеДанные" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.ОтправкиФСС" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваОтправкиФСС"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ОтчетСсылка" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиФСС" lowerBound="0"/>
+		<property name="ИдентификаторОтправкиНаСервере" type="xs:string" lowerBound="0"/>
+		<property name="ЗашифрованныйПакет" type="xs:string" lowerBound="0"/>
+		<property name="ИмяФайлаПакета" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СтатусОтправки" type="d3p1:СтатусыОтправки" lowerBound="0"/>
+		<property name="Протокол" type="xs:string" lowerBound="0"/>
+		<property name="ДатаОтправки" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаПолученияРезультата" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property name="КодОрганаФСС" type="xs:string" lowerBound="0"/>
+		<property name="Квитанция" type="xs:string" lowerBound="0"/>
+		<property name="ДатаНачалаПериода" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОкончанияПериода" type="xs:dateTime" lowerBound="0"/>
+		<property name="Период" type="xs:string" lowerBound="0"/>
+		<property name="Версия" type="xs:decimal" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ВидОтчета" type="d3p1:КлючевыеСвойстваВидыОтправляемыхДокументов" lowerBound="0"/>
+		<property name="ДатаЗакрытия" type="xs:dateTime" lowerBound="0"/>
+		<property name="ПредставлениеПериода" type="xs:string" lowerBound="0"/>
+		<property name="ПредставлениеВидаДокумента" type="xs:string" lowerBound="0"/>
+		<property name="ПодписанныйПакет" type="xs:string" lowerBound="0"/>
+		<property name="ПакетКвитанции" type="xs:string" lowerBound="0"/>
+		<property name="ОбменЧерезОператора" type="xs:boolean" lowerBound="0"/>
+		<property name="ДоставленоВСФР" type="xs:boolean" lowerBound="0"/>
+		<property name="ДатаДоставкиВСФР" type="xs:dateTime" lowerBound="0"/>
+		<property name="КвитанцияДоставкиВСФР" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.ОтправкиРПН" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваОтправкиРПН"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="ИдентификаторОтправкиНаСервере" type="xs:string" lowerBound="0"/>
+		<property name="ЗашифрованныйПакет" type="xs:string" lowerBound="0"/>
+		<property name="ИмяФайлаПакета" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СтатусОтправки" type="d3p1:СтатусыОтправки" lowerBound="0"/>
+		<property name="Протокол" type="xs:string" lowerBound="0"/>
+		<property name="ДатаОтправки" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаПолученияРезультата" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property name="ДатаНачалаПериода" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОкончанияПериода" type="xs:dateTime" lowerBound="0"/>
+		<property name="Период" type="xs:string" lowerBound="0"/>
+		<property name="Версия" type="xs:decimal" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ВидОтчета" type="d3p1:КлючевыеСвойстваВидыОтправляемыхДокументов" lowerBound="0"/>
+		<property name="ДатаЗакрытия" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СтатусПроверкиНаПортале" type="d3p1:СтатусыОтправки" lowerBound="0"/>
+		<property name="ПредставлениеПериода" type="xs:string" lowerBound="0"/>
+		<property name="ПредставлениеВидаДокумента" type="xs:string" lowerBound="0"/>
+		<property name="ИдентификаторОтправкиОператору" type="xs:decimal" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="РегистрСведений.ХранилищеФайлов" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Файл" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиПрисоединенныеФайлы" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ХранилищеДвоичныхДанных" type="d3p1:КлючевыеСвойстваХранилищеДвоичныхДанных" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="РегистрСведений.ЖурналОтправокВКонтролирующиеОрганы" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СтраницаЖурнала" type="d3p1:СтраницыЖурналаОтчетность" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Ссылка" type="d3p1:Значение.МашиночитаемыеДоверенности.МашиночитаемыеДоверенностиРаспределенныйРеестр.МашиночитаемыеДоверенностиФСС.МашиночитаемыеДоверенностиЦБ" lowerBound="0"/>
+		<property name="СтатусОтправки" type="xs:string" lowerBound="0"/>
+		<property name="ВидКонтролирующегоОргана" type="xs:string" lowerBound="0"/>
+		<property name="ДатаНачала" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОкончания" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОтправки" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаСоздания" type="xs:dateTime" lowerBound="0"/>
+		<property name="ЕстьКритическиеОшибкиОтправки" type="xs:boolean" lowerBound="0"/>
+		<property name="ЕстьОтвет" type="xs:boolean" lowerBound="0"/>
+		<property name="ЕстьПриcоединенныйФайл" type="xs:boolean" lowerBound="0"/>
+		<property name="КодКонтролирующегоОргана" type="xs:string" lowerBound="0"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0"/>
+		<property name="Наименование" type="xs:string" lowerBound="0"/>
+		<property name="НеОтправляетсяВКонтролирующийОрган" type="xs:boolean" lowerBound="0"/>
+		<property name="Непрочтенное" type="xs:boolean" lowerBound="0"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="ПредставлениеКонтролирующегоОргана" type="xs:string" lowerBound="0"/>
+		<property name="ПредставлениеПериода" type="xs:string" lowerBound="0"/>
+		<property name="Скрыт" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СостояниеСдачиОтчетности" type="d3p1:СостояниеСдачиОтчетности" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ВидДокумента" type="d3p1:ВидыДокументовВЖурнале" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="РегистрСведений.МашиночитаемыеДоверенностиПредставителиИДоверители" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ТипУчастника" type="d3p1:ТипыУчастниковМЧД" lowerBound="0"/>
+		<property name="ИНН" type="xs:string" lowerBound="0"/>
+		<property name="ИННФЛ" type="xs:string" lowerBound="0"/>
+		<property name="ОГРН" type="xs:string" lowerBound="0"/>
+		<property name="СНИЛС" type="xs:string" lowerBound="0"/>
+		<property name="КПП" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="МашиночитаемаяДоверенность" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенности" lowerBound="0"/>
+		<property name="СовместныеПолномочия" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организация" type="d3p1:Значение.Контрагенты.Организации.ФизическиеЛица" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ФизическоеЛицо" type="d3p1:КлючевыеСвойстваФизическиеЛица" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="УправляющаяКомпания" type="d3p1:Значение.Контрагенты.Организации.ФизическиеЛица" lowerBound="0"/>
+		<property name="НаименованиеОрганизации" type="xs:string" lowerBound="0"/>
+		<property name="ФИО" type="xs:string" lowerBound="0"/>
+		<property name="РегистрационныйНомерФилиала" type="xs:string" lowerBound="0"/>
+		<property name="ЭтоКонтрагент" type="xs:boolean" lowerBound="0"/>
+		<property name="ЭтоФизическоеЛицо" type="xs:boolean" lowerBound="0"/>
+		<property name="ЭтоИндивидуальныйПредприниматель" type="xs:boolean" lowerBound="0"/>
+		<property name="ЭтоИностраннаяОрганизация" type="xs:boolean" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="РегистрСведений.МашиночитаемыеДоверенностиСтатусы" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="МашиночитаемаяДоверенность" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенности" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ТехническийСтатус" type="d3p1:ТехническиеСтатусыМЧД" lowerBound="0"/>
+		<property name="ИдентификаторТранзакции" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="СтатусТранзакции" type="d3p1:СтатусыТранзакцииСРеестромМЧД" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="ТипТранзакции" type="d3p1:ТипыТранзакцийСРеестромМЧД" lowerBound="0"/>
+		<property name="ДатаТранзакции" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаЗапросаСтатуса" type="xs:dateTime" lowerBound="0"/>
+		<property name="РезультатЗапросаСтатуса" type="xs:string" lowerBound="0"/>
+		<property name="ДанныеОшибкиЗапросаСтатуса" type="xs:string" lowerBound="0"/>
+		<property name="Подписана" type="xs:boolean" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Справочник.МашиночитаемыеДоверенностиФНС" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваМашиночитаемыеДоверенностиФНС"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property name="ИмяФайла" type="xs:string" lowerBound="0"/>
+		<property name="ДанныеФайла" type="xs:base64Binary" lowerBound="0"/>
+		<property name="ИмяФайлаПодписи" type="xs:string" lowerBound="0"/>
+		<property name="ДанныеПодписи" type="xs:base64Binary" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="Документ.УведомлениеОПредоставленииПолномочийПредставителю" base="d2p1:Object" open="true" sequenced="true">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваУведомлениеОПредоставленииПолномочийПредставителю"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/RegReportingData/1.0" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации" lowerBound="0"/>
+		<property name="ИмяФайла" type="xs:string" lowerBound="0"/>
+		<property name="ДанныеФайла" type="xs:base64Binary" lowerBound="0"/>
+		<property name="ИмяФайлаПодписи" type="xs:string" lowerBound="0"/>
+		<property name="ДанныеПодписи" type="xs:base64Binary" lowerBound="0"/>
+	</objectType>
+</package>

@@ -17,10 +17,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Документы подписаны</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Documents signed</v8:content>
-					</v8:item>
 				</Title>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаДокументыПодписаныРасширеннаяПодсказка" id="5"/>
@@ -33,10 +29,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Отмена</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Cancel</v8:content>
-					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="7"/>
 			</Button>
@@ -44,6 +36,7 @@
 	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -52,10 +45,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Страницы</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Pages</v8:content>
 				</v8:item>
 			</Title>
 			<PagesRepresentation>None</PagesRepresentation>
@@ -66,10 +55,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Отправлено</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Sent</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
@@ -87,14 +72,6 @@
 
 • После подписания нажмите кнопку &lt;b&gt;Документы подписаны&lt;/&gt;.</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>The documents have been sent to the signer through the &lt;b&gt;My Signature&lt;/&gt; application.
-
-• Log in to &lt;b&gt;My Signature&lt;/&gt; and sign the documents.
-
-• Then, select &lt;b&gt;Documents signed&lt;/&gt;.</v8:content>
-								</v8:item>
 							</Title>
 							<ContextMenu name="НадписьОтправленоКонтекстноеМеню" id="2"/>
 							<ExtendedTooltip name="НадписьОтправленоРасширеннаяПодсказка" id="3"/>
@@ -107,10 +84,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Ожидание</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Wait</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -121,10 +94,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Картинка ожидание</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Waiting picture</v8:content>
 								</v8:item>
 							</Title>
 							<Picture>
@@ -139,10 +108,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Не закрывайте окно, ожидайте получения подписей из сервиса мобильной подписи...</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Keep this window open while the signatures are being obtained from the mobile signing service…</v8:content>
 								</v8:item>
 							</Title>
 							<ContextMenu name="НадписьОжиданиеКонтекстноеМеню" id="18"/>
@@ -185,19 +150,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Документы подписаны</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Documents signed</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Документы подписаны</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Documents signed</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ДокументыПодписаны</Action>
@@ -208,19 +165,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отмена</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Cancel</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отмена</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Cancel</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>Отмена</Action>
@@ -231,6 +180,9 @@
 			<Type/>
 		</Parameter>
 		<Parameter name="Подписант">
+			<Type/>
+		</Parameter>
+		<Parameter name="НастройкаОтправки">
 			<Type/>
 		</Parameter>
 	</Parameters>

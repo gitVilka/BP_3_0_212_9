@@ -15,10 +15,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа пользовательских настроек</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>User settings group</v8:content>
-				</v8:item>
 			</Title>
 			<VerticalStretch>false</VerticalStretch>
 			<Group>Vertical</Group>
@@ -28,20 +24,17 @@
 			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="2"/>
 		</UsualGroup>
 		<Table name="Список" id="3">
-			<Representation>List</Representation>
-			<CommandBarLocation>None</CommandBarLocation>
-			<DefaultItem>true</DefaultItem>
+			<CommandBarLocation>Top</CommandBarLocation>
+			<ChangeRowSet>false</ChangeRowSet>
 			<ChangeRowOrder>false</ChangeRowOrder>
 			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<HorizontalLinesBWA>false</HorizontalLinesBWA>
+			<VerticalLinesBWA>false</VerticalLinesBWA>
+			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<EnableStartDrag>true</EnableStartDrag>
 			<DataPath>Список</DataPath>
 			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
-			<CommandSet>
-				<ExcludedCommand>Copy</ExcludedCommand>
-				<ExcludedCommand>Create</ExcludedCommand>
-			</CommandSet>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -55,10 +48,11 @@
 			<ShowRoot>true</ShowRoot>
 			<AllowRootChoice>false</AllowRootChoice>
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
-			<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="5"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
 				<AdditionSource>
@@ -85,41 +79,71 @@
 				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="15"/>
 			</SearchControlAddition>
 			<ChildItems>
-				<LabelField name="ДокументОснование" id="16">
+				<LabelField name="ДокументОснование" id="18">
 					<DataPath>Список.ДокументОснование</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<ContextMenu name="ДокументОснованиеКонтекстноеМеню" id="17"/>
-					<ExtendedTooltip name="ДокументОснованиеРасширеннаяПодсказка" id="18"/>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основание</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ДокументОснованиеКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="ДокументОснованиеРасширеннаяПодсказка" id="20"/>
 				</LabelField>
-				<LabelField name="ДатаЗапроса" id="19">
+				<LabelField name="ДатаЗапроса" id="38">
 					<DataPath>Список.ДатаЗапроса</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<ContextMenu name="ДатаЗапросаКонтекстноеМеню" id="20"/>
-					<ExtendedTooltip name="ДатаЗапросаРасширеннаяПодсказка" id="21"/>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ДатаЗапросаКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ДатаЗапросаРасширеннаяПодсказка" id="40"/>
 				</LabelField>
-				<LabelField name="ТипОперации" id="22">
+				<LabelField name="ТипОперации" id="42">
 					<DataPath>Список.ТипОперации</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<ContextMenu name="ТипОперацииКонтекстноеМеню" id="23"/>
-					<ExtendedTooltip name="ТипОперацииРасширеннаяПодсказка" id="24"/>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ТипОперацииКонтекстноеМеню" id="43"/>
+					<ExtendedTooltip name="ТипОперацииРасширеннаяПодсказка" id="44"/>
 				</LabelField>
-				<LabelField name="СуммаОперации" id="25">
+				<LabelField name="СуммаОперации" id="46">
 					<DataPath>Список.СуммаОперации</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<ContextMenu name="СуммаОперацииКонтекстноеМеню" id="26"/>
-					<ExtendedTooltip name="СуммаОперацииРасширеннаяПодсказка" id="27"/>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="СуммаОперацииКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="СуммаОперацииРасширеннаяПодсказка" id="48"/>
 				</LabelField>
-				<CheckBoxField name="ОперацияВыполнена" id="28">
+				<CheckBoxField name="ОперацияВыполнена" id="50">
 					<DataPath>Список.ОперацияВыполнена</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<ContextMenu name="ОперацияВыполненаКонтекстноеМеню" id="29"/>
-					<ExtendedTooltip name="ОперацияВыполненаРасширеннаяПодсказка" id="30"/>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Результат</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="ОперацияВыполненаКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="ОперацияВыполненаРасширеннаяПодсказка" id="52"/>
 				</CheckBoxField>
-				<InputField name="ИдентификаторОперации" id="31">
-					<DataPath>Список.ИдентификаторОперации</DataPath>
-					<ContextMenu name="ИдентификаторОперацииКонтекстноеМеню" id="32"/>
-					<ExtendedTooltip name="ИдентификаторОперацииРасширеннаяПодсказка" id="33"/>
-				</InputField>
 			</ChildItems>
 		</Table>
 	</ChildItems>

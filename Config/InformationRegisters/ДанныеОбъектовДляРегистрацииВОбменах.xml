@@ -38,12 +38,8 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Данные объектов для регистрации в обменах</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Object data to register for exchange</v8:content>
-				</v8:item>
 			</Synonym>
-			<Comment/>
+			<Comment>Используется для оптимизации регистрации, т.к. считается, что если ссылка раннее отправлялась, то повторно проверять правила регистрации не требуется.</Comment>
 			<UseStandardCommands>false</UseStandardCommands>
 			<EditType>InDialog</EditType>
 			<DefaultRecordForm/>
@@ -168,9 +164,19 @@
 			<FullTextSearch>DontUse</FullTextSearch>
 			<EnableTotalsSliceFirst>false</EnableTotalsSliceFirst>
 			<EnableTotalsSliceLast>false</EnableTotalsSliceLast>
-			<RecordPresentation/>
+			<RecordPresentation>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Успешно выгруженная ссылка</v8:content>
+				</v8:item>
+			</RecordPresentation>
 			<ExtendedRecordPresentation/>
-			<ListPresentation/>
+			<ListPresentation>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Успешно выгруженные ссылки из текущей ИБ</v8:content>
+				</v8:item>
+			</ListPresentation>
 			<ExtendedListPresentation/>
 			<Explanation/>
 			<DataHistory>DontUse</DataHistory>
@@ -185,10 +191,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Ссылка</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Reference</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -224,7 +226,7 @@
 					<Indexing>DontIndex</Indexing>
 					<FullTextSearch>Use</FullTextSearch>
 					<DataHistory>Use</DataHistory>
-					<TypeReductionMode>TransformValues</TypeReductionMode>
+					<TypeReductionMode>DeleteData</TypeReductionMode>
 				</Properties>
 			</Dimension>
 			<Dimension uuid="8a50e7f2-97a9-4ed8-a46f-6413f7fcf8cd">
@@ -234,10 +236,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Узел информационной базы</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Infobase node</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -271,7 +269,7 @@
 					<Indexing>DontIndex</Indexing>
 					<FullTextSearch>Use</FullTextSearch>
 					<DataHistory>Use</DataHistory>
-					<TypeReductionMode>TransformValues</TypeReductionMode>
+					<TypeReductionMode>DeleteData</TypeReductionMode>
 				</Properties>
 			</Dimension>
 		</ChildObjects>

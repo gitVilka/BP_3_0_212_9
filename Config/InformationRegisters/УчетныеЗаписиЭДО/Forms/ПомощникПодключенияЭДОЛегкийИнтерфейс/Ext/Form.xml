@@ -7,7 +7,7 @@
 		</v8:item>
 	</Title>
 	<Width>60</Width>
-	<Height>34</Height>
+	<Height>40</Height>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<SaveWindowSettings>false</SaveWindowSettings>
 	<AutoTitle>false</AutoTitle>
@@ -38,7 +38,6 @@
 							<v8:content>Страница диагностика</v8:content>
 						</v8:item>
 					</Title>
-					<Width>60</Width>
 					<HorizontalStretch>true</HorizontalStretch>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -530,275 +529,528 @@
 						</UsualGroup>
 					</ChildItems>
 				</Page>
+				<Page name="СтраницаВыборВидаОрганизации" id="724">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница выбор вида организации</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ShowTitle>false</ShowTitle>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаВыборВидаОрганизацииРасширеннаяПодсказка" id="725"/>
+					<ChildItems>
+						<LabelDecoration name="ДекорацияВидПодключаемойУчетнойЗаписи" id="726">
+							<Height>2</Height>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Выберите вариант подключения:</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДекорацияВидПодключаемойУчетнойЗаписиКонтекстноеМеню" id="727"/>
+							<ExtendedTooltip name="ДекорацияВидПодключаемойУчетнойЗаписиРасширеннаяПодсказка" id="728"/>
+						</LabelDecoration>
+						<RadioButtonField name="ВидОрганизацииДляПодключения" id="751">
+							<DataPath>ВидОрганизацииДляПодключения</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<RadioButtonType>Auto</RadioButtonType>
+							<ColumnsCount>1</ColumnsCount>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Юридическое лицо</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидУчетнойЗаписиЭДО.EnumValue.ЮридическоеЛицо</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Индивидуальный предприниматель</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидУчетнойЗаписиЭДО.EnumValue.ИндивидуальныйПредприниматель</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Самозанятый или физическое лицо</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидУчетнойЗаписиЭДО.EnumValue.ФизическоеЛицо</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="ВидОрганизацииДляПодключенияКонтекстноеМеню" id="754"/>
+							<ExtendedTooltip name="ВидОрганизацииДляПодключенияРасширеннаяПодсказка" id="755"/>
+							<Events>
+								<Event name="OnChange">ВидОрганизацииДляПодключенияПриИзменении</Event>
+							</Events>
+						</RadioButtonField>
+					</ChildItems>
+				</Page>
 				<Page name="СтраницаВводДанных" id="65">
-					<Width>60</Width>
 					<HorizontalStretch>true</HorizontalStretch>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаВводДанныхРасширеннаяПодсказка" id="66"/>
 					<ChildItems>
-						<LabelDecoration name="ДекорацияЗаголовокВводДанных" id="370">
-							<Font ref="style:NormalTextFont" kind="StyleItem" scale="120"/>
-							<Title formatted="false">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Данные абонента</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ДекорацияЗаголовокВводДанныхКонтекстноеМеню" id="371"/>
-							<ExtendedTooltip name="ДекорацияЗаголовокВводДанныхРасширеннаяПодсказка" id="372"/>
+						<LabelDecoration name="ДекорацияСертификатОтступ" id="29">
+							<Height>1</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>1</MaxHeight>
+							<ContextMenu name="ДекорацияСертификатОтступКонтекстноеМеню" id="30"/>
+							<ExtendedTooltip name="ДекорацияСертификатОтступРасширеннаяПодсказка" id="31"/>
 						</LabelDecoration>
-						<UsualGroup name="ГруппаУчетнаяЗаписьЦентраЭДО" id="548">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа учетная запись центра ЭДО</v8:content>
-								</v8:item>
-							</Title>
-							<Group>AlwaysHorizontal</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаУчетнаяЗаписьЦентраЭДОРасширеннаяПодсказка" id="549"/>
-							<ChildItems>
-								<LabelDecoration name="ДекорацияЗаголовокУчетнаяЗаписьЦентраЭДО" id="550">
-									<Width>12</Width>
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Учетная запись центра ЭДО:</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ДекорацияЗаголовокУчетнаяЗаписьЦентраЭДОКонтекстноеМеню" id="551"/>
-									<ExtendedTooltip name="ДекорацияЗаголовокУчетнаяЗаписьЦентраЭДОРасширеннаяПодсказка" id="552"/>
-								</LabelDecoration>
-								<InputField name="УчетнаяЗаписьЦентраЭДО" id="536">
-									<DataPath>УчетнаяЗаписьЦентраЭДО</DataPath>
-									<TitleLocation>None</TitleLocation>
-									<MarkRequiredComplete>true</MarkRequiredComplete>
-									<AutoMarkIncomplete>true</AutoMarkIncomplete>
-									<ContextMenu name="УчетнаяЗаписьЦентраЭДОКонтекстноеМеню" id="537"/>
-									<ExtendedTooltip name="УчетнаяЗаписьЦентраЭДОРасширеннаяПодсказка" id="538"/>
-									<Events>
-										<Event name="Creating">УчетнаяЗаписьЦентраЭДОСоздание</Event>
-									</Events>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаОрганизация" id="553">
-							<Group>AlwaysHorizontal</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаОрганизацияРасширеннаяПодсказка" id="554"/>
-							<ChildItems>
-								<LabelDecoration name="ДекорацияЗаголовокОрганизация" id="555">
-									<Width>12</Width>
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Организация:</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ДекорацияЗаголовокОрганизацияКонтекстноеМеню" id="556"/>
-									<ExtendedTooltip name="ДекорацияЗаголовокОрганизацияРасширеннаяПодсказка" id="557"/>
-								</LabelDecoration>
-								<InputField name="Организация" id="226">
-									<DataPath>Организация</DataPath>
-									<TitleLocation>None</TitleLocation>
-									<MarkRequiredComplete>true</MarkRequiredComplete>
-									<ClearButton>false</ClearButton>
-									<CreateButton>true</CreateButton>
-									<AutoMarkIncomplete>true</AutoMarkIncomplete>
-									<TextEdit>false</TextEdit>
-									<ContextMenu name="ОрганизацияКонтекстноеМеню" id="227"/>
-									<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="228"/>
-									<Events>
-										<Event name="OnChange">ОрганизацияПриИзменении</Event>
-										<Event name="Clearing">ОрганизацияОчистка</Event>
-									</Events>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаЗаполненияСведенийПоОрганизации" id="229">
+						<UsualGroup name="ГруппаСертификат" id="519">
 							<Group>Vertical</Group>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаЗаполненияСведенийПоОрганизацииРасширеннаяПодсказка" id="230"/>
+							<ExtendedTooltip name="ГруппаСертификатРасширеннаяПодсказка" id="520"/>
 							<ChildItems>
-								<LabelDecoration name="ДекорацияШапкаИНН" id="8">
-									<Width>60</Width>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<HorizontalStretch>true</HorizontalStretch>
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Введите ИНН, и мы автоматически заполним все остальные поля,
-данными вашей организации из реестра ФНС.</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ДекорацияШапкаИННКонтекстноеМеню" id="9"/>
-									<ExtendedTooltip name="ДекорацияШапкаИННРасширеннаяПодсказка" id="10"/>
+								<LabelDecoration name="ДекорацияВводаДанныхОтступ" id="729">
+									<ContextMenu name="ДекорацияВводаДанныхОтступКонтекстноеМеню" id="735"/>
+									<ExtendedTooltip name="ДекорацияВводаДанныхОтступРасширеннаяПодсказка" id="736"/>
 								</LabelDecoration>
-								<UsualGroup name="ГруппаИНН" id="417">
+								<UsualGroup name="ГруппаЗаголовокСертификат" id="730">
 									<Group>AlwaysHorizontal</Group>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаИННРасширеннаяПодсказка" id="418"/>
+									<ExtendedTooltip name="ГруппаЗаголовокСертификатРасширеннаяПодсказка" id="649"/>
 									<ChildItems>
-										<LabelDecoration name="ДекорацияЗаголовокИНН" id="558">
-											<Width>12</Width>
+										<LabelDecoration name="ДекорацияЗаголовокСертификат" id="737">
+											<Width>11</Width>
 											<Title formatted="false">
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>ИНН:</v8:content>
+													<v8:content>Сертификат:</v8:content>
 												</v8:item>
 											</Title>
-											<ContextMenu name="ДекорацияЗаголовокИННКонтекстноеМеню" id="559"/>
-											<ExtendedTooltip name="ДекорацияЗаголовокИННРасширеннаяПодсказка" id="560"/>
+											<ContextMenu name="ДекорацияЗаголовокСертификатКонтекстноеМеню" id="654"/>
+											<ExtendedTooltip name="ДекорацияЗаголовокСертификатРасширеннаяПодсказка" id="655"/>
 										</LabelDecoration>
-										<InputField name="ИНН" id="11">
-											<DataPath>ИНН</DataPath>
-											<TitleLocation>None</TitleLocation>
-											<MarkRequiredComplete>true</MarkRequiredComplete>
-											<Width>15</Width>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<HorizontalStretch>false</HorizontalStretch>
-											<AutoMarkIncomplete>true</AutoMarkIncomplete>
-											<ContextMenu name="ИННКонтекстноеМеню" id="12"/>
-											<ExtendedTooltip name="ИННРасширеннаяПодсказка" id="13"/>
-											<Events>
-												<Event name="OnChange">ИННПриИзменении</Event>
-												<Event name="Clearing">ИННОчистка</Event>
-											</Events>
-										</InputField>
-										<PictureDecoration name="ДекорацияОжиданиеПоискаИНН" id="419">
-											<GroupVerticalAlign>Center</GroupVerticalAlign>
-											<Picture>
-												<xr:Ref>CommonPicture.ДлительнаяОперация16</xr:Ref>
-												<xr:LoadTransparent>false</xr:LoadTransparent>
-											</Picture>
-											<ContextMenu name="ДекорацияОжиданиеПоискаИННКонтекстноеМеню" id="420"/>
-											<ExtendedTooltip name="ДекорацияОжиданиеПоискаИННРасширеннаяПодсказка" id="421"/>
-										</PictureDecoration>
-									</ChildItems>
-								</UsualGroup>
-								<UsualGroup name="ГруппаКПП" id="561">
-									<Group>AlwaysHorizontal</Group>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаКППРасширеннаяПодсказка" id="562"/>
-									<ChildItems>
-										<LabelDecoration name="ДекорацияЗаголовокКПП" id="563">
-											<Width>12</Width>
-											<Title formatted="false">
+										<InputField name="Сертификат" id="32">
+											<DataPath>ОтпечатокСертификата</DataPath>
+											<DefaultItem>true</DefaultItem>
+											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>КПП:</v8:content>
+													<v8:content>Сертификат</v8:content>
 												</v8:item>
 											</Title>
-											<ContextMenu name="ДекорацияЗаголовокКППКонтекстноеМеню" id="564"/>
-											<ExtendedTooltip name="ДекорацияЗаголовокКППРасширеннаяПодсказка" id="565"/>
-										</LabelDecoration>
-										<InputField name="КПП" id="14">
-											<DataPath>КПП</DataPath>
 											<TitleLocation>None</TitleLocation>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
 											<MarkRequiredComplete>true</MarkRequiredComplete>
-											<Width>15</Width>
+											<ListChoiceMode>true</ListChoiceMode>
 											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 											<AutoMarkIncomplete>true</AutoMarkIncomplete>
-											<ContextMenu name="КППКонтекстноеМеню" id="15"/>
-											<ExtendedTooltip name="КППРасширеннаяПодсказка" id="16"/>
+											<ContextMenu name="СертификатКонтекстноеМеню" id="33">
+												<ChildItems>
+													<Button name="СертификатКонтекстноеМенюОбновитьСертификаты" id="430">
+														<Type>CommandBarButton</Type>
+														<Representation>PictureAndText</Representation>
+														<CommandName>Form.Command.ОбновитьСертификаты</CommandName>
+														<Picture>
+															<xr:Ref>StdPicture.Refresh</xr:Ref>
+															<xr:LoadTransparent>true</xr:LoadTransparent>
+														</Picture>
+														<ExtendedTooltip name="СертификатКонтекстноеМенюОбновитьСертификатыРасширеннаяПодсказка" id="431"/>
+													</Button>
+												</ChildItems>
+											</ContextMenu>
+											<ExtendedTooltip name="СертификатРасширеннаяПодсказка" id="34">
+												<Title formatted="true">
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>&lt;link ИнструкцияПоНастройкеКриптопровайдера&gt;Как установить сертификат&lt;/&gt;</v8:content>
+													</v8:item>
+												</Title>
+											</ExtendedTooltip>
 											<Events>
-												<Event name="OnChange">КПППриИзменении</Event>
+												<Event name="OnChange">СертификатПриИзменении</Event>
+												<Event name="AutoComplete">СертификатАвтоПодбор</Event>
+												<Event name="Clearing">СертификатОчистка</Event>
 											</Events>
 										</InputField>
 									</ChildItems>
 								</UsualGroup>
-								<UsualGroup name="ГруппаОГРН" id="566">
-									<Group>HorizontalIfPossible</Group>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаОГРНРасширеннаяПодсказка" id="567"/>
-									<ChildItems>
-										<LabelDecoration name="ДекорацияЗаголовокОГРН" id="568">
-											<Width>12</Width>
-											<Title formatted="false">
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>ОГРН:</v8:content>
-												</v8:item>
-											</Title>
-											<ContextMenu name="ДекорацияЗаголовокОГРНКонтекстноеМеню" id="569"/>
-											<ExtendedTooltip name="ДекорацияЗаголовокОГРНРасширеннаяПодсказка" id="570"/>
-										</LabelDecoration>
-										<InputField name="ОГРН" id="411">
-											<DataPath>ОГРН</DataPath>
-											<TitleLocation>None</TitleLocation>
-											<MarkRequiredComplete>true</MarkRequiredComplete>
-											<HorizontalStretch>false</HorizontalStretch>
-											<AutoMarkIncomplete>true</AutoMarkIncomplete>
-											<ContextMenu name="ОГРНКонтекстноеМеню" id="412"/>
-											<ExtendedTooltip name="ОГРНРасширеннаяПодсказка" id="413"/>
-										</InputField>
-									</ChildItems>
-								</UsualGroup>
-								<UsualGroup name="ГруппаНаименование" id="571">
+								<UsualGroup name="ГруппаПарольНастройки" id="731">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа пароль настройки</v8:content>
+										</v8:item>
+									</Title>
 									<Group>AlwaysHorizontal</Group>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаНаименованиеРасширеннаяПодсказка" id="572"/>
+									<ExtendedTooltip name="ГруппаПарольНастройкиРасширеннаяПодсказка" id="738"/>
 									<ChildItems>
-										<LabelDecoration name="ДекорацияЗаголовокНаименование" id="573">
-											<Width>12</Width>
+										<UsualGroup name="ГруппаЗаголовокПароль" id="650">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа заголовок пароль</v8:content>
+												</v8:item>
+											</Title>
+											<Group>AlwaysHorizontal</Group>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаЗаголовокПарольРасширеннаяПодсказка" id="656"/>
+											<ChildItems>
+												<LabelDecoration name="ДекорацияЗаголовокПароль" id="657">
+													<Width>11</Width>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Пароль:</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияЗаголовокПарольКонтекстноеМеню" id="663"/>
+													<ExtendedTooltip name="ДекорацияЗаголовокПарольРасширеннаяПодсказка" id="664"/>
+												</LabelDecoration>
+												<InputField name="Пароль" id="308">
+													<DataPath>Пароль</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Пароль</v8:content>
+														</v8:item>
+													</Title>
+													<TitleLocation>None</TitleLocation>
+													<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+													<HorizontalStretch>false</HorizontalStretch>
+													<Wrap>false</Wrap>
+													<PasswordMode>true</PasswordMode>
+													<ChoiceButton>true</ChoiceButton>
+													<EditTextUpdate>OnValueChange</EditTextUpdate>
+													<ChoiceButtonPicture>
+														<xr:Ref>CommonPicture.ВводимыеСимволыВидны</xr:Ref>
+														<xr:LoadTransparent>false</xr:LoadTransparent>
+													</ChoiceButtonPicture>
+													<ContextMenu name="ПарольКонтекстноеМеню" id="309"/>
+													<ExtendedTooltip name="ПарольРасширеннаяПодсказка" id="310">
+														<Title formatted="false">
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Вывод текста ошибки</v8:content>
+															</v8:item>
+														</Title>
+														<Events>
+															<Event name="URLProcessing">ПарольРасширеннаяПодсказкаОбработкаНавигационнойСсылки</Event>
+														</Events>
+													</ExtendedTooltip>
+													<Events>
+														<Event name="OnChange">ПарольПриИзменении</Event>
+														<Event name="EditTextChange">ПарольИзменениеТекстаРедактирования</Event>
+														<Event name="StartChoice">ПарольНачалоВыбора</Event>
+													</Events>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<LabelDecoration name="ДекорацияПарольНастройкиОтступ" id="739">
+											<Width>1</Width>
+											<ContextMenu name="ДекорацияПарольНастройкиОтступКонтекстноеМеню" id="658"/>
+											<ExtendedTooltip name="ДекорацияПарольНастройкиОтступРасширеннаяПодсказка" id="659"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаДополнительныеСведенияПоПодключению" id="591">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дополнительные сведения по подключению</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<Collapsed>true</Collapsed>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаДополнительныеСведенияПоПодключениюРасширеннаяПодсказка" id="592"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаЗаголовокУчетнаяЗаписьЦентраЭДО" id="648">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа заголовок учетная запись центра ЭДО</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЗаголовокУчетнаяЗаписьЦентраЭДОРасширеннаяПодсказка" id="651"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияЗаголовокУчетнаяЗаписьЦентраЭДО" id="740">
+											<Width>11</Width>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Учетная запись центра ЭДО:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияЗаголовокУчетнаяЗаписьЦентраЭДОКонтекстноеМеню" id="617"/>
+											<ExtendedTooltip name="ДекорацияЗаголовокУчетнаяЗаписьЦентраЭДОРасширеннаяПодсказка" id="618"/>
+										</LabelDecoration>
+										<InputField name="УчетнаяЗаписьЦентраЭДО" id="536">
+											<DataPath>УчетнаяЗаписьЦентраЭДО</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="УчетнаяЗаписьЦентраЭДОКонтекстноеМеню" id="537"/>
+											<ExtendedTooltip name="УчетнаяЗаписьЦентраЭДОРасширеннаяПодсказка" id="538"/>
+											<Events>
+												<Event name="Creating">УчетнаяЗаписьЦентраЭДОСоздание</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаЗаголовокНаименование" id="716">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа заголовок</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЗаголовокНаименованиеРасширеннаяПодсказка" id="717"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияЗаголовокНаименование" id="718">
+											<Width>11</Width>
 											<Title formatted="false">
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Наименование:</v8:content>
 												</v8:item>
 											</Title>
-											<ContextMenu name="ДекорацияЗаголовокНаименованиеКонтекстноеМеню" id="574"/>
-											<ExtendedTooltip name="ДекорацияЗаголовокНаименованиеРасширеннаяПодсказка" id="575"/>
+											<ContextMenu name="ДекорацияЗаголовокНаименованиеКонтекстноеМеню" id="719"/>
+											<ExtendedTooltip name="ДекорацияЗаголовокНаименованиеРасширеннаяПодсказка" id="720"/>
 										</LabelDecoration>
-										<InputField name="Наименование" id="17">
+										<InputField name="НаименованиеОрганизации" id="721">
 											<DataPath>НаименованиеОрганизации</DataPath>
 											<TitleLocation>None</TitleLocation>
 											<MarkRequiredComplete>true</MarkRequiredComplete>
 											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 											<AutoMarkIncomplete>true</AutoMarkIncomplete>
-											<ContextMenu name="НаименованиеКонтекстноеМеню" id="18"/>
-											<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="19"/>
+											<TypeDomainEnabled>false</TypeDomainEnabled>
+											<ContextMenu name="НаименованиеОрганизацииКонтекстноеМеню" id="722"/>
+											<ExtendedTooltip name="НаименованиеОрганизацииРасширеннаяПодсказка" id="723"/>
+											<Events>
+												<Event name="OnChange">НаименованиеОрганизацииПриИзменении</Event>
+												<Event name="Clearing">НаименованиеОрганизацииОчистка</Event>
+											</Events>
 										</InputField>
 									</ChildItems>
 								</UsualGroup>
-								<UsualGroup name="ГруппаАдресОрганизации" id="576">
+								<UsualGroup name="ГруппаЗаголовокИНН" id="708">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа заголовок</v8:content>
+										</v8:item>
+									</Title>
 									<Group>AlwaysHorizontal</Group>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаАдресОрганизацииРасширеннаяПодсказка" id="577"/>
+									<ExtendedTooltip name="ГруппаЗаголовокИННРасширеннаяПодсказка" id="709"/>
 									<ChildItems>
-										<LabelDecoration name="ДекорацияЗаголовокАдресОрганизации" id="578">
-											<Width>12</Width>
+										<LabelDecoration name="ДекорацияЗаголовокИНН" id="710">
+											<Width>11</Width>
 											<Title formatted="false">
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Адрес организации:</v8:content>
+													<v8:content>ИНН:</v8:content>
 												</v8:item>
 											</Title>
-											<ContextMenu name="ДекорацияЗаголовокАдресОрганизацииКонтекстноеМеню" id="579"/>
-											<ExtendedTooltip name="ДекорацияЗаголовокАдресОрганизацииРасширеннаяПодсказка" id="580"/>
+											<ContextMenu name="ДекорацияЗаголовокИННКонтекстноеМеню" id="711"/>
+											<ExtendedTooltip name="ДекорацияЗаголовокИННРасширеннаяПодсказка" id="712"/>
 										</LabelDecoration>
-										<InputField name="АдресОрганизации" id="20">
+										<InputField name="ИНН" id="713">
+											<DataPath>ИНН</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<Width>15</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>15</MaxWidth>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<TypeDomainEnabled>false</TypeDomainEnabled>
+											<ContextMenu name="ИННКонтекстноеМеню" id="714"/>
+											<ExtendedTooltip name="ИННРасширеннаяПодсказка" id="715"/>
+											<Events>
+												<Event name="OnChange">ИННПриИзменении</Event>
+												<Event name="Clearing">ИННОчистка</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаЗаголовокКПП" id="619">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа заголовок КПП</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЗаголовокКППРасширеннаяПодсказка" id="741"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияЗаголовокКПП" id="742">
+											<Width>11</Width>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>КПП:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияЗаголовокКППКонтекстноеМеню" id="747"/>
+											<ExtendedTooltip name="ДекорацияЗаголовокКППРасширеннаяПодсказка" id="748"/>
+										</LabelDecoration>
+										<InputField name="КПП" id="602">
+											<DataPath>КПП</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<Width>15</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>15</MaxWidth>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="КППКонтекстноеМеню" id="603"/>
+											<ExtendedTooltip name="КППРасширеннаяПодсказка" id="660"/>
+											<Events>
+												<Event name="OnChange">КПППриИзменении</Event>
+												<Event name="Clearing">КППОчистка</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаЗаголовокОГРН" id="700">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа заголовок ОГРН</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЗаголовокОГРНРасширеннаяПодсказка" id="701"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияЗаголовокОГРН" id="702">
+											<Width>11</Width>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ОГРН:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияЗаголовокОГРНКонтекстноеМеню" id="703"/>
+											<ExtendedTooltip name="ДекорацияЗаголовокОГРНРасширеннаяПодсказка" id="704"/>
+										</LabelDecoration>
+										<InputField name="ОГРН" id="705">
+											<DataPath>ОГРН</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<Width>15</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>15</MaxWidth>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<TypeDomainEnabled>false</TypeDomainEnabled>
+											<ContextMenu name="ОГРНКонтекстноеМеню" id="706"/>
+											<ExtendedTooltip name="ОГРНРасширеннаяПодсказка" id="707"/>
+											<Events>
+												<Event name="OnChange">ОГРНПриИзменении</Event>
+												<Event name="Clearing">ОГРНОчистка</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаЗаголовокДоверенность" id="732">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа заголовок доверенность</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЗаголовокДоверенностьРасширеннаяПодсказка" id="743"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияЗаголовокДоверенность" id="652">
+											<Width>11</Width>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Доверенность:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияЗаголовокДоверенностьКонтекстноеМеню" id="661"/>
+											<ExtendedTooltip name="ДекорацияЗаголовокДоверенностьРасширеннаяПодсказка" id="662"/>
+										</LabelDecoration>
+										<InputField name="Доверенность" id="542">
+											<DataPath>Доверенность</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+											<DropListButton>false</DropListButton>
+											<OpenButton>true</OpenButton>
+											<ContextMenu name="ДоверенностьКонтекстноеМеню" id="543"/>
+											<ExtendedTooltip name="ДоверенностьРасширеннаяПодсказка" id="544"/>
+											<Events>
+												<Event name="OnChange">ДоверенностьПриИзменении</Event>
+												<Event name="AutoComplete">ДоверенностьАвтоПодбор</Event>
+												<Event name="StartChoice">ДоверенностьНачалоВыбора</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаАдресОрганизации" id="668">
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаАдресОрганизацииРасширеннаяПодсказка" id="669"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияАдресОрганизации" id="670">
+											<Width>11</Width>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Адрес:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияАдресОрганизацииКонтекстноеМеню" id="671"/>
+											<ExtendedTooltip name="ДекорацияАдресОрганизацииРасширеннаяПодсказка" id="672"/>
+										</LabelDecoration>
+										<InputField name="АдресОрганизации" id="673">
 											<DataPath>АдресОрганизации</DataPath>
 											<TitleLocation>None</TitleLocation>
 											<MarkRequiredComplete>true</MarkRequiredComplete>
-											<Height>2</Height>
-											<AutoMaxHeight>false</AutoMaxHeight>
-											<MaxHeight>2</MaxHeight>
-											<MultiLine>true</MultiLine>
 											<ChoiceButton>true</ChoiceButton>
-											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 											<AutoMarkIncomplete>true</AutoMarkIncomplete>
-											<ContextMenu name="АдресОрганизацииКонтекстноеМеню" id="21"/>
-											<ExtendedTooltip name="АдресОрганизацииРасширеннаяПодсказка" id="22"/>
+											<ContextMenu name="АдресОрганизацииКонтекстноеМеню" id="674"/>
+											<ExtendedTooltip name="АдресОрганизацииРасширеннаяПодсказка" id="675"/>
 											<Events>
 												<Event name="OnChange">АдресОрганизацииПриИзменении</Event>
 												<Event name="AutoComplete">АдресОрганизацииАвтоПодбор</Event>
@@ -808,311 +1060,380 @@
 										</InputField>
 									</ChildItems>
 								</UsualGroup>
-							</ChildItems>
-						</UsualGroup>
-						<LabelDecoration name="ДекорацияГраницаВводаДанныхИОператораОтступ" id="23">
-							<HorizontalStretch>true</HorizontalStretch>
-							<ContextMenu name="ДекорацияГраницаВводаДанныхИОператораОтступКонтекстноеМеню" id="24"/>
-							<ExtendedTooltip name="ДекорацияГраницаВводаДанныхИОператораОтступРасширеннаяПодсказка" id="25"/>
-						</LabelDecoration>
-						<UsualGroup name="ГруппаОператорЭДО" id="581">
-							<Group>AlwaysHorizontal</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаОператорЭДОРасширеннаяПодсказка" id="582"/>
-							<ChildItems>
-								<LabelDecoration name="ДекорацияЗаголовокОператорЭДО" id="583">
-									<Width>12</Width>
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Оператор ЭДО:</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ДекорацияЗаголовокОператорЭДОКонтекстноеМеню" id="584"/>
-									<ExtendedTooltip name="ДекорацияЗаголовокОператорЭДОРасширеннаяПодсказка" id="585"/>
-								</LabelDecoration>
-								<InputField name="ОператорЭДО" id="26">
-									<DataPath>ИдентификаторОператораЭДО</DataPath>
-									<TitleLocation>None</TitleLocation>
-									<TitleHeight>1</TitleHeight>
-									<MarkRequiredComplete>true</MarkRequiredComplete>
-									<ListChoiceMode>true</ListChoiceMode>
-									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-									<AutoMarkIncomplete>true</AutoMarkIncomplete>
-									<TextEdit>false</TextEdit>
-									<ContextMenu name="ОператорЭДОКонтекстноеМеню" id="27"/>
-									<ExtendedTooltip name="ОператорЭДОРасширеннаяПодсказка" id="28"/>
-									<Events>
-										<Event name="OnChange">ОператорЭДОПриИзменении</Event>
-										<Event name="Clearing">ОператорЭДООчистка</Event>
-									</Events>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаВидПодключения" id="586">
-							<Group>AlwaysHorizontal</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаВидПодключенияРасширеннаяПодсказка" id="587"/>
-							<ChildItems>
-								<LabelDecoration name="ДекорацияЗаголовокИдентификаторЭДО" id="588">
-									<Width>12</Width>
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Идентификатор ЭДО:</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ДекорацияЗаголовокИдентификаторЭДОКонтекстноеМеню" id="589"/>
-									<ExtendedTooltip name="ДекорацияЗаголовокИдентификаторЭДОРасширеннаяПодсказка" id="590"/>
-								</LabelDecoration>
-								<RadioButtonField name="ВидПодключения" id="46">
-									<DataPath>ВидПодключения</DataPath>
-									<TitleLocation>None</TitleLocation>
-									<RadioButtonType>Auto</RadioButtonType>
-									<ChoiceList>
-										<xr:Item>
-											<xr:Presentation/>
-											<xr:CheckState>0</xr:CheckState>
-											<xr:Value xsi:type="FormChoiceListDesTimeValue">
-												<Presentation/>
-												<Value xsi:type="xs:string">Новый</Value>
-											</xr:Value>
-										</xr:Item>
-										<xr:Item>
-											<xr:Presentation/>
-											<xr:CheckState>0</xr:CheckState>
-											<xr:Value xsi:type="FormChoiceListDesTimeValue">
-												<Presentation/>
-												<Value xsi:type="xs:string">Существующий</Value>
-											</xr:Value>
-										</xr:Item>
-									</ChoiceList>
-									<ContextMenu name="ВидПодключенияКонтекстноеМеню" id="47"/>
-									<ExtendedTooltip name="ВидПодключенияРасширеннаяПодсказка" id="48"/>
-									<Events>
-										<Event name="OnChange">ИдентификаторНовыйСуществующийЭДОПриИзменении</Event>
-									</Events>
-								</RadioButtonField>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаИдентификаторЭДО" id="403">
-							<Group>AlwaysHorizontal</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаИдентификаторЭДОРасширеннаяПодсказка" id="404"/>
-							<ChildItems>
-								<LabelDecoration name="ДекорацияИдентификаторЭДООтступ" id="405">
-									<Width>12</Width>
-									<ContextMenu name="ДекорацияИдентификаторЭДООтступКонтекстноеМеню" id="406"/>
-									<ExtendedTooltip name="ДекорацияИдентификаторЭДООтступРасширеннаяПодсказка" id="407"/>
-								</LabelDecoration>
-								<InputField name="ИдентификаторЭДО" id="49">
-									<DataPath>ИдентификаторЭДО</DataPath>
-									<TitleLocation>None</TitleLocation>
-									<MarkRequiredComplete>true</MarkRequiredComplete>
-									<HorizontalStretch>true</HorizontalStretch>
-									<DropListButton>true</DropListButton>
-									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-									<AutoMarkIncomplete>true</AutoMarkIncomplete>
-									<InputHint>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Введите существующий идентификатор</v8:content>
-										</v8:item>
-									</InputHint>
-									<ContextMenu name="ИдентификаторЭДОКонтекстноеМеню" id="50"/>
-									<ExtendedTooltip name="ИдентификаторЭДОРасширеннаяПодсказка" id="51"/>
-									<Events>
-										<Event name="OnChange">ИдентификаторЭДОПриИзменении</Event>
-									</Events>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-						<LabelDecoration name="ДекорацияИдентификаторОтступ" id="29">
-							<Height>1</Height>
-							<AutoMaxHeight>false</AutoMaxHeight>
-							<MaxHeight>1</MaxHeight>
-							<ContextMenu name="ДекорацияИдентификаторОтступКонтекстноеМеню" id="30"/>
-							<ExtendedTooltip name="ДекорацияИдентификаторОтступРасширеннаяПодсказка" id="31"/>
-						</LabelDecoration>
-						<UsualGroup name="ГруппаСертификат" id="519">
-							<Group>AlwaysHorizontal</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаСертификатРасширеннаяПодсказка" id="520"/>
-							<ChildItems>
-								<LabelDecoration name="ДекорацияЗаголовокСертификат" id="591">
-									<Width>12</Width>
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Сертификат:</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ДекорацияЗаголовокСертификатКонтекстноеМеню" id="592"/>
-									<ExtendedTooltip name="ДекорацияЗаголовокСертификатРасширеннаяПодсказка" id="593"/>
-								</LabelDecoration>
-								<InputField name="Сертификат" id="32">
-									<DataPath>ОтпечатокСертификата</DataPath>
+								<UsualGroup name="ГруппаКодНалоговогоОргана" id="687">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Сертификат</v8:content>
+											<v8:content>Код НО</v8:content>
 										</v8:item>
 									</Title>
-									<TitleLocation>None</TitleLocation>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаКодНалоговогоОрганаРасширеннаяПодсказка" id="688"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияКодНО" id="692">
+											<Width>11</Width>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Код налогового органа:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияКодНОКонтекстноеМеню" id="693"/>
+											<ExtendedTooltip name="ДекорацияКодНОРасширеннаяПодсказка" id="694"/>
+										</LabelDecoration>
+										<InputField name="КодНалоговогоОргана" id="689">
+											<DataPath>КодНалоговогоОргана</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="КодНалоговогоОрганаКонтекстноеМеню" id="690"/>
+											<ExtendedTooltip name="КодНалоговогоОрганаРасширеннаяПодсказка" id="691"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<LabelDecoration name="ДекорацияГруппаДополнительныеСведенияПоПодключениюОтступ" id="733">
+									<ContextMenu name="ДекорацияГруппаДополнительныеСведенияПоПодключениюОтступКонтекстноеМеню" id="653"/>
+									<ExtendedTooltip name="ДекорацияГруппаДополнительныеСведенияПоПодключениюОтступРасширеннаяПодсказка" id="744"/>
+								</LabelDecoration>
+								<UsualGroup name="ГруппаЗаголовокОператорЭДО" id="734">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа заголовок оператор ЭДО</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЗаголовокОператорЭДОРасширеннаяПодсказка" id="745"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияЗаголовокОператорЭДО" id="746">
+											<Width>11</Width>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Оператор ЭДО:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияЗаголовокОператорЭДОКонтекстноеМеню" id="749"/>
+											<ExtendedTooltip name="ДекорацияЗаголовокОператорЭДОРасширеннаяПодсказка" id="757"/>
+										</LabelDecoration>
+										<InputField name="ОператорЭДО" id="26">
+											<DataPath>ИдентификаторОператораЭДО</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<TitleHeight>1</TitleHeight>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<ListChoiceMode>true</ListChoiceMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<TextEdit>false</TextEdit>
+											<ContextMenu name="ОператорЭДОКонтекстноеМеню" id="27"/>
+											<ExtendedTooltip name="ОператорЭДОРасширеннаяПодсказка" id="28"/>
+											<Events>
+												<Event name="OnChange">ОператорЭДОПриИзменении</Event>
+												<Event name="Clearing">ОператорЭДООчистка</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаВидПодключения" id="695">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа вид подключения</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаВидПодключенияРасширеннаяПодсказка" id="696"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияИдентификаторЗаголовок" id="697">
+											<Width>11</Width>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Идентификатор:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияИдентификаторЗаголовокКонтекстноеМеню" id="698"/>
+											<ExtendedTooltip name="ДекорацияИдентификаторЗаголовокРасширеннаяПодсказка" id="699"/>
+										</LabelDecoration>
+										<RadioButtonField name="ВидПодключения" id="46">
+											<DataPath>ВидПодключения</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<RadioButtonType>Auto</RadioButtonType>
+											<ChoiceList>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation/>
+														<Value xsi:type="xs:string">Новый</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation/>
+														<Value xsi:type="xs:string">Существующий</Value>
+													</xr:Value>
+												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="ВидПодключенияКонтекстноеМеню" id="47"/>
+											<ExtendedTooltip name="ВидПодключенияРасширеннаяПодсказка" id="48"/>
+											<Events>
+												<Event name="OnChange">ИдентификаторНовыйСуществующийЭДОПриИзменении</Event>
+											</Events>
+										</RadioButtonField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаИдентификаторЭДО" id="403">
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаИдентификаторЭДОРасширеннаяПодсказка" id="404"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияИдентификаторЭДООтступ" id="405">
+											<Width>11</Width>
+											<ContextMenu name="ДекорацияИдентификаторЭДООтступКонтекстноеМеню" id="406"/>
+											<ExtendedTooltip name="ДекорацияИдентификаторЭДООтступРасширеннаяПодсказка" id="407"/>
+										</LabelDecoration>
+										<InputField name="ИдентификаторЭДО" id="49">
+											<DataPath>ИдентификаторЭДО</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<HorizontalStretch>true</HorizontalStretch>
+											<DropListButton>true</DropListButton>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Введите существующий идентификатор</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="ИдентификаторЭДОКонтекстноеМеню" id="50"/>
+											<ExtendedTooltip name="ИдентификаторЭДОРасширеннаяПодсказка" id="51"/>
+											<Events>
+												<Event name="OnChange">ИдентификаторЭДОПриИзменении</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаРаботаБезПриглашений" id="607">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа работа без приглашений</v8:content>
+										</v8:item>
+									</Title>
 									<ToolTipRepresentation>Button</ToolTipRepresentation>
-									<MarkRequiredComplete>true</MarkRequiredComplete>
-									<ListChoiceMode>true</ListChoiceMode>
-									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-									<AutoMarkIncomplete>true</AutoMarkIncomplete>
-									<ContextMenu name="СертификатКонтекстноеМеню" id="33">
-										<ChildItems>
-											<Button name="СертификатКонтекстноеМенюОбновитьСертификаты" id="430">
-												<Type>CommandBarButton</Type>
-												<Representation>PictureAndText</Representation>
-												<CommandName>Form.Command.ОбновитьСертификаты</CommandName>
-												<Picture>
-													<xr:Ref>StdPicture.Refresh</xr:Ref>
-													<xr:LoadTransparent>true</xr:LoadTransparent>
-												</Picture>
-												<ExtendedTooltip name="СертификатКонтекстноеМенюОбновитьСертификатыРасширеннаяПодсказка" id="431"/>
-											</Button>
-										</ChildItems>
-									</ContextMenu>
-									<ExtendedTooltip name="СертификатРасширеннаяПодсказка" id="34">
-										<Title formatted="true">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>&lt;link ИнструкцияПоНастройкеКриптопровайдера&gt;Как установить сертификат&lt;/&gt;</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-									<Events>
-										<Event name="OnChange">СертификатПриИзменении</Event>
-										<Event name="AutoComplete">СертификатАвтоПодбор</Event>
-										<Event name="Clearing">СертификатОчистка</Event>
-									</Events>
-								</InputField>
-								<PictureDecoration name="ДекорацияОжиданиеПоискаСертификатов" id="521">
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Декорация ожидание поиска сертификатов</v8:content>
-										</v8:item>
-									</Title>
-									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
-									<PictureSize>ByFontSize</PictureSize>
-									<Picture>
-										<xr:Ref>CommonPicture.ДлительнаяОперация32БЭД</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
-									</Picture>
-									<ContextMenu name="ДекорацияОжиданиеПоискаСертификатовКонтекстноеМеню" id="522"/>
-									<ExtendedTooltip name="ДекорацияОжиданиеПоискаСертификатовРасширеннаяПодсказка" id="523"/>
-								</PictureDecoration>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаПароль" id="594">
-							<Group>AlwaysHorizontal</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаПарольРасширеннаяПодсказка" id="595"/>
-							<ChildItems>
-								<LabelDecoration name="ДекорацияЗаголовокПароль" id="596">
-									<Width>12</Width>
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Пароль:</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ДекорацияЗаголовокПарольКонтекстноеМеню" id="597"/>
-									<ExtendedTooltip name="ДекорацияЗаголовокПарольРасширеннаяПодсказка" id="598"/>
-								</LabelDecoration>
-								<InputField name="Пароль" id="308">
-									<DataPath>Пароль</DataPath>
-									<DefaultItem>true</DefaultItem>
+									<Width>15</Width>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаРаботаБезПриглашенийРасширеннаяПодсказка" id="608"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияТребуютсяПриглашения" id="609">
+											<Width>11</Width>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Приглашения:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияТребуютсяПриглашенияКонтекстноеМеню" id="610"/>
+											<ExtendedTooltip name="ДекорацияТребуютсяПриглашенияРасширеннаяПодсказка" id="611"/>
+										</LabelDecoration>
+										<UsualGroup name="ГруппаРаботаБезПриглашенийВвод" id="628">
+											<Group>HorizontalIfPossible</Group>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаРаботаБезПриглашенийВводРасширеннаяПодсказка" id="629"/>
+											<ChildItems>
+												<InputField name="ТребоватьПриглашенияПередНачаломЭДО" id="604">
+													<DataPath>ТребоватьПриглашенияПередНачаломЭДО</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<MaxWidth>15</MaxWidth>
+													<ListChoiceMode>true</ListChoiceMode>
+													<ChooseType>false</ChooseType>
+													<ChoiceList>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Не требуются</v8:content>
+																	</v8:item>
+																</Presentation>
+																<Value xsi:type="xs:boolean">false</Value>
+															</xr:Value>
+														</xr:Item>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Требуются</v8:content>
+																	</v8:item>
+																</Presentation>
+																<Value xsi:type="xs:boolean">true</Value>
+															</xr:Value>
+														</xr:Item>
+													</ChoiceList>
+													<ContextMenu name="ТребоватьПриглашенияПередНачаломЭДОКонтекстноеМеню" id="605"/>
+													<ExtendedTooltip name="ТребоватьПриглашенияПередНачаломЭДОРасширеннаяПодсказка" id="606"/>
+												</InputField>
+												<LabelDecoration name="ДекорацияПодсказкаПриглашения" id="630">
+													<TextColor>style:ПоясняющийТекст</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Требуются ли приглашения от контрагентов для начала ЭДО </v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияПодсказкаПриглашенияКонтекстноеМеню" id="631"/>
+													<ExtendedTooltip name="ДекорацияПодсказкаПриглашенияРасширеннаяПодсказка" id="632"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаНазначение" id="612">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Пароль</v8:content>
+											<v8:content>Группа назначение</v8:content>
 										</v8:item>
 									</Title>
-									<TitleLocation>None</TitleLocation>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<HorizontalStretch>false</HorizontalStretch>
-									<Wrap>false</Wrap>
-									<PasswordMode>true</PasswordMode>
-									<ChoiceButton>true</ChoiceButton>
-									<EditTextUpdate>OnValueChange</EditTextUpdate>
-									<ChoiceButtonPicture>
-										<xr:Ref>CommonPicture.ВводимыеСимволыВидны</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
-									</ChoiceButtonPicture>
-									<ContextMenu name="ПарольКонтекстноеМеню" id="309"/>
-									<ExtendedTooltip name="ПарольРасширеннаяПодсказка" id="310">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Вывод текста ошибки</v8:content>
-											</v8:item>
-										</Title>
-										<Events>
-											<Event name="URLProcessing">ПарольРасширеннаяПодсказкаОбработкаНавигационнойСсылки</Event>
-										</Events>
-									</ExtendedTooltip>
-									<Events>
-										<Event name="OnChange">ПарольПриИзменении</Event>
-										<Event name="EditTextChange">ПарольИзменениеТекстаРедактирования</Event>
-										<Event name="StartChoice">ПарольНачалоВыбора</Event>
-									</Events>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаДоверенность" id="599">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Доверенность:</v8:content>
-								</v8:item>
-							</Title>
-							<Group>AlwaysHorizontal</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаДоверенностьРасширеннаяПодсказка" id="600"/>
-							<ChildItems>
-								<LabelDecoration name="ДекорацияЗаголовокДоверенность" id="601">
-									<Width>12</Width>
-									<Title formatted="false">
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<Width>15</Width>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаНазначениеРасширеннаяПодсказка" id="613"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаСвойстваУчетнойЗаписи" id="633">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа свойства учетной записи</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Vertical</Group>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаСвойстваУчетнойЗаписиРасширеннаяПодсказка" id="634"/>
+											<ChildItems>
+												<LabelDecoration name="ДекорацияНазначение" id="614">
+													<Width>11</Width>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Назначение учетной записи:</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияНазначениеКонтекстноеМеню" id="615"/>
+													<ExtendedTooltip name="ДекорацияНазначениеРасширеннаяПодсказка" id="616"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаНазначениеВвод" id="626">
+											<Group>HorizontalIfPossible</Group>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаНазначениеВводРасширеннаяПодсказка" id="627"/>
+											<ChildItems>
+												<InputField name="НазначениеУчетнойЗаписи" id="620">
+													<DataPath>НазначениеУчетнойЗаписи</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<MarkRequiredComplete>true</MarkRequiredComplete>
+													<Height>3</Height>
+													<AutoMaxHeight>false</AutoMaxHeight>
+													<MaxHeight>4</MaxHeight>
+													<VerticalStretch>false</VerticalStretch>
+													<MultiLine>true</MultiLine>
+													<AutoMarkIncomplete>true</AutoMarkIncomplete>
+													<InputHint>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Например, "Для документов от поставщиков"</v8:content>
+														</v8:item>
+													</InputHint>
+													<ContextMenu name="НазначениеУчетнойЗаписиКонтекстноеМеню" id="621"/>
+													<ExtendedTooltip name="НазначениеУчетнойЗаписиРасширеннаяПодсказка" id="622"/>
+												</InputField>
+												<LabelDecoration name="ДекорацияПодсказкаНазначение" id="623">
+													<TextColor>style:ПоясняющийТекст</TextColor>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Минимальная длина - 7 символов</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияПодсказкаНазначениеКонтекстноеМеню" id="624"/>
+													<ExtendedTooltip name="ДекорацияПодсказкаНазначениеРасширеннаяПодсказка" id="625"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаКодыДокументов" id="764">
+									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Доверенность:</v8:content>
+											<v8:content>Группа коды документов</v8:content>
 										</v8:item>
 									</Title>
-									<ContextMenu name="ДекорацияЗаголовокДоверенностьКонтекстноеМеню" id="602"/>
-									<ExtendedTooltip name="ДекорацияЗаголовокДоверенностьРасширеннаяПодсказка" id="603"/>
-								</LabelDecoration>
-								<InputField name="Доверенность" id="542">
-									<DataPath>Доверенность</DataPath>
-									<TitleLocation>None</TitleLocation>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<MarkRequiredComplete>true</MarkRequiredComplete>
-									<ListChoiceMode>true</ListChoiceMode>
-									<AutoMarkIncomplete>true</AutoMarkIncomplete>
-									<ContextMenu name="ДоверенностьКонтекстноеМеню" id="543"/>
-									<ExtendedTooltip name="ДоверенностьРасширеннаяПодсказка" id="544"/>
-									<Events>
-										<Event name="OnChange">ДоверенностьПриИзменении</Event>
-									</Events>
-								</InputField>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаКодыДокументовРасширеннаяПодсказка" id="765"/>
+									<ChildItems>
+										<LabelDecoration name="ДекорацияДляДокументов" id="761">
+											<Width>11</Width>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Для документов:</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияДляДокументовКонтекстноеМеню" id="762"/>
+											<ExtendedTooltip name="ДекорацияДляДокументовРасширеннаяПодсказка" id="763"/>
+										</LabelDecoration>
+										<InputField name="ПолеНаименованиеТиповДокументов" id="758">
+											<DataPath>НаименованиеТиповДокументов</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Для документов</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>None</TitleLocation>
+											<ChoiceButton>true</ChoiceButton>
+											<TextEdit>false</TextEdit>
+											<ContextMenu name="ПолеНаименованиеТиповДокументовКонтекстноеМеню" id="759"/>
+											<ExtendedTooltip name="ПолеНаименованиеТиповДокументовРасширеннаяПодсказка" id="760"/>
+											<Events>
+												<Event name="StartChoice">НаименованиеТиповДокументовНачалоВыбора</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
 							</ChildItems>
 						</UsualGroup>
 					</ChildItems>
 				</Page>
 				<Page name="СтраницаРезультатПодключения" id="67">
-					<Width>60</Width>
 					<HorizontalStretch>true</HorizontalStretch>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -1844,34 +2165,12 @@
 							<ExtendedTooltip name="ДекорацияПодвалНаименованиеОрганизацииРасширеннаяПодсказка" id="547"/>
 						</LabelDecoration>
 						<LabelDecoration name="ДекорацияПодвалИННКПП" id="391">
-							<Title formatted="false">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>ИНН: КПП:</v8:content>
-								</v8:item>
-							</Title>
 							<ContextMenu name="ДекорацияПодвалИННКППКонтекстноеМеню" id="392"/>
 							<ExtendedTooltip name="ДекорацияПодвалИННКППРасширеннаяПодсказка" id="393"/>
 						</LabelDecoration>
 						<LabelDecoration name="ДекорацияПодвалРуководитель" id="397">
-							<Title formatted="false">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Руководитель:</v8:content>
-								</v8:item>
-							</Title>
 							<ContextMenu name="ДекорацияПодвалРуководительКонтекстноеМеню" id="398"/>
 							<ExtendedTooltip name="ДекорацияПодвалРуководительРасширеннаяПодсказка" id="399"/>
-						</LabelDecoration>
-						<LabelDecoration name="ДекорацияПодвалАдрес" id="400">
-							<Title formatted="false">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Адрес:</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ДекорацияПодвалАдресКонтекстноеМеню" id="401"/>
-							<ExtendedTooltip name="ДекорацияПодвалАдресРасширеннаяПодсказка" id="402"/>
 						</LabelDecoration>
 					</ChildItems>
 				</UsualGroup>
@@ -1880,6 +2179,41 @@
 					<ContextMenu name="ДекорацияПодвалОтступКонтекстноеМеню" id="377"/>
 					<ExtendedTooltip name="ДекорацияПодвалОтступРасширеннаяПодсказка" id="378"/>
 				</LabelDecoration>
+				<UsualGroup name="ГруппаУсловияИспользования" id="750">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа условия использования</v8:content>
+						</v8:item>
+					</Title>
+					<Group>AlwaysHorizontal</Group>
+					<HorizontalSpacing>Half</HorizontalSpacing>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаУсловияИспользованияРасширеннаяПодсказка" id="752"/>
+					<ChildItems>
+						<CheckBoxField name="СоглашаюсьСУсловиямиИспользования" id="641">
+							<DataPath>СоглашаюсьСУсловиямиИспользования</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ContextMenu name="СоглашаюсьСУсловиямиИспользованияКонтекстноеМеню" id="642"/>
+							<ExtendedTooltip name="СоглашаюсьСУсловиямиИспользованияРасширеннаяПодсказка" id="643"/>
+						</CheckBoxField>
+						<LabelDecoration name="ДекорацияУсловия" id="645">
+							<Title formatted="true">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Соглашаюсь с &lt;link Условия&gt;условиями использования&lt;/&gt;</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДекорацияУсловияКонтекстноеМеню" id="646"/>
+							<ExtendedTooltip name="ДекорацияУсловияРасширеннаяПодсказка" id="647"/>
+							<Events>
+								<Event name="URLProcessing">ДекорацияУсловияОбработкаНавигационнойСсылки</Event>
+							</Events>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
 				<UsualGroup name="ГруппаКоманды" id="61">
 					<GroupHorizontalAlign>Center</GroupHorizontalAlign>
 					<Group>AlwaysHorizontal</Group>
@@ -1887,6 +2221,17 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаКомандыРасширеннаяПодсказка" id="62"/>
 					<ChildItems>
+						<Button name="Назад" id="214">
+							<Type>UsualButton</Type>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<CommandName>Form.Command.Назад</CommandName>
+							<ExtendedTooltip name="НазадРасширеннаяПодсказка" id="215"/>
+						</Button>
+						<Button name="Далее" id="753">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.Далее</CommandName>
+							<ExtendedTooltip name="ДалееРасширеннаяПодсказка" id="756"/>
+						</Button>
 						<Button name="ЗарегистрироватьЭДО" id="57">
 							<Type>UsualButton</Type>
 							<Representation>PictureAndText</Representation>
@@ -1897,12 +2242,6 @@
 								<xr:LoadTransparent>false</xr:LoadTransparent>
 							</Picture>
 							<ExtendedTooltip name="ЗарегистрироватьЭДОРасширеннаяПодсказка" id="58"/>
-						</Button>
-						<Button name="Назад" id="214">
-							<Type>UsualButton</Type>
-							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
-							<CommandName>Form.Command.Назад</CommandName>
-							<ExtendedTooltip name="НазадРасширеннаяПодсказка" id="215"/>
 						</Button>
 						<Button name="Закрыть" id="218">
 							<Type>UsualButton</Type>
@@ -1963,21 +2302,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Название</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
-		<Attribute name="АдресОрганизации" id="5">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Адрес организации</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -2165,6 +2489,21 @@
 						<v8:Type>v8:ValueListType</v8:Type>
 					</Type>
 				</Column>
+				<Column name="ВерсияПоддерживаемогоРегистрационногоПакета" id="164">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Версия поддерживаемого регистрационного пакета</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>10</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
 			</Columns>
 		</Attribute>
 		<Attribute name="Организация" id="10">
@@ -2204,11 +2543,20 @@
 						</v8:StringQualifiers>
 					</Type>
 				</Column>
-				<Column name="КемВыдан" id="2">
+				<Column name="Отпечаток" id="3">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ИНН" id="132">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Кем выдан</v8:content>
+							<v8:content>ИНН</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -2219,13 +2567,37 @@
 						</v8:StringQualifiers>
 					</Type>
 				</Column>
-				<Column name="Отпечаток" id="3">
+				<Column name="ВидСертификата" id="135">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид сертификата</v8:content>
+						</v8:item>
+					</Title>
 					<Type>
-						<v8:Type>xs:string</v8:Type>
-						<v8:StringQualifiers>
-							<v8:Length>0</v8:Length>
-							<v8:AllowedLength>Variable</v8:AllowedLength>
-						</v8:StringQualifiers>
+						<v8:Type>cfg:EnumRef.ВидУчетнойЗаписиЭДО</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НаСервере" id="163">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>На сервере</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВСервисе" id="164">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>В сервисе</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
 					</Type>
 				</Column>
 			</Columns>
@@ -2245,11 +2617,31 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="ТребоватьПриглашенияПередНачаломЭДО" id="149">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Приглашения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АбонентыИТребованияПриглашений" id="151">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Абоненты и требования приглашений</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
 		<Attribute name="ВидПодключения" id="15">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Идентификатор ЭДО</v8:content>
+					<v8:content>Идентификатор</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -2297,17 +2689,6 @@
 					<v8:Length>0</v8:Length>
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
-		<Attribute name="ЭтоЮридическоеЛицо" id="13">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Это юридическое лицо</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
 		<Attribute name="ДанныеОрганизацииПоДаннымЕГРП" id="14">
@@ -2506,21 +2887,6 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="АдресРеквизитовОрганизации" id="104">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Адрес реквизитов организации</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
 		<Attribute name="Руководитель" id="106">
 			<Title>
 				<v8:item>
@@ -2558,6 +2924,17 @@
 					<v8:Length>15</v8:Length>
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьАвтоматическоеПолучениеЭДО" id="116">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать автоматическое получение ЭДО</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
 		<Attribute name="ТребуетсяУстановкаРасширенияКриптографии" id="118">
@@ -2604,17 +2981,6 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ВБазеОднаОрганизация" id="124">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>В базе одна организация</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
 		<Attribute name="ЗаполнятьРеквизитыПоИНН" id="125">
 			<Title>
 				<v8:item>
@@ -2626,22 +2992,11 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="УстанавливатьРасширение" id="126">
+		<Attribute name="УстановленVipNet" id="127">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Устанавливать расширение</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="УстановленВипНет" id="127">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Установлен вип нет</v8:content>
+					<v8:content>Установлен vip net</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -2681,6 +3036,28 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
+		<Attribute name="ПоддержанаРаботаСФизическимиЛицами" id="140">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Поддержана работа с физическими лицами</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВидОрганизацииДляПодключения" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид организации для подключения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ВидУчетнойЗаписиЭДО</v8:Type>
+			</Type>
+		</Attribute>
 		<Attribute name="ИННСуществующейОрганизации" id="131">
 			<Title>
 				<v8:item>
@@ -2711,7 +3088,7 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="ЭтоФилиалИностраннойОрганизации" id="133">
+		<Attribute name="ЭтоФилиалИностраннойОрганизации" id="147">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -2722,7 +3099,7 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ОГРНВСертификате" id="134">
+		<Attribute name="ОГРНВСертификате" id="148">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -2737,7 +3114,184 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="ДолжностьПоСертификату" id="135">
+		<Attribute name="АдресРеквизитовОрганизации" id="134">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес реквизитов организации</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="НазначениеУчетнойЗаписи" id="152">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Назначение учетной записи</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>255</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+		</Attribute>
+		<Attribute name="ОператорПоддерживаетНастройкуТребованияПриглашений" id="153">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оператор поддерживает настройку требования приглашений</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="КодыТиповДокументов" id="154">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Коды типов документов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Используется" id="155">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Используется</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Наименование" id="156">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Код" id="157">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>4</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="АдресОрганизации" id="137">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес организации</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыбранСертификатФизЛица" id="139">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбран сертификат физ лица</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыбранСертификатИП" id="141">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбран сертификат ИП</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СоглашаюсьСУсловиямиИспользования" id="142">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Соглашаюсь с условиями использования</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СозданиеУчетнойЗаписиИзСуществующейОрганизации" id="143">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создание учетной записи из существующей организации</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВидОрганизацииВыбран" id="145">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид организации выбран</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="НачальнаяОрганизацияДляПросмотраФункционалаБизКуб" id="146">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Начальная организация для просмотра функционала биз куб</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:TypeSet>cfg:DefinedType.Организация</v8:TypeSet>
+			</Type>
+		</Attribute>
+		<Attribute name="ДолжностьПоСертификату" id="158">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -2752,6 +3306,74 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="ТипыДокументовВыбраны" id="159">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Типы документов выбраны</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="НаименованиеТиповДокументов" id="160">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Наименование типов документов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СоздаватьЭлектронныеПодписиНаСервере" id="162">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создавать электронные подписи на сервере</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ДлительнаяОперацияПроверкиКриптографии" id="165">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Длительная операция проверки криптографии</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПолеНаименованиеТиповДокументов</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ТипыДокументовВыбраны</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:SpecialTextColor</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
 	</Attributes>
 	<Commands>
 		<Command name="ЗарегистрироватьЭДО" id="1">
@@ -2804,6 +3426,21 @@
 				</v8:item>
 			</Title>
 			<Action>ПовторитьДиагностику</Action>
+		</Command>
+		<Command name="Далее" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Далее</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Далее</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Далее</Action>
 		</Command>
 	</Commands>
 </Form>

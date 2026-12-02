@@ -13,10 +13,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Проверить настройки</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Test settings</v8:content>
-					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ФормаПроверитьНастройкиРасширеннаяПодсказка" id="64"/>
 			</Button>
@@ -27,15 +23,51 @@
 		<Event name="OnWriteAtServer">ПриЗаписиНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаПредупреждениеОНебезопасномПротоколе" id="75">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Предупреждение о небезопасном протоколе</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<BackColor>style:ЦветФонаВнимание</BackColor>
+			<ExtendedTooltip name="ГруппаПредупреждениеОНебезопасномПротоколеРасширеннаяПодсказка" id="76"/>
+			<ChildItems>
+				<PictureDecoration name="ДекорацияКартинкаПредупреждениеОНебезопасномПротоколе" id="77">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Декорация картинка предупреждение о небезопасном протоколе</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>CommonPicture.Предупреждение</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ДекорацияКартинкаПредупреждениеОНебезопасномПротоколеКонтекстноеМеню" id="78"/>
+					<ExtendedTooltip name="ДекорацияКартинкаПредупреждениеОНебезопасномПротоколеРасширеннаяПодсказка" id="79"/>
+				</PictureDecoration>
+				<LabelDecoration name="ДекорацияНадписьПредупреждениеОНебезопасномПротоколе" id="80">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выбранный сервис работает по протоколу http - данные авторизации будут передаваться небезопасно.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияНадписьПредупреждениеОНебезопасномПротоколеКонтекстноеМеню" id="81"/>
+					<ExtendedTooltip name="ДекорацияНадписьПредупреждениеОНебезопасномПротоколеРасширеннаяПодсказка" id="82"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаНаименованиеИНастройки" id="65">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Наименование и настройки</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Description and settings</v8:content>
 				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
@@ -53,10 +85,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Синхронизация файлов с облачным сервисом</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Synchronize files with cloud service</v8:content>
-						</v8:item>
 					</InputHint>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
@@ -69,10 +97,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Settings</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
@@ -95,10 +119,6 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Box</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Box</v8:content>
-											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:string">https://dav.box.com/dav</Value>
 									</xr:Value>
@@ -111,10 +131,6 @@
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Dropbox (через dropdav.com)</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Dropbox (via dropdav.com)</v8:content>
 											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:string">https://dav.dropdav.com</Value>
@@ -129,10 +145,6 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Ввести свой адрес сервиса</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Enter your service address</v8:content>
-											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:string"/>
 									</xr:Value>
@@ -144,14 +156,11 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Введите адрес сервиса или выберите из списка</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Enter the service address or select it from the list</v8:content>
-								</v8:item>
 							</InputHint>
 							<ContextMenu name="СервисКонтекстноеМеню" id="70"/>
 							<ExtendedTooltip name="СервисРасширеннаяПодсказка" id="71"/>
 							<Events>
+								<Event name="OnChange">СервисПриИзменении</Event>
 								<Event name="ChoiceProcessing">СервисОбработкаВыбора</Event>
 							</Events>
 						</InputField>
@@ -161,10 +170,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Имя папки, в которой хранятся синхронизированные файлы. Должна быть создана в облаке до выполнения синхронизации.</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>The name of the folder that stores synchronized files. Create the folder in the cloud prior to synchronization.</v8:content>
 								</v8:item>
 							</ToolTip>
 							<ToolTipRepresentation>Button</ToolTipRepresentation>
@@ -176,10 +181,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Логин, пароль</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Username, password</v8:content>
 								</v8:item>
 							</Title>
 							<Group>HorizontalIfPossible</Group>
@@ -195,10 +196,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Логин</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Username</v8:content>
-										</v8:item>
 									</Title>
 									<HorizontalStretch>false</HorizontalStretch>
 									<ContextMenu name="ЛогинКонтекстноеМеню" id="32"/>
@@ -210,10 +207,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Пароль</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Password</v8:content>
 										</v8:item>
 									</Title>
 									<HorizontalStretch>false</HorizontalStretch>
@@ -236,10 +229,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Автор новых и отредактированных файлов</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Author of new and edited files</v8:content>
-				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
@@ -254,10 +243,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Автор новых и отредактированных файлов</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Author of new and edited files</v8:content>
-						</v8:item>
 					</Title>
 					<TitleLocation>Top</TitleLocation>
 					<RadioButtonType>Auto</RadioButtonType>
@@ -271,10 +256,6 @@
 									<v8:item>
 										<v8:lang>ru</v8:lang>
 										<v8:content>Эта учетная запись</v8:content>
-									</v8:item>
-									<v8:item>
-										<v8:lang>en</v8:lang>
-										<v8:content>This account</v8:content>
 									</v8:item>
 								</Presentation>
 								<Value xsi:type="xs:string">ПланОбмена</Value>
@@ -293,10 +274,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Автор пользователь</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Author user</v8:content>
-						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
@@ -311,10 +288,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Выбранный пользователь</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Selected user</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>None</TitleLocation>
 							<RadioButtonType>Auto</RadioButtonType>
@@ -328,10 +301,6 @@
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Пользователь:</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>User:</v8:content>
 											</v8:item>
 										</Presentation>
 										<Value xsi:type="xs:string">Пользователь</Value>
@@ -351,10 +320,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Если файлы в облаке редактирует только один пользователь, то рекомендуется указать его в качестве автора новых и измененных файлов.</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>If a single user edits all files in the cloud, it is recommended that you specify them as the author of new and changed files.</v8:content>
 								</v8:item>
 							</ToolTip>
 							<ToolTipRepresentation>Button</ToolTipRepresentation>
@@ -381,10 +346,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Логин</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Username</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -402,10 +363,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пароль</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Password</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -422,10 +379,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>В качестве автора файлов</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>As file author</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -455,19 +408,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Проверить настройки</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Validate settings</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Проверить настройки</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Validate settings</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ПроверитьНастройки</Action>

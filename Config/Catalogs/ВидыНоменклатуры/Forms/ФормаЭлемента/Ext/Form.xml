@@ -3,99 +3,181 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<ButtonGroup name="ГруппаОрганайзерОтправить" id="12">
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Органайзер отправить</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Send organizer</v8:content>
-					</v8:item>
-				</Title>
-				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="13"/>
-				<ChildItems>
-					<Popup name="ПодменюОрганайзер" id="14">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Органайзер</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>Organizer</v8:content>
-							</v8:item>
-						</Title>
-						<Picture>
-							<xr:Ref>CommonPicture.Напоминание</xr:Ref>
-							<xr:LoadTransparent>false</xr:LoadTransparent>
-						</Picture>
-						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="15"/>
-					</Popup>
-					<Popup name="ПодменюОтправить" id="16">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Отправить</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>Send</v8:content>
-							</v8:item>
-						</Title>
-						<Picture>
-							<xr:Ref>StdPicture.SendMessage</xr:Ref>
-							<xr:LoadTransparent>true</xr:LoadTransparent>
-						</Picture>
-						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="17"/>
-					</Popup>
-				</ChildItems>
-			</ButtonGroup>
-		</ChildItems>
-	</AutoCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="AfterWrite">ПослеЗаписи</Event>
-		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
-		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ГруппаНаименованиеКод" id="10">
-			<Group>Horizontal</Group>
+		<InputField name="Наименование" id="1">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<CheckBoxField name="Услуга" id="4">
+			<DataPath>Объект.Услуга</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Услуга, работа</v8:content>
+				</v8:item>
+			</Title>
+			<TitleLocation>Right</TitleLocation>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ContextMenu name="УслугаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="УслугаРасширеннаяПодсказка" id="6"/>
+			<Events>
+				<Event name="OnChange">УслугаПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<UsualGroup name="ГруппаТипНоменклатуры" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа тип номенклатуры</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа тип номенклатуры</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаНаименованиеКодExtendedTooltip" id="11"/>
+			<ExtendedTooltip name="ГруппаТипНоменклатурыРасширеннаяПодсказка" id="8"/>
 			<ChildItems>
-				<InputField name="Наименование" id="4">
-					<DataPath>Объект.Description</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
-				</InputField>
-				<InputField name="Код" id="1">
-					<DataPath>Объект.Code</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
-					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+				<CheckBoxField name="ПодакцизныйТовар" id="15">
+					<DataPath>Объект.ПодакцизныйТовар</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="ПодакцизныйТоварКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ПодакцизныйТоварРасширеннаяПодсказка" id="17"/>
+					<Events>
+						<Event name="OnChange">ПодакцизныйТоварПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<InputField name="ВидПодакцизногоТовара" id="12">
+					<DataPath>Объект.ВидПодакцизногоТовара</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<ContextMenu name="ВидПодакцизногоТовараКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ВидПодакцизногоТовараРасширеннаяПодсказка" id="14"/>
+					<Events>
+						<Event name="OnChange">ВидПодакцизногоТовараПриИзменении</Event>
+					</Events>
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
-		<CheckBoxField name="Услуга" id="7">
-			<DataPath>Объект.Услуга</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ContextMenu name="УслугаКонтекстноеМеню" id="8"/>
-			<ExtendedTooltip name="УслугаРасширеннаяПодсказка" id="9"/>
-		</CheckBoxField>
+		<UsualGroup name="ГруппаИспользование" id="18">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа использование</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа использование</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаИспользованиеРасширеннаяПодсказка" id="19"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаИсточники" id="20">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Источники</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа источники</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Representation>WeakSeparation</Representation>
+					<ExtendedTooltip name="ГруппаИсточникиРасширеннаяПодсказка" id="21"/>
+					<ChildItems>
+						<CheckBoxField name="ПолучаемОтПоставщика" id="24">
+							<DataPath>Объект.ПолучаемОтПоставщика</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="ПолучаемОтПоставщикаКонтекстноеМеню" id="25"/>
+							<ExtendedTooltip name="ПолучаемОтПоставщикаРасширеннаяПодсказка" id="26"/>
+						</CheckBoxField>
+						<CheckBoxField name="Производим" id="27">
+							<DataPath>Объект.Производим</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="ПроизводимКонтекстноеМеню" id="28"/>
+							<ExtendedTooltip name="ПроизводимРасширеннаяПодсказка" id="29"/>
+						</CheckBoxField>
+						<CheckBoxField name="Комплектуем" id="42">
+							<DataPath>Объект.Комплектуем</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Собираем из комплектующих</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="КомплектуемКонтекстноеМеню" id="43"/>
+							<ExtendedTooltip name="КомплектуемРасширеннаяПодсказка" id="44"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаНазначение" id="22">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Назначение</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа источники</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Representation>WeakSeparation</Representation>
+					<ExtendedTooltip name="ГруппаНазначениеРасширеннаяПодсказка" id="23"/>
+					<ChildItems>
+						<CheckBoxField name="НаПродажу" id="30">
+							<DataPath>Объект.НаПродажу</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="НаПродажуКонтекстноеМеню" id="31"/>
+							<ExtendedTooltip name="НаПродажуРасширеннаяПодсказка" id="32"/>
+						</CheckBoxField>
+						<CheckBoxField name="ВПроизводство" id="33">
+							<DataPath>Объект.ВПроизводство</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="ВПроизводствоКонтекстноеМеню" id="34"/>
+							<ExtendedTooltip name="ВПроизводствоРасширеннаяПодсказка" id="35"/>
+						</CheckBoxField>
+						<CheckBoxField name="СобственныеНужды" id="36">
+							<DataPath>Объект.СобственныеНужды</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="СобственныеНуждыКонтекстноеМеню" id="37"/>
+							<ExtendedTooltip name="СобственныеНуждыРасширеннаяПодсказка" id="38"/>
+						</CheckBoxField>
+						<CheckBoxField name="ВЭксплуатациюСотрудникам" id="39">
+							<DataPath>Объект.ВЭксплуатациюСотрудникам</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="ВЭксплуатациюСотрудникамКонтекстноеМеню" id="40"/>
+							<ExtendedTooltip name="ВЭксплуатациюСотрудникамРасширеннаяПодсказка" id="41"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">

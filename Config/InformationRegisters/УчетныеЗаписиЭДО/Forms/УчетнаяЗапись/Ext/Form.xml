@@ -64,6 +64,7 @@
 		<Event name="BeforeClose">ПередЗакрытием</Event>
 		<Event name="BeforeWrite">ПередЗаписью</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
 	</Events>
 	<ChildItems>
 		<UsualGroup name="ПанельКонтекстныхНовостей" id="214">
@@ -461,6 +462,52 @@
 										</Button>
 									</ChildItems>
 								</UsualGroup>
+								<InputField name="НеИспользоватьПриглашения" id="291">
+									<DataPath>Запись.НеИспользоватьПриглашения</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Приглашения</v8:content>
+										</v8:item>
+									</Title>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>10</MaxWidth>
+									<ListChoiceMode>true</ListChoiceMode>
+									<ChooseType>false</ChooseType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Не требуются</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:boolean">true</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Требуются</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:boolean">false</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="НеИспользоватьПриглашенияКонтекстноеМеню" id="292"/>
+									<ExtendedTooltip name="НеИспользоватьПриглашенияРасширеннаяПодсказка" id="293"/>
+									<Events>
+										<Event name="OnChange">НеИспользоватьПриглашенияПриИзменении</Event>
+									</Events>
+								</InputField>
 								<UsualGroup name="ГруппаОбменЧерезОператораИнформация" id="176">
 									<Title>
 										<v8:item>
@@ -686,45 +733,16 @@
 											<ShowTitle>false</ShowTitle>
 											<ExtendedTooltip name="ГруппаСведенияРасширеннаяПодсказка" id="57"/>
 											<ChildItems>
-												<UsualGroup name="ГруппаСведенияТекст" id="58">
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Группа сведения текст</v8:content>
-														</v8:item>
-													</Title>
-													<Group>AlwaysHorizontal</Group>
-													<Behavior>Usual</Behavior>
-													<Representation>None</Representation>
-													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ГруппаСведенияТекстРасширеннаяПодсказка" id="59"/>
-													<ChildItems>
-														<PictureDecoration name="Декорация13" id="60">
-															<Picture>
-																<xr:Ref>CommonPicture.Информация32</xr:Ref>
-																<xr:LoadTransparent>false</xr:LoadTransparent>
-															</Picture>
-															<FileDragMode>AsFile</FileDragMode>
-															<ContextMenu name="Декорация13КонтекстноеМеню" id="61"/>
-															<ExtendedTooltip name="Декорация13РасширеннаяПодсказка" id="62"/>
-														</PictureDecoration>
-														<LabelDecoration name="Декорация12" id="63">
-															<AutoMaxWidth>false</AutoMaxWidth>
-															<TextColor>style:ПоясняющийТекст</TextColor>
-															<Title formatted="false">
-																<v8:item>
-																	<v8:lang>ru</v8:lang>
-																	<v8:content>Сведения будут доступны всем пользователям программных продуктов 1С актуальных версий.</v8:content>
-																</v8:item>
-															</Title>
-															<ContextMenu name="Декорация12КонтекстноеМеню" id="64"/>
-															<ExtendedTooltip name="Декорация12РасширеннаяПодсказка" id="65"/>
-														</LabelDecoration>
-													</ChildItems>
-												</UsualGroup>
 												<InputField name="НазначениеУчетнойЗаписи" id="66">
 													<DataPath>Запись.НазначениеУчетнойЗаписи</DataPath>
+													<MarkRequiredComplete>true</MarkRequiredComplete>
 													<AutoMaxWidth>false</AutoMaxWidth>
+													<Height>3</Height>
+													<AutoMaxHeight>false</AutoMaxHeight>
+													<MaxHeight>11</MaxHeight>
+													<VerticalStretch>false</VerticalStretch>
+													<MultiLine>true</MultiLine>
+													<AutoMarkIncomplete>true</AutoMarkIncomplete>
 													<InputHint>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
@@ -737,9 +755,90 @@
 														<Event name="OnChange">НазначениеУчетнойЗаписиПриИзменении</Event>
 													</Events>
 												</InputField>
+												<Table name="КодыТиповДокументов" id="296">
+													<Representation>List</Representation>
+													<TitleLocation>Top</TitleLocation>
+													<ChangeRowSet>false</ChangeRowSet>
+													<ChangeRowOrder>false</ChangeRowOrder>
+													<HeightInTableRows>3</HeightInTableRows>
+													<AutoMaxRowsCount>false</AutoMaxRowsCount>
+													<MaxRowsCount>3</MaxRowsCount>
+													<RowSelectionMode>Cell</RowSelectionMode>
+													<Header>false</Header>
+													<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+													<AutoInsertNewRow>true</AutoInsertNewRow>
+													<EnableStartDrag>true</EnableStartDrag>
+													<EnableDrag>true</EnableDrag>
+													<DataPath>КодыТиповДокументов</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Для документов</v8:content>
+														</v8:item>
+													</Title>
+													<SearchStringLocation>None</SearchStringLocation>
+													<ViewStatusLocation>None</ViewStatusLocation>
+													<SearchControlLocation>None</SearchControlLocation>
+													<RowFilter xsi:nil="true"/>
+													<ContextMenu name="КодыТиповДокументовКонтекстноеМеню" id="298"/>
+													<AutoCommandBar name="КодыТиповДокументовКоманднаяПанель" id="297">
+														<Autofill>false</Autofill>
+													</AutoCommandBar>
+													<ExtendedTooltip name="КодыТиповДокументовРасширеннаяПодсказка" id="299"/>
+													<SearchStringAddition name="КодыТиповДокументовСтрокаПоиска" id="300">
+														<AdditionSource>
+															<Item>КодыТиповДокументов</Item>
+															<Type>SearchStringRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="КодыТиповДокументовСтрокаПоискаКонтекстноеМеню" id="301"/>
+														<ExtendedTooltip name="КодыТиповДокументовСтрокаПоискаРасширеннаяПодсказка" id="302"/>
+													</SearchStringAddition>
+													<ViewStatusAddition name="КодыТиповДокументовСостояниеПросмотра" id="306">
+														<AdditionSource>
+															<Item>КодыТиповДокументов</Item>
+															<Type>ViewStatusRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="КодыТиповДокументовСостояниеПросмотраКонтекстноеМеню" id="307"/>
+														<ExtendedTooltip name="КодыТиповДокументовСостояниеПросмотраРасширеннаяПодсказка" id="308"/>
+													</ViewStatusAddition>
+													<SearchControlAddition name="КодыТиповДокументовУправлениеПоиском" id="303">
+														<AdditionSource>
+															<Item>КодыТиповДокументов</Item>
+															<Type>SearchControl</Type>
+														</AdditionSource>
+														<ContextMenu name="КодыТиповДокументовУправлениеПоискомКонтекстноеМеню" id="304"/>
+														<ExtendedTooltip name="КодыТиповДокументовУправлениеПоискомРасширеннаяПодсказка" id="305"/>
+													</SearchControlAddition>
+													<ChildItems>
+														<CheckBoxField name="КодыТиповДокументовИспользуется" id="309">
+															<DataPath>КодыТиповДокументов.Используется</DataPath>
+															<TitleLocation>None</TitleLocation>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="КодыТиповДокументовИспользуетсяКонтекстноеМеню" id="310"/>
+															<ExtendedTooltip name="КодыТиповДокументовИспользуетсяРасширеннаяПодсказка" id="311"/>
+															<Events>
+																<Event name="OnChange">КодыТиповДокументовИспользуетсяПриИзменении</Event>
+															</Events>
+														</CheckBoxField>
+														<InputField name="КодыТиповДокументовНаименование" id="312">
+															<DataPath>КодыТиповДокументов.Наименование</DataPath>
+															<Enabled>false</Enabled>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="КодыТиповДокументовНаименованиеКонтекстноеМеню" id="313"/>
+															<ExtendedTooltip name="КодыТиповДокументовНаименованиеРасширеннаяПодсказка" id="314"/>
+														</InputField>
+													</ChildItems>
+												</Table>
 												<InputField name="ПодробноеОписаниеУчетнойЗаписи" id="69">
 													<DataPath>Запись.ПодробноеОписаниеУчетнойЗаписи</DataPath>
-													<TitleLocation>Left</TitleLocation>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Подробное описание учетной записи (устарело)</v8:content>
+														</v8:item>
+													</Title>
 													<AutoMaxWidth>false</AutoMaxWidth>
 													<Height>3</Height>
 													<MaxHeight>5</MaxHeight>
@@ -763,240 +862,232 @@
 								</UsualGroup>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="Уведомления" id="77">
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаУведомления" id="294">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Уведомления</v8:content>
+						</v8:item>
+					</Title>
+					<Width>60</Width>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаУведомленияРасширеннаяПодсказка" id="295"/>
+					<ChildItems>
+						<Pages name="СтраницыУведомлений" id="181">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Настройки уведомлений</v8:content>
+									<v8:content>Страницы уведомлений</v8:content>
 								</v8:item>
 							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>WeakSeparation</Representation>
-							<Format>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>БЛ=; БИ=*</v8:content>
-								</v8:item>
-							</Format>
-							<TitleDataPath>ИзмененыНастройкиУведомлений</TitleDataPath>
-							<ExtendedTooltip name="УведомленияРасширеннаяПодсказка" id="78"/>
+							<PagesRepresentation>None</PagesRepresentation>
+							<ExtendedTooltip name="СтраницыУведомленийРасширеннаяПодсказка" id="182"/>
 							<ChildItems>
-								<Pages name="СтраницыУведомлений" id="181">
+								<Page name="СтраницаНастройкаУведомлений" id="183">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Страницы уведомлений</v8:content>
+											<v8:content>Настройка уведомлений</v8:content>
 										</v8:item>
 									</Title>
-									<PagesRepresentation>None</PagesRepresentation>
-									<ExtendedTooltip name="СтраницыУведомленийРасширеннаяПодсказка" id="182"/>
+									<Group>Vertical</Group>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="СтраницаНастройкаУведомленийРасширеннаяПодсказка" id="184"/>
 									<ChildItems>
-										<Page name="СтраницаНастройкаУведомлений" id="183">
+										<UsualGroup name="УведомлятьНа" id="82">
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Настройка уведомлений</v8:content>
+													<v8:content>Уведомлять на</v8:content>
 												</v8:item>
 											</Title>
-											<Group>Vertical</Group>
-											<ScrollOnCompress>false</ScrollOnCompress>
-											<ExtendedTooltip name="СтраницаНастройкаУведомленийРасширеннаяПодсказка" id="184"/>
+											<Group>AlwaysHorizontal</Group>
+											<HorizontalSpacing>Half</HorizontalSpacing>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="УведомлятьНаРасширеннаяПодсказка" id="83"/>
 											<ChildItems>
-												<UsualGroup name="УведомлятьНа" id="82">
+												<CheckBoxField name="ИспользоватьУведомления" id="79">
+													<DataPath>ИспользоватьУведомления</DataPath>
 													<Title>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
-															<v8:content>Уведомлять на</v8:content>
+															<v8:content>Уведомлять</v8:content>
 														</v8:item>
 													</Title>
-													<Group>AlwaysHorizontal</Group>
-													<HorizontalSpacing>Half</HorizontalSpacing>
+													<TitleLocation>Right</TitleLocation>
+													<ContextMenu name="ИспользоватьУведомленияКонтекстноеМеню" id="80"/>
+													<ExtendedTooltip name="ИспользоватьУведомленияРасширеннаяПодсказка" id="81"/>
+													<Events>
+														<Event name="OnChange">ИспользоватьУведомленияПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<InputField name="ЭлектроннаяПочтаДляУведомлений" id="84">
+													<DataPath>Запись.ЭлектроннаяПочтаДляУведомлений</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>на</v8:content>
+														</v8:item>
+													</Title>
+													<TitleLocation>Left</TitleLocation>
+													<InputHint>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>адрес электронной почты</v8:content>
+														</v8:item>
+													</InputHint>
+													<ContextMenu name="ЭлектроннаяПочтаДляУведомленийКонтекстноеМеню" id="85"/>
+													<ExtendedTooltip name="ЭлектроннаяПочтаДляУведомленийРасширеннаяПодсказка" id="86"/>
+													<Events>
+														<Event name="OnChange">ЭлектроннаяПочтаДляУведомленийПриИзменении</Event>
+													</Events>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаНастройки" id="87">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа настройки</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаНастройкиРасширеннаяПодсказка" id="88"/>
+											<ChildItems>
+												<LabelDecoration name="ДекорацияОтступ" id="89">
+													<ContextMenu name="ДекорацияОтступКонтекстноеМеню" id="90"/>
+													<ExtendedTooltip name="ДекорацияОтступРасширеннаяПодсказка" id="91"/>
+												</LabelDecoration>
+												<UsualGroup name="ГруппаСостав" id="92">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа состав</v8:content>
+														</v8:item>
+													</Title>
+													<Group>Vertical</Group>
 													<Behavior>Usual</Behavior>
 													<Representation>None</Representation>
 													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="УведомлятьНаРасширеннаяПодсказка" id="83"/>
+													<ExtendedTooltip name="ГруппаСоставРасширеннаяПодсказка" id="93"/>
 													<ChildItems>
-														<CheckBoxField name="ИспользоватьУведомления" id="79">
-															<DataPath>ИспользоватьУведомления</DataPath>
+														<CheckBoxField name="УведомлятьОНовыхПриглашениях" id="96">
+															<DataPath>Запись.УведомлятьОНовыхПриглашениях</DataPath>
 															<Title>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
-																	<v8:content>Уведомлять</v8:content>
+																	<v8:content>о новых приглашениях</v8:content>
 																</v8:item>
 															</Title>
 															<TitleLocation>Right</TitleLocation>
-															<ContextMenu name="ИспользоватьУведомленияКонтекстноеМеню" id="80"/>
-															<ExtendedTooltip name="ИспользоватьУведомленияРасширеннаяПодсказка" id="81"/>
+															<ContextMenu name="УведомлятьОНовыхПриглашенияхКонтекстноеМеню" id="97"/>
+															<ExtendedTooltip name="УведомлятьОНовыхПриглашенияхРасширеннаяПодсказка" id="98"/>
 															<Events>
-																<Event name="OnChange">ИспользоватьУведомленияПриИзменении</Event>
+																<Event name="OnChange">ПроверитьИспользованиеУведомлений</Event>
 															</Events>
 														</CheckBoxField>
-														<InputField name="ЭлектроннаяПочтаДляУведомлений" id="84">
-															<DataPath>Запись.ЭлектроннаяПочтаДляУведомлений</DataPath>
+														<CheckBoxField name="УведомлятьОбОтветахНаПриглашения" id="99">
+															<DataPath>Запись.УведомлятьОбОтветахНаПриглашения</DataPath>
 															<Title>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
-																	<v8:content>на</v8:content>
+																	<v8:content>об ответах на приглашения</v8:content>
 																</v8:item>
 															</Title>
-															<TitleLocation>Left</TitleLocation>
-															<AutoMaxWidth>false</AutoMaxWidth>
-															<InputHint>
-																<v8:item>
-																	<v8:lang>ru</v8:lang>
-																	<v8:content>адрес электронной почты</v8:content>
-																</v8:item>
-															</InputHint>
-															<ContextMenu name="ЭлектроннаяПочтаДляУведомленийКонтекстноеМеню" id="85"/>
-															<ExtendedTooltip name="ЭлектроннаяПочтаДляУведомленийРасширеннаяПодсказка" id="86"/>
+															<TitleLocation>Right</TitleLocation>
+															<ContextMenu name="УведомлятьОбОтветахНаПриглашенияКонтекстноеМеню" id="100"/>
+															<ExtendedTooltip name="УведомлятьОбОтветахНаПриглашенияРасширеннаяПодсказка" id="101"/>
 															<Events>
-																<Event name="OnChange">ЭлектроннаяПочтаДляУведомленийПриИзменении</Event>
+																<Event name="OnChange">ПроверитьИспользованиеУведомлений</Event>
 															</Events>
-														</InputField>
-													</ChildItems>
-												</UsualGroup>
-												<UsualGroup name="ГруппаНастройки" id="87">
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Группа настройки</v8:content>
-														</v8:item>
-													</Title>
-													<Group>Horizontal</Group>
-													<Behavior>Usual</Behavior>
-													<Representation>WeakSeparation</Representation>
-													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ГруппаНастройкиРасширеннаяПодсказка" id="88"/>
-													<ChildItems>
-														<LabelDecoration name="ДекорацияОтступ" id="89">
-															<ContextMenu name="ДекорацияОтступКонтекстноеМеню" id="90"/>
-															<ExtendedTooltip name="ДекорацияОтступРасширеннаяПодсказка" id="91"/>
-														</LabelDecoration>
-														<UsualGroup name="ГруппаСостав" id="92">
+														</CheckBoxField>
+														<CheckBoxField name="УведомлятьОНовыхДокументах" id="104">
+															<DataPath>Запись.УведомлятьОНовыхДокументах</DataPath>
 															<Title>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
-																	<v8:content>Группа состав</v8:content>
+																	<v8:content>о новых документах</v8:content>
 																</v8:item>
 															</Title>
-															<Group>Vertical</Group>
-															<Behavior>Usual</Behavior>
-															<Representation>None</Representation>
-															<ShowTitle>false</ShowTitle>
-															<ExtendedTooltip name="ГруппаСоставРасширеннаяПодсказка" id="93"/>
-															<ChildItems>
-																<CheckBoxField name="УведомлятьОНовыхПриглашениях" id="96">
-																	<DataPath>Запись.УведомлятьОНовыхПриглашениях</DataPath>
-																	<Title>
-																		<v8:item>
-																			<v8:lang>ru</v8:lang>
-																			<v8:content>о новых приглашениях</v8:content>
-																		</v8:item>
-																	</Title>
-																	<TitleLocation>Right</TitleLocation>
-																	<ContextMenu name="УведомлятьОНовыхПриглашенияхКонтекстноеМеню" id="97"/>
-																	<ExtendedTooltip name="УведомлятьОНовыхПриглашенияхРасширеннаяПодсказка" id="98"/>
-																	<Events>
-																		<Event name="OnChange">ПроверитьИспользованиеУведомлений</Event>
-																	</Events>
-																</CheckBoxField>
-																<CheckBoxField name="УведомлятьОбОтветахНаПриглашения" id="99">
-																	<DataPath>Запись.УведомлятьОбОтветахНаПриглашения</DataPath>
-																	<Title>
-																		<v8:item>
-																			<v8:lang>ru</v8:lang>
-																			<v8:content>об ответах на приглашения</v8:content>
-																		</v8:item>
-																	</Title>
-																	<TitleLocation>Right</TitleLocation>
-																	<ContextMenu name="УведомлятьОбОтветахНаПриглашенияКонтекстноеМеню" id="100"/>
-																	<ExtendedTooltip name="УведомлятьОбОтветахНаПриглашенияРасширеннаяПодсказка" id="101"/>
-																	<Events>
-																		<Event name="OnChange">ПроверитьИспользованиеУведомлений</Event>
-																	</Events>
-																</CheckBoxField>
-																<CheckBoxField name="УведомлятьОНовыхДокументах" id="104">
-																	<DataPath>Запись.УведомлятьОНовыхДокументах</DataPath>
-																	<Title>
-																		<v8:item>
-																			<v8:lang>ru</v8:lang>
-																			<v8:content>о новых документах</v8:content>
-																		</v8:item>
-																	</Title>
-																	<TitleLocation>Right</TitleLocation>
-																	<ContextMenu name="УведомлятьОНовыхДокументахКонтекстноеМеню" id="105"/>
-																	<ExtendedTooltip name="УведомлятьОНовыхДокументахРасширеннаяПодсказка" id="106"/>
-																	<Events>
-																		<Event name="OnChange">ПроверитьИспользованиеУведомлений</Event>
-																	</Events>
-																</CheckBoxField>
-																<CheckBoxField name="УведомлятьОНеОбработанныхДокументах" id="107">
-																	<DataPath>Запись.УведомлятьОНеОбработанныхДокументах</DataPath>
-																	<Title>
-																		<v8:item>
-																			<v8:lang>ru</v8:lang>
-																			<v8:content>о необработанных документах</v8:content>
-																		</v8:item>
-																	</Title>
-																	<TitleLocation>Right</TitleLocation>
-																	<ContextMenu name="УведомлятьОНеОбработанныхДокументахКонтекстноеМеню" id="108"/>
-																	<ExtendedTooltip name="УведомлятьОНеОбработанныхДокументахРасширеннаяПодсказка" id="109"/>
-																	<Events>
-																		<Event name="OnChange">ПроверитьИспользованиеУведомлений</Event>
-																	</Events>
-																</CheckBoxField>
-																<CheckBoxField name="УведомлятьОбОкончанииСрокаДействияСертификата" id="112">
-																	<DataPath>Запись.УведомлятьОбОкончанииСрокаДействияСертификата</DataPath>
-																	<Title>
-																		<v8:item>
-																			<v8:lang>ru</v8:lang>
-																			<v8:content>об окончании срока действия сертификата</v8:content>
-																		</v8:item>
-																	</Title>
-																	<TitleLocation>Right</TitleLocation>
-																	<ContextMenu name="УведомлятьОбОкончанииСрокаДействияСертификатаКонтекстноеМеню" id="113"/>
-																	<ExtendedTooltip name="УведомлятьОбОкончанииСрокаДействияСертификатаРасширеннаяПодсказка" id="114"/>
-																	<Events>
-																		<Event name="OnChange">ПроверитьИспользованиеУведомлений</Event>
-																	</Events>
-																</CheckBoxField>
-															</ChildItems>
-														</UsualGroup>
+															<TitleLocation>Right</TitleLocation>
+															<ContextMenu name="УведомлятьОНовыхДокументахКонтекстноеМеню" id="105"/>
+															<ExtendedTooltip name="УведомлятьОНовыхДокументахРасширеннаяПодсказка" id="106"/>
+															<Events>
+																<Event name="OnChange">ПроверитьИспользованиеУведомлений</Event>
+															</Events>
+														</CheckBoxField>
+														<CheckBoxField name="УведомлятьОНеОбработанныхДокументах" id="107">
+															<DataPath>Запись.УведомлятьОНеОбработанныхДокументах</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>о необработанных документах</v8:content>
+																</v8:item>
+															</Title>
+															<TitleLocation>Right</TitleLocation>
+															<ContextMenu name="УведомлятьОНеОбработанныхДокументахКонтекстноеМеню" id="108"/>
+															<ExtendedTooltip name="УведомлятьОНеОбработанныхДокументахРасширеннаяПодсказка" id="109"/>
+															<Events>
+																<Event name="OnChange">ПроверитьИспользованиеУведомлений</Event>
+															</Events>
+														</CheckBoxField>
+														<CheckBoxField name="УведомлятьОбОкончанииСрокаДействияСертификата" id="112">
+															<DataPath>Запись.УведомлятьОбОкончанииСрокаДействияСертификата</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>об окончании срока действия сертификата</v8:content>
+																</v8:item>
+															</Title>
+															<TitleLocation>Right</TitleLocation>
+															<ContextMenu name="УведомлятьОбОкончанииСрокаДействияСертификатаКонтекстноеМеню" id="113"/>
+															<ExtendedTooltip name="УведомлятьОбОкончанииСрокаДействияСертификатаРасширеннаяПодсказка" id="114"/>
+															<Events>
+																<Event name="OnChange">ПроверитьИспользованиеУведомлений</Event>
+															</Events>
+														</CheckBoxField>
 													</ChildItems>
 												</UsualGroup>
 											</ChildItems>
-										</Page>
-										<Page name="СтраницаОбновлениеУведомлений" id="185">
-											<Title>
+										</UsualGroup>
+									</ChildItems>
+								</Page>
+								<Page name="СтраницаОбновлениеУведомлений" id="185">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Обновление уведомлений</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="СтраницаОбновлениеУведомленийРасширеннаяПодсказка" id="186"/>
+									<ChildItems>
+										<LabelDecoration name="НадписьОбновлениеУведомлений" id="187">
+											<Title formatted="true">
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Обновление уведомлений</v8:content>
+													<v8:content>Требуется &lt;link ЗагрузитьНастройкиУведомлений&gt;загрузить&lt;/&gt; текущие настройки уведомлений из сервиса.</v8:content>
 												</v8:item>
 											</Title>
-											<Group>Vertical</Group>
-											<ScrollOnCompress>false</ScrollOnCompress>
-											<ExtendedTooltip name="СтраницаОбновлениеУведомленийРасширеннаяПодсказка" id="186"/>
-											<ChildItems>
-												<LabelDecoration name="НадписьОбновлениеУведомлений" id="187">
-													<Title formatted="true">
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Требуется &lt;link ЗагрузитьНастройкиУведомлений&gt;загрузить&lt;/&gt; текущие настройки уведомлений из сервиса.</v8:content>
-														</v8:item>
-													</Title>
-													<ContextMenu name="НадписьОбновлениеУведомленийКонтекстноеМеню" id="188"/>
-													<ExtendedTooltip name="НадписьОбновлениеУведомленийРасширеннаяПодсказка" id="189"/>
-													<Events>
-														<Event name="URLProcessing">НадписьОбновлениеУведомленийОбработкаНавигационнойСсылки</Event>
-													</Events>
-												</LabelDecoration>
-											</ChildItems>
-										</Page>
+											<ContextMenu name="НадписьОбновлениеУведомленийКонтекстноеМеню" id="188"/>
+											<ExtendedTooltip name="НадписьОбновлениеУведомленийРасширеннаяПодсказка" id="189"/>
+											<Events>
+												<Event name="URLProcessing">НадписьОбновлениеУведомленийОбработкаНавигационнойСсылки</Event>
+											</Events>
+										</LabelDecoration>
 									</ChildItems>
-								</Pages>
+								</Page>
 							</ChildItems>
-						</UsualGroup>
+						</Pages>
 					</ChildItems>
 				</Page>
 				<Page name="СтраницаСертификаты" id="5">
@@ -1110,10 +1201,10 @@
 												</Title>
 												<ExtendedTooltip name="СписокСертификатовДобавитьИзСервисаМояПодписьРасширеннаяПодсказка" id="269"/>
 											</Button>
-											<Button name="СписокСертификатовДобавитьИзСервисаГосКлючУКЭП" id="276">
+											<Button name="СписокСертификатовДобавитьИзСервисаГосключУКЭП" id="276">
 												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.ДобавитьИзСервисаГосКлючУКЭП</CommandName>
-												<ExtendedTooltip name="СписокСертификатовДобавитьИзСервисаГосКлючУКЭПРасширеннаяПодсказка" id="277"/>
+												<CommandName>Form.Command.ДобавитьИзСервисаГосключУКЭП</CommandName>
+												<ExtendedTooltip name="СписокСертификатовДобавитьИзСервисаГосключУКЭПРасширеннаяПодсказка" id="277"/>
 											</Button>
 										</ChildItems>
 									</Popup>
@@ -1686,6 +1777,71 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
+		<Attribute name="РегистрационныйПакетПоддерживаетПередачуНазначения" id="32">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Регистрационный пакет поддерживает передачу назначения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="КодыТиповДокументов" id="33">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Коды типов документов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Используется" id="34">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Используется</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Наименование" id="35">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Код" id="36">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>4</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="КопироватьID" id="1">
@@ -1849,23 +2005,14 @@
 			</Picture>
 			<Action>ПереносДокументовВЦентрЭДО</Action>
 		</Command>
-		<Command name="ДобавитьИзСервисаГосКлючУКЭП" id="11">
+		<Command name="ДобавитьИзСервисаГосключУКЭП" id="11">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>ГосКлюч (УКЭП)</v8:content>
+					<v8:content>Госключ (УКЭП)</v8:content>
 				</v8:item>
 			</Title>
-			<Action>ДобавитьИзСервисаГосКлючУКЭП</Action>
-		</Command>
-		<Command name="ДобавитьИзСервисаГосКлючУНЭП" id="12">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>ГосКлюч (УНЭП)</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ДобавитьИзСервисаГосКлючУНЭП</Action>
+			<Action>ДобавитьИзСервисаГосключУКЭП</Action>
 		</Command>
 	</Commands>
 	<Parameters>

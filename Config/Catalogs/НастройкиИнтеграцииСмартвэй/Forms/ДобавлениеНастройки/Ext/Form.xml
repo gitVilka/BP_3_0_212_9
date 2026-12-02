@@ -1,0 +1,960 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<CommandBarLocation>None</CommandBarLocation>
+	<ShowCommandBar>false</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="ГруппаСтраницы" id="1">
+			<PagesRepresentation>None</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<Page name="СтраницаАвторизация" id="3">
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаАвторизацияРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаАвторизация" id="24">
+							<Group>Vertical</Group>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаАвторизацияРасширеннаяПодсказка" id="25"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаАвторизацияИнформация" id="57">
+									<Group>HorizontalIfPossible</Group>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаАвторизацияИнформацияРасширеннаяПодсказка" id="58"/>
+									<ChildItems>
+										<PictureDecoration name="КартинкаИнформацияАвторизация" id="59">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Картинка информация авторизация</v8:content>
+												</v8:item>
+											</Title>
+											<Picture>
+												<xr:Ref>CommonPicture.Информация32</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ContextMenu name="КартинкаИнформацияАвторизацияКонтекстноеМеню" id="60"/>
+											<ExtendedTooltip name="КартинкаИнформацияАвторизацияРасширеннаяПодсказка" id="61"/>
+										</PictureDecoration>
+										<LabelDecoration name="НадписьИнформацияАвторизация" id="62">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Введите логин и пароль от учетной записи Smartway. При необходимости обратитесь в техническую поддержку Smartway: 8 800 775 14 28.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="НадписьИнформацияАвторизацияКонтекстноеМеню" id="63"/>
+											<ExtendedTooltip name="НадписьИнформацияАвторизацияРасширеннаяПодсказка" id="64"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<InputField name="Логин" id="8">
+									<DataPath>Логин</DataPath>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ЛогинКонтекстноеМеню" id="9"/>
+									<ExtendedTooltip name="ЛогинРасширеннаяПодсказка" id="10"/>
+								</InputField>
+								<InputField name="Пароль" id="11">
+									<DataPath>Пароль</DataPath>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Введенные логин и пароль будут сохранены в программе для подключения к Smartway</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<PasswordMode>true</PasswordMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ПарольКонтекстноеМеню" id="12"/>
+									<ExtendedTooltip name="ПарольРасширеннаяПодсказка" id="13"/>
+								</InputField>
+								<UsualGroup name="ГруппаАвторизацияОжидание" id="147">
+									<Group>HorizontalIfPossible</Group>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаАвторизацияОжиданиеРасширеннаяПодсказка" id="148"/>
+									<ChildItems>
+										<PictureDecoration name="КартинкаАвторизацияОжидание" id="149">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Картинка авторизация ожидание</v8:content>
+												</v8:item>
+											</Title>
+											<Picture>
+												<xr:Ref>CommonPicture.ДлительнаяОперация48БП</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ContextMenu name="КартинкаАвторизацияОжиданиеКонтекстноеМеню" id="150"/>
+											<ExtendedTooltip name="КартинкаАвторизацияОжиданиеРасширеннаяПодсказка" id="151"/>
+										</PictureDecoration>
+										<LabelDecoration name="НадписьАвторизацияОжидание" id="152">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Проверяем логин и пароль...</v8:content>
+												</v8:item>
+											</Title>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<ContextMenu name="НадписьАвторизацияОжиданиеКонтекстноеМеню" id="153"/>
+											<ExtendedTooltip name="НадписьАвторизацияОжиданиеРасширеннаяПодсказка" id="154"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаАвторизацияОшибка" id="131">
+									<Group>HorizontalIfPossible</Group>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<BackColor>style:ЦветФонаНекорректногоЗначенияБП</BackColor>
+									<ExtendedTooltip name="ГруппаАвторизацияОшибкаРасширеннаяПодсказка" id="132"/>
+									<ChildItems>
+										<PictureDecoration name="КартинкаАвторизацияОшибка" id="133">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Картинка авторизация ошибка</v8:content>
+												</v8:item>
+											</Title>
+											<Picture>
+												<xr:Ref>CommonPicture.Внимание16</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ContextMenu name="КартинкаАвторизацияОшибкаКонтекстноеМеню" id="134"/>
+											<ExtendedTooltip name="КартинкаАвторизацияОшибкаРасширеннаяПодсказка" id="135"/>
+										</PictureDecoration>
+										<LabelDecoration name="НадписьАвторизацияОшибка" id="136">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Неверный логин или пароль</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="НадписьАвторизацияОшибкаКонтекстноеМеню" id="137"/>
+											<ExtendedTooltip name="НадписьАвторизацияОшибкаРасширеннаяПодсказка" id="138"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаАвторизацияНеудача" id="139">
+									<Group>HorizontalIfPossible</Group>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<BackColor>style:ЦветФонаНекорректногоЗначенияБП</BackColor>
+									<ExtendedTooltip name="ГруппаАвторизацияНеудачаРасширеннаяПодсказка" id="140"/>
+									<ChildItems>
+										<PictureDecoration name="КартинкаАвторизацияНеудача" id="141">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Картинка авторизация неудача</v8:content>
+												</v8:item>
+											</Title>
+											<Picture>
+												<xr:Ref>CommonPicture.ВниманиеКрасный</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ContextMenu name="КартинкаАвторизацияНеудачаКонтекстноеМеню" id="142"/>
+											<ExtendedTooltip name="КартинкаАвторизацияНеудачаРасширеннаяПодсказка" id="143"/>
+										</PictureDecoration>
+										<LabelDecoration name="НадписьАвторизацияНеудача" id="144">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<Title formatted="true">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Не удалось установить соединение. Подробности в &lt;link action:openEventLog&gt;Журнале регистрации&lt;/&gt;.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="НадписьАвторизацияНеудачаКонтекстноеМеню" id="145"/>
+											<ExtendedTooltip name="НадписьАвторизацияНеудачаРасширеннаяПодсказка" id="146"/>
+											<Events>
+												<Event name="URLProcessing">НадписьНеудачаОбработкаНавигационнойСсылки</Event>
+											</Events>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаНастройки" id="65">
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаНастройкиРасширеннаяПодсказка" id="66"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаНастройки" id="67">
+							<Group>Vertical</Group>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаНастройкиРасширеннаяПодсказка" id="68"/>
+							<ChildItems>
+								<InputField name="Организация" id="5">
+									<DataPath>Организация</DataPath>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ОрганизацияКонтекстноеМеню" id="6"/>
+									<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="7"/>
+								</InputField>
+								<InputField name="ДатаНачалаЗагрузкиДокументов" id="69">
+									<DataPath>ДатаНачалаЗагрузкиДокументов</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Загружать документы с</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дата, с которой начнется загрузка документов.</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ДатаНачалаЗагрузкиДокументовКонтекстноеМеню" id="70"/>
+									<ExtendedTooltip name="ДатаНачалаЗагрузкиДокументовРасширеннаяПодсказка" id="71"/>
+								</InputField>
+								<UsualGroup name="ГруппаНастройкаЗагружатьОперацииСБилетами" id="161">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Загружать:</v8:content>
+										</v8:item>
+									</Title>
+									<Group>HorizontalIfPossible</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ExtendedTooltip name="ГруппаНастройкаЗагружатьОперацииСБилетамиРасширеннаяПодсказка" id="162"/>
+									<ChildItems>
+										<PictureDecoration name="КартинкаНастройкаЗагружатьОперацииСБилетами" id="163">
+											<Picture>
+												<xr:Ref>CommonPicture.ФлажокУзкий</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<FileDragMode>AsFile</FileDragMode>
+											<ContextMenu name="КартинкаНастройкаЗагружатьОперацииСБилетамиКонтекстноеМеню" id="164"/>
+											<ExtendedTooltip name="КартинкаНастройкаЗагружатьОперацииСБилетамиРасширеннаяПодсказка" id="165"/>
+										</PictureDecoration>
+										<LabelDecoration name="НадписьНастройкаЗагружатьОперацииСБилетами" id="166">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Операции с билетами</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="НадписьНастройкаЗагружатьОперацииСБилетамиКонтекстноеМеню" id="167"/>
+											<ExtendedTooltip name="НадписьНастройкаЗагружатьОперацииСБилетамиРасширеннаяПодсказка" id="168"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<CheckBoxField name="ЗагружатьФайлыЭлектронныхБилетов" id="16">
+									<DataPath>ЗагружатьФайлыЭлектронныхБилетов</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>PDF-файлы электронных билетов</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ЗагружатьФайлыЭлектронныхБилетовКонтекстноеМеню" id="17"/>
+									<ExtendedTooltip name="ЗагружатьФайлыЭлектронныхБилетовРасширеннаяПодсказка" id="18">
+										<AutoMaxWidth>false</AutoMaxWidth>
+									</ExtendedTooltip>
+								</CheckBoxField>
+								<CheckBoxField name="ЗагружатьАвансовыеОтчеты" id="19">
+									<DataPath>ЗагружатьАвансовыеОтчеты</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Авансовые отчеты</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ЗагружатьАвансовыеОтчетыКонтекстноеМеню" id="20"/>
+									<ExtendedTooltip name="ЗагружатьАвансовыеОтчетыРасширеннаяПодсказка" id="21">
+										<AutoMaxWidth>false</AutoMaxWidth>
+									</ExtendedTooltip>
+								</CheckBoxField>
+								<UsualGroup name="ГруппаНастройкиОжидание" id="197">
+									<HorizontalStretch>true</HorizontalStretch>
+									<Group>HorizontalIfPossible</Group>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаНастройкиОжиданиеРасширеннаяПодсказка" id="198"/>
+									<ChildItems>
+										<PictureDecoration name="КартинкаНастройкиОжидание" id="199">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Картинка авторизация ожидание</v8:content>
+												</v8:item>
+											</Title>
+											<Picture>
+												<xr:Ref>CommonPicture.ДлительнаяОперация48БП</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ContextMenu name="КартинкаНастройкиОжиданиеКонтекстноеМеню" id="200"/>
+											<ExtendedTooltip name="КартинкаНастройкиОжиданиеРасширеннаяПодсказка" id="201"/>
+										</PictureDecoration>
+										<LabelDecoration name="НадписьНастройкиОжидание" id="202">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Рассчитываем начальные параметры...</v8:content>
+												</v8:item>
+											</Title>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<ContextMenu name="НадписьНастройкиОжиданиеКонтекстноеМеню" id="203"/>
+											<ExtendedTooltip name="НадписьНастройкиОжиданиеРасширеннаяПодсказка" id="204"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаНастройкиОшибкаАвторизации" id="189">
+									<Group>HorizontalIfPossible</Group>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<BackColor>style:ЦветФонаНекорректногоЗначенияБП</BackColor>
+									<ExtendedTooltip name="ГруппаНастройкиОшибкаАвторизацииРасширеннаяПодсказка" id="190"/>
+									<ChildItems>
+										<PictureDecoration name="КартинкаНастройкиОшибкаАвторизации" id="191">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Картинка авторизация ошибка</v8:content>
+												</v8:item>
+											</Title>
+											<Picture>
+												<xr:Ref>CommonPicture.Внимание16</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ContextMenu name="КартинкаНастройкиОшибкаАвторизацииКонтекстноеМеню" id="192"/>
+											<ExtendedTooltip name="КартинкаНастройкиОшибкаАвторизацииРасширеннаяПодсказка" id="193"/>
+										</PictureDecoration>
+										<LabelDecoration name="НадписьНастройкиОшибкаАвторизации" id="194">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Неверный логин или пароль. Вернитесь назад и укажите актуальные логин и пароль.</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="НадписьНастройкиОшибкаАвторизацииКонтекстноеМеню" id="195"/>
+											<ExtendedTooltip name="НадписьНастройкиОшибкаАвторизацииРасширеннаяПодсказка" id="196"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаПодтверждение" id="14">
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаПодтверждениеРасширеннаяПодсказка" id="15"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаПодтверждение" id="80">
+							<Group>Vertical</Group>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПодтверждениеРасширеннаяПодсказка" id="81"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаПодтверждениеПараметры" id="98">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Проверьте парамерты</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Representation>WeakSeparation</Representation>
+									<ExtendedTooltip name="ГруппаПодтверждениеПараметрыРасширеннаяПодсказка" id="99"/>
+									<ChildItems>
+										<InputField name="Наименование" id="100">
+											<DataPath>Наименование</DataPath>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="НаименованиеКонтекстноеМеню" id="101"/>
+											<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="102"/>
+										</InputField>
+										<InputField name="ПараметрОрганизация" id="103">
+											<DataPath>Организация</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="ПараметрОрганизацияКонтекстноеМеню" id="104"/>
+											<ExtendedTooltip name="ПараметрОрганизацияРасширеннаяПодсказка" id="105"/>
+										</InputField>
+										<InputField name="УчетнаяЗапись" id="106">
+											<DataPath>Логин</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Логин</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="УчетнаяЗаписьКонтекстноеМеню" id="107"/>
+											<ExtendedTooltip name="УчетнаяЗаписьРасширеннаяПодсказка" id="108"/>
+										</InputField>
+										<UsualGroup name="ГруппаПодтверждениеПараметрыНастройки" id="260">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Будут загружаться:</v8:content>
+												</v8:item>
+											</Title>
+											<Height>6</Height>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ExtendedTooltip name="ГруппаПодтверждениеПараметрыНастройкиРасширеннаяПодсказка" id="261"/>
+											<ChildItems>
+												<UsualGroup name="ГруппаПараметрЗагружатьОперацииСБилетами" id="169">
+													<Group>HorizontalIfPossible</Group>
+													<Representation>WeakSeparation</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаПараметрЗагружатьОперацииСБилетамиРасширеннаяПодсказка" id="170"/>
+													<ChildItems>
+														<PictureDecoration name="КартинкаПараметрЗагружатьОперацииСБилетами" id="171">
+															<Picture>
+																<xr:Ref>CommonPicture.ФлажокУзкий</xr:Ref>
+																<xr:LoadTransparent>false</xr:LoadTransparent>
+															</Picture>
+															<FileDragMode>AsFile</FileDragMode>
+															<ContextMenu name="КартинкаПараметрЗагружатьОперацииСБилетамиКонтекстноеМеню" id="172"/>
+															<ExtendedTooltip name="КартинкаПараметрЗагружатьОперацииСБилетамиРасширеннаяПодсказка" id="173"/>
+														</PictureDecoration>
+														<LabelDecoration name="НадписьПараметрЗагружатьОперацииСБилетами" id="174">
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Операции с билетами</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="НадписьПараметрЗагружатьОперацииСБилетамиКонтекстноеМеню" id="175"/>
+															<ExtendedTooltip name="НадписьПараметрЗагружатьОперацииСБилетамиРасширеннаяПодсказка" id="176"/>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="ГруппаПараметрЗагружатьФайлыЭлектронныхБилетов" id="241">
+													<Group>HorizontalIfPossible</Group>
+													<Representation>WeakSeparation</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаПараметрЗагружатьФайлыЭлектронныхБилетовРасширеннаяПодсказка" id="242"/>
+													<ChildItems>
+														<PictureDecoration name="КартинкаПараметрЗагружатьФайлыЭлектронныхБилетов" id="243">
+															<Picture>
+																<xr:Ref>CommonPicture.ФлажокУзкий</xr:Ref>
+																<xr:LoadTransparent>false</xr:LoadTransparent>
+															</Picture>
+															<FileDragMode>AsFile</FileDragMode>
+															<ContextMenu name="КартинкаПараметрЗагружатьФайлыЭлектронныхБилетовКонтекстноеМеню" id="244"/>
+															<ExtendedTooltip name="КартинкаПараметрЗагружатьФайлыЭлектронныхБилетовРасширеннаяПодсказка" id="245"/>
+														</PictureDecoration>
+														<LabelDecoration name="НадписьПараметрЗагружатьФайлыЭлектронныхБилетов" id="246">
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>PDF-файлы электронных билетов</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="НадписьПараметрЗагружатьФайлыЭлектронныхБилетовКонтекстноеМеню" id="247"/>
+															<ExtendedTooltip name="НадписьПараметрЗагружатьФайлыЭлектронныхБилетовРасширеннаяПодсказка" id="248"/>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="ГруппаПараметрЗагружатьАвансовыеОтчеты" id="249">
+													<Group>HorizontalIfPossible</Group>
+													<Representation>WeakSeparation</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаПараметрЗагружатьАвансовыеОтчетыРасширеннаяПодсказка" id="250"/>
+													<ChildItems>
+														<PictureDecoration name="КартинкаПараметрЗагружатьАвансовыеОтчеты" id="251">
+															<Picture>
+																<xr:Ref>CommonPicture.ФлажокУзкий</xr:Ref>
+																<xr:LoadTransparent>false</xr:LoadTransparent>
+															</Picture>
+															<FileDragMode>AsFile</FileDragMode>
+															<ContextMenu name="КартинкаПараметрЗагружатьАвансовыеОтчетыКонтекстноеМеню" id="252"/>
+															<ExtendedTooltip name="КартинкаПараметрЗагружатьАвансовыеОтчетыРасширеннаяПодсказка" id="253"/>
+														</PictureDecoration>
+														<LabelDecoration name="НадписьПараметрЗагружатьАвансовыеОтчеты" id="254">
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Авансовые отчеты</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="НадписьПараметрЗагружатьАвансовыеОтчетыКонтекстноеМеню" id="255"/>
+															<ExtendedTooltip name="НадписьПараметрЗагружатьАвансовыеОтчетыРасширеннаяПодсказка" id="256"/>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаИнформацияДляТехническогоСпециалиста" id="90">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Информация для технического специалиста</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Behavior>Collapsible</Behavior>
+									<ControlRepresentation>Button</ControlRepresentation>
+									<Representation>NormalSeparation</Representation>
+									<ExtendedTooltip name="ГруппаИнформацияДляТехническогоСпециалистаРасширеннаяПодсказка" id="91"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаИнформацияДляТехническогоСпециалистаОперацииСБилетами" id="187">
+											<Group>HorizontalIfPossible</Group>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ThroughAlign>Use</ThroughAlign>
+											<ExtendedTooltip name="ГруппаИнформацияДляТехническогоСпециалистаОперацииСБилетамиРасширеннаяПодсказка" id="188"/>
+											<ChildItems>
+												<InputField name="ТекущаяВерсияОперацийСБилетами" id="92">
+													<DataPath>ТекущаяВерсияОперацийСБилетами</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Текущая версия
+операций с билетами</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Загрузка операций с билетами начнется со следующей после текущей версии. Для загрузки всех операций с билетами начиная с самой первой укажите 0.</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ToolTipRepresentation>Button</ToolTipRepresentation>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="ТекущаяВерсияОперацийСБилетамиКонтекстноеМеню" id="93"/>
+													<ExtendedTooltip name="ТекущаяВерсияОперацийСБилетамиРасширеннаяПодсказка" id="94"/>
+													<Events>
+														<Event name="OnChange">ТекущаяВерсияОперацийСБилетамиПриИзменении</Event>
+													</Events>
+												</InputField>
+												<UsualGroup name="ГруппаИнформацияДляТехническогоСпециалистаНеудача" id="179">
+													<Group>HorizontalIfPossible</Group>
+													<Representation>WeakSeparation</Representation>
+													<ShowTitle>false</ShowTitle>
+													<BackColor>style:ЦветФонаНекорректногоЗначенияБП</BackColor>
+													<ExtendedTooltip name="ГруппаИнформацияДляТехническогоСпециалистаНеудачаРасширеннаяПодсказка" id="180"/>
+													<ChildItems>
+														<PictureDecoration name="КартинкаИнформацияДляТехническогоСпециалистаНеудача" id="181">
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Картинка авторизация неудача</v8:content>
+																</v8:item>
+															</Title>
+															<GroupVerticalAlign>Center</GroupVerticalAlign>
+															<Picture>
+																<xr:Ref>CommonPicture.ВниманиеКрасный</xr:Ref>
+																<xr:LoadTransparent>false</xr:LoadTransparent>
+															</Picture>
+															<ContextMenu name="КартинкаИнформацияДляТехническогоСпециалистаНеудачаКонтекстноеМеню" id="182"/>
+															<ExtendedTooltip name="КартинкаИнформацияДляТехническогоСпециалистаНеудачаРасширеннаяПодсказка" id="183"/>
+														</PictureDecoration>
+														<LabelDecoration name="НадписьИнформацияДляТехническогоСпециалистаНеудача" id="184">
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Не удалось определить. Укажите вручную.
+</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="НадписьИнформацияДляТехническогоСпециалистаНеудачаКонтекстноеМеню" id="185"/>
+															<ExtendedTooltip name="НадписьИнформацияДляТехническогоСпециалистаНеудачаРасширеннаяПодсказка" id="186"/>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+										<InputField name="ТекущийМаркерАвансовыхОтчетов" id="95">
+											<DataPath>ТекущийМаркерАвансовыхОтчетов</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Текущий маркер
+авансовых отчетов</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Загрузка авансовых отчётов начнётся с документа, измененного после текущего маркера. Для загрузки всех авансовых отчетов начиная с самого первого установите пустое значение, нажав кнопку очистки.</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<MaxWidth>26</MaxWidth>
+											<ClearButton>true</ClearButton>
+											<Mask>9999-99-99T99:99:99.999999</Mask>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="ТекущийМаркерАвансовыхОтчетовКонтекстноеМеню" id="96"/>
+											<ExtendedTooltip name="ТекущийМаркерАвансовыхОтчетовРасширеннаяПодсказка" id="97"/>
+											<Events>
+												<Event name="Clearing">ТекущийМаркерАвансовыхОтчетовОчистка</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаПотверждениеУведомления" id="237">
+									<Height>3</Height>
+									<Group>Vertical</Group>
+									<Representation>WeakSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаПотверждениеУведомленияРасширеннаяПодсказка" id="238"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаПодтверждениеОжидание" id="205">
+											<HorizontalStretch>true</HorizontalStretch>
+											<Group>HorizontalIfPossible</Group>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаПодтверждениеОжиданиеРасширеннаяПодсказка" id="206"/>
+											<ChildItems>
+												<PictureDecoration name="КартинкаПодтверждениеОжидание" id="207">
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Картинка авторизация ожидание</v8:content>
+														</v8:item>
+													</Title>
+													<Picture>
+														<xr:Ref>CommonPicture.ДлительнаяОперация48БП</xr:Ref>
+														<xr:LoadTransparent>false</xr:LoadTransparent>
+													</Picture>
+													<ContextMenu name="КартинкаПодтверждениеОжиданиеКонтекстноеМеню" id="208"/>
+													<ExtendedTooltip name="КартинкаПодтверждениеОжиданиеРасширеннаяПодсказка" id="209"/>
+												</PictureDecoration>
+												<LabelDecoration name="НадписьПодтверждениеОжидание" id="210">
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Записываем настройки и готовимся получать данные...</v8:content>
+														</v8:item>
+													</Title>
+													<GroupVerticalAlign>Center</GroupVerticalAlign>
+													<ContextMenu name="НадписьПодтверждениеОжиданиеКонтекстноеМеню" id="211"/>
+													<ExtendedTooltip name="НадписьПодтверждениеОжиданиеРасширеннаяПодсказка" id="212"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаПодтверждениеОшибкаАвторизации" id="213">
+											<Group>HorizontalIfPossible</Group>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<BackColor>style:ЦветФонаНекорректногоЗначенияБП</BackColor>
+											<ExtendedTooltip name="ГруппаПодтверждениеОшибкаАвторизацииРасширеннаяПодсказка" id="214"/>
+											<ChildItems>
+												<PictureDecoration name="КартинкаПодтверждениеОшибкаАвторизации" id="215">
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Картинка авторизация ошибка</v8:content>
+														</v8:item>
+													</Title>
+													<Picture>
+														<xr:Ref>CommonPicture.Внимание16</xr:Ref>
+														<xr:LoadTransparent>false</xr:LoadTransparent>
+													</Picture>
+													<ContextMenu name="КартинкаПодтверждениеОшибкаАвторизацииКонтекстноеМеню" id="216"/>
+													<ExtendedTooltip name="КартинкаПодтверждениеОшибкаАвторизацииРасширеннаяПодсказка" id="217"/>
+												</PictureDecoration>
+												<LabelDecoration name="НадписьПодтверждениеОшибкаАвторизации" id="218">
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Неверный логин или пароль. Вернитесь в начало и укажите актуальные логин и пароль.</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="НадписьПодтверждениеОшибкаАвторизацииКонтекстноеМеню" id="219"/>
+													<ExtendedTooltip name="НадписьПодтверждениеОшибкаАвторизацииРасширеннаяПодсказка" id="220"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаПодтверждениеНеудача" id="221">
+											<Group>HorizontalIfPossible</Group>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<BackColor>style:ЦветФонаНекорректногоЗначенияБП</BackColor>
+											<ExtendedTooltip name="ГруппаПодтверждениеНеудачаРасширеннаяПодсказка" id="222"/>
+											<ChildItems>
+												<PictureDecoration name="КартинкаПодтверждениеНеудача" id="223">
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Картинка авторизация неудача</v8:content>
+														</v8:item>
+													</Title>
+													<Picture>
+														<xr:Ref>CommonPicture.ВниманиеКрасный</xr:Ref>
+														<xr:LoadTransparent>false</xr:LoadTransparent>
+													</Picture>
+													<ContextMenu name="КартинкаПодтверждениеНеудачаКонтекстноеМеню" id="224"/>
+													<ExtendedTooltip name="КартинкаПодтверждениеНеудачаРасширеннаяПодсказка" id="225"/>
+												</PictureDecoration>
+												<LabelDecoration name="НадписьПодтверждениеНеудача" id="226">
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<Title formatted="true">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Не удалось установить соединение. Подробности в &lt;link action:openEventLog&gt;Журнале регистрации&lt;/&gt;.</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="НадписьПодтверждениеНеудачаКонтекстноеМеню" id="227"/>
+													<ExtendedTooltip name="НадписьПодтверждениеНеудачаРасширеннаяПодсказка" id="228"/>
+													<Events>
+														<Event name="URLProcessing">НадписьНеудачаОбработкаНавигационнойСсылки</Event>
+													</Events>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаПодтверждениеНетУведомлений" id="232">
+											<Group>HorizontalIfPossible</Group>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаПодтверждениеНетУведомленийРасширеннаяПодсказка" id="233"/>
+											<ChildItems>
+												<LabelDecoration name="НадписьПодтверждениеНетУведомлений" id="234">
+													<ContextMenu name="НадписьПодтверждениеНетУведомленийКонтекстноеМеню" id="235"/>
+													<ExtendedTooltip name="НадписьПодтверждениеНетУведомленийРасширеннаяПодсказка" id="236"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+								<CheckBoxField name="ВыполнитьЗагрузкуДанныхПослеЗакрытияМастера" id="257">
+									<DataPath>ВыполнитьЗагрузкуДанныхПослеЗакрытияМастера</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ВыполнитьЗагрузкуДанныхПослеЗакрытияМастераКонтекстноеМеню" id="258"/>
+									<ExtendedTooltip name="ВыполнитьЗагрузкуДанныхПослеЗакрытияМастераРасширеннаяПодсказка" id="259"/>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<UsualGroup name="ГруппаНавигация" id="115">
+			<Group>HorizontalIfPossible</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНавигацияРасширеннаяПодсказка" id="116"/>
+			<ChildItems>
+				<CommandBar name="ГруппаНавигацияКоманднаяПанельЛевая" id="125">
+					<ExtendedTooltip name="ГруппаНавигацияКоманднаяПанельЛеваяРасширеннаяПодсказка" id="126"/>
+					<ChildItems>
+						<Button name="Назад" id="121">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Command.Назад</CommandName>
+							<ShapeRepresentation>WhenActive</ShapeRepresentation>
+							<ExtendedTooltip name="НазадРасширеннаяПодсказка" id="122"/>
+						</Button>
+					</ChildItems>
+				</CommandBar>
+				<CommandBar name="ГруппаНавигацияКоманднаяПанельПравая" id="127">
+					<HorizontalLocation>Right</HorizontalLocation>
+					<ExtendedTooltip name="ГруппаНавигацияКоманднаяПанельПраваяРасширеннаяПодсказка" id="128"/>
+					<ChildItems>
+						<Button name="Далее" id="123">
+							<Type>CommandBarButton</Type>
+							<DefaultButton>true</DefaultButton>
+							<CommandName>Form.Command.Далее</CommandName>
+							<ButtonImportance>Main</ButtonImportance>
+							<ExtendedTooltip name="ДалееРасширеннаяПодсказка" id="124"/>
+						</Button>
+						<Button name="Отмена" id="177">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.StandardCommand.Cancel</CommandName>
+							<ExtendedTooltip name="ОтменаРасширеннаяПодсказка" id="178"/>
+						</Button>
+					</ChildItems>
+				</CommandBar>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Организация" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+		</Attribute>
+		<Attribute name="Логин" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Логин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+		</Attribute>
+		<Attribute name="Пароль" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пароль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+		</Attribute>
+		<Attribute name="ЗагружатьФайлыЭлектронныхБилетов" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загружать файлы электронных билетов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗагружатьАвансовыеОтчеты" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загружать авансовые отчеты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекущаяВерсияОперацийСБилетами" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущая версия операций с билетами</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекущийМаркерАвансовыхОтчетов" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущий маркер авансовых отчетов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>26</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаНачалаЗагрузкиДокументов" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата начала загрузки документов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+		</Attribute>
+		<Attribute name="Наименование" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Наименование</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+		</Attribute>
+		<Attribute name="ВыполнитьЗагрузкуДанныхПослеЗакрытияМастера" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить загрузку данных после закрытия мастера</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Назад" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>&lt; Назад</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Назад</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Назад</Action>
+		</Command>
+		<Command name="Далее" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Далее &gt;</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Далее</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Далее</Action>
+		</Command>
+	</Commands>
+</Form>

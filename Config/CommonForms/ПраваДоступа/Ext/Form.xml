@@ -2,7 +2,7 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
-	<Group>HorizontalIfPossible</Group>
+	<Group>Vertical</Group>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
 		<ChildItems>
@@ -14,10 +14,6 @@
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Включить в группу</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Add to group</v8:content>
 					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ФормаВключитьВГруппуРасширеннаяПодсказка" id="109"/>
@@ -31,10 +27,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Исключить из группы</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Remove from group</v8:content>
-					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ФормаИсключитьИзГруппыРасширеннаяПодсказка" id="110"/>
 			</Button>
@@ -47,10 +39,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Изменить группу</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Change group</v8:content>
-					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ФормаИзменитьГруппуРасширеннаяПодсказка" id="111"/>
 			</Button>
@@ -62,10 +50,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Отчет Права пользователя</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>User rights report</v8:content>
-					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ФормаОтчетПраваПользователяРасширеннаяПодсказка" id="159"/>
 			</Button>
@@ -76,10 +60,6 @@
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Обновить</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Refresh</v8:content>
 					</v8:item>
 				</Title>
 				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
@@ -93,10 +73,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Отчет по правам доступа (старый)</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Access rights report (the old one)</v8:content>
-					</v8:item>
 				</Title>
 				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 				<ExtendedTooltip name="ФормаОтчетПраваДоступаРасширеннаяПодсказка" id="112"/>
@@ -106,10 +82,6 @@
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Панель формы</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Form panel</v8:content>
 					</v8:item>
 				</Title>
 				<CommandSource>Form</CommandSource>
@@ -137,10 +109,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Недостаточно прав на просмотр</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Insufficient access rights.</v8:content>
-				</v8:item>
 			</Title>
 			<ContextMenu name="НедостаточноПравНаПросмотрКонтекстноеМеню" id="62"/>
 			<ExtendedTooltip name="НедостаточноПравНаПросмотрРасширеннаяПодсказка" id="116"/>
@@ -153,23 +121,64 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Права (роли) служебного пользователя не настраиваются интерактивно.</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Rights (roles) of utility users cannot be changed interactively.</v8:content>
-				</v8:item>
 			</Title>
 			<ContextMenu name="ПраваСлужебногоПользователяКонтекстноеМеню" id="167"/>
 			<ExtendedTooltip name="ПраваСлужебногоПользователяРасширеннаяПодсказка" id="168"/>
 		</LabelDecoration>
+		<UsualGroup name="НекорректныйСоставРолейПользователяИБ" id="171">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Некорректный состав ролей пользователя ИБ</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<VerticalAlign>Center</VerticalAlign>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="НекорректныйСоставРолейПользователяИБРасширеннаяПодсказка" id="172"/>
+			<ChildItems>
+				<PictureDecoration name="НекорректныйСоставРолейПользователяИБКартинка" id="173">
+					<SkipOnInput>false</SkipOnInput>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Некорректный состав ролей пользователя ИБ (картинка)</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>StdPicture.DialogExclamation</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<FileDragMode>AsFile</FileDragMode>
+					<ContextMenu name="НекорректныйСоставРолейПользователяИБКартинкаКонтекстноеМеню" id="174"/>
+					<ExtendedTooltip name="НекорректныйСоставРолейПользователяИБКартинкаРасширеннаяПодсказка" id="175"/>
+				</PictureDecoration>
+				<LabelDecoration name="НекорректныйСоставРолейПользователяИБНадпись" id="176">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<SkipOnInput>false</SkipOnInput>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Роли пользователя информационной базы отличаются от настроенных.</v8:content>
+						</v8:item>
+					</Title>
+					<VerticalAlign>Center</VerticalAlign>
+					<ContextMenu name="НекорректныйСоставРолейПользователяИБНадписьКонтекстноеМеню" id="177"/>
+					<ExtendedTooltip name="НекорректныйСоставРолейПользователяИБНадписьРасширеннаяПодсказка" id="178"/>
+					<Events>
+						<Event name="URLProcessing">НекорректныйСоставРолейПользователяИБНадписьОбработкаНавигационнойСсылки</Event>
+					</Events>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
 		<Pages name="ГруппыДоступаИРоли" id="83">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группы доступа и роли</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Access groups and roles</v8:content>
 				</v8:item>
 			</Title>
 			<PagesRepresentation>TabsOnTop</PagesRepresentation>
@@ -181,10 +190,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группы доступа</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Access groups</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
@@ -194,6 +199,7 @@
 							<Representation>List</Representation>
 							<ReadOnly>true</ReadOnly>
 							<DefaultItem>true</DefaultItem>
+							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
 							<InitialTreeView>ExpandTopLevel</InitialTreeView>
@@ -206,10 +212,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группы доступа</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Access groups</v8:content>
-								</v8:item>
 							</Title>
 							<CommandSet>
 								<ExcludedCommand>Add</ExcludedCommand>
@@ -219,6 +221,7 @@
 								<ExcludedCommand>EndEdit</ExcludedCommand>
 								<ExcludedCommand>MoveDown</ExcludedCommand>
 								<ExcludedCommand>MoveUp</ExcludedCommand>
+								<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 							</CommandSet>
@@ -238,26 +241,18 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Изменить группу</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Change group</v8:content>
-											</v8:item>
 										</Title>
 										<ExtendedTooltip name="ГруппыДоступаКонтекстноеМенюИзменитьГруппуРасширеннаяПодсказка" id="119"/>
 									</Button>
-									<ButtonGroup name="ГруппыДоступаКонтекстноеАвтоМеню" id="52">
+									<ButtonGroup name="ГруппыДоступаСтандартноеКонтекстноеМеню" id="52">
 										<Title>
 											<v8:item>
 												<v8:lang>ru</v8:lang>
-												<v8:content>Группы доступа контекстное авто меню</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Access groups auto context menu</v8:content>
+												<v8:content>Группы доступа стандартное контекстное меню</v8:content>
 											</v8:item>
 										</Title>
 										<CommandSource>Item.ГруппыДоступа</CommandSource>
-										<ExtendedTooltip name="ГруппыДоступаКонтекстноеАвтоМенюРасширеннаяПодсказка" id="120"/>
+										<ExtendedTooltip name="ГруппыДоступаСтандартноеКонтекстноеМенюРасширеннаяПодсказка" id="120"/>
 									</ButtonGroup>
 								</ChildItems>
 							</ContextMenu>
@@ -272,10 +267,6 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Включить в группу</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Add to group</v8:content>
-											</v8:item>
 										</Title>
 										<ExtendedTooltip name="ГруппыДоступаВключитьВГруппуРасширеннаяПодсказка" id="121"/>
 									</Button>
@@ -286,10 +277,6 @@
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Исключить из группы</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Remove from group</v8:content>
 											</v8:item>
 										</Title>
 										<ExtendedTooltip name="ГруппыДоступаИсключитьИзГруппыРасширеннаяПодсказка" id="122"/>
@@ -302,31 +289,19 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Изменить группу</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Change group</v8:content>
-											</v8:item>
 										</Title>
 										<ExtendedTooltip name="ГруппыДоступаИзменитьГруппуРасширеннаяПодсказка" id="123"/>
 									</Button>
-									<SearchStringAddition name="ГруппыДоступаСтрокаПоиск" id="160">
-										<AdditionSource>
-											<Item>ГруппыДоступа</Item>
-											<Type>SearchStringRepresentation</Type>
-										</AdditionSource>
+									<ButtonGroup name="ГруппыДоступаСтандартныеКоманды" id="182">
 										<Title>
 											<v8:item>
 												<v8:lang>ru</v8:lang>
-												<v8:content>Поиск</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Search</v8:content>
+												<v8:content>Группы доступа стандартные команды</v8:content>
 											</v8:item>
 										</Title>
-										<ContextMenu name="ГруппыДоступаСтрокаПоискКонтекстноеМеню" id="161"/>
-										<ExtendedTooltip name="ГруппыДоступаСтрокаПоискРасширеннаяПодсказка" id="162"/>
-									</SearchStringAddition>
+										<CommandSource>Item.ГруппыДоступа</CommandSource>
+										<ExtendedTooltip name="ГруппыДоступаСтандартныеКомандыРасширеннаяПодсказка" id="183"/>
+									</ButtonGroup>
 								</ChildItems>
 							</AutoCommandBar>
 							<ExtendedTooltip name="ГруппыДоступаРасширеннаяПодсказка" id="124"/>
@@ -366,10 +341,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Наименование</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Description</v8:content>
-										</v8:item>
 									</Title>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
@@ -383,10 +354,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Профиль</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Profile</v8:content>
-										</v8:item>
 									</Title>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
@@ -399,10 +366,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Ответственный</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Person responsible</v8:content>
 										</v8:item>
 									</Title>
 									<EditMode>EnterOnInput</EditMode>
@@ -421,10 +384,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Описание выбранной группы доступа</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>The description of the selected access group.</v8:content>
-								</v8:item>
 							</ToolTip>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<Height>2</Height>
@@ -438,10 +397,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Предупреждение есть скрытые группы доступа</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Warning hidden access groups available</v8:content>
-								</v8:item>
 							</Title>
 							<Group>HorizontalIfPossible</Group>
 							<Behavior>Usual</Behavior>
@@ -454,10 +409,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Есть запрещенные группы картинка</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Denied groups available picture</v8:content>
 										</v8:item>
 									</Title>
 									<Picture>
@@ -477,12 +428,6 @@
 которые недоступны для просмотра,
 так как недостаточно прав доступа.</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Some of the access groups are hidden
-due to insufficient access rights.
-</v8:content>
-										</v8:item>
 									</Title>
 									<VerticalAlign>Center</VerticalAlign>
 									<ContextMenu name="ЕстьЗапрещенныеГруппыТекстКонтекстноеМеню" id="65"/>
@@ -497,10 +442,6 @@ due to insufficient access rights.
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Разрешенные действия (роли)</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Allowed actions (roles)</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
@@ -532,29 +473,24 @@ due to insufficient access rights.
 									<v8:lang>ru</v8:lang>
 									<v8:content>Роли</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Roles</v8:content>
-								</v8:item>
 							</Title>
 							<CommandSet>
 								<ExcludedCommand>Add</ExcludedCommand>
+								<ExcludedCommand>Change</ExcludedCommand>
 								<ExcludedCommand>Copy</ExcludedCommand>
-								<ExcludedCommand>CopyToClipboard</ExcludedCommand>
 								<ExcludedCommand>Delete</ExcludedCommand>
 								<ExcludedCommand>EndEdit</ExcludedCommand>
 								<ExcludedCommand>HierarchicalList</ExcludedCommand>
 								<ExcludedCommand>List</ExcludedCommand>
 								<ExcludedCommand>MoveDown</ExcludedCommand>
 								<ExcludedCommand>MoveUp</ExcludedCommand>
-								<ExcludedCommand>OutputList</ExcludedCommand>
+								<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 								<ExcludedCommand>Tree</ExcludedCommand>
 							</CommandSet>
-							<ContextMenu name="РолиКонтекстноеМеню" id="86">
-								<Autofill>false</Autofill>
-							</ContextMenu>
+							<SearchStringLocation>CommandBar</SearchStringLocation>
+							<ContextMenu name="РолиКонтекстноеМеню" id="86"/>
 							<AutoCommandBar name="РолиКоманднаяПанель" id="87">
 								<Autofill>false</Autofill>
 								<ChildItems>
@@ -566,31 +502,30 @@ due to insufficient access rights.
 												<v8:lang>ru</v8:lang>
 												<v8:content>По подсистемам</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Group by subsystem</v8:content>
-											</v8:item>
 										</Title>
 										<ExtendedTooltip name="РолиПоказатьПодсистемыРолейРасширеннаяПодсказка" id="133"/>
 									</Button>
-									<SearchStringAddition name="РолиСтрокаПоиск" id="163">
-										<AdditionSource>
-											<Item>Роли</Item>
-											<Type>SearchStringRepresentation</Type>
-										</AdditionSource>
+									<Button name="РолиОтчетПраваРолей" id="169">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.РолиОтчетПраваРолей</CommandName>
 										<Title>
 											<v8:item>
 												<v8:lang>ru</v8:lang>
-												<v8:content>Поиск</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Search</v8:content>
+												<v8:content>Права ролей</v8:content>
 											</v8:item>
 										</Title>
-										<ContextMenu name="РолиСтрокаПоискКонтекстноеМеню" id="164"/>
-										<ExtendedTooltip name="РолиСтрокаПоискРасширеннаяПодсказка" id="165"/>
-									</SearchStringAddition>
+										<ExtendedTooltip name="РолиОтчетПраваРолейРасширеннаяПодсказка" id="170"/>
+									</Button>
+									<ButtonGroup name="РолиСтандартныеКоманды" id="184">
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Роли стандартные команды</v8:content>
+											</v8:item>
+										</Title>
+										<CommandSource>Item.Роли</CommandSource>
+										<ExtendedTooltip name="РолиСтандартныеКомандыРасширеннаяПодсказка" id="185"/>
+									</ButtonGroup>
 								</ChildItems>
 							</AutoCommandBar>
 							<ExtendedTooltip name="РолиРасширеннаяПодсказка" id="134"/>
@@ -625,10 +560,6 @@ due to insufficient access rights.
 											<v8:lang>ru</v8:lang>
 											<v8:content>Роли колонок</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Role columns</v8:content>
-										</v8:item>
 									</Title>
 									<Group>InCell</Group>
 									<ExtendedTooltip name="РолиКолонокРасширеннаяПодсказка" id="135"/>
@@ -640,10 +571,6 @@ due to insufficient access rights.
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Пометка</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Checkbox</v8:content>
 												</v8:item>
 											</Title>
 											<EditMode>Directly</EditMode>
@@ -659,10 +586,6 @@ due to insufficient access rights.
 													<v8:lang>ru</v8:lang>
 													<v8:content>Разрешенное действие (роль)</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Allowed action (role)</v8:content>
-												</v8:item>
 											</Title>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
@@ -671,6 +594,20 @@ due to insufficient access rights.
 										</InputField>
 									</ChildItems>
 								</ColumnGroup>
+								<InputField name="РолиИмя" id="179">
+									<DataPath>Роли.Имя</DataPath>
+									<UserVisible>
+										<xr:Common>false</xr:Common>
+									</UserVisible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Имя роли</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="РолиИмяКонтекстноеМеню" id="180"/>
+									<ExtendedTooltip name="РолиИмяРасширеннаяПодсказка" id="181"/>
+								</InputField>
 							</ChildItems>
 						</Table>
 					</ChildItems>
@@ -690,10 +627,6 @@ due to insufficient access rights.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группы доступа</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Access groups</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>v8:ValueTable</v8:Type>
@@ -704,10 +637,6 @@ due to insufficient access rights.
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Наименование</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Description</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -729,10 +658,6 @@ due to insufficient access rights.
 							<v8:lang>ru</v8:lang>
 							<v8:content>Профиль</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Profile</v8:content>
-						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:string</v8:Type>
@@ -748,10 +673,6 @@ due to insufficient access rights.
 							<v8:lang>ru</v8:lang>
 							<v8:content>Комментарий</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Comment</v8:content>
-						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:string</v8:Type>
@@ -766,10 +687,6 @@ due to insufficient access rights.
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Ответственный</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Person responsible</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -807,10 +724,6 @@ due to insufficient access rights.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Роли</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Roles</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>v8:ValueTree</v8:Type>
@@ -822,10 +735,6 @@ due to insufficient access rights.
 							<v8:lang>ru</v8:lang>
 							<v8:content>Пометка</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Checkbox</v8:content>
-						</v8:item>
 					</Title>
 					<Type>
 						<v8:Type>xs:boolean</v8:Type>
@@ -836,10 +745,6 @@ due to insufficient access rights.
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Разрешенное действие (роль)</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Allowed action (role)</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
@@ -861,6 +766,12 @@ due to insufficient access rights.
 					</Type>
 				</Column>
 				<Column name="Имя" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя роли</v8:content>
+						</v8:item>
+					</Title>
 					<Type>
 						<v8:Type>xs:string</v8:Type>
 						<v8:StringQualifiers>
@@ -913,19 +824,11 @@ due to insufficient access rights.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Включить в группу</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Add to group</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Включить в группу доступа</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Add to access group.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ВключитьВГруппу</Action>
@@ -937,19 +840,11 @@ due to insufficient access rights.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Исключить из группы</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Remove from group</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Исключить из группы доступа</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Remove from access group.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ИсключитьИзГруппы</Action>
@@ -961,19 +856,11 @@ due to insufficient access rights.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Изменить группу</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Edit group</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Изменить группу доступа</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Edit access group.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Shortcut>F2</Shortcut>
@@ -991,10 +878,6 @@ due to insufficient access rights.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Обновить</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Refresh</v8:content>
-				</v8:item>
 			</Title>
 			<Shortcut>F5</Shortcut>
 			<Picture>
@@ -1009,10 +892,6 @@ due to insufficient access rights.
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отчет по правам доступа (старый)</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Access rights report (the old one)</v8:content>
 				</v8:item>
 			</Title>
 			<Picture>
@@ -1029,19 +908,11 @@ due to insufficient access rights.
 					<v8:lang>ru</v8:lang>
 					<v8:content>По подсистемам</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Group by subsystem</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группировать список ролей по подсистемам</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Group roles by subsystem.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -1058,10 +929,6 @@ due to insufficient access rights.
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отчет Права пользователя</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>User rights report</v8:content>
-				</v8:item>
 			</Title>
 			<Picture>
 				<xr:Ref>StdPicture.Report</xr:Ref>
@@ -1070,14 +937,28 @@ due to insufficient access rights.
 			<Action>ОтчетПраваПользователя</Action>
 			<Representation>TextPicture</Representation>
 		</Command>
+		<Command name="РолиОтчетПраваРолей" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Права ролей</v8:content>
+				</v8:item>
+			</Title>
+			<Picture>
+				<xr:Ref>StdPicture.Report</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>РолиОтчетПраваРолей</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
 	</Commands>
 	<Parameters>
 		<Parameter name="Пользователь">
 			<Type>
 				<v8:Type>cfg:CatalogRef.ВнешниеПользователи</v8:Type>
-				<v8:Type>cfg:CatalogRef.Пользователи</v8:Type>
 				<v8:Type>cfg:CatalogRef.ГруппыВнешнихПользователей</v8:Type>
 				<v8:Type>cfg:CatalogRef.ГруппыПользователей</v8:Type>
+				<v8:Type>cfg:CatalogRef.Пользователи</v8:Type>
 			</Type>
 			<KeyParameter>true</KeyParameter>
 		</Parameter>

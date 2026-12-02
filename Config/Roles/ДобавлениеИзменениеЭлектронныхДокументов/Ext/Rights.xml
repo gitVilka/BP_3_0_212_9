@@ -77,33 +77,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Configuration.УправлениеАвтотранспортомПроф</name>
-		<right>
-			<name>MainWindowModeNormal</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>MainWindowModeWorkplace</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>MainWindowModeEmbeddedWorkplace</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>MainWindowModeFullscreenWorkplace</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>MainWindowModeKiosk</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>AnalyticsSystemClient</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>DataProcessor.КриптографияБЭД</name>
 		<right>
 			<name>Use</name>
@@ -888,7 +861,7 @@
 		</right>
 	</object>
 	<object>
-		<name>DataProcessor.ПодписаниеДанныхВМобильномЭДО</name>
+		<name>DataProcessor.ПодписаниеИШифрованиеДанныхВМобильномЭДО</name>
 		<right>
 			<name>Use</name>
 			<value>true</value>
@@ -906,6 +879,102 @@
 		</right>
 		<right>
 			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Document.ЧерновикЭлектронногоДокументаЭДО</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+			<restrictionByCondition>
+				<condition>#Если &amp;ОграничениеДоступаНаУровнеЗаписейУниверсально #Тогда
+#ДляОбъекта("")
+#Иначе
+#ПоЗначениямРасширенный( "Документ.ЧерновикЭлектронногоДокументаЭДО", "","", "", "", 
+"Организации", "ВЫРАЗИТЬ(Т.ПолучательДляДокумента КАК Справочник.Организации)", "ИЛИ",
+"Организации", "Т.ЭлектронныйДокументИсточник.Организация", "ИЛИ", 
+"Организации", "Т.СозданныеДокументы.ЭлектронныйДокумент.Организация", "",
+"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
+#КонецЕсли</condition>
+			</restrictionByCondition>
+		</right>
+		<right>
+			<name>Insert</name>
+			<value>true</value>
+			<restrictionByCondition>
+				<condition>#Если &amp;ОграничениеДоступаНаУровнеЗаписейУниверсально #Тогда
+#ДляОбъекта("")
+#Иначе
+#ПоЗначениямРасширенный( "Документ.ЧерновикЭлектронногоДокументаЭДО", "","", "", "", 
+"Организации", "ВЫРАЗИТЬ(Т.ПолучательДляДокумента КАК Справочник.Организации)", "ИЛИ",
+"Организации", "Т.ЭлектронныйДокументИсточник.Организация", "ИЛИ", 
+"Организации", "Т.СозданныеДокументы.ЭлектронныйДокумент.Организация", "",
+"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
+#КонецЕсли</condition>
+			</restrictionByCondition>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+			<restrictionByCondition>
+				<condition>#Если &amp;ОграничениеДоступаНаУровнеЗаписейУниверсально #Тогда
+#ДляОбъекта("")
+#Иначе
+#ПоЗначениямРасширенный( "Документ.ЧерновикЭлектронногоДокументаЭДО", "","", "", "", 
+"Организации", "ВЫРАЗИТЬ(Т.ПолучательДляДокумента КАК Справочник.Организации)", "ИЛИ",
+"Организации", "Т.ЭлектронныйДокументИсточник.Организация", "ИЛИ", 
+"Организации", "Т.СозданныеДокументы.ЭлектронныйДокумент.Организация", "",
+"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
+#КонецЕсли</condition>
+			</restrictionByCondition>
+		</right>
+		<right>
+			<name>Posting</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>UndoPosting</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveInsert</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveSetDeletionMark</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveClearDeletionMark</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractivePosting</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractivePostingRegular</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveUndoPosting</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveChangeOfPosted</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InputByString</name>
 			<value>true</value>
 		</right>
 	</object>
@@ -1343,6 +1412,33 @@
 		</right>
 		<right>
 			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Configuration.БухгалтерияПредприятия</name>
+		<right>
+			<name>MainWindowModeNormal</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeWorkplace</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeEmbeddedWorkplace</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeFullscreenWorkplace</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeKiosk</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>AnalyticsSystemClient</name>
 			<value>true</value>
 		</right>
 	</object>

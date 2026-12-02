@@ -16,10 +16,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отборы</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Filters</v8:content>
-				</v8:item>
 			</Title>
 			<Group>HorizontalIfPossible</Group>
 			<Representation>WeakSeparation</Representation>
@@ -27,15 +23,11 @@
 			<ExtendedTooltip name="ГруппаОтборыРасширеннаяПодсказка" id="38"/>
 			<ChildItems>
 				<InputField name="ОрганизацияОтбор" id="39">
-					<DataPath>Организация</DataPath>
+					<DataPath>ОрганизацияОтбор</DataPath>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Организация</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Company</v8:content>
 						</v8:item>
 					</Title>
 					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
@@ -45,21 +37,17 @@
 						<Event name="OnChange">ОрганизацияОтборПриИзменении</Event>
 					</Events>
 				</InputField>
-				<InputField name="ФизическоеЛицо" id="42">
-					<DataPath>ФизическоеЛицо</DataPath>
+				<InputField name="ФизическоеЛицоОтбор" id="42">
+					<DataPath>ФизическоеЛицоОтбор</DataPath>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Физическое лицо</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Individual</v8:content>
-						</v8:item>
 					</Title>
 					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-					<ContextMenu name="ФизическоеЛицоКонтекстноеМеню" id="43"/>
-					<ExtendedTooltip name="ФизическоеЛицоРасширеннаяПодсказка" id="44"/>
+					<ContextMenu name="ФизическоеЛицоОтборКонтекстноеМеню" id="43"/>
+					<ExtendedTooltip name="ФизическоеЛицоОтборРасширеннаяПодсказка" id="44"/>
 					<Events>
 						<Event name="OnChange">ФизическоеЛицоПриИзменении</Event>
 					</Events>
@@ -71,10 +59,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Командная панель</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Command bar</v8:content>
 				</v8:item>
 			</Title>
 			<CommandSource>Item.Список</CommandSource>
@@ -92,10 +76,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа пользовательских настроек</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>User settings group</v8:content>
 				</v8:item>
 			</Title>
 			<VerticalStretch>false</VerticalStretch>
@@ -177,10 +157,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Представление</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Presentation</v8:content>
-						</v8:item>
 					</Title>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="51"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="52"/>
@@ -197,28 +173,9 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>ИНН физ. лица</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Individual's TIN</v8:content>
-						</v8:item>
 					</Title>
 					<ContextMenu name="ИННФЛКонтекстноеМеню" id="26"/>
 					<ExtendedTooltip name="ИННФЛРасширеннаяПодсказка" id="27"/>
-				</LabelField>
-				<LabelField name="Фамилия" id="19">
-					<DataPath>Список.Фамилия</DataPath>
-					<ContextMenu name="ФамилияКонтекстноеМеню" id="20"/>
-					<ExtendedTooltip name="ФамилияРасширеннаяПодсказка" id="21"/>
-				</LabelField>
-				<LabelField name="Имя" id="28">
-					<DataPath>Список.Имя</DataPath>
-					<ContextMenu name="ИмяКонтекстноеМеню" id="29"/>
-					<ExtendedTooltip name="ИмяРасширеннаяПодсказка" id="30"/>
-				</LabelField>
-				<LabelField name="Отчество" id="31">
-					<DataPath>Список.Отчество</DataPath>
-					<ContextMenu name="ОтчествоКонтекстноеМеню" id="32"/>
-					<ExtendedTooltip name="ОтчествоРасширеннаяПодсказка" id="33"/>
 				</LabelField>
 				<LabelField name="Организация" id="34">
 					<DataPath>Список.Организация</DataPath>
@@ -261,30 +218,22 @@
 				</ListSettings>
 			</Settings>
 		</Attribute>
-		<Attribute name="Организация" id="2">
+		<Attribute name="ОрганизацияОтбор" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Организация</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Company</v8:content>
+					<v8:content>Организация отбор</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
 				<v8:TypeSet>cfg:DefinedType.Организация</v8:TypeSet>
 			</Type>
 		</Attribute>
-		<Attribute name="ФизическоеЛицо" id="3">
+		<Attribute name="ФизическоеЛицоОтбор" id="3">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Физическое лицо</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Individual</v8:content>
+					<v8:content>Физическое лицо отбор</v8:content>
 				</v8:item>
 			</Title>
 			<Type>

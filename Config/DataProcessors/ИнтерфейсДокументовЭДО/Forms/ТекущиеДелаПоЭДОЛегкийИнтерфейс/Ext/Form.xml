@@ -1539,6 +1539,12 @@
 																				</Popup>
 																			</ChildItems>
 																		</ButtonGroup>
+																		<Button name="СменитьОтветственногоВходящие" id="2333">
+																			<Type>CommandBarButton</Type>
+																			<CommandName>Form.Command.СменитьОтветственного</CommandName>
+																			<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+																			<ExtendedTooltip name="СменитьОтветственногоВходящиеРасширеннаяПодсказка" id="2334"/>
+																		</Button>
 																		<Button name="ПолучитьСсылкуВходящие" id="1537">
 																			<Type>CommandBarButton</Type>
 																			<CommandName>Form.Item.ВходящиеЭлектронныеДокументы.StandardCommand.GetURL</CommandName>
@@ -2063,6 +2069,12 @@
 																				</Popup>
 																			</ChildItems>
 																		</ButtonGroup>
+																		<Button name="СменитьОтветственногоИсходящие" id="2335">
+																			<Type>CommandBarButton</Type>
+																			<CommandName>Form.Command.СменитьОтветственного</CommandName>
+																			<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+																			<ExtendedTooltip name="СменитьОтветственногоИсходящиеРасширеннаяПодсказка" id="2336"/>
+																		</Button>
 																		<Button name="ПолучитьСсылкуИсходящие" id="1557">
 																			<Type>CommandBarButton</Type>
 																			<CommandName>Form.Item.ИсходящиеЭлектронныеДокументы.StandardCommand.GetURL</CommandName>
@@ -3876,6 +3888,11 @@
 																			</Popup>
 																		</ChildItems>
 																	</ButtonGroup>
+																	<Button name="ВходящиеЭлектронныеДокументыСменитьОтветственного" id="2331">
+																		<Type>CommandBarButton</Type>
+																		<CommandName>Form.Command.СменитьОтветственного</CommandName>
+																		<ExtendedTooltip name="ВходящиеЭлектронныеДокументыСменитьОтветственногоРасширеннаяПодсказка" id="2332"/>
+																	</Button>
 																	<Button name="ВходящиеЭлектронныеДокументыКонтекстноеМенюПолучитьСсылку" id="1850">
 																		<Type>CommandBarButton</Type>
 																		<CommandName>Form.Item.ВходящиеЭлектронныеДокументы.StandardCommand.GetURL</CommandName>
@@ -4567,6 +4584,11 @@
 																			</Popup>
 																		</ChildItems>
 																	</ButtonGroup>
+																	<Button name="ИсходящиеЭлектронныеДокументыСменитьОтветственного" id="2337">
+																		<Type>CommandBarButton</Type>
+																		<CommandName>Form.Command.СменитьОтветственного</CommandName>
+																		<ExtendedTooltip name="ИсходящиеЭлектронныеДокументыСменитьОтветственногоРасширеннаяПодсказка" id="2338"/>
+																	</Button>
 																	<Button name="ИсходящиеЭлектронныеДокументыКонтекстноеМенюПолучитьСсылку" id="1852">
 																		<Type>CommandBarButton</Type>
 																		<CommandName>Form.Item.ИсходящиеЭлектронныеДокументы.StandardCommand.GetURL</CommandName>
@@ -7595,7 +7617,12 @@
 	И НЕ СостоянияЭД.СсылкаНаОбъект ССЫЛКА Справочник.НастройкиЭДО
 	И НЕ СостоянияЭД.СсылкаНаОбъект ССЫЛКА Справочник.УдалитьСоглашенияОбИспользованииЭД
 	И НЕ ТИПЗНАЧЕНИЯ(СостоянияЭД.СсылкаНаОбъект) В (&amp;ТипыДоговорСКонтрагентомЭДО)
-	И СостоянияЭД.Вид &lt;&gt; ""</QueryText>
+	И СостоянияЭД.Вид &lt;&gt; ""
+	И СостоянияЭД.Организация В
+		(ВЫБРАТЬ РАЗЛИЧНЫЕ
+			УчетныеЗаписиЭДО.Организация
+		ИЗ
+			РегистрСведений.УчетныеЗаписиЭДО КАК УчетныеЗаписиЭДО)</QueryText>
 				<MainTable>InformationRegister.СостоянияПоОбъектамУчетаЭДО</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -9593,5 +9620,47 @@
 			<Action>ЗапроситьУточнение</Action>
 			<Representation>TextPicture</Representation>
 		</Command>
+		<Command name="СменитьОтветственного" id="60">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сменить ответственного</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить ответственного за обработку электронных документов</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ПеренаправитьЭлектронныйДокумент</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СменитьОтветственногоКоманда</Action>
+			<FunctionalOptions>
+				<Item>FunctionalOption.ИспользоватьРазделениеДокументовПоОтветственнымЭДО</Item>
+			</FunctionalOptions>
+		</Command>
 	</Commands>
+	<Parameters>
+		<Parameter name="Раздел">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Parameter>
+		<Parameter name="ОтборВходящихДокументов">
+			<Type/>
+		</Parameter>
+		<Parameter name="ОтборИсходящихДокументов">
+			<Type/>
+		</Parameter>
+		<Parameter name="ОтборУчетныхДокументов">
+			<Type/>
+		</Parameter>
+	</Parameters>
 </Form>

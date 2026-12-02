@@ -117,6 +117,35 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаДемоРежим" id="452">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа демо режим</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>HorizontalIfPossible</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаДемоРежимРасширеннаяПодсказка" id="453"/>
+			<ChildItems>
+				<LabelDecoration name="НадписьДемоРежима" id="454">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<HorizontalStretch>false</HorizontalStretch>
+					<Title formatted="true">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>&lt;font Almarai, Arial, sans-serif&gt;&lt;fontsize 10&gt;&lt;color #333333&gt;&lt;b&gt;Включён демонстрационный режим. &lt;/&gt;&lt;/&gt;&lt;/&gt;&lt;/&gt;&lt;font Almarai, Arial, sans-serif&gt;&lt;fontsize 10&gt;&lt;color #333333&gt;Обмен документами осуществляется с тестовым контуром.&lt;/&gt;&lt;/&gt;&lt;/&gt;
+</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НадписьДемоРежимаКонтекстноеМеню" id="455"/>
+					<ExtendedTooltip name="НадписьДемоРежимаРасширеннаяПодсказка" id="456"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаДанные" id="262">
 			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
@@ -224,6 +253,9 @@
 													<HorizontalAlign>Center</HorizontalAlign>
 													<ContextMenu name="НавигацияКартинкаКонтекстноеМеню" id="252"/>
 													<ExtendedTooltip name="НавигацияКартинкаРасширеннаяПодсказка" id="253"/>
+													<Events>
+														<Event name="URLProcessing">НавигацияКартинкаОбработкаНавигационнойСсылки</Event>
+													</Events>
 												</LabelDecoration>
 												<UsualGroup name="ГруппаТекстыНавигации" id="254">
 													<Title>
@@ -832,7 +864,7 @@
 																		</LabelDecoration>
 																		<Button name="ЗаполнитьТитулГрузоотправителяСоставительДоверенность" id="431">
 																			<Type>Hyperlink</Type>
-																			<CommandName>Form.Command.ЗаполнитьТитулПеревозчикаСоставительДоверенность</CommandName>
+																			<CommandName>Form.Command.ЗаполнитьТитулГрузоотправителяСоставительДоверенность</CommandName>
 																			<Title>
 																				<v8:item>
 																					<v8:lang>ru</v8:lang>

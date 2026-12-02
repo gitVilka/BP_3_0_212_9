@@ -2,33 +2,154 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<GroupList>2:02023637-7868-4a5f-8576-835a76e0c9ba</GroupList>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<Button name="ФормаПодобратьИзКлассификатора" id="53">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ПодобратьИзКлассификатора</CommandName>
-				<ExtendedTooltip name="ФормаПодобратьИзКлассификатораРасширеннаяПодсказка" id="54"/>
-			</Button>
-			<Button name="ФормаОбновитьИзКлассификатора" id="59">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ОбновитьИзКлассификатора</CommandName>
-				<ExtendedTooltip name="ФормаОбновитьИзКлассификатораРасширеннаяПодсказка" id="60"/>
-			</Button>
-			<Button name="ФормаИзменитьВыделенные" id="55">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ИзменитьВыделенные</CommandName>
-				<ExtendedTooltip name="ФормаИзменитьВыделенныеРасширеннаяПодсказка" id="56"/>
-			</Button>
-		</ChildItems>
+		<Autofill>false</Autofill>
 	</AutoCommandBar>
 	<Events>
-		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<CommandBar name="ГруппаКоманднаяПанель" id="46">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Командная панель</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ГруппаКоманднаяПанельРасширеннаяПодсказка" id="47"/>
+			<ChildItems>
+				<ButtonGroup name="ГруппаВажныеКоманды" id="48">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Важные команды</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаВажныеКомандыРасширеннаяПодсказка" id="49"/>
+					<ChildItems>
+						<Popup name="ГруппаСоздать" id="83">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Создать</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="ГруппаСоздатьРасширеннаяПодсказка" id="84"/>
+							<ChildItems>
+								<Button name="ФормаПодобратьИзКлассификатора" id="33">
+									<Type>CommandBarButton</Type>
+									<CommandName>Form.Command.ПодобратьИзКлассификатора</CommandName>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>По классификатору...</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="ФормаПодобратьИзКлассификатораExtendedTooltip" id="36"/>
+								</Button>
+								<Button name="Создать" id="67">
+									<Type>CommandBarButton</Type>
+									<CommandName>Form.StandardCommand.Create</CommandName>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Новый</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="СоздатьРасширеннаяПодсказка" id="68"/>
+								</Button>
+							</ChildItems>
+						</Popup>
+						<Button name="Скопировать" id="71">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.StandardCommand.Copy</CommandName>
+							<ExtendedTooltip name="СкопироватьРасширеннаяПодсказка" id="72"/>
+						</Button>
+						<Button name="СоздатьГруппу" id="69">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.StandardCommand.CreateFolder</CommandName>
+							<ExtendedTooltip name="СоздатьГруппуРасширеннаяПодсказка" id="70"/>
+						</Button>
+						<Button name="ФормаОбновитьИзКлассификатора" id="34">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Command.ОбновитьИзКлассификатора</CommandName>
+							<ExtendedTooltip name="ФормаОбновитьИзКлассификатораExtendedTooltip" id="37"/>
+						</Button>
+					</ChildItems>
+				</ButtonGroup>
+				<ButtonGroup name="ГруппаГлобальныеКоманды" id="50">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Глобальные команды</v8:content>
+						</v8:item>
+					</Title>
+					<CommandSource>FormCommandPanelGlobalCommands</CommandSource>
+					<ExtendedTooltip name="ГруппаГлобальныеКомандыРасширеннаяПодсказка" id="51"/>
+				</ButtonGroup>
+				<ButtonGroup name="ГруппаСтандартныеКоманды" id="73">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа стандартные команды</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа стандартные команды</v8:content>
+						</v8:item>
+					</ToolTip>
+					<CommandSource>Form</CommandSource>
+					<ExtendedTooltip name="ГруппаСтандартныеКомандыРасширеннаяПодсказка" id="74"/>
+				</ButtonGroup>
+				<SearchStringAddition name="ДополнениеСтрокиПоиска" id="77">
+					<AdditionSource>
+						<Item>Список</Item>
+						<Type>SearchStringRepresentation</Type>
+					</AdditionSource>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дополнение строки поиска</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДополнениеСтрокиПоискаКонтекстноеМеню" id="78"/>
+					<ExtendedTooltip name="ДополнениеСтрокиПоискаРасширеннаяПодсказка" id="79"/>
+				</SearchStringAddition>
+				<SearchControlAddition name="ДополнениеУправленияПоиском" id="80">
+					<AdditionSource>
+						<Item>Список</Item>
+						<Type>SearchControl</Type>
+					</AdditionSource>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дополнение управления поиском</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДополнениеУправленияПоискомКонтекстноеМеню" id="81"/>
+					<ExtendedTooltip name="ДополнениеУправленияПоискомРасширеннаяПодсказка" id="82"/>
+				</SearchControlAddition>
+				<Button name="ФормаОбщаяКомандаОткрытьНовоеОкно" id="87">
+					<Type>CommandBarButton</Type>
+					<CommandName>CommonCommand.ОткрытьНовоеОкно</CommandName>
+					<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+					<ExtendedTooltip name="ФормаОбщаяКомандаОткрытьНовоеОкноРасширеннаяПодсказка" id="88"/>
+				</Button>
+				<Button name="ИзменитьФорму" id="85">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+					<ExtendedTooltip name="ИзменитьФормуРасширеннаяПодсказка" id="86"/>
+				</Button>
+				<Button name="Справка" id="75">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Help</CommandName>
+					<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="76"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
 		<Table name="Список" id="7">
 			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
@@ -39,9 +160,6 @@
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
 			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
-			<SearchStringLocation>None</SearchStringLocation>
-			<ViewStatusLocation>None</ViewStatusLocation>
-			<SearchControlLocation>None</SearchControlLocation>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -58,107 +176,96 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="8">
 				<ChildItems>
-					<Button name="СписокКонтекстноеМенюИзменитьВыделенные" id="57">
+					<Button name="СписокКонтекстноеМенюИзменитьВыделенные" id="35">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.ИзменитьВыделенные</CommandName>
-						<ExtendedTooltip name="СписокКонтекстноеМенюИзменитьВыделенныеРасширеннаяПодсказка" id="58"/>
+						<ExtendedTooltip name="СписокКонтекстноеМенюИзменитьВыделенныеExtendedTooltip" id="38"/>
 					</Button>
 				</ChildItems>
 			</ContextMenu>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="9">
 				<Autofill>false</Autofill>
 			</AutoCommandBar>
-			<ExtendedTooltip name="СписокExtendedTooltip" id="34"/>
-			<SearchStringAddition name="СписокСтрокаПоиска" id="44">
+			<ExtendedTooltip name="СписокExtendedTooltip" id="39"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="52">
 				<AdditionSource>
 					<Item>Список</Item>
 					<Type>SearchStringRepresentation</Type>
 				</AdditionSource>
-				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="45"/>
-				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="46"/>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="53"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="54"/>
 			</SearchStringAddition>
-			<ViewStatusAddition name="СписокСостояниеПросмотра" id="47">
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="55">
 				<AdditionSource>
 					<Item>Список</Item>
 					<Type>ViewStatusRepresentation</Type>
 				</AdditionSource>
-				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="48"/>
-				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="49"/>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="56"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="57"/>
 			</ViewStatusAddition>
-			<SearchControlAddition name="СписокУправлениеПоиском" id="50">
+			<SearchControlAddition name="СписокУправлениеПоиском" id="58">
 				<AdditionSource>
 					<Item>Список</Item>
 					<Type>SearchControl</Type>
 				</AdditionSource>
-				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="51"/>
-				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="52"/>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="59"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="60"/>
 			</SearchControlAddition>
 			<Events>
 				<Event name="BeforeAddRow">СписокПередНачаломДобавления</Event>
+				<Event name="BeforeLoadUserSettingsAtServer">СписокПередЗагрузкойПользовательскихНастроекНаСервере</Event>
+				<Event name="OnChange">СписокПриИзменении</Event>
 			</Events>
 			<ChildItems>
-				<PictureField name="ПрисоединенныйФайл" id="67">
-					<DataPath>Список.ПрисоединенныйФайл</DataPath>
-					<TitleLocation>None</TitleLocation>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Имеются присоединенные файлы</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>There are attached files</v8:content>
-						</v8:item>
-					</ToolTip>
-					<HeaderPicture>
-						<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
-						<xr:LoadTransparent>true</xr:LoadTransparent>
-					</HeaderPicture>
-					<ValuesPicture>
-						<xr:Ref>CommonPicture.уатПрисоединенныйФайл</xr:Ref>
-						<xr:LoadTransparent>true</xr:LoadTransparent>
-					</ValuesPicture>
-					<ContextMenu name="ПрисоединенныйФайлКонтекстноеМеню" id="68"/>
-					<ExtendedTooltip name="ПрисоединенныйФайлРасширеннаяПодсказка" id="69"/>
-				</PictureField>
 				<LabelField name="Код" id="12">
-					<DataPath>Список.Код</DataPath>
+					<DataPath>Список.Code</DataPath>
+					<FixingInTable>Left</FixingInTable>
+					<Width>9</Width>
+					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="КодКонтекстноеМеню" id="13"/>
-					<ExtendedTooltip name="КодExtendedTooltip" id="35"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="40"/>
 				</LabelField>
 				<LabelField name="СВИФТБИК" id="64">
 					<DataPath>Список.СВИФТБИК</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
 					<ContextMenu name="СВИФТБИККонтекстноеМеню" id="65"/>
 					<ExtendedTooltip name="СВИФТБИКРасширеннаяПодсказка" id="66"/>
 				</LabelField>
 				<LabelField name="Наименование" id="10">
-					<DataPath>Список.Наименование</DataPath>
+					<DataPath>Список.Description</DataPath>
 					<DefaultItem>true</DefaultItem>
+					<Width>40</Width>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="36"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="41"/>
 				</LabelField>
 				<LabelField name="КоррСчет" id="14">
 					<DataPath>Список.КоррСчет</DataPath>
+					<Width>20</Width>
+					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="КоррСчетКонтекстноеМеню" id="15"/>
-					<ExtendedTooltip name="КоррСчетExtendedTooltip" id="37"/>
+					<ExtendedTooltip name="КоррСчетExtendedTooltip" id="42"/>
 				</LabelField>
 				<LabelField name="Город" id="16">
 					<DataPath>Список.Город</DataPath>
+					<Width>20</Width>
 					<ContextMenu name="ГородКонтекстноеМеню" id="17"/>
-					<ExtendedTooltip name="ГородExtendedTooltip" id="38"/>
+					<ExtendedTooltip name="ГородExtendedTooltip" id="43"/>
 				</LabelField>
 				<LabelField name="Адрес" id="18">
 					<DataPath>Список.Адрес</DataPath>
 					<ContextMenu name="АдресКонтекстноеМеню" id="19"/>
-					<ExtendedTooltip name="АдресExtendedTooltip" id="39"/>
+					<ExtendedTooltip name="АдресExtendedTooltip" id="44"/>
 				</LabelField>
 				<LabelField name="Телефоны" id="20">
 					<DataPath>Список.Телефоны</DataPath>
+					<Width>20</Width>
 					<ContextMenu name="ТелефоныКонтекстноеМеню" id="21"/>
-					<ExtendedTooltip name="ТелефоныExtendedTooltip" id="40"/>
+					<ExtendedTooltip name="ТелефоныExtendedTooltip" id="45"/>
 				</LabelField>
 				<LabelField name="Ссылка" id="61">
-					<DataPath>Список.Ссылка</DataPath>
+					<DataPath>Список.Ref</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
@@ -167,66 +274,6 @@
 				</LabelField>
 			</ChildItems>
 		</Table>
-		<UsualGroup name="ГруппаНадписейТелефонАдрес" id="22">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Телефон и адрес</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Phone and address</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Телефон адрес</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Telephone address</v8:content>
-				</v8:item>
-			</ToolTip>
-			<ToolTipRepresentation>None</ToolTipRepresentation>
-			<Group>Vertical</Group>
-			<Behavior>Usual</Behavior>
-			<Representation>WeakSeparation</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаНадписейТелефонАдресExtendedTooltip" id="41"/>
-			<ChildItems>
-				<LabelField name="ИнформационнаяНадписьТелефоны" id="30">
-					<DataPath>Items.Список.CurrentData.Телефоны</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Phones numbers</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Телефоны</v8:content>
-						</v8:item>
-					</Title>
-					<ContextMenu name="ИнформационнаяНадписьТелефоныКонтекстноеМеню" id="31"/>
-					<ExtendedTooltip name="ИнформационнаяНадписьТелефоныExtendedTooltip" id="42"/>
-				</LabelField>
-				<LabelField name="ИнформационнаяНадписьАдрес" id="28">
-					<DataPath>Items.Список.CurrentData.Адрес</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Адрес</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Address</v8:content>
-						</v8:item>
-					</Title>
-					<ContextMenu name="ИнформационнаяНадписьАдресКонтекстноеМеню" id="29"/>
-					<ExtendedTooltip name="ИнформационнаяНадписьАдресExtendedTooltip" id="43"/>
-				</LabelField>
-			</ChildItems>
-		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Список" id="1">
@@ -235,36 +282,21 @@
 			</Type>
 			<MainAttribute>true</MainAttribute>
 			<UseAlways>
-				<Field>Список.Ссылка</Field>
+				<Field>~Список.SWIFT</Field>
+				<Field>Список.Code</Field>
+				<Field>Список.Description</Field>
+				<Field>Список.Parent</Field>
+				<Field>Список.Ref</Field>
+				<Field>Список.Адрес</Field>
+				<Field>Список.Город</Field>
+				<Field>Список.КоррСчет</Field>
+				<Field>Список.СВИФТБИК</Field>
+				<Field>Список.Страна</Field>
+				<Field>Список.Телефоны</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
-				<ManualQuery>true</ManualQuery>
+				<ManualQuery>false</ManualQuery>
 				<DynamicDataRead>true</DynamicDataRead>
-				<QueryText>ВЫБРАТЬ
-	СправочникБанки.Ссылка КАК Ссылка,
-	СправочникБанки.ПометкаУдаления КАК ПометкаУдаления,
-	СправочникБанки.Родитель КАК Родитель,
-	СправочникБанки.ЭтоГруппа КАК ЭтоГруппа,
-	СправочникБанки.Код КАК Код,
-	СправочникБанки.Наименование КАК Наименование,
-	СправочникБанки.КоррСчет КАК КоррСчет,
-	СправочникБанки.Город КАК Город,
-	СправочникБанки.Адрес КАК Адрес,
-	СправочникБанки.Телефоны КАК Телефоны,
-	СправочникБанки.СВИФТБИК КАК СВИФТБИК,
-	СправочникБанки.РучноеИзменение КАК РучноеИзменение,
-	СправочникБанки.Страна КАК Страна,
-	СправочникБанки.Предопределенный КАК Предопределенный,
-	СправочникБанки.ИмяПредопределенныхДанных КАК ИмяПредопределенныхДанных,
-	ВЫБОР
-		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
-			ТОГДА ЛОЖЬ
-		ИНАЧЕ НаличиеФайлов.ЕстьФайлы
-	КОНЕЦ КАК ПрисоединенныйФайл
-ИЗ
-	Справочник.Банки КАК СправочникБанки
-		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
-		ПО СправочникБанки.Ссылка = НаличиеФайлов.ОбъектСФайлами</QueryText>
 				<MainTable>Catalog.Банки</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -284,38 +316,24 @@
 				</ListSettings>
 			</Settings>
 		</Attribute>
-		<Attribute name="АдресХранилища" id="2">
+		<Attribute name="ОписаниеЗаданияОбновленияКлассификатора" id="4">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Адрес хранилища</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Storage address</v8:content>
+					<v8:content>Описание задания обновления классификатора</v8:content>
 				</v8:item>
 			</Title>
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
+			<Type/>
 		</Attribute>
-		<Attribute name="ИдентификаторЗадания" id="3">
+		<Attribute name="ОтслеживатьПометкуУдаления" id="5">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Идентификатор задания</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Job ID</v8:content>
+					<v8:content>Отслеживать пометку удаления</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
-				<v8:Type>v8:UUID</v8:Type>
+				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
 	</Attributes>
@@ -326,57 +344,21 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Подобрать</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Select</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Подобрать из классификатора</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Select from classifier</v8:content>
-				</v8:item>
 			</ToolTip>
 			<Action>ПодобратьИзКлассификатора</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
-		<Command name="ИзменитьВыделенные" id="2">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Изменить выделенные...</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Change selected...</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Изменить выделенные объекты</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Change selected objects</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ИзменитьВыделенные</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-		</Command>
-		<Command name="ОбновитьИзКлассификатора" id="3">
+		<Command name="ОбновитьИзКлассификатора" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Синхронизировать</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Synchronize</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -384,12 +366,24 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Синхронизировать все банки с классификатором</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Synchronize all the banks with the classifier</v8:content>
-				</v8:item>
 			</ToolTip>
 			<Action>ОбновитьИзКлассификатора</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ИзменитьВыделенные" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить выделенные...</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить выделенные объекты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ИзменитьВыделенные</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>

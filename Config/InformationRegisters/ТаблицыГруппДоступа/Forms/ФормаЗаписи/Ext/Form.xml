@@ -15,10 +15,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Включить возможность редактирования</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Allow editing</v8:content>
-					</v8:item>
 				</Title>
 				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 				<ExtendedTooltip name="ФормаВключитьВозможностьРедактированияРасширеннаяПодсказка" id="22"/>
@@ -47,10 +43,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Права</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Rights</v8:content>
-				</v8:item>
 			</Title>
 			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
@@ -63,10 +55,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Первая колонка</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>First column</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
@@ -83,20 +71,12 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Право чтение</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>"Read" right</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>Right</TitleLocation>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Флажок, установленный истина, показывает наличие права добавления в заданной таблице для заданного пользователя в пределах заданной группы доступа</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>To grant the right to add items to the table to the selected user included in the access group, select the check box.</v8:content>
 								</v8:item>
 							</ToolTip>
 							<ContextMenu name="ПравоЧтениеКонтекстноеМеню" id="21"/>
@@ -121,10 +101,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Вторая колонка</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Second column</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
@@ -160,6 +136,30 @@
 			<ContextMenu name="ТипТаблицыКонтекстноеМеню" id="14"/>
 			<ExtendedTooltip name="ТипТаблицыРасширеннаяПодсказка" id="29"/>
 		</InputField>
+		<CheckBoxField name="ОграничениеЧтенияОтключеноДляПользователей" id="54">
+			<DataPath>Запись.ОграничениеЧтенияОтключеноДляПользователей</DataPath>
+			<TitleLocation>Right</TitleLocation>
+			<ContextMenu name="ОграничениеЧтенияОтключеноДляПользователейКонтекстноеМеню" id="55"/>
+			<ExtendedTooltip name="ОграничениеЧтенияОтключеноДляПользователейРасширеннаяПодсказка" id="56"/>
+		</CheckBoxField>
+		<CheckBoxField name="ОграничениеОтключеноДляПользователей" id="57">
+			<DataPath>Запись.ОграничениеОтключеноДляПользователей</DataPath>
+			<TitleLocation>Right</TitleLocation>
+			<ContextMenu name="ОграничениеОтключеноДляПользователейКонтекстноеМеню" id="58"/>
+			<ExtendedTooltip name="ОграничениеОтключеноДляПользователейРасширеннаяПодсказка" id="59"/>
+		</CheckBoxField>
+		<CheckBoxField name="ОграничениеЧтенияОтключеноДляВнешнихПользователей" id="60">
+			<DataPath>Запись.ОграничениеЧтенияОтключеноДляВнешнихПользователей</DataPath>
+			<TitleLocation>Right</TitleLocation>
+			<ContextMenu name="ОграничениеЧтенияОтключеноДляВнешнихПользователейКонтекстноеМеню" id="61"/>
+			<ExtendedTooltip name="ОграничениеЧтенияОтключеноДляВнешнихПользователейРасширеннаяПодсказка" id="62"/>
+		</CheckBoxField>
+		<CheckBoxField name="ОграничениеОтключеноДляВнешнихПользователей" id="63">
+			<DataPath>Запись.ОграничениеОтключеноДляВнешнихПользователей</DataPath>
+			<TitleLocation>Right</TitleLocation>
+			<ContextMenu name="ОграничениеОтключеноДляВнешнихПользователейКонтекстноеМеню" id="64"/>
+			<ExtendedTooltip name="ОграничениеОтключеноДляВнешнихПользователейРасширеннаяПодсказка" id="65"/>
+		</CheckBoxField>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Запись" id="1">
@@ -175,10 +175,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Право чтение</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>"Read" right</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -192,19 +188,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Включить возможность редактирования</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Allow editing</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Включить возможность редактирования только для целей поиска неисправности (требуется углубленное понимание работы механизма)</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Allow editing for troubleshooting. Recommended for advanced users only.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ВключитьВозможностьРедактирования</Action>

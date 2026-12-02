@@ -14,6 +14,35 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаДемоРежим" id="455">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа демо режим</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>HorizontalIfPossible</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаДемоРежимРасширеннаяПодсказка" id="456"/>
+			<ChildItems>
+				<LabelDecoration name="НадписьДемоРежима" id="457">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="true">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>&lt;font Almarai, Arial, sans-serif&gt;&lt;fontsize 10&gt;&lt;color #333333&gt;&lt;b&gt;Включён демонстрационный режим. &lt;/&gt;&lt;/&gt;&lt;/&gt;&lt;/&gt;&lt;font Almarai, Arial, sans-serif&gt;&lt;fontsize 10&gt;&lt;color #333333&gt;Обмен документами осуществляется с тестовым контуром.&lt;/&gt;&lt;/&gt;&lt;/&gt;
+</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НадписьДемоРежимаКонтекстноеМеню" id="458"/>
+					<ExtendedTooltip name="НадписьДемоРежимаРасширеннаяПодсказка" id="459"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаОтборыСписок" id="47">
 			<Title>
 				<v8:item>
@@ -200,6 +229,21 @@
 									<CommandName>Form.Command.СоздатьЭДФ</CommandName>
 									<ExtendedTooltip name="СписокСоздатьЭДФРасширеннаяПодсказка" id="184"/>
 								</Button>
+								<Button name="СписокСоздатьЭПЭ" id="462">
+									<Type>CommandBarButton</Type>
+									<CommandName>Form.Command.СоздатьЭПЭ</CommandName>
+									<ExtendedTooltip name="СписокСоздатьЭПЭРасширеннаяПодсказка" id="463"/>
+								</Button>
+								<Button name="СписокСоздатьЭЭР" id="464">
+									<Type>CommandBarButton</Type>
+									<CommandName>Form.Command.СоздатьЭЭР</CommandName>
+									<ExtendedTooltip name="СписокСоздатьЭЭРРасширеннаяПодсказка" id="465"/>
+								</Button>
+								<Button name="СписокСоздатьЭСР" id="466">
+									<Type>CommandBarButton</Type>
+									<CommandName>Form.Command.СоздатьЭСР</CommandName>
+									<ExtendedTooltip name="СписокСоздатьЭСРРасширеннаяПодсказка" id="467"/>
+								</Button>
 							</ChildItems>
 						</Popup>
 						<ButtonGroup name="СписокГруппаКомандыСписка" id="118">
@@ -369,6 +413,27 @@
 							<CommandName>Form.Command.ВыборочныйОбменПоОрганизациям</CommandName>
 							<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 							<ExtendedTooltip name="ВыборочныйОбменПоОрганизациямРасширеннаяПодсказка" id="433"/>
+						</Button>
+						<Button name="ВосстановлениеНумерации" id="468">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Command.ВосстановлениеНумерации</CommandName>
+							<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+							<ExtendedTooltip name="ВосстановлениеНумерацииРасширеннаяПодсказка" id="469"/>
+						</Button>
+						<Button name="ВклВыклДемоРежим" id="460">
+							<Type>CommandBarButton</Type>
+							<UserVisible>
+								<xr:Common>false</xr:Common>
+							</UserVisible>
+							<CommandName>Form.Command.ВклВыклДемоРежим</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Демонстрационный режим</v8:content>
+								</v8:item>
+							</Title>
+							<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+							<ExtendedTooltip name="ВклВыклДемоРежимРасширеннаяПодсказка" id="461"/>
 						</Button>
 						<ButtonGroup name="СписокГруппаМобильноеПриложение" id="310">
 							<ExtendedTooltip name="СписокГруппаМобильноеПриложениеРасширеннаяПодсказка" id="311"/>
@@ -1931,6 +1996,69 @@
 				</v8:item>
 			</Title>
 			<Action>ВыборочныйОбменПоОрганизациям</Action>
+		</Command>
+		<Command name="ВклВыклДемоРежим" id="21">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Демонстрационный режим</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ДемоРежимВклВыклДемоРежим</Action>
+		</Command>
+		<Command name="СоздатьЭПЭ" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Электронное поручение экспедитору</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать ЭТН</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьЭПЭ</Action>
+		</Command>
+		<Command name="СоздатьЭЭР" id="22">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Электронная экспедиторская расписка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать ЭТН</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьЭЭР</Action>
+		</Command>
+		<Command name="СоздатьЭСР" id="23">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Электронная складская расписка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать ЭТН</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьЭСР</Action>
+		</Command>
+		<Command name="ВосстановлениеНумерации" id="24">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Восстановление нумерации</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ВосстановлениеНумерации</Action>
 		</Command>
 	</Commands>
 </Form>

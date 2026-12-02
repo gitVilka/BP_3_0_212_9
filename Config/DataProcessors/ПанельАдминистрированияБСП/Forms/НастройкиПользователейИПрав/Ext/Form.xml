@@ -31,10 +31,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заголовок</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Header</v8:content>
-				</v8:item>
 			</Title>
 			<Group>HorizontalIfPossible</Group>
 			<Behavior>Usual</Behavior>
@@ -50,10 +46,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Администрирование пользователей, настройка групп доступа, предоставление доступа для внешних пользователей, управление пользовательскими настройками.</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Manage users, configure access groups, grant access to external users, and manage user settings.</v8:content>
-						</v8:item>
 					</Title>
 					<VerticalAlign>Top</VerticalAlign>
 					<ContextMenu name="ОписаниеРазделаКонтекстноеМеню" id="2024"/>
@@ -64,10 +56,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Справка</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Help</v8:content>
 						</v8:item>
 					</Title>
 					<ExtendedTooltip name="ГруппаСправкаРасширеннаяПодсказка" id="2040"/>
@@ -87,10 +75,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пользователи</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Users</v8:content>
-				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
 			<Behavior>Collapsible</Behavior>
@@ -105,10 +89,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Пользователи колонки</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>User columns</v8:content>
-						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
@@ -122,10 +102,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Пользователи левая колонка</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Left user column</v8:content>
 								</v8:item>
 							</Title>
 							<Width>43</Width>
@@ -146,13 +122,101 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Ведение списка пользователей, которые работают с приложением.</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Manage app users.</v8:content>
-											</v8:item>
 										</Title>
 									</ExtendedTooltip>
 								</Button>
+								<CheckBoxField name="ИспользоватьНесколькоОтветственных" id="2322">
+									<DataPath>НаборКонстант.ИспользоватьНесколькоОтветственных</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Отображать ответственного в документах</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ИспользоватьНесколькоОтветственныхКонтекстноеМеню" id="2323"/>
+									<ExtendedTooltip name="ИспользоватьНесколькоОтветственныхРасширеннаяПодсказка" id="2324"/>
+									<Events>
+										<Event name="OnChange">ИспользоватьНесколькоОтветственныхПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<UsualGroup name="ГруппаЗаполнятьОтветственногоПоПродажамИзКонтрагента" id="2325">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Заполнять ответственного по продажам из контрагента</v8:content>
+										</v8:item>
+									</Title>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЗаполнятьОтветственногоПоПродажамИзКонтрагентаРасширеннаяПодсказка" id="2326"/>
+									<ChildItems>
+										<LabelDecoration name="Отступ" id="2327">
+											<Width>1</Width>
+											<ContextMenu name="ОтступКонтекстноеМеню" id="2328"/>
+											<ExtendedTooltip name="ОтступРасширеннаяПодсказка" id="2329"/>
+										</LabelDecoration>
+										<InputField name="ЗаполнятьОтветственногоПоПродажамИзКонтрагента" id="2330">
+											<DataPath>НаборКонстант.ЗаполнятьОтветственногоПоПродажамИзКонтрагента</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Вариант заполнения в документах продаж</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Top</TitleLocation>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<Width>34</Width>
+											<HorizontalStretch>false</HorizontalStretch>
+											<ListChoiceMode>true</ListChoiceMode>
+											<ChoiceList>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Текущий пользователь</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:boolean">false</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Из контрагента</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:boolean">true</Value>
+													</xr:Value>
+												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="ЗаполнятьОтветственногоПоПродажамИзКонтрагентаКонтекстноеМеню" id="2331"/>
+											<ExtendedTooltip name="ЗаполнятьОтветственногоПоПродажамИзКонтрагентаРасширеннаяПодсказка" id="2332">
+												<Title formatted="false">
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Если выбран вариант "Текущий пользователь", то ответственного в документах продаж назначает пользователь, 
+который создает документ.
+
+Если выбран вариант "Из контрагента", то в документах продаж (счета покупателям, реализации, возвраты от покупателей) 
+автоматически заполнится ответственный, закрепленный за контрагентом.</v8:content>
+													</v8:item>
+												</Title>
+											</ExtendedTooltip>
+											<Events>
+												<Event name="OnChange">ЗаполнятьОтветственногоПоПродажамИзКонтрагентаПриИзменении</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
 								<CheckBoxField name="ИспользоватьГруппыПользователей" id="697">
 									<DataPath>НаборКонстант.ИспользоватьГруппыПользователей</DataPath>
 									<Title>
@@ -160,20 +224,12 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Группы пользователей</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>User groups</v8:content>
-										</v8:item>
 									</Title>
 									<TitleLocation>Right</TitleLocation>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Объединение пользователей в группы.</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Combine users into groups.</v8:content>
 										</v8:item>
 									</ToolTip>
 									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
@@ -191,10 +247,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Пользователи правая колонка</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Right user column</v8:content>
-								</v8:item>
 							</Title>
 							<Width>43</Width>
 							<HorizontalStretch>false</HorizontalStretch>
@@ -209,10 +261,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Настройки входа пользователей</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>User login settings</v8:content>
 										</v8:item>
 									</Title>
 									<Width>43</Width>
@@ -231,10 +279,6 @@
 													<v8:lang>ru</v8:lang>
 													<v8:content>Настройки входа</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Login settings</v8:content>
-												</v8:item>
 											</Title>
 											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 											<ExtendedTooltip name="НастройкиВходаРасширеннаяПодсказка" id="2197">
@@ -242,10 +286,6 @@
 													<v8:item>
 														<v8:lang>ru</v8:lang>
 														<v8:content>Сложность и смена паролей, ограничение работы неактивных пользователей.</v8:content>
-													</v8:item>
-													<v8:item>
-														<v8:lang>en</v8:lang>
-														<v8:content>Set passwords, configure password complexity, and deny access for inactive users.</v8:content>
 													</v8:item>
 												</Title>
 											</ExtendedTooltip>
@@ -262,10 +302,6 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Помощь при входе, восстановление паролей пользователей.</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Login assistance and password recovery.</v8:content>
-											</v8:item>
 										</Title>
 									</ExtendedTooltip>
 								</Button>
@@ -278,10 +314,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Контроль работы пользователей</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>User monitoring</v8:content>
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
@@ -296,10 +328,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Контроль работы пользователей левая колонка</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>User monitoring: left column</v8:content>
 								</v8:item>
 							</Title>
 							<Width>43</Width>
@@ -321,10 +349,6 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Запись дополнительных событий в журнал регистрации при изменении участников групп пользователей, участников и разрешенных значений групп доступа, ролей профилей и прав ролей.</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Records the following events to the event log: changes in access group values, profiles roles, access role rights, and user group membership.</v8:content>
-											</v8:item>
 										</Title>
 									</ExtendedTooltip>
 									<Events>
@@ -345,10 +369,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Контроль работы пользователей правая колонка</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>User monitoring: right column</v8:content>
-								</v8:item>
 							</Title>
 							<Width>43</Width>
 							<HorizontalStretch>false</HorizontalStretch>
@@ -366,10 +386,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Контроль работы пользователей</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>User monitoring</v8:content>
-										</v8:item>
 									</Title>
 									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 									<ExtendedTooltip name="КонтрольРаботыПользователейРасширеннаяПодсказка" id="2278">
@@ -377,10 +393,6 @@
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Открывает отчеты администратора с группой отчетов "Контроль работы пользователей" для анализа работы, настроек и прав пользователей.</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>"User monitoring" administrator reports, which contain data on user rights, activities, and settings.</v8:content>
 											</v8:item>
 										</Title>
 									</ExtendedTooltip>
@@ -395,10 +407,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Внешние пользователи</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>External users</v8:content>
-						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
@@ -411,10 +419,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Внешние пользователи левая колонка</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>External users: left column</v8:content>
 								</v8:item>
 							</Title>
 							<Width>43</Width>
@@ -432,20 +436,12 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Разрешить доступ внешним пользователям</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Allow external user access</v8:content>
-										</v8:item>
 									</Title>
 									<TitleLocation>Right</TitleLocation>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Предоставление удаленного доступа партнерам к приложению.</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Provides your partners with remote access to the app.</v8:content>
 										</v8:item>
 									</ToolTip>
 									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
@@ -462,10 +458,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Внешние пользователи правая колонка</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>External users: right column</v8:content>
 								</v8:item>
 							</Title>
 							<Width>43</Width>
@@ -484,10 +476,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Внешние пользователи</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>External users</v8:content>
-										</v8:item>
 									</Title>
 									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 									<ExtendedTooltip name="ОткрытьВнешниеПользователиРасширеннаяПодсказка" id="2075">
@@ -495,10 +483,6 @@
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Ведение списка внешних пользователей, которым предоставлен удаленный доступ к приложению.</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Manage the list of external users who have remote access to the app.</v8:content>
 											</v8:item>
 										</Title>
 									</ExtendedTooltip>
@@ -515,10 +499,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группы доступа</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Access groups</v8:content>
-				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
 			<Behavior>Collapsible</Behavior>
@@ -531,10 +511,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Группы доступа профили и ограничение на уровне записей</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Access groups, profiles, and record-level restrictions</v8:content>
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
@@ -549,10 +525,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Группы доступа и ограничение на уровне записей</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Access groups and record-level restrictions</v8:content>
 								</v8:item>
 							</Title>
 							<Width>43</Width>
@@ -573,10 +545,6 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Групповая настройка прав доступа.</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Configure access rights for groups.</v8:content>
-											</v8:item>
 										</Title>
 									</ExtendedTooltip>
 								</Button>
@@ -587,10 +555,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Расширенная настройка, позволяющая максимально гибко настраивать права доступа к справочникам, документам и другим данным приложения в предусмотренных разрезах.</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Fine-tune access rights to catalogs, documents, and other data.</v8:content>
 										</v8:item>
 									</ToolTip>
 									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
@@ -612,10 +576,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Профили групп доступа</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Access group profiles</v8:content>
-								</v8:item>
 							</Title>
 							<Width>43</Width>
 							<HorizontalStretch>false</HorizontalStretch>
@@ -635,10 +595,6 @@
 												<v8:lang>ru</v8:lang>
 												<v8:content>Шаблоны настроек прав доступа пользователей.</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>User access rights templates.</v8:content>
-											</v8:item>
 										</Title>
 									</ExtendedTooltip>
 								</Button>
@@ -648,10 +604,6 @@
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Вариант работы</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Operation mode</v8:content>
 										</v8:item>
 									</Title>
 									<ToolTipRepresentation>Button</ToolTipRepresentation>
@@ -668,10 +620,6 @@
 														<v8:lang>ru</v8:lang>
 														<v8:content>Стандартный</v8:content>
 													</v8:item>
-													<v8:item>
-														<v8:lang>en</v8:lang>
-														<v8:content>Standard</v8:content>
-													</v8:item>
 												</Presentation>
 												<Value xsi:type="xs:boolean">false</Value>
 											</xr:Value>
@@ -684,10 +632,6 @@
 													<v8:item>
 														<v8:lang>ru</v8:lang>
 														<v8:content>Производительный</v8:content>
-													</v8:item>
-													<v8:item>
-														<v8:lang>en</v8:lang>
-														<v8:content>High-performance</v8:content>
 													</v8:item>
 												</Presentation>
 												<Value xsi:type="xs:boolean">true</Value>
@@ -703,12 +647,6 @@
 
 Стандартный вариант является устаревшим и оставлен для совместимости с предыдущими версиями. Его поддержка будет прекращена в будущих релизах. Также в нем недоступны или ограниченно доступны такие возможности, как отчет о правах на конкретный документ, сведения об ограничениях доступа и другие.</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>The high-performance mode is the primary option for all types of applications in client/server and file infobases.
-
-The standard mode is considered outdated and has been retained for backward compatibility. Its support will be discontinued in future releases. Note that the standard mode either does not support or only partially supports certain features, such as reporting on permissions for a specific document, and information on access restrictions.</v8:content>
-											</v8:item>
 										</Title>
 									</ExtendedTooltip>
 									<Events>
@@ -721,19 +659,11 @@ The standard mode is considered outdated and has been retained for backward comp
 											<v8:lang>ru</v8:lang>
 											<v8:content>Стандартный вариант устарел</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Standard option is obsolete</v8:content>
-										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Стандартный вариант работы устарел, рекомендуется производительный вариант.</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>The standard option is obsolete. We recommend that you select the high-performance option.</v8:content>
 										</v8:item>
 									</ToolTip>
 									<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
@@ -752,10 +682,6 @@ The standard mode is considered outdated and has been retained for backward comp
 											<v8:lang>ru</v8:lang>
 											<v8:content>Обновление доступа на уровне записей</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>RLS access update progress</v8:content>
-										</v8:item>
 									</Title>
 									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 									<ExtendedTooltip name="ОбновлениеДоступаНаУровнеЗаписейРасширеннаяПодсказка" id="2220"/>
@@ -772,10 +698,6 @@ The standard mode is considered outdated and has been retained for backward comp
 					<v8:lang>ru</v8:lang>
 					<v8:content>Персональные настройки пользователей</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Personal user settings</v8:content>
-				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
 			<Behavior>Collapsible</Behavior>
@@ -790,10 +712,6 @@ The standard mode is considered outdated and has been retained for backward comp
 							<v8:lang>ru</v8:lang>
 							<v8:content>Работа с настройками пользователей</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Manage user settings</v8:content>
-						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
@@ -807,10 +725,6 @@ The standard mode is considered outdated and has been retained for backward comp
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Копирование настроек пользователей</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Copy user settings</v8:content>
 								</v8:item>
 							</Title>
 							<Width>43</Width>
@@ -832,10 +746,6 @@ The standard mode is considered outdated and has been retained for backward comp
 												<v8:lang>ru</v8:lang>
 												<v8:content>Копирование пользовательских настроек между учетными записями.</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Copy settings between user accounts.</v8:content>
-											</v8:item>
 										</Title>
 									</ExtendedTooltip>
 								</Button>
@@ -846,10 +756,6 @@ The standard mode is considered outdated and has been retained for backward comp
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Настройки пользователей</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>User settings</v8:content>
 								</v8:item>
 							</Title>
 							<Width>43</Width>
@@ -871,10 +777,6 @@ The standard mode is considered outdated and has been retained for backward comp
 												<v8:lang>ru</v8:lang>
 												<v8:content>Управление пользовательскими настройками отчетов, внешнего вида приложения и прочими настройками.</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Manage user settings for reports, user interface, and other features.</v8:content>
-											</v8:item>
 										</Title>
 									</ExtendedTooltip>
 								</Button>
@@ -887,10 +789,6 @@ The standard mode is considered outdated and has been retained for backward comp
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Очистка настроек пользователей</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Clear user settings</v8:content>
 						</v8:item>
 					</Title>
 					<Width>43</Width>
@@ -912,10 +810,6 @@ The standard mode is considered outdated and has been retained for backward comp
 										<v8:lang>ru</v8:lang>
 										<v8:content>Удаление настроек у всех или выбранных пользователей.</v8:content>
 									</v8:item>
-									<v8:item>
-										<v8:lang>en</v8:lang>
-										<v8:content>Clear settings for all or selected users.</v8:content>
-									</v8:item>
 								</Title>
 							</ExtendedTooltip>
 						</Button>
@@ -928,10 +822,6 @@ The standard mode is considered outdated and has been retained for backward comp
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Даты запрета изменения</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Period-end closing dates</v8:content>
 				</v8:item>
 			</Title>
 			<HorizontalStretch>false</HorizontalStretch>
@@ -948,19 +838,11 @@ The standard mode is considered outdated and has been retained for backward comp
 							<v8:lang>ru</v8:lang>
 							<v8:content>Даты запрета изменения использование</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Use period-end closing dates</v8:content>
-						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Запрет изменения данных прошлых периодов.</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Period-end closing for previous periods.</v8:content>
 						</v8:item>
 					</ToolTip>
 					<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
@@ -979,20 +861,12 @@ The standard mode is considered outdated and has been retained for backward comp
 									<v8:lang>ru</v8:lang>
 									<v8:content>Даты запрета изменения</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Period-end closing dates</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>Right</TitleLocation>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Запрет изменения данных прошлых периодов.</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Period-end closing for previous periods.</v8:content>
 								</v8:item>
 							</ToolTip>
 							<ToolTipRepresentation>None</ToolTipRepresentation>
@@ -1010,20 +884,12 @@ The standard mode is considered outdated and has been retained for backward comp
 									<v8:lang>ru</v8:lang>
 									<v8:content>Настроить</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Configure</v8:content>
-								</v8:item>
 							</Title>
 							<ExtendedTooltip name="НастроитьДатыЗапретаИзмененияРасширеннаяПодсказка" id="2208">
 								<Title formatted="false">
 									<v8:item>
 										<v8:lang>ru</v8:lang>
 										<v8:content>Настроить даты запрета изменения</v8:content>
-									</v8:item>
-									<v8:item>
-										<v8:lang>en</v8:lang>
-										<v8:content>Configure period-end closing dates.</v8:content>
 									</v8:item>
 								</Title>
 							</ExtendedTooltip>
@@ -1037,10 +903,6 @@ The standard mode is considered outdated and has been retained for backward comp
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Защита персональных данных</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Personal data protection</v8:content>
 				</v8:item>
 			</Title>
 			<Group>HorizontalIfPossible</Group>
@@ -1057,10 +919,6 @@ The standard mode is considered outdated and has been retained for backward comp
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки защиты персональных данных</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Personal data protection settings</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
@@ -1073,10 +931,6 @@ The standard mode is considered outdated and has been retained for backward comp
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Настройки регистрации событий доступа к персональным данным</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Personal data access logging settings</v8:content>
 								</v8:item>
 							</Title>
 							<Width>43</Width>
@@ -1098,10 +952,6 @@ The standard mode is considered outdated and has been retained for backward comp
 												<v8:lang>ru</v8:lang>
 												<v8:content>Регистрация событий доступа в соответствии с требованиями Федерального закона от 27.07.2006 N152-ФЗ "О персональных данных".</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>Logging of access events according to Federal Law No. 152-FZ "On personal data" issued on July 27, 2006.</v8:content>
-											</v8:item>
 										</Title>
 									</ExtendedTooltip>
 								</Button>
@@ -1112,10 +962,6 @@ The standard mode is considered outdated and has been retained for backward comp
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Уничтожение персональных данных использование</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Personal data destruction usage</v8:content>
 								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
@@ -1130,19 +976,11 @@ The standard mode is considered outdated and has been retained for backward comp
 											<v8:lang>ru</v8:lang>
 											<v8:content>Дней до уничтожения</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Days before destruction</v8:content>
-										</v8:item>
 									</Title>
 									<ToolTip>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Причиной уничтожения данных может быть истечение срока действия согласия субъекта или его отсутствие.</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Possible reasons for data destruction: the subject's consent expired or the consent is missing.</v8:content>
 										</v8:item>
 									</ToolTip>
 									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
@@ -1161,10 +999,6 @@ The standard mode is considered outdated and has been retained for backward comp
 													<v8:lang>ru</v8:lang>
 													<v8:content>Уничтожать персональные данные</v8:content>
 												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Destroy personal data</v8:content>
-												</v8:item>
 											</Title>
 											<TitleLocation>Right</TitleLocation>
 											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
@@ -1182,10 +1016,6 @@ The standard mode is considered outdated and has been retained for backward comp
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Декорация ожидание изменения использования уничтожения ПДн</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Decoration Wait for personal data destruction settings to change</v8:content>
 												</v8:item>
 											</Title>
 											<Picture>
@@ -1208,10 +1038,6 @@ The standard mode is considered outdated and has been retained for backward comp
 							<v8:lang>ru</v8:lang>
 							<v8:content>Журнал доступа к персональным данным</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Personal data access log</v8:content>
-						</v8:item>
 					</Title>
 					<Width>43</Width>
 					<HorizontalStretch>false</HorizontalStretch>
@@ -1232,10 +1058,6 @@ The standard mode is considered outdated and has been retained for backward comp
 										<v8:lang>ru</v8:lang>
 										<v8:content>Просмотр обращений к персональным данным выбранных объектов приложения.</v8:content>
 									</v8:item>
-									<v8:item>
-										<v8:lang>en</v8:lang>
-										<v8:content>View events of access to personal data (object-wise).</v8:content>
-									</v8:item>
 								</Title>
 							</ExtendedTooltip>
 						</Button>
@@ -1248,10 +1070,6 @@ The standard mode is considered outdated and has been retained for backward comp
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Аудит доступа к данным</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Data access audit</v8:content>
 				</v8:item>
 			</Title>
 			<Group>HorizontalIfPossible</Group>
@@ -1268,10 +1086,6 @@ The standard mode is considered outdated and has been retained for backward comp
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки контроля доступа к данным</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Data access control settings</v8:content>
-						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
@@ -1284,10 +1098,6 @@ The standard mode is considered outdated and has been retained for backward comp
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Регистрировать доступ к данным</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Log data access</v8:content>
 								</v8:item>
 							</Title>
 							<Width>43</Width>
@@ -1304,10 +1114,6 @@ The standard mode is considered outdated and has been retained for backward comp
 									<v8:lang>ru</v8:lang>
 									<v8:content>Настройки регистрации событий доступа к данным</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Data access logging settings</v8:content>
-								</v8:item>
 							</Title>
 							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 							<Width>43</Width>
@@ -1322,10 +1128,6 @@ The standard mode is considered outdated and has been retained for backward comp
 										<v8:lang>ru</v8:lang>
 										<v8:content>Регистрация событий для аудита доступа к данным.</v8:content>
 									</v8:item>
-									<v8:item>
-										<v8:lang>en</v8:lang>
-										<v8:content>Event logging for data access auditing.</v8:content>
-									</v8:item>
 								</Title>
 							</ExtendedTooltip>
 							<ChildItems>
@@ -1335,10 +1137,6 @@ The standard mode is considered outdated and has been retained for backward comp
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Регистрировать доступ к данным</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Enable data access logging</v8:content>
 										</v8:item>
 									</Title>
 									<TitleLocation>Right</TitleLocation>
@@ -1357,10 +1155,6 @@ The standard mode is considered outdated and has been retained for backward comp
 											<v8:lang>ru</v8:lang>
 											<v8:content>Настройки</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>Settings</v8:content>
-										</v8:item>
 									</Title>
 									<ExtendedTooltip name="НастройкиРегистрацииСобытийДоступаКДаннымРасширеннаяПодсказка" id="2252"/>
 								</Button>
@@ -1373,10 +1167,6 @@ The standard mode is considered outdated and has been retained for backward comp
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Журнал доступа к данным</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Data access log</v8:content>
 						</v8:item>
 					</Title>
 					<Width>43</Width>
@@ -1398,10 +1188,6 @@ The standard mode is considered outdated and has been retained for backward comp
 										<v8:lang>ru</v8:lang>
 										<v8:content>Просмотр зарегистрированных событий доступа к данным.</v8:content>
 									</v8:item>
-									<v8:item>
-										<v8:lang>en</v8:lang>
-										<v8:content>View data access log.</v8:content>
-									</v8:item>
 								</Title>
 							</ExtendedTooltip>
 						</Button>
@@ -1417,11 +1203,11 @@ The standard mode is considered outdated and has been retained for backward comp
 			</Type>
 			<MainAttribute>true</MainAttribute>
 			<UseAlways>
+				<Field>НаборКонстант.ВалютаРегламентированногоУчета</Field>
 				<Field>НаборКонстант.ДатаУведомленияОНовыхЗадачах</Field>
 				<Field>НаборКонстант.ЗаголовокСистемы</Field>
 				<Field>НаборКонстант.ЗапрещатьЗагрузкуФайловПоРасширению</Field>
 				<Field>НаборКонстант.ИзменятьЗаданияЗаднимЧислом</Field>
-				<Field>НаборКонстант.ИспользоватьАнкетирование</Field>
 				<Field>НаборКонстант.ИспользоватьБизнесПроцессыИЗадачи</Field>
 				<Field>НаборКонстант.ИспользоватьВерсионированиеОбъектов</Field>
 				<Field>НаборКонстант.ИспользоватьВнешнихПользователей</Field>
@@ -1429,7 +1215,6 @@ The standard mode is considered outdated and has been retained for backward comp
 				<Field>НаборКонстант.ИспользоватьДатуИВремяВСрокахЗадач</Field>
 				<Field>НаборКонстант.ИспользоватьДатуНачалаЗадач</Field>
 				<Field>НаборКонстант.ИспользоватьДополнительныеРеквизитыИСведения</Field>
-				<Field>НаборКонстант.ИспользоватьЗаметки</Field>
 				<Field>НаборКонстант.ИспользоватьНапоминанияПользователя</Field>
 				<Field>НаборКонстант.ИспользоватьПочтовыйКлиент</Field>
 				<Field>НаборКонстант.ИспользоватьПризнакРассмотрено</Field>
@@ -1441,11 +1226,16 @@ The standard mode is considered outdated and has been retained for backward comp
 				<Field>НаборКонстант.МаксимальныйРазмерФайлаОбластиДанных</Field>
 				<Field>НаборКонстант.ОграничиватьДоступНаУровнеЗаписей</Field>
 				<Field>НаборКонстант.ОграничиватьДоступНаУровнеЗаписейУниверсально</Field>
+				<Field>НаборКонстант.ОтключитьКонтрольОтрицательныхОстатков</Field>
 				<Field>НаборКонстант.ОтправлятьПисьмаВФорматеHTML</Field>
 				<Field>НаборКонстант.ПрефиксУзлаРаспределеннойИнформационнойБазы</Field>
 				<Field>НаборКонстант.СписокЗапрещенныхРасширенийОбластиДанных</Field>
 				<Field>НаборКонстант.СписокРасширенийТекстовыхФайлов</Field>
 				<Field>НаборКонстант.СписокРасширенийФайловOpenDocumentОбластиДанных</Field>
+				<Field>НаборКонстант.СрокОплатыПокупателей</Field>
+				<Field>НаборКонстант.СрокОплатыПоставщикам</Field>
+				<Field>НаборКонстант.ТипЦенПлановойСебестоимостиНоменклатуры</Field>
+				<Field>НаборКонстант.УдалитьНастройкиКолонтитулов</Field>
 				<Field>НаборКонстант.ХранитьФайлыВТомахНаДиске</Field>
 			</UseAlways>
 		</Attribute>
@@ -1454,10 +1244,6 @@ The standard mode is considered outdated and has been retained for backward comp
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Регистрировать доступ к данным</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Register data access</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1472,19 +1258,11 @@ The standard mode is considered outdated and has been retained for backward comp
 					<v8:lang>ru</v8:lang>
 					<v8:content>Внешние пользователи</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>External users</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Внешние пользователи</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>External users</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>СправочникВнешниеПользователи</Action>
@@ -1496,10 +1274,6 @@ The standard mode is considered outdated and has been retained for backward comp
 					<v8:lang>ru</v8:lang>
 					<v8:content>Обновление доступа на уровне записей</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>RLS access update progress</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
@@ -1507,12 +1281,6 @@ The standard mode is considered outdated and has been retained for backward comp
 					<v8:content>Для отслеживания хода обновления прав доступа. Также для нештатных случаев позволяет:
 - обновить доступ отдельного объекта,
 - запланировать обновление доступа к требуемым спискам.</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>View the access rights update progress. If any issues occur, you can perform the following actions manually:
-- Update access rights for a single object.
-- Schedule access rights update for specific lists.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ОбновлениеДоступаНаУровнеЗаписей</Action>
@@ -1523,19 +1291,11 @@ The standard mode is considered outdated and has been retained for backward comp
 					<v8:lang>ru</v8:lang>
 					<v8:content>Настроить</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Configure</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Настроить даты запрета изменения</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Configure period-end closing dates.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>НастроитьДатыЗапретаИзменения</Action>
@@ -1545,10 +1305,6 @@ The standard mode is considered outdated and has been retained for backward comp
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Контроль работы пользователей</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>User monitoring</v8:content>
 				</v8:item>
 			</Title>
 			<Action>КонтрольРаботыПользователей</Action>

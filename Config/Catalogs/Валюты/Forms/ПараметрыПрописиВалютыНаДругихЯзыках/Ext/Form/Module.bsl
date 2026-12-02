@@ -1,5 +1,5 @@
 ﻿///////////////////////////////////////////////////////////////////////////////////////////////////////
-// Copyright (c) 2024, ООО 1С-Софт
+// Copyright (c) 2025, ООО 1С-Софт
 // Все права защищены. Эта программа и сопроводительные материалы предоставляются 
 // в соответствии с условиями лицензии Attribution 4.0 International (CC BY 4.0)
 // Текст лицензии доступен по ссылке:
@@ -139,12 +139,10 @@
 	ТипСтрока = Новый ОписаниеТипов("Строка");
 	Для Каждого ЯзыкКонфигурации Из Языки Цикл
 		Добавлять.Добавить(Новый РеквизитФормы(ЯзыкКонфигурации.Имя, ТипСтрока, ,
-			СтроковыеФункцииКлиентСервер.ПодставитьПараметрыВСтроку(НСтр("ru = 'Параметры прописи для языка %1';
-																		|en = 'Parameters for spelling out numbers in %1'"),
+			СтроковыеФункцииКлиентСервер.ПодставитьПараметрыВСтроку(НСтр("ru = 'Параметры прописи для языка %1'"),
 			ЯзыкКонфигурации.Представление)));
 		Добавлять.Добавить(Новый РеквизитФормы("ПодсказкаВвода" + ЯзыкКонфигурации.Имя, ТипСтрока, ,
-			СтроковыеФункцииКлиентСервер.ПодставитьПараметрыВСтроку(НСтр("ru = 'Подсказка ввода для языка %1';
-																		|en = 'Input tooltip for the %1 language'"),
+			СтроковыеФункцииКлиентСервер.ПодставитьПараметрыВСтроку(НСтр("ru = 'Подсказка ввода для языка %1'"),
 			ЯзыкКонфигурации.Представление)));
 	КонецЦикла;
 
@@ -198,8 +196,7 @@
 			ПодсказкаВвода.ЦветРамки = ЦветаСтиля.ЦветФонаФормы;
 
 			Если Не ЗначениеЗаполнено(Подсказка.Инструкция) Тогда
-				Подсказка.Инструкция = НСтр("ru = 'Для данного языка настройка прописи не предусмотрена.';
-											|en = 'Cannot set up writing amounts in words for this language.'");
+				Подсказка.Инструкция = НСтр("ru = 'Для данного языка настройка прописи не предусмотрена.'");
 			КонецЕсли;
 			
 			ЭтотОбъект["ПодсказкаВвода" + ЯзыкКонфигурации.Имя] = Подсказка.Инструкция;
@@ -297,22 +294,9 @@
 		|рублей – множественное число родительный падеж;
 		|м – мужской род (ж – женский род, с - средний род);
 		|""копейка, копейки, копеек, ж"" – дробная часть, аналогично предмету исчисления (может отсутствовать);
-		|""2"" – количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Russian and Belarusian (ru_RU, be_BY):
-		|
-		|рубль, рубля, рублей, м, копейка, копейки, копеек, ж, 2
-		|
-		|""рубль, рубля, рублей, м"" – the calculation object:
-		|рубль – nominative singular
-		|рубля – genitive singular
-		|рублей – genitive plural
-		|м – masculine (ж – feminine, с – neuter)
-		|""копейка, копейки, копеек, ж"" – the fractional part similar to the calculation object (may be missing)
-		|""2"" – the number of decimal places (may be missing; the default value is 2).'"));
+		|""2"" – количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'рубль, рубля, рублей, м, копейка, копейки, копеек, ж, 2';
-										|en = 'рубль, рубля, рублей, м, копейка, копейки, копеек, ж, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'рубль, рубля, рублей, м, копейка, копейки, копеек, ж, 2'");
 
 	ИначеЕсли КодЯзыка = "uk" Тогда
 
@@ -329,22 +313,9 @@
 		|гривен – множественное число родительный падеж;
 		|м – мужской род (ж – женский род, с - средний род);
 		|""копейка, копейки, копеек, ж"" – дробная часть, аналогично предмету исчисления (может отсутствовать);
-		|""2"" – количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Ukrainian (uk_UA):
-		|
-		|гривна, гривны, гривен, м, копейка, копейки, копеек, ж, 2
-		|
-		|""гривна, гривны, гривен, м"" – the calculation object:
-		|""гривна – nominative singular
-		|гривны – genitive singular
-		|гривен – genitive plural
-		|м – masculine (ж – feminine, с – neuter)
-		|""копейка, копейки, копеек, ж"" – the fractional part similar to the calculation object (may be missing)
-		|""2"" – the number of decimal places (may be missing; the default value is 2).'"));
+		|""2"" – количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'гривна, гривны, гривен, м, копейка, копейки, копеек, ж, 2';
-										|en = 'гривна, гривны, гривен, м, копейка, копейки, копеек, ж, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'гривна, гривны, гривен, м, копейка, копейки, копеек, ж, 2'");
 
 	ИначеЕсли КодЯзыка = "pl" Тогда
 
@@ -361,22 +332,9 @@
 		|złotych - множественное число винительный падеж;
 		|m - мужской род (ż - женский род, ń - средний род, mo – личностный мужской род);
 		|""grosz, grosze, groszy, m "" - дробная часть (может отсутствовать) (аналогично целой части);
-		|2 - количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Polish (pl_PL):
-		|
-		|złoty, złote, złotych, m, grosz, grosze, groszy, m, 2
-		|
-		|""złoty, złote, złotych, m "" - the calculation subject (m - masculine, ż - feminine, ń - neuter, mo – masculine personal).
-		|złoty - nominative singular
-		|złote - accusative singular
-		|złotych - accusative plural
-		|m - masculine (ż - feminine, ń - neuter, mo – masculine personal)
-		|""grosz, grosze, groszy, m "" - the fractional part (may be missing) (similar to the integral part)
-		|2 - the number of decimal places (may be missing; the default value is 2).'"));
+		|2 - количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'złoty, złote, złotych, m, grosz, grosze, groszy, m, 2';
-										|en = 'złoty, złote, złotych, m, grosz, grosze, groszy, m, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'złoty, złote, złotych, m, grosz, grosze, groszy, m, 2'");
 
 	ИначеЕсли КодЯзыка = "en" Или КодЯзыка = "fr" Или КодЯзыка = "fi" Или КодЯзыка = "kk" Тогда
 
@@ -389,18 +347,9 @@
 		|
 		|""dollar, dollars"" – предмет исчисления в единственном и множественном числе;
 		|""cent, cents"" – дробная часть в единственном и множественном числе (может отсутствовать);
-		|""2"" – количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for English, French, Finnish and Kazakh (en_US, fr_CA,fi_FI, kk_KZ):
-		|
-		|dollar, dollars, cent, cents, 2
-		|
-		|""dollar, dollars"" – calculation object singular and plural
-		|""cent, cents"" - fractional part singular and plural (may be missing)
-		|""2"" - the number of decimal places (may be missing; the default value is 2).'"));
+		|""2"" – количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'dollar, dollars, cent, cents, 2';
-										|en = 'dollar, dollars, cent, cents, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'dollar, dollars, cent, cents, 2'");
 
 	ИначеЕсли КодЯзыка = "de" Тогда
 
@@ -415,20 +364,9 @@
 		|EURO, EURO – предмет исчисления в единственном и множественном числе;
 		|М – мужской род (F – женский род, N - средний род);
 		|""Cent, Cent, M"" – дробная часть, аналогично предмету исчисления (может отсутствовать);
-		|""2"" – количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for German (de_DE):
-		|
-		|EURO, EURO, M, Cent, Cent, M, 2
-		|
-		|""EURO, EURO, M"" – the calculation object:
-		|EURO, EURO - calculation object singular and plural
-		|M – masculine (F – feminine, N - neuter)
-		|""Cent, Cent, M"" – the fractional part similar to the calculation object (may be missing)
-		|""2"" – the number of decimal places (may be missing; the default value is 2).'"));
+		|""2"" – количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'EURO, EURO, М, Cent, Cent, M, 2';
-										|en = 'EURO, EURO, M, Cent, Cent, M, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'EURO, EURO, М, Cent, Cent, M, 2'");
 
 	ИначеЕсли КодЯзыка = "lv" Тогда
 
@@ -449,26 +387,9 @@
 		|""J"" - число 100 выводится как ""Одна сотня"" для предмета исчисления (N - как ""Сто"");
 		|может отсутствовать, по умолчанию равно ""J"";
 		|""J"" - число 100 выводится как ""Одна сотня"" для дробной части (N - как ""Сто"");
-		|может отсутствовать, по умолчанию равно ""J"".';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Latvian (lv_LV):
-		|
-		|lats, lati, latu, V, santīms, santīmi, santīmu, V, 2, J, J
-		|
-		|""lats, lati, latu, v"" – the calculation object:
-		|lats – for numbers ending with 1, except for 11
-		|lati – for numbers ending with 2-9 and 11
-		|latu – plural (genitive) used for numerals 0, 10, 20,…, 90, 100, 200, …, 1000, …, 100000
-		|v – masculine (s – feminine)
-		|""santīms, santīmi, santīmu, V"" – the fractional part similar to the calculation object (may be missing)
-		|""2"" – the number of decimal places (may be missing; the default value is 2)
-		|""J"" - the number 100 is displayed as ""One hundred"" for the calculation object (N - the number 100 is displayed as ""Hundred"");
-		|may be missing; the default value is ""J""
-		|""J"" - the number 100 is displayed as ""One hundred"" for the fractional part (N - the number 100 is displayed as ""Hundred"")
-		|may be missing; the default value is ""J"".'"));
+		|может отсутствовать, по умолчанию равно ""J"".'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'lats, lati, latu, V, santīms, santīmi, santīmu, V, 2, J, J';
-										|en = 'lats, lati, latu, V, santīms, santīmi, santīmu, V, 2, J, J'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'lats, lati, latu, V, santīms, santīmi, santīmu, V, 2, J, J'");
 
 	ИначеЕсли КодЯзыка = "lt" Тогда
 
@@ -485,22 +406,9 @@
 		|litų - множественное число целой части прочие;
 		|m - род целой части (f - женский род),
 		|""centas, centai, centų, М"" – дробная часть, аналогично предмету исчисления (может отсутствовать);
-		|""2"" - количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Lithuanian (lt_LT):
-		|
-		|litas, litai, litų, M, centas, centai, centų, M, 2
-		|
-		|""litas, litai, litų, M"" – the calculation object:
-		|litas - integral part singular
-		|litai - integral part plural (from 2 to 9)
-		|litų - integral part plural (other)
-		|m - the integral part gender (f - feminine),
-		|""centas, centai, centų, M"" – the fractional part similar to the calculation object (may be missing)
-		|""2"" - the number of decimal places (may be missing; the default value is 2).'"));
+		|""2"" - количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'litas, litai, litų, М, centas, centai, centų, М, 2';
-										|en = 'litas, litai, litų, M, centas, centai, centų, M, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'litas, litai, litų, М, centas, centai, centų, М, 2'");
 
 	ИначеЕсли КодЯзыка = "et" Тогда
 
@@ -513,18 +421,9 @@
 		|
 		|""kroon, krooni"" – – предмет исчисления в единственном и множественном числе;
 		|""sent, senti"" – дробная часть в единственном и множественном числе (может отсутствовать);
-		|2 – количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Estonian (et_EE):
-		|
-		|kroon, krooni, sent, senti, 2
-		|
-		|""kroon, krooni"" – calculation object singular and plural
-		|""sent, senti"" - fractional part singular and plural (may be missing)
-		|2 - the number of decimal places (may be missing; the default value is 2).'"));
+		|2 – количество разрядов дробной части (может отсутствовать, по умолчанию равно 2).'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'kroon, krooni, sent, senti, 2';
-										|en = 'kroon, krooni, sent, senti, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'kroon, krooni, sent, senti, 2'");
 
 	ИначеЕсли КодЯзыка = "bg" Тогда
 
@@ -543,24 +442,9 @@
 		|стотинка - единственное число дробной части;
 		|стотинки - множественное число дробной части;
 		|ж - род дробной части,
-		|""2"" - количество разрядов дробной части.';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Bulgarian (bg_BG):
-		|
-		|лев, лева, м, стотинка, стотинки, ж, 2
-		|
-		|""лев, лева, м"" – the calculation object:
-		|лев - integral part singular
-		|лева - integral part plural
-		|м - the integral part gender
-		|""стотинка, стотинки, ж"" - the fractional part:
-		|стотинка - fractional part singular
-		|стотинки - fractional part plural
-		|ж - the fractional part gender
-		|""2"" - the number of decimal places.'"));
+		|""2"" - количество разрядов дробной части.'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'лев, лева, м, стотинка, стотинки, ж, 2';
-										|en = 'лев, лева, м, стотинка, стотинки, ж, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'лев, лева, м, стотинка, стотинки, ж, 2'");
 
 	ИначеЕсли КодЯзыка = "ro" Тогда
 
@@ -579,24 +463,9 @@
 		|ban - единственное число дробной части;
 		|bani - множественное число дробной части;
 		|W - род дробной части;
-		|""2"" - количество разрядов дробной части.';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Romanian (ro_RO):
-		|
-		|leu, lei, M, ban, bani, W, 2
-		|
-		|""leu, lei, M"" – the calculation object:
-		|leu - integral part singular
-		|lei - integral part plural
-		|M - the integral part gender
-		|""ban, bani, W"" - the fractional part:
-		|ban - fractional part singular
-		|bani - fractional part plural
-		|W - the fractional part gender
-		|""2"" - the number of decimal places.'"));
+		|""2"" - количество разрядов дробной части.'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'leu, lei, M, ban, bani, W, 2';
-										|en = 'leu, lei, M, ban, bani, W, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'leu, lei, M, ban, bani, W, 2'");
 
 	ИначеЕсли КодЯзыка = "ka" Тогда
 
@@ -609,18 +478,9 @@
 		|
 		|ლარი - целая часть;
 		|თეთრი - дробная часть;
-		|""2"" - количество разрядов дробной части.';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Georgian (ka_GE):
-		|
-		|ლარი, თეთრი, 2
-		|
-		|ლარი - the integral part
-		|თეთრი - the fractional part
-		|2 - the number of decimal places.'"));
+		|""2"" - количество разрядов дробной части.'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'ლარი, თეთრი, 2';
-										|en = 'ლარი, თეთრი, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'ლარი, თეთრი, 2'");
 
 	ИначеЕсли КодЯзыка = "az" Или КодЯзыка = "tk" Тогда
 
@@ -632,18 +492,9 @@
 		|
 		|""TL"" - предмет исчисления;
 		|""Kr"" - дробная часть (может отсутствовать);
-		|2 - количество разрядов дробной части (может отсутствовать, по умолчанию - 2)';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Azerbaijani (az) and Turkmen (tk):
-		|
-		|TL,Kr,2
-		|
-		|""TL"" - the calculation object
-		|""Kr"" - the fractional part (may be missing)
-		|2 - the number of decimal places (may be missing; the default value is 2)'"));
+		|2 - количество разрядов дробной части (может отсутствовать, по умолчанию - 2)'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'TL,Kr,2';
-										|en = 'TL,Kr,2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'TL,Kr,2'");
 
 	ИначеЕсли КодЯзыка = "vi" Тогда
 
@@ -656,18 +507,9 @@
 		|
 		|dong, - целая часть;
 		|xu, - дробная часть;
-		|2 - количество разрядов дробной части.';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Vietnamese (vi_VN):
-		|
-		|dong, xu, 2
-		|
-		|dong, - the integral part
-		|xu, - the fractional part
-		|2 - the number of decimal places.'"));
+		|2 - количество разрядов дробной части.'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'dong, xu, 2';
-										|en = 'dong, xu, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'dong, xu, 2'");
 
 	ИначеЕсли КодЯзыка = "tr" Тогда
 
@@ -681,19 +523,9 @@
 		|TL - целая часть;
 		|Kr - дробная часть (может отсутствовать);
 		|2 - количество разрядов дробной части (может отсутствовать, значение по умолчанию - 2);
-		|""Separate"" - признак написания прописи раздельно, ""Solid"" - слитно (может отсутствовать, по умолчанию слитно).';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Turkish (tr_TR):
-		|
-		|TL,Kr,2,Separate
-		|
-		|TL - the integral part
-		|Kr - the fractional part (may be missing)
-		|2 - the number of decimal places (may be missing; the default value is 2)
-		|""Separate"" - indicates whether to write words separately, ""Solid"" - indicates whether to write words solid (may be missing; the default value is ""Solid"").'"));
+		|""Separate"" - признак написания прописи раздельно, ""Solid"" - слитно (может отсутствовать, по умолчанию слитно).'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'TL,Kr,2,Separate';
-										|en = 'TL,Kr,2,Separate'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'TL,Kr,2,Separate'");
 
 	ИначеЕсли КодЯзыка = "hu" Тогда
 
@@ -705,18 +537,9 @@
 		|
 		|Forint - целая часть;
 		|fillér - дробная часть;
-		|""2"" - количество разрядов дробной части.';
-		|en = 'List comma-separated parameters for writing amounts in words.
-		|Example of filling for Hungarian (hu):
-		|
-		|Forint, fillér, 2
-		|
-		|Forint - the integral part
-		|fillér - the fractional part
-		|""2"" - the number of decimal places.'"));
+		|""2"" - количество разрядов дробной части.'"));
 
-		Результат.ПодсказкаВвода = НСтр("ru = 'Forint, fillér, 2';
-										|en = 'Forint, fillér, 2'");
+		Результат.ПодсказкаВвода = НСтр("ru = 'Forint, fillér, 2'");
 
 	КонецЕсли;
 

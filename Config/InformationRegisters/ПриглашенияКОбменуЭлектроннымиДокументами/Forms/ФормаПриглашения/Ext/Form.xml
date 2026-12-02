@@ -648,6 +648,63 @@
 												</UsualGroup>
 											</ChildItems>
 										</Page>
+										<Page name="СтраницаПринятоАвтоматически" id="260">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Страница принято автоматически</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Vertical</Group>
+											<ScrollOnCompress>false</ScrollOnCompress>
+											<ExtendedTooltip name="СтраницаПринятоАвтоматическиРасширеннаяПодсказка" id="261"/>
+											<ChildItems>
+												<UsualGroup name="ПринятоАвтоматически" id="262">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Принято автоматически</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Статус приглашения</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>AlwaysHorizontal</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>None</Representation>
+													<ShowTitle>false</ShowTitle>
+													<BackColor>style:FormBackColor</BackColor>
+													<ExtendedTooltip name="ПринятоАвтоматическиРасширеннаяПодсказка" id="263"/>
+													<ChildItems>
+														<PictureDecoration name="КартинкаПринятоАвтоматически" id="264">
+															<Picture>
+																<xr:Ref>StdPicture.AppearanceCheckIcon</xr:Ref>
+																<xr:LoadTransparent>true</xr:LoadTransparent>
+															</Picture>
+															<ContextMenu name="КартинкаПринятоАвтоматическиКонтекстноеМеню" id="265"/>
+															<ExtendedTooltip name="КартинкаПринятоАвтоматическиРасширеннаяПодсказка" id="266"/>
+														</PictureDecoration>
+														<LabelDecoration name="НадписьПринятоАвтоматически" id="267">
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Автоматическая связь</v8:content>
+																</v8:item>
+															</Title>
+															<ContextMenu name="НадписьПринятоАвтоматическиКонтекстноеМеню" id="268"/>
+															<ExtendedTooltip name="НадписьПринятоАвтоматическиРасширеннаяПодсказка" id="269"/>
+														</LabelDecoration>
+														<LabelDecoration name="ДекорацияОтступ9" id="270">
+															<ContextMenu name="ДекорацияОтступ9КонтекстноеМеню" id="271"/>
+															<ExtendedTooltip name="ДекорацияОтступ9РасширеннаяПодсказка" id="272"/>
+														</LabelDecoration>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</Page>
 									</ChildItems>
 								</Pages>
 								<UsualGroup name="ГруппаОператор" id="231">
@@ -1464,6 +1521,32 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
+		<Attribute name="ТипКонтрагента" id="30">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип контрагента</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Автоматическое" id="29">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Автоматическое</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="СкопироватьОписание" id="1">
@@ -1490,7 +1573,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Отозвать приглашение</v8:content>
+					<v8:content>Разорвать связь</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>

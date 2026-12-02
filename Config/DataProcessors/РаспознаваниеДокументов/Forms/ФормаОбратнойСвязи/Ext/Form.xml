@@ -8,6 +8,12 @@
 		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
 		<ChildItems>
+			<Button name="ФормаОтправитьБыстрое" id="16">
+				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
+				<CommandName>Form.Command.ОтправитьБыстрое</CommandName>
+				<ExtendedTooltip name="ФормаОтправитьБыстроеРасширеннаяПодсказка" id="17"/>
+			</Button>
 			<Button name="ОК" id="12">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
@@ -34,10 +40,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Сообщите нам, если вы считаете, что данный документ должен был распознаться лучше, либо его нужно было обработать по-другому.</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Let us know if you think this document should have been recognized better or processed differently.</v8:content>
 				</v8:item>
 			</Title>
 			<ContextMenu name="Декорация1КонтекстноеМеню" id="5"/>
@@ -67,10 +69,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Почтовый адрес для связи</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Email address for communication</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -86,10 +84,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Текст пользователя</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>User text</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -107,13 +101,35 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Перенести в документ</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Move to document</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресЗаданияРаспознавания" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес задания распознавания</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СсылкаНаДокумент" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ссылка на документ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DocumentRef.РаспознанныйДокумент</v8:Type>
 			</Type>
 		</Attribute>
 	</Attributes>
@@ -124,10 +140,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Записать и отправить</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Save and send</v8:content>
-				</v8:item>
 			</Title>
 			<Action>КомандаОК</Action>
 		</Command>
@@ -137,12 +149,17 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Отмена</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Cancel</v8:content>
-				</v8:item>
 			</Title>
 			<Action>КомандаОтмена</Action>
+		</Command>
+		<Command name="ОтправитьБыстрое" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОтправитьБыстрое</Action>
 		</Command>
 	</Commands>
 </Form>

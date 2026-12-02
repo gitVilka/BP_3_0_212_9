@@ -27,16 +27,33 @@
 			<DataPath>Запись.Фамилия</DataPath>
 			<ContextMenu name="ФамилияКонтекстноеМеню" id="6"/>
 			<ExtendedTooltip name="ФамилияExtendedTooltip" id="13"/>
+			<Events>
+				<Event name="OnChange">ФамилияПриИзменении</Event>
+				<Event name="AutoComplete">ФамилияАвтоПодбор</Event>
+			</Events>
 		</InputField>
 		<InputField name="Имя" id="7">
 			<DataPath>Запись.Имя</DataPath>
 			<ContextMenu name="ИмяКонтекстноеМеню" id="8"/>
 			<ExtendedTooltip name="ИмяExtendedTooltip" id="14"/>
+			<Events>
+				<Event name="OnChange">ИмяПриИзменении</Event>
+				<Event name="AutoComplete">ИмяАвтоПодбор</Event>
+			</Events>
 		</InputField>
 		<InputField name="Отчество" id="9">
 			<DataPath>Запись.Отчество</DataPath>
 			<ContextMenu name="ОтчествоКонтекстноеМеню" id="10"/>
 			<ExtendedTooltip name="ОтчествоExtendedTooltip" id="15"/>
+			<Events>
+				<Event name="AutoComplete">ОтчествоАвтоПодбор</Event>
+			</Events>
+		</InputField>
+		<InputField name="Инициалы" id="16">
+			<DataPath>Запись.Инициалы</DataPath>
+			<TitleHeight>2</TitleHeight>
+			<ContextMenu name="ИнициалыКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ИнициалыРасширеннаяПодсказка" id="18"/>
 		</InputField>
 	</ChildItems>
 	<Attributes>

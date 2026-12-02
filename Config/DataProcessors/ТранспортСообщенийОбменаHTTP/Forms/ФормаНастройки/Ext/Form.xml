@@ -17,10 +17,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Проверить подключение</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Test connection</v8:content>
-					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ФормаПроверитьПодключениеРасширеннаяПодсказка" id="23"/>
 			</Button>
@@ -33,10 +29,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Готово</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Finish</v8:content>
-					</v8:item>
 				</Title>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаГотовоРасширеннаяПодсказка" id="21"/>
@@ -47,6 +39,46 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаПредупреждениеОДвухфакторнойАутентификации" id="43">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Предупреждение о двухфакторной аутентификации</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>HorizontalIfPossible</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<BackColor>style:ToolTipBackColor</BackColor>
+			<ExtendedTooltip name="ГруппаПредупреждениеОДвухфакторнойАутентификацииРасширеннаяПодсказка" id="44"/>
+			<ChildItems>
+				<PictureDecoration name="КартинкаПредупреждениеОДвухфакторнойАутентификации" id="45">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Предупреждение о двухфакторной аутентификации</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>CommonPicture.Предупреждение32</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="КартинкаПредупреждениеОДвухфакторнойАутентификацииКонтекстноеМеню" id="46"/>
+					<ExtendedTooltip name="КартинкаПредупреждениеОДвухфакторнойАутентификацииРасширеннаяПодсказка" id="47"/>
+				</PictureDecoration>
+				<LabelDecoration name="НадписьПредупреждениеОДвухфакторнойАутентификации" id="48">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Синхронизация не сможет выполняться, если у пользователя установлена двухфакторная аутентификация.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НадписьПредупреждениеОДвухфакторнойАутентификацииКонтекстноеМеню" id="49"/>
+					<ExtendedTooltip name="НадписьПредупреждениеОДвухфакторнойАутентификацииРасширеннаяПодсказка" id="50"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
 		<InputField name="КаталогОбменаИнформацией" id="12">
 			<TitleLocation>Top</TitleLocation>
 			<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
@@ -60,10 +92,6 @@
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Укажите локальный или сетевой каталог, который будет использоваться для передачи сообщений обмена.</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Specify a local or network directory to be used for exchange messages.</v8:content>
 					</v8:item>
 				</Title>
 			</ExtendedTooltip>
@@ -91,10 +119,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Пароль</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Password</v8:content>
 				</v8:item>
 			</Title>
 			<Group>HorizontalIfPossible</Group>
@@ -124,10 +148,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Параметры доступа в Интернет</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Internet access parameters</v8:content>
-				</v8:item>
 			</Title>
 			<ExtendedTooltip name="ПараметрыДоступаВИнтернетРасширеннаяПодсказка" id="39"/>
 		</Button>
@@ -147,19 +167,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Готово</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Finish</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Готово</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Finish</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>Готово</Action>
@@ -170,19 +182,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Проверить подключение</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Test connection</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Проверить подключение</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Test connection</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ПроверитьПодключение</Action>
@@ -193,19 +197,11 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Параметры доступа в Интернет</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Internet access parameters</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Параметры доступа в Интернет</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Internet access parameters</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ПараметрыДоступаВИнтернет</Action>

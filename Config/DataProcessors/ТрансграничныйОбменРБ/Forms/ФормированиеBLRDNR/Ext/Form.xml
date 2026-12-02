@@ -51,6 +51,24 @@
 				</Title>
 			</ExtendedTooltip>
 			<ChildItems>
+				<UsualGroup name="Грузополучатель" id="58">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Грузополучатель</v8:content>
+						</v8:item>
+					</Title>
+					<Group>HorizontalIfPossible</Group>
+					<Representation>WeakSeparation</Representation>
+					<ExtendedTooltip name="ГрузополучательРасширеннаяПодсказка" id="59"/>
+					<ChildItems>
+						<InputField name="ГрузополучательGLN" id="55">
+							<DataPath>ГрузополучательGLN</DataPath>
+							<ContextMenu name="ГрузополучательGLNКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="ГрузополучательGLNРасширеннаяПодсказка" id="57"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
 				<UsualGroup name="ЛицоПринявшееГруз" id="37">
 					<Title>
 						<v8:item>
@@ -263,6 +281,22 @@
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
+		</Attribute>
+		<Attribute name="ГрузополучательGLN" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>GLN</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>13</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
 		</Attribute>
 	</Attributes>
 	<Commands>

@@ -372,6 +372,32 @@
 							<ContextMenu name="СвУпПредПредСведОргОГРНКонтекстноеМеню" id="1916"/>
 							<ExtendedTooltip name="СвУпПредПредСведОргОГРНРасширеннаяПодсказка" id="1917"/>
 						</InputField>
+						<InputField name="СвУпПредПредСведОргАдрРегАдрРФ" id="1979">
+							<DataPath>СвУпПред[0].Пред[0].СведОрг[0].АдрРег[0].АдрРФ</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Адрес</v8:content>
+								</v8:item>
+							</Title>
+							<ChoiceButton>true</ChoiceButton>
+							<TypeDomainEnabled>false</TypeDomainEnabled>
+							<ContextMenu name="СвУпПредПредСведОргАдрРегАдрРФКонтекстноеМеню" id="1980"/>
+							<ExtendedTooltip name="СвУпПредПредСведОргАдрРегАдрРФРасширеннаяПодсказка" id="1981"/>
+							<Events>
+								<Event name="StartChoice">СвУпПредПредСведОргАдрРегАдрРФНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="СвУпПредПредСведОргАдрРегРегион" id="1976">
+							<DataPath>СвУпПред[0].Пред[0].СведОрг[0].АдрРег[0].Регион</DataPath>
+							<ListChoiceMode>true</ListChoiceMode>
+							<TypeDomainEnabled>false</TypeDomainEnabled>
+							<ContextMenu name="СвУпПредПредСведОргАдрРегРегионКонтекстноеМеню" id="1977"/>
+							<ExtendedTooltip name="СвУпПредПредСведОргАдрРегРегионРасширеннаяПодсказка" id="1978"/>
+							<Events>
+								<Event name="AutoComplete">СвУпПредПредСведОргАдрРегРегионАвтоПодбор</Event>
+							</Events>
+						</InputField>
 					</ChildItems>
 				</UsualGroup>
 				<UsualGroup name="ГруппаПредставитель_ИндивидуальныйПредприниматель" id="1918">

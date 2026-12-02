@@ -38,10 +38,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Настройки обмена данными XDTO</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>XDTO data exchange settings</v8:content>
-				</v8:item>
 			</Synonym>
 			<Comment/>
 			<UseStandardCommands>false</UseStandardCommands>
@@ -168,7 +164,12 @@
 			<FullTextSearch>DontUse</FullTextSearch>
 			<EnableTotalsSliceFirst>false</EnableTotalsSliceFirst>
 			<EnableTotalsSliceLast>false</EnableTotalsSliceLast>
-			<RecordPresentation/>
+			<RecordPresentation>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки обмена данными XDTO</v8:content>
+				</v8:item>
+			</RecordPresentation>
 			<ExtendedRecordPresentation/>
 			<ListPresentation/>
 			<ExtendedListPresentation/>
@@ -185,10 +186,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Settings</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment>Структура настроек отправки и получения данных в этой информационной базе</Comment>
@@ -229,10 +226,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки корреспондента</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Peer settings</v8:content>
-						</v8:item>
 					</Synonym>
 					<Comment>Структура настроек отправки и получения данных в базе-корреспонденте</Comment>
 					<Type>
@@ -272,10 +265,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Пропускать объекты с ошибками проверки по схеме</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Skip objects with schema compliance errors</v8:content>
-						</v8:item>
 					</Synonym>
 					<Comment/>
 					<Type>
@@ -314,10 +303,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Расширение формата</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Format extension</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -362,10 +347,6 @@
 							<v8:lang>ru</v8:lang>
 							<v8:content>Имя плана обмена корреспондента</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Peer exchange plan name</v8:content>
-						</v8:item>
 					</Synonym>
 					<Comment/>
 					<Type>
@@ -401,6 +382,45 @@
 					<DataHistory>Use</DataHistory>
 				</Properties>
 			</Attribute>
+			<Attribute uuid="17d724b7-e1bf-4e2e-b447-3259fb4ee42b">
+				<Properties>
+					<Name>ХешНастроек</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Хеш настроек</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Контрольная сумма Настроек</Comment>
+					<Type>
+						<v8:Type>v8:ValueStorage</v8:Type>
+					</Type>
+					<PasswordMode>false</PasswordMode>
+					<Format/>
+					<EditFormat/>
+					<ToolTip/>
+					<MarkNegatives>false</MarkNegatives>
+					<Mask/>
+					<MultiLine>false</MultiLine>
+					<ExtendedEdit>false</ExtendedEdit>
+					<MinValue xsi:nil="true"/>
+					<MaxValue xsi:nil="true"/>
+					<FillFromFillingValue>false</FillFromFillingValue>
+					<FillValue xsi:nil="true"/>
+					<FillChecking>DontCheck</FillChecking>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<ChoiceParameterLinks/>
+					<ChoiceParameters/>
+					<QuickChoice>Auto</QuickChoice>
+					<CreateOnInput>Auto</CreateOnInput>
+					<ChoiceForm/>
+					<LinkByType/>
+					<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+					<Indexing>DontIndex</Indexing>
+					<FullTextSearch>Use</FullTextSearch>
+					<DataHistory>Use</DataHistory>
+				</Properties>
+			</Attribute>
 			<Dimension uuid="5e4dbba3-07df-4e30-be14-d9244f5ec21c">
 				<Properties>
 					<Name>УзелИнформационнойБазы</Name>
@@ -408,10 +428,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Узел информационной базы</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Infobase node</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -445,7 +461,7 @@
 					<Indexing>DontIndex</Indexing>
 					<FullTextSearch>Use</FullTextSearch>
 					<DataHistory>Use</DataHistory>
-					<TypeReductionMode>TransformValues</TypeReductionMode>
+					<TypeReductionMode>DeleteData</TypeReductionMode>
 				</Properties>
 			</Dimension>
 			<Form>ФормаЗаписи</Form>

@@ -13,10 +13,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Заполнить возможные значения по информации с сервера</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Fill in possible values based on information from the server</v8:content>
-					</v8:item>
 				</Title>
 				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 				<ExtendedTooltip name="ПолучитьОписаниеРасширеннаяПодсказка" id="52"/>
@@ -29,10 +25,6 @@
 						<v8:lang>ru</v8:lang>
 						<v8:content>Заполнить данные из файла</v8:content>
 					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Fill from file</v8:content>
-					</v8:item>
 				</Title>
 				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 				<ExtendedTooltip name="ЗаполнитьИзФайлаРасширеннаяПодсказка" id="115"/>
@@ -44,10 +36,6 @@
 					<v8:item>
 						<v8:lang>ru</v8:lang>
 						<v8:content>Расширенные настройки</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Advanced settings</v8:content>
 					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ФормаРасширенныеНастройкиРасширеннаяПодсказка" id="161"/>
@@ -70,10 +58,6 @@
 					<v8:lang>ru</v8:lang>
 					<v8:content>Основное</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Main</v8:content>
-				</v8:item>
 			</Title>
 			<Group>HorizontalIfPossible</Group>
 			<Behavior>Usual</Behavior>
@@ -86,10 +70,6 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Адрес сервера</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Server address</v8:content>
 						</v8:item>
 					</Title>
 					<Group>AlwaysHorizontal</Group>
@@ -109,10 +89,6 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Адрес сервера, например https://dss.cryptopro.ru</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Server address, for example, https://dss.cryptopro.ru</v8:content>
-								</v8:item>
 							</InputHint>
 							<ContextMenu name="АдресСервераКонтекстноеМеню" id="12"/>
 							<ExtendedTooltip name="АдресСервераРасширеннаяПодсказка" id="13"/>
@@ -126,10 +102,6 @@
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Защищенное соединение</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Secure connection</v8:content>
 								</v8:item>
 							</Title>
 							<Width>40</Width>
@@ -145,10 +117,6 @@
 											<v8:lang>ru</v8:lang>
 											<v8:content>Защищенное соединение ГОСТ (рекомендуется)</v8:content>
 										</v8:item>
-										<v8:item>
-											<v8:lang>en</v8:lang>
-											<v8:content>GOST secure connection (recommended)</v8:content>
-										</v8:item>
 									</Title>
 									<TitleLocation>Right</TitleLocation>
 									<ToolTipRepresentation>Button</ToolTipRepresentation>
@@ -162,17 +130,24 @@
 												<v8:content>Согласно требованиям безопасности соединение с сервером DSS должно быть защищенным с использованием сертифицированных средств криптографии.
 Для этого на сервере должен быть установлен криптопровайдер КриптоПро CSP и сертификат доверенного удостоверяющего центра.</v8:content>
 											</v8:item>
-											<v8:item>
-												<v8:lang>en</v8:lang>
-												<v8:content>The secure requirements demand the DSS connection must be protected using certified cryptographic facilities.
-To meet these requirements, install CryptoPro CSP and a trusted CA certificate on the server.</v8:content>
-											</v8:item>
 										</Title>
 									</ExtendedTooltip>
 									<Events>
 										<Event name="OnChange">ЗащищенноеСоединениеГОСТПриИзменении</Event>
 									</Events>
 								</CheckBoxField>
+								<LabelDecoration name="ДекорацияЗащищенноеСоединение" id="175">
+									<Visible>false</Visible>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Рекомендуется использовать защищенное соединение (протокол https)</v8:content>
+										</v8:item>
+									</Title>
+									<BackColor>style:ToolTipBackColor</BackColor>
+									<ContextMenu name="ДекорацияЗащищенноеСоединениеКонтекстноеМеню" id="176"/>
+									<ExtendedTooltip name="ДекорацияЗащищенноеСоединениеРасширеннаяПодсказка" id="177"/>
+								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
 					</ChildItems>
@@ -182,10 +157,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Длительная операция</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Long-running operation</v8:content>
 						</v8:item>
 					</Title>
 					<GroupVerticalAlign>Center</GroupVerticalAlign>
@@ -201,10 +172,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 									<v8:lang>ru</v8:lang>
 									<v8:content>запрос информации с сервера</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>request information from the server</v8:content>
-								</v8:item>
 							</Title>
 							<ContextMenu name="ДекорацияПояснениеКонтекстноеМеню" id="138"/>
 							<ExtendedTooltip name="ДекорацияПояснениеРасширеннаяПодсказка" id="139"/>
@@ -216,10 +183,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Сервис центра идентификации</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Identification center service</v8:content>
 						</v8:item>
 					</Title>
 					<Group>AlwaysHorizontal</Group>
@@ -234,10 +197,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 									<v8:lang>ru</v8:lang>
 									<v8:content>Адрес</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Address</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>Left</TitleLocation>
 							<Width>40</Width>
@@ -247,10 +206,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Полный или относительный адрес, например "STS"</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>The full or relative address, for example, "STS"</v8:content>
 								</v8:item>
 							</InputHint>
 							<ContextMenu name="СервисИдентификацииКонтекстноеМеню" id="31"/>
@@ -266,10 +221,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Идентификатор клиента</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Client ID</v8:content>
 								</v8:item>
 							</Title>
 							<TitleLocation>Left</TitleLocation>
@@ -287,10 +238,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 							<v8:lang>ru</v8:lang>
 							<v8:content>Сервис электронной подписи</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Digital signature service</v8:content>
-						</v8:item>
 					</Title>
 					<Group>AlwaysHorizontal</Group>
 					<Behavior>Usual</Behavior>
@@ -304,10 +251,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 									<v8:lang>ru</v8:lang>
 									<v8:content>Адрес</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Address</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>Left</TitleLocation>
 							<Width>40</Width>
@@ -317,10 +260,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Полный или относительный адрес, например "SignServer"</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>The full or relative address, for example, "SignServer"</v8:content>
 								</v8:item>
 							</InputHint>
 							<ContextMenu name="СервисПодписиКонтекстноеМеню" id="34"/>
@@ -338,10 +277,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 									<v8:lang>ru</v8:lang>
 									<v8:content>Идентификатор сервиса</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Service ID</v8:content>
-								</v8:item>
 							</Title>
 							<TitleLocation>Left</TitleLocation>
 							<Width>20</Width>
@@ -351,10 +286,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Идентификатор, например: "urn:cryptopro:dss:signserver:signserver"</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>ID, for example: "urn:cryptopro:dss:signserver:signserver"</v8:content>
 								</v8:item>
 							</InputHint>
 							<ContextMenu name="ИдентификаторСЭПКонтекстноеМеню" id="28"/>
@@ -367,10 +298,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Сервис проверки подписи и сертификатов</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Signature and certificate verification service</v8:content>
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
@@ -385,10 +312,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 									<v8:lang>ru</v8:lang>
 									<v8:content>Адрес</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Address</v8:content>
-								</v8:item>
 							</Title>
 							<ToolTipRepresentation>Button</ToolTipRepresentation>
 							<Width>40</Width>
@@ -399,10 +322,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 									<v8:lang>ru</v8:lang>
 									<v8:content>Относительный или полный адрес.</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>The full or relative address.</v8:content>
-								</v8:item>
 							</InputHint>
 							<ContextMenu name="СервисПроверкиКонтекстноеМеню" id="37"/>
 							<ExtendedTooltip name="СервисПроверкиРасширеннаяПодсказка" id="38">
@@ -412,13 +331,6 @@ To meet these requirements, install CryptoPro CSP and a trusted CA certificate o
 										<v8:content>Адрес службы проверки подписи и сертификатов "КриптоПро SVS 2.0". 
 Данная служба может быть развернута на этом же сервере или может быть сторонним сервером.
 Если служба развернута вместе сервером DSS, обычно назначено имя "Verify"
-</v8:content>
-									</v8:item>
-									<v8:item>
-										<v8:lang>en</v8:lang>
-										<v8:content>The address of the CryptoPro SVS 2.0 signature and certificate verification service. 
-This service can be deployed on the same server or it can be a third-party server.
-If the service is deployed with a DSS server, the "Verify" name is usually assigned
 </v8:content>
 									</v8:item>
 								</Title>
@@ -436,10 +348,6 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 							<v8:lang>ru</v8:lang>
 							<v8:content>Сервис обработки документов</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Document processing service</v8:content>
-						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
@@ -453,19 +361,11 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 									<v8:lang>ru</v8:lang>
 									<v8:content>Адрес</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Address</v8:content>
-								</v8:item>
 							</Title>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Адрес сервиса обработки документов, например "DocumentStore"</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>The document processing service address, for example, "DocumentStore"</v8:content>
 								</v8:item>
 							</ToolTip>
 							<MarkRequiredComplete>true</MarkRequiredComplete>
@@ -474,10 +374,6 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Полный или относительный адрес, например "DocumentStore"</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>The full or relative address, for example, "DocumentStore"</v8:content>
 								</v8:item>
 							</InputHint>
 							<ContextMenu name="СервисОбработкиДокументовКонтекстноеМеню" id="153"/>
@@ -495,10 +391,6 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 							<v8:lang>ru</v8:lang>
 							<v8:content>Сервис аудита</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Audit service</v8:content>
-						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
@@ -512,19 +404,11 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 									<v8:lang>ru</v8:lang>
 									<v8:content>Адрес</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Address</v8:content>
-								</v8:item>
 							</Title>
 							<InputHint>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Полный или относительный адрес, например "AnalyticsService"</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>The full or relative address, for example, "AnalyticsService"</v8:content>
 								</v8:item>
 							</InputHint>
 							<ContextMenu name="СервисАудитаКонтекстноеМеню" id="158"/>
@@ -542,10 +426,6 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 							<v8:lang>ru</v8:lang>
 							<v8:content>Личный кабинет</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Personal account</v8:content>
-						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
@@ -560,10 +440,6 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 									<v8:item>
 										<v8:lang>ru</v8:lang>
 										<v8:content>Адрес личного кабинета пользователя сервера DSS</v8:content>
-									</v8:item>
-									<v8:item>
-										<v8:lang>en</v8:lang>
-										<v8:content>Address of DSS server user personal account</v8:content>
 									</v8:item>
 								</Title>
 							</ExtendedTooltip>
@@ -580,10 +456,6 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 							<v8:lang>ru</v8:lang>
 							<v8:content>Сервисный (конфиденциальный) OAuth клиент</v8:content>
 						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Service (private) OAuth client</v8:content>
-						</v8:item>
 					</Title>
 					<Group>AlwaysHorizontal</Group>
 					<Behavior>Usual</Behavior>
@@ -596,10 +468,6 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Идентификатор</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>ID</v8:content>
 								</v8:item>
 							</Title>
 							<Width>40</Width>
@@ -614,10 +482,6 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Секрет</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Secret</v8:content>
 								</v8:item>
 							</Title>
 							<TitleLocation>Left</TitleLocation>
@@ -704,10 +568,6 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 					<v8:lang>ru</v8:lang>
 					<v8:content>Секрет сервисного клиента</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Service client secret</v8:content>
-				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -731,19 +591,11 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 					<v8:lang>ru</v8:lang>
 					<v8:content>Получить описание</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Get details</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Получить описание</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Get details</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ПолучитьОписание</Action>
@@ -754,19 +606,11 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заполнить данные из файла</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Fill in data from file</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Заполнить из файла</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Fill in from file</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ЗаполнитьИзФайла</Action>
@@ -777,19 +621,11 @@ If the service is deployed with a DSS server, the "Verify" name is usually assig
 					<v8:lang>ru</v8:lang>
 					<v8:content>Расширенные настройки</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Advanced settings</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Расширенные настройки</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Advanced settings</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>РасширенныеНастройки</Action>

@@ -567,23 +567,6 @@
 										</CheckBoxField>
 									</ChildItems>
 								</UsualGroup>
-								<UsualGroup name="ГруппаВыборОператораЭДО" id="2636">
-									<Width>43</Width>
-									<HorizontalStretch>false</HorizontalStretch>
-									<Group>Vertical</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаВыборОператораЭДОРасширеннаяПодсказка" id="2637"/>
-									<ChildItems>
-										<Button name="ВыборОператораЭДО" id="2638">
-											<Type>Hyperlink</Type>
-											<CommandName>Form.Command.ВыборОператораЭДО</CommandName>
-											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-											<ExtendedTooltip name="ВыборОператораЭДОРасширеннаяПодсказка" id="2639"/>
-										</Button>
-									</ChildItems>
-								</UsualGroup>
 								<UsualGroup name="ГруппаОткрытьПомощникПодключенияКСервису1СЭДО" id="2125">
 									<Title>
 										<v8:item>
@@ -684,24 +667,14 @@
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Группа настройка режима строгой проверки доверенности</v8:content>
+													<v8:content>Блокировать работу с документами, если не прошла проверка полномочий МЧД:</v8:content>
 												</v8:item>
 											</Title>
+											<TitleTextColor>style:FormTextColor</TitleTextColor>
 											<Group>Vertical</Group>
 											<Representation>None</Representation>
-											<ShowTitle>false</ShowTitle>
 											<ExtendedTooltip name="ГруппаНастройкаРежимаСтрогойПроверкиДоверенностиРасширеннаяПодсказка" id="2621"/>
 											<ChildItems>
-												<LabelDecoration name="НадписьРежимСтрогойПроверкиДоверенностей" id="2622">
-													<Title formatted="false">
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Блокировать работу с документами, если не прошла проверка полномочий МЧД:</v8:content>
-														</v8:item>
-													</Title>
-													<ContextMenu name="НадписьРежимСтрогойПроверкиДоверенностейКонтекстноеМеню" id="2623"/>
-													<ExtendedTooltip name="НадписьРежимСтрогойПроверкиДоверенностейРасширеннаяПодсказка" id="2624"/>
-												</LabelDecoration>
 												<RadioButtonField name="РежимСтрогойПроверкиДоверенностей" id="2618">
 													<DataPath>РежимСтрогойПроверкиДоверенностей</DataPath>
 													<Title>
@@ -2732,6 +2705,7 @@
 													<Width>30</Width>
 													<MaxWidth>30</MaxWidth>
 													<HorizontalStretch>true</HorizontalStretch>
+													<TextColor>style:ЦветГиперссылкиСервисДоставки</TextColor>
 													<ContextMenu name="СервисыДоставкиСервисДоставкиКонтекстноеМеню" id="2527"/>
 													<ExtendedTooltip name="СервисыДоставкиСервисДоставкиРасширеннаяПодсказка" id="2528"/>
 												</InputField>
@@ -3925,28 +3899,17 @@
 			</Title>
 			<Action>ОткрытьПомощникНастроекРегламентногоЗаданияПолучениеПоТокенам</Action>
 		</Command>
-		<Command name="ВыборОператораЭДО" id="6">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Выбор оператора ЭДО</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Connected monitoring systems</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Выбор оператора ЭДО для использования Электронных перевозочных документов</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Selecting an EDI operator for using Electronic Shipping Documents</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ВыборОператораЭДО</Action>
-		</Command>
 	</Commands>
+	<Parameters>
+		<Parameter name="ФокусНаРежимСтрогойПроверкиДоверенностей">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Parameter>
+		<Parameter name="ФокусНаВариантПроверкиСертификатовМЧД">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Parameter>
+	</Parameters>
 </Form>

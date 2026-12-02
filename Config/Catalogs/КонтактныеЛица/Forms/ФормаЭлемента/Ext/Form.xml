@@ -1,182 +1,9 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
-	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<ButtonGroup name="ГруппаОрганайзерОтправить" id="63">
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Органайзер отправить</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Send organizer</v8:content>
-					</v8:item>
-				</Title>
-				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаОрганайзерОтправитьРасширеннаяПодсказка" id="64"/>
-				<ChildItems>
-					<Popup name="ПодменюОрганайзер" id="65">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Органайзер</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>Organizer</v8:content>
-							</v8:item>
-						</Title>
-						<Picture>
-							<xr:Ref>CommonPicture.Напоминание</xr:Ref>
-							<xr:LoadTransparent>false</xr:LoadTransparent>
-						</Picture>
-						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОрганайзерРасширеннаяПодсказка" id="66"/>
-					</Popup>
-					<Popup name="ПодменюОтправить" id="67">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Отправить</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>Send</v8:content>
-							</v8:item>
-						</Title>
-						<Picture>
-							<xr:Ref>StdPicture.SendMessage</xr:Ref>
-							<xr:LoadTransparent>true</xr:LoadTransparent>
-						</Picture>
-						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="68"/>
-					</Popup>
-				</ChildItems>
-			</ButtonGroup>
-			<Popup name="ПодменюПечать" id="47">
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Печать</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Print</v8:content>
-					</v8:item>
-				</Title>
-				<Picture>
-					<xr:Ref>StdPicture.Print</xr:Ref>
-					<xr:LoadTransparent>true</xr:LoadTransparent>
-				</Picture>
-				<ExtendedTooltip name="ПодменюПечатьРасширеннаяПодсказка" id="48"/>
-				<ChildItems>
-					<ButtonGroup name="ПодменюПечатьВажное" id="49">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Печать (Важное)</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>Print (Important)</v8:content>
-							</v8:item>
-						</Title>
-						<ExtendedTooltip name="ПодменюПечатьВажноеРасширеннаяПодсказка" id="50"/>
-					</ButtonGroup>
-					<ButtonGroup name="ПодменюПечатьОбычное" id="51">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Печать (Обычное)</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>Print (Common)</v8:content>
-							</v8:item>
-						</Title>
-						<ExtendedTooltip name="ПодменюПечатьОбычноеРасширеннаяПодсказка" id="52"/>
-					</ButtonGroup>
-					<ButtonGroup name="ПодменюПечатьСмТакже" id="53">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Печать (См. также)</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>Printing (see also)</v8:content>
-							</v8:item>
-						</Title>
-						<ExtendedTooltip name="ПодменюПечатьСмТакжеРасширеннаяПодсказка" id="54"/>
-					</ButtonGroup>
-				</ChildItems>
-			</Popup>
-			<Popup name="ПодменюЗаполнить" id="55">
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Заполнить</v8:content>
-					</v8:item>
-					<v8:item>
-						<v8:lang>en</v8:lang>
-						<v8:content>Fill</v8:content>
-					</v8:item>
-				</Title>
-				<Picture>
-					<xr:Ref>CommonPicture.ЗаполнитьФорму</xr:Ref>
-					<xr:LoadTransparent>true</xr:LoadTransparent>
-				</Picture>
-				<Representation>Picture</Representation>
-				<ExtendedTooltip name="ПодменюЗаполнитьРасширеннаяПодсказка" id="56"/>
-				<ChildItems>
-					<ButtonGroup name="ПодменюЗаполнитьВажное" id="57">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Подменю заполнить важное</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>Fill submenu important</v8:content>
-							</v8:item>
-						</Title>
-						<ExtendedTooltip name="ПодменюЗаполнитьВажноеРасширеннаяПодсказка" id="58"/>
-					</ButtonGroup>
-					<ButtonGroup name="ПодменюЗаполнитьОбычное" id="59">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Подменю заполнить обычное</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>Fill submenu see common</v8:content>
-							</v8:item>
-						</Title>
-						<ExtendedTooltip name="ПодменюЗаполнитьОбычноеРасширеннаяПодсказка" id="60"/>
-					</ButtonGroup>
-					<ButtonGroup name="ПодменюЗаполнитьСмТакже" id="61">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Подменю заполнить см также</v8:content>
-							</v8:item>
-							<v8:item>
-								<v8:lang>en</v8:lang>
-								<v8:content>Fill submenu see also</v8:content>
-							</v8:item>
-						</Title>
-						<ExtendedTooltip name="ПодменюЗаполнитьСмТакжеРасширеннаяПодсказка" id="62"/>
-					</ButtonGroup>
-				</ChildItems>
-			</Popup>
-		</ChildItems>
-	</AutoCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="AfterWrite">ПослеЗаписи</Event>
 		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
@@ -188,247 +15,148 @@
 		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<InputField name="ВидКонтактногоЛица" id="21">
-			<DataPath>Объект.ВидКонтактногоЛица</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<HorizontalStretch>false</HorizontalStretch>
-			<ClearButton>false</ClearButton>
-			<ContextMenu name="ВидКонтактногоЛицаКонтекстноеМеню" id="22"/>
-			<ExtendedTooltip name="ВидКонтактногоЛицаExtendedTooltip" id="31"/>
-			<Events>
-				<Event name="OnChange">ВидКонтактногоЛицаПриИзменении</Event>
-			</Events>
-		</InputField>
-		<InputField name="ОбъектВладелец" id="19">
-			<DataPath>Объект.ОбъектВладелец</DataPath>
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Ответственный</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Responsible person</v8:content>
-				</v8:item>
-			</Title>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<HorizontalStretch>false</HorizontalStretch>
-			<ChoiceButton>true</ChoiceButton>
-			<ChooseType>false</ChooseType>
-			<ContextMenu name="ОбъектВладелецКонтекстноеМеню" id="20"/>
-			<ExtendedTooltip name="ОбъектВладелецExtendedTooltip" id="32"/>
-		</InputField>
-		<UsualGroup name="ГруппаФИО" id="28">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>ФИО</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Full name</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>ФИО</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Full name</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Group>Horizontal</Group>
-			<Behavior>Usual</Behavior>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаФИОExtendedTooltip" id="33"/>
-			<ChildItems>
-				<InputField name="Фамилия" id="5">
-					<DataPath>Объект.Фамилия</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>ФИО</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Full name</v8:content>
-						</v8:item>
-					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>25</Width>
-					<ContextMenu name="ФамилияКонтекстноеМеню" id="6"/>
-					<ExtendedTooltip name="ФамилияExtendedTooltip" id="34"/>
-					<Events>
-						<Event name="OnChange">ФамилияПриИзменении</Event>
-					</Events>
-				</InputField>
-				<InputField name="Имя" id="7">
-					<DataPath>Объект.Имя</DataPath>
-					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>25</Width>
-					<ContextMenu name="ИмяКонтекстноеМеню" id="8"/>
-					<ExtendedTooltip name="ИмяExtendedTooltip" id="35"/>
-					<Events>
-						<Event name="OnChange">ИмяПриИзменении</Event>
-					</Events>
-				</InputField>
-				<InputField name="Отчество" id="9">
-					<DataPath>Объект.Отчество</DataPath>
-					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>25</Width>
-					<ContextMenu name="ОтчествоКонтекстноеМеню" id="10"/>
-					<ExtendedTooltip name="ОтчествоExtendedTooltip" id="36"/>
-					<Events>
-						<Event name="OnChange">ОтчествоПриИзменении</Event>
-					</Events>
-				</InputField>
-			</ChildItems>
-		</UsualGroup>
-		<UsualGroup name="ГруппаНаименованиеИКод" id="27">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Наименование и код</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Name and code</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Наименование и код</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Name and code</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Group>Horizontal</Group>
-			<Behavior>Usual</Behavior>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаНаименованиеИКодExtendedTooltip" id="37"/>
-			<ChildItems>
-				<InputField name="Наименование" id="3">
-					<DataPath>Объект.Description</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Представление</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Presentation</v8:content>
-						</v8:item>
-					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ClearButton>false</ClearButton>
-					<SpinButton>false</SpinButton>
-					<OpenButton>false</OpenButton>
-					<AutoChoiceIncomplete>true</AutoChoiceIncomplete>
-					<ChoiceListButton>true</ChoiceListButton>
-					<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
-					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="38"/>
-					<Events>
-						<Event name="StartListChoice">НаименованиеНачалоВыбораИзСписка</Event>
-					</Events>
-				</InputField>
-				<InputField name="Код" id="1">
-					<DataPath>Объект.Code</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
-					<ExtendedTooltip name="КодExtendedTooltip" id="39"/>
-				</InputField>
-			</ChildItems>
-		</UsualGroup>
 		<Pages name="ГруппаСтраницы" id="29">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Страницы</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Pages</v8:content>
-				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Страницы</v8:content>
 				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Pages</v8:content>
-				</v8:item>
 			</ToolTip>
 			<HorizontalStretch>true</HorizontalStretch>
+			<VerticalStretch>true</VerticalStretch>
 			<PagesRepresentation>TabsOnTop</PagesRepresentation>
 			<ExtendedTooltip name="ГруппаСтраницыExtendedTooltip" id="40"/>
 			<ChildItems>
-				<Page name="ГруппаКонтактнаяИнформация" id="25">
+				<Page name="ГруппаГлавное" id="48">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Адреса, телефоны</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Addresses, phone numbers</v8:content>
+							<v8:content>Главное</v8:content>
 						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Группа контактная информация</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Group contact information</v8:content>
+							<v8:content>Группа главное</v8:content>
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="ГруппаКонтактнаяИнформацияExtendedTooltip" id="41"/>
-				</Page>
-				<Page name="ГруппаДополнительныеРеквизиты" id="26">
-					<Title>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Additional details</v8:content>
-						</v8:item>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дополнительные реквизиты</v8:content>
-						</v8:item>
-					</Title>
-					<Group>Vertical</Group>
-					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="ГруппаДополнительныеРеквизитыExtendedTooltip" id="42"/>
+					<ExtendedTooltip name="ГруппаГлавноеРасширеннаяПодсказка" id="49"/>
 					<ChildItems>
+						<RadioButtonField name="ВидКонтактногоЛица" id="21">
+							<DataPath>Объект.ВидКонтактногоЛица</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<RadioButtonType>Tumbler</RadioButtonType>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Контактное лицо контрагента </v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыКонтактныхЛиц.EnumValue.КонтактноеЛицоКонтрагента</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Личный контакт</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыКонтактныхЛиц.EnumValue.ЛичныйКонтакт</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Прочее контактное лицо </v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыКонтактныхЛиц.EnumValue.ПрочееКонтактноеЛицо</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="ВидКонтактногоЛицаКонтекстноеМеню" id="22"/>
+							<ExtendedTooltip name="ВидКонтактногоЛицаExtendedTooltip" id="31"/>
+							<Events>
+								<Event name="OnChange">ВидКонтактногоЛицаПриИзменении</Event>
+							</Events>
+						</RadioButtonField>
+						<LabelField name="ВидКонтактногоЛицаПредставление" id="76">
+							<DataPath>ВидКонтактногоЛицаПредставление</DataPath>
+							<Visible>false</Visible>
+							<ReadOnly>true</ReadOnly>
+							<SkipOnInput>true</SkipOnInput>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Контактное лицо контрагента</v8:content>
+								</v8:item>
+							</Title>
+							<TextColor>style:ТекстПредопределенногоЗначения</TextColor>
+							<BackColor>style:FormBackColor</BackColor>
+							<ContextMenu name="ВидКонтактногоЛицаПредставлениеКонтекстноеМеню" id="77"/>
+							<ExtendedTooltip name="ВидКонтактногоЛицаПредставлениеРасширеннаяПодсказка" id="78"/>
+						</LabelField>
+						<InputField name="Фамилия" id="5">
+							<DataPath>Объект.Фамилия</DataPath>
+							<DefaultItem>true</DefaultItem>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ФамилияКонтекстноеМеню" id="6"/>
+							<ExtendedTooltip name="ФамилияExtendedTooltip" id="34"/>
+							<Events>
+								<Event name="OnChange">ФамилияПриИзменении</Event>
+								<Event name="AutoComplete">ФамилияАвтоПодбор</Event>
+							</Events>
+						</InputField>
+						<InputField name="Имя" id="7">
+							<DataPath>Объект.Имя</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ИмяКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ИмяExtendedTooltip" id="35"/>
+							<Events>
+								<Event name="OnChange">ИмяПриИзменении</Event>
+								<Event name="AutoComplete">ИмяАвтоПодбор</Event>
+							</Events>
+						</InputField>
+						<InputField name="Отчество" id="9">
+							<DataPath>Объект.Отчество</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ОтчествоКонтекстноеМеню" id="10"/>
+							<ExtendedTooltip name="ОтчествоExtendedTooltip" id="36"/>
+							<Events>
+								<Event name="OnChange">ОтчествоПриИзменении</Event>
+								<Event name="AutoComplete">ОтчествоАвтоПодбор</Event>
+							</Events>
+						</InputField>
 						<UsualGroup name="ГруппаРеквизитыКонтрагента" id="30">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Реквизиты контрагента</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Counterparty details</v8:content>
 								</v8:item>
 							</Title>
 							<ToolTip>
@@ -436,14 +164,11 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Реквизиты контрагента</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Counterparty details</v8:content>
-								</v8:item>
 							</ToolTip>
 							<Group>Vertical</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
+							<United>false</United>
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="ГруппаРеквизитыКонтрагентаExtendedTooltip" id="43"/>
 							<ChildItems>
@@ -451,17 +176,108 @@
 									<DataPath>Объект.Должность</DataPath>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
+									<HorizontalStretch>false</HorizontalStretch>
 									<ContextMenu name="ДолжностьКонтекстноеМеню" id="16"/>
 									<ExtendedTooltip name="ДолжностьExtendedTooltip" id="44"/>
 								</InputField>
+								<InputField name="Роль" id="13">
+									<DataPath>Объект.Роль</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="РольКонтекстноеМеню" id="14"/>
+									<ExtendedTooltip name="РольExtendedTooltip" id="45"/>
+								</InputField>
 							</ChildItems>
 						</UsualGroup>
+						<InputField name="Наименование" id="3">
+							<DataPath>Объект.Description</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Представление</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ChoiceButton>true</ChoiceButton>
+							<AutoChoiceIncomplete>true</AutoChoiceIncomplete>
+							<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
+							<ExtendedTooltip name="НаименованиеExtendedTooltip" id="38"/>
+							<Events>
+								<Event name="StartChoice">НаименованиеНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<UsualGroup name="ГруппаВладелецИКод" id="50">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаВладелецИКодРасширеннаяПодсказка" id="51"/>
+							<ChildItems>
+								<InputField name="ОбъектВладелец" id="19">
+									<DataPath>Объект.ОбъектВладелец</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контрагент</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ChoiceButton>true</ChoiceButton>
+									<ChooseType>false</ChooseType>
+									<ContextMenu name="ОбъектВладелецКонтекстноеМеню" id="20"/>
+									<ExtendedTooltip name="ОбъектВладелецExtendedTooltip" id="32"/>
+									<Events>
+										<Event name="AutoComplete">ОбъектВладелецАвтоПодбор</Event>
+										<Event name="StartChoice">ОбъектВладелецНачалоВыбора</Event>
+										<Event name="Creating">ОбъектВладелецСоздание</Event>
+										<Event name="TextEditEnd">ОбъектВладелецОкончаниеВводаТекста</Event>
+										<Event name="ChoiceProcessing">ОбъектВладелецОбработкаВыбора</Event>
+									</Events>
+								</InputField>
+								<InputField name="Код" id="1">
+									<DataPath>Объект.Code</DataPath>
+									<UserVisible>
+										<xr:Common>false</xr:Common>
+									</UserVisible>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+									<ExtendedTooltip name="КодExtendedTooltip" id="39"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаКонтактнаяИнформация" id="25">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Адреса, телефоны</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаКонтактнаяИнформацияExtendedTooltip" id="41"/>
+				</Page>
+				<Page name="СтраницаДополнительныеРеквизиты" id="26">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дополнительные реквизиты</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаДополнительныеРеквизитыРасширеннаяПодсказка" id="42"/>
+					<ChildItems>
 						<InputField name="ДатаРождения" id="11">
 							<DataPath>Объект.ДатаРождения</DataPath>
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ДатаРожденияКонтекстноеМеню" id="12"/>
-							<ExtendedTooltip name="ДатаРожденияExtendedTooltip" id="45"/>
+							<ExtendedTooltip name="ДатаРожденияExtendedTooltip" id="46"/>
 						</InputField>
 						<InputField name="Описание" id="17">
 							<DataPath>Объект.Описание</DataPath>
@@ -470,19 +286,27 @@
 									<v8:lang>ru</v8:lang>
 									<v8:content>Прочее</v8:content>
 								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Other</v8:content>
-								</v8:item>
 							</Title>
-							<TitleLocation>Left</TitleLocation>
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
 							<AutoMaxWidth>false</AutoMaxWidth>
-							<MultiLine>true</MultiLine>
+							<Height>4</Height>
 							<ContextMenu name="ОписаниеКонтекстноеМеню" id="18"/>
-							<ExtendedTooltip name="ОписаниеExtendedTooltip" id="46"/>
+							<ExtendedTooltip name="ОписаниеExtendedTooltip" id="47"/>
 						</InputField>
+						<UsualGroup name="ГруппаДополнительныеРеквизиты" id="79">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дополнительные реквизиты</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаДополнительныеРеквизитыРасширеннаяПодсказка" id="80"/>
+						</UsualGroup>
 					</ChildItems>
 				</Page>
 			</ChildItems>
@@ -496,15 +320,11 @@
 			<MainAttribute>true</MainAttribute>
 			<SavedData>true</SavedData>
 		</Attribute>
-		<Attribute name="текФамилия" id="2">
+		<Attribute name="ТекущаяФамилия" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Тек фамилия</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Cur surname</v8:content>
+					<v8:content>Текущая фамилия</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -515,15 +335,11 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="текИмя" id="3">
+		<Attribute name="ТекущееИмя" id="3">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Тек имя</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Tek name</v8:content>
+					<v8:content>Текущее имя</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -534,15 +350,11 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="текОтчество" id="4">
+		<Attribute name="ТекущееОтчество" id="4">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Тек отчество</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Cur patronymic</v8:content>
+					<v8:content>Текущее отчество</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -553,61 +365,110 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="НеобходимоОповещение" id="5">
+		<Attribute name="ВидКонтактногоЛицаПредставление" id="5">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Необходимо оповещение</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Notification required</v8:content>
+					<v8:content>Вид</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
-				<v8:Type>xs:boolean</v8:Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="ОбъектОснование" id="6">
+		<Attribute name="ПараметрыПодключаемыхКоманд" id="6">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Объект основание</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Basis object</v8:content>
+					<v8:content>Параметры подключаемых команд</v8:content>
 				</v8:item>
 			</Title>
 			<Type/>
-		</Attribute>
-		<Attribute name="ПараметрыПодключаемыхКоманд" id="7">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Параметры подключаемых команды</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Plug-in settings commands</v8:content>
-				</v8:item>
-			</Title>
-			<Type/>
-		</Attribute>
-		<Attribute name="АвтоТест" id="8">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Авто тест</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Auto test</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
 		</Attribute>
 	</Attributes>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>Document.КоммерческоеПредложение.Command.КоммерческиеПредложенияПоЛиду</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.ЗадачиПоКлиенту</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>DocumentJournal.Взаимодействия.Command.ВзаимодействияПоКонтакту</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>1</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.ИсторияВзаимодействийПоКонтакту</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</NavigationPanel>
+		<CommandBar>
+			<Item>
+				<Command>DocumentJournal.Взаимодействия.Command.ЗапланироватьВзаимодействиеПоКонтакту</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>DocumentJournal.Взаимодействия.Command.ЗапланироватьВстречуПоКонтакту</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>DocumentJournal.Взаимодействия.Command.НаписатьSMSПоКонтакту</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>DocumentJournal.Взаимодействия.Command.НаписатьЭлектронноеПисьмоПоКонтакту</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>DocumentJournal.Взаимодействия.Command.ПозвонитьПоКонтакту</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
 </Form>
